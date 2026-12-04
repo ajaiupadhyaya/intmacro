@@ -127,7 +127,7 @@ Growth is *linear* in population. Doubling $\bar L$ doubles $g$ permanently. Tha
 
 **Step 3: state the two tests.**
 
-1. *Time series.* If population grows at rate $n > 0$, then $g_{A,t} = \bar z \ell L_t$ rises without limit, so growth should speed up decade after decade. In US data the number of scientists and engineers in R&D rose about fivefold between 1950 and 1987 with no rise in growth (Jones 1995), and research effort rose 23-fold between the 1930s and the 2000s (Bloom, Jones, Van Reenen and Webb 2020).
+1. *Time series.* If population grows at rate $n > 0$, then $g_{A,t} = \bar z \ell L_t$ rises without limit, so growth should speed up decade after decade. In US data the number of scientists and engineers in R&D multiplied several times over in the decades after 1950 with no rise in growth (Jones 1995), and research effort rose 23-fold between the 1930s and the 2000s (Bloom, Jones, Van Reenen and Webb 2020).
 2. *Cross section.* Countries with larger $L$ should grow permanently faster, all else equal. They don't, though this test is weakened by ideas flowing across borders.
 
 **Step 4: generalize idea production.** *Why: to let ideas get harder to find.* Add an exponent $\phi$ (the Greek letter phi) on the stock of ideas:
@@ -197,11 +197,11 @@ Here $n$ is the growth rate of the number of researchers, which equals populatio
 
 ::: {.im-real-world}
 #### In the real world: 23 times the research, the same growth
-Nicholas Bloom, Charles Jones, John Van Reenen and Michael Webb measured US research effort decade by decade from the 1930s to the 2000s (their last observation covers 2000 to 2014). It rose by a factor of 23, an average of about 4.3% a year. Over the same period, growth in total factor productivity was stable or declining. Put those together and the output of ideas per researcher (they call it research productivity) fell by a factor of 41. That is a decline of about 5% a year, which cuts it in half roughly every 14 years.
+Nicholas Bloom, Charles Jones, John Van Reenen and Michael Webb measured US research effort decade by decade from the 1930s to the 2000s (their last observation covers 2000 to 2014). It rose by a factor of 23, an average of about 4.3% a year. Over the same period, growth in total factor productivity was stable or declining. Put those together and the output of ideas per researcher (they call it research productivity) fell by a factor of 41. That is a decline of about 5% a year, enough to cut it in half roughly every 14 years.
 
-Their sharpest case is computer chips. Moore's Law says the number of transistors on a chip doubles about every two years, a growth rate of about 35% a year that held for decades. Keeping that pace required more than 18 times as many researchers in 2014 as in the early 1970s.
+Their sharpest case is computer chips. Moore's Law says the number of transistors on a chip doubles about every two years, a growth rate of about 35% a year that held for decades. Keeping that pace took more than 18 times as much research effort in 2014 as in 1971.
 
-An earlier version of the same point is in Jones (1995): US scientists and engineers in R&D rose from under 200,000 in 1950 to nearly 1 million by 1987, a fivefold increase, and growth rates showed nothing like a fivefold rise. Both findings are what $\phi < 1$ looks like in data.
+Jones (1995) made the original version of this point with postwar data: the number of US scientists and engineers working in R&D multiplied several times over, and growth rates showed no rise at all. Both findings are what $\phi < 1$ looks like in data.
 
 *Sources: Bloom, Jones, Van Reenen and Webb, "Are Ideas Getting Harder to Find?", American Economic Review (2020); Jones, "R&D-Based Models of Economic Growth," Journal of Political Economy (1995). Population figures in this chapter are US Census counts.*
 :::

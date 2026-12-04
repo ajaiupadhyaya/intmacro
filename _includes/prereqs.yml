@@ -2,140 +2,140 @@
 solow_intro:
   track: growth
   title: "The Solow Growth Model"
-  tldr: "Raise the savings rate and you get a richer country, not a faster-growing one — long-run growth is set by technology."
+  tldr: "Saving more makes a country richer but not permanently faster-growing. Long-run growth comes from technology."
   prereqs: [cobb_d_prod, foundations_growth]
 cobb_d_prod:
   track: growth
   title: "Cobb-Douglas Production"
-  tldr: "Output from capital and labor with constant returns to scale; exponents are factor income shares."
+  tldr: "Output from capital and labor with constant returns to scale. The exponents are the factors' income shares."
   prereqs: [foundations_growth]
 foundations_growth:
   track: growth
   title: "Levels vs. Growth Rates"
-  tldr: "The level of GDP per capita and its growth rate are different things — and often move oppositely across countries."
+  tldr: "How rich a country is and how fast it is growing are different questions, with different answers."
   prereqs: []
 solow_transition:
   track: growth
   title: "Solow Transition Dynamics"
-  tldr: "Below steady state, capital grows faster than replacement, so the economy converges upward along a predictable path."
+  tldr: "Below its steady state, investment more than replaces worn-out capital, so the economy grows toward the steady state, fast at first and then more slowly."
   prereqs: [solow_intro]
 solow_pop&_tech_growth:
   track: growth
   title: "Population & Technology Growth"
-  tldr: "Per-effective-worker variables settle at a steady state; living standards then grow only at the rate of technology, while faster population growth dilutes capital."
+  tldr: "Variables per effective worker settle at a steady state. Income per person then grows at the rate of technology, and faster population growth spreads capital thinner."
   prereqs: [solow_intro]
 humancapital:
   track: growth
   title: "Human Capital"
-  tldr: "A second accumulable factor alongside physical capital; raising human-capital investment lifts the steady-state level of income."
+  tldr: "Skills are a second factor a country can build up. Investing more in them raises the steady-state level of income."
   prereqs: [solow_intro]
 convergence_hypo:
   track: growth
   title: "The Convergence Hypothesis"
-  tldr: "Economies sharing the same parameters converge to the same steady state (absolute); with different parameters they converge only to their own (conditional)."
+  tldr: "Countries with the same fundamentals converge to the same income (absolute convergence). Otherwise each converges to its own steady state (conditional convergence)."
   prereqs: [solow_transition]
 romer_model:
   track: growth
   title: "The Romer Model"
-  tldr: "Ideas are nonrival: growth comes from researchers producing knowledge everyone can use, so the growth rate itself is chosen inside the model."
+  tldr: "Ideas are nonrival, so researchers who produce them raise everyone's productivity. The long-run growth rate is determined inside the model."
   prereqs: [cobb_d_prod]
 growth_acc:
   track: growth
   title: "Growth Accounting"
-  tldr: "Decompose output growth into contributions from capital, labor, and the TFP residual — the part we cannot see directly."
+  tldr: "Split output growth into contributions from capital, labor and the TFP residual, the part not explained by inputs."
   prereqs: [cobb_d_prod]
 two_period_consumption:
   track: intertemporal
   title: "Two-Period Consumption"
-  tldr: "A forward-looking agent splits lifetime wealth between today and tomorrow; the interest rate tilts the optimal split."
+  tldr: "A forward-looking household divides lifetime wealth between today and tomorrow. The interest rate tilts the split."
   prereqs: []
 labor_leisure_model:
   track: intertemporal
   title: "The Labor-Leisure Choice"
-  tldr: "How agents trade consumption against leisure given the real wage."
+  tldr: "How many hours to work when every hour of leisure costs the real wage in lost consumption."
   prereqs: [two_period_consumption]
 tobin_q_model:
   track: intertemporal
   title: "Investment and Tobin's q"
-  tldr: "Firms invest when the market value of capital exceeds its replacement cost."
+  tldr: "Firms invest when the market value of capital is above what it costs to replace it."
   prereqs: [two_period_consumption]
 is_curve_model:
   track: business_cycles
   title: "The IS Curve"
-  tldr: "Combinations of the interest rate and output that clear the goods market; higher r lowers demand and output."
+  tldr: "A higher real interest rate lowers investment and spending, so short-run output falls below potential."
   prereqs: []
 adassim:
   track: business_cycles
   title: "Dynamic AD-AS with a Taylor Rule"
-  tldr: "IS + Phillips curve + Taylor rule generate output and inflation dynamics; the Taylor principle (φπ>1) is what makes them converge."
+  tldr: "An IS curve, a Phillips curve and a Taylor rule together trace out output and inflation after a shock. The Taylor principle is what brings inflation back."
   prereqs: [is_curve_model]
 lucas_island_model:
   track: business_cycles
   title: "The Lucas Island Model"
-  tldr: "When producers cannot tell relative from aggregate price changes, only monetary surprises move output — anticipated policy does nothing."
+  tldr: "When producers can't tell relative price changes from changes in the general price level, only monetary surprises move output."
   prereqs: []
 equilibrium_model:
   track: business_cycles
   title: "Equilibrium Cycles with Persistence"
-  tldr: "One-off shocks generate drawn-out booms and recessions once capital and habits propagate them forward in time."
+  tldr: "A one-time shock can produce a long boom or slump when something, such as capital, carries its effect forward."
   prereqs: [lucas_island_model]
 rbc_simulation:
   track: business_cycles
   title: "The Real Business Cycle Model"
-  tldr: "Fluctuations as the economy's efficient response to technology shocks — no market failure required, which is exactly the controversy."
-  prereqs: [equilibrium_model]
+  tldr: "Business cycles as the economy's efficient response to productivity shocks, with no market failure needed. That claim is the controversy."
+  prereqs: [equilibrium_model, solow_intro, two_period_consumption]
 Preliminaries:
   track: foundations
   title: "Mathematical Preliminaries"
-  tldr: "Growth rates, ratios, and logs — the compounding arithmetic every model in this course leans on."
+  tldr: "Growth rates, compounding and logs: the arithmetic every model in the course relies on."
   prereqs: []
 measuring_gdp:
   track: measurement
   title: "Measuring GDP: The Expenditure Approach"
-  tldr: "GDP adds up final spending — Y = C + I + G + NX — because every dollar of output is someone's expenditure."
+  tldr: "GDP adds up spending on final goods, Y = C + I + G + NX, because every dollar of output is bought by someone."
   prereqs: []
 realvsnom:
   track: measurement
   title: "Real vs. Nominal GDP"
-  tldr: "Nominal GDP mixes prices and quantities; real GDP holds prices fixed so changes reflect actual output. The deflator is their ratio."
-  prereqs: [measuring_gdp]
+  tldr: "Nominal GDP mixes prices and quantities. Real GDP holds prices fixed, so it moves only with output. The deflator links the two."
+  prereqs: [measuring_gdp, Preliminaries]
 two_goods_twoperiods:
   track: measurement
   title: "Real GDP with Changing Prices"
-  tldr: "With many goods, 'real GDP' depends on whose prices you use — Laspeyres, Paasche, or the chain-weighted compromise."
+  tldr: "With many goods, measured real growth depends on whose prices you use: base-year, current-year or chain-weighted."
   prereqs: [realvsnom]
 realgdpacross:
   track: measurement
   title: "Comparing GDP Across Countries"
-  tldr: "Market exchange rates mislead; PPP prices make quantities comparable across countries."
+  tldr: "Market exchange rates make poor countries look poorer than they are. PPP prices make output comparable across countries."
   prereqs: [realvsnom]
 scale_effects:
   track: growth
   title: "Scale Effects in the Romer Model"
-  tldr: "In the Romer model more people means more researchers means faster growth — the scale effect, and the data's quarrel with it."
+  tldr: "In the Romer model more people means more researchers and faster growth. The data push back on that scale effect."
   prereqs: [romer_model]
 hybrid_model:
   track: growth
   title: "The Solow-Romer Hybrid Model"
-  tldr: "Bolt Solow's capital accumulation onto Romer's idea growth: transition dynamics around a rising balanced-growth path."
-  prereqs: [solow_intro, romer_model]
+  tldr: "Solow's capital accumulation combined with Romer's idea growth: transition dynamics around a rising balanced growth path."
+  prereqs: [solow_intro, romer_model, solow_pop&_tech_growth]
 slowinggrowth:
   track: growth
   title: "Slowing Growth and Declining TFP"
-  tldr: "TFP growth has been slowing for decades. If ideas are getting harder to find, constant growth needs ever more researchers."
-  prereqs: [growth_acc]
+  tldr: "TFP growth has slowed for decades. If ideas are getting harder to find, steady growth needs ever more researchers."
+  prereqs: [growth_acc, solow_intro]
 robots:
   track: growth
   title: "Robots vs. Labor"
-  tldr: "A CES production function where automation substitutes for workers: what rising robot productivity does to wages and the labor share."
+  tldr: "A CES production function in which robots substitute for workers: what better robots do to wages and the labor share."
   prereqs: [cobb_d_prod]
 solow_model:
   track: growth
   title: "Solow Model: Exercises & Case Studies"
-  tldr: "Applied problems built on the Solow framework — work them with the simulators, then check your reasoning."
-  prereqs: [solow_intro]
+  tldr: "Applied problems on the whole Solow block, worked with the simulators."
+  prereqs: [solow_intro, solow_pop&_tech_growth, convergence_hypo]
 adas_model:
   track: business_cycles
   title: "AD-AS: Exercises & Case Studies"
-  tldr: "Applied problems using the dynamic AD-AS framework — shocks, policy rules, and the paths they trace."
+  tldr: "Applied problems on dynamic AD–AS: shocks, policy rules and the paths they produce."
   prereqs: [adassim]

@@ -148,7 +148,7 @@ For the prediction question ($\ell$: 0.10 → 0.30, $g$: 0.5% → 1.5%), $t^{*} 
 
 **Increasing returns.** Goods production $Y = A L_y$ has constant returns to the rival input $L_y$ alone (double the workers, double the output) and increasing returns to $A$ and $L_y$ together (double both, and output is multiplied by four). That is the replication argument from the text in symbols.
 
-**Continuous time.** If you let time flow continuously, the same model reads $\dot A = \bar z \ell \bar L A$, with solution $A(t) = A_0 e^{\bar z \ell \bar L t}$. Some textbooks and the older notebooks for this course write $\delta$ or $z$ for $\bar z$ and $\omega$ or $s_R$ for $\ell$. Jones's *Macroeconomics* uses the same letters as this page and puts a bar on the research share, $\bar\ell$, to mark it as a fixed parameter. The model is the same.
+**Continuous time.** If you let time flow continuously, the same model reads $\dot A = \bar z \ell \bar L A$, with solution $A(t) = A_0 e^{\bar z \ell \bar L t}$. Jones's *Macroeconomics* uses the same letters as this page and puts a bar on the research share, $\bar\ell$, to mark it as a fixed parameter. Other books use other letters: Jones and Vollrath's *Introduction to Economic Growth* writes $\delta$ for researcher productivity and $s_R$ for the research share, and Mankiw calls the share of workers in research $u$. The model is the same.
 
 **A more general idea production function.** Many treatments write
 $$\Delta A_{t+1} = \bar z\, L_{at}\, A_t^{\phi}.$$
@@ -213,9 +213,9 @@ The exponent $\phi$ measures how much existing knowledge helps find new knowledg
 #### In the real world: 150 years of steady growth
 US output per person has grown at a steady average of about 2% a year since 1870, from roughly \$3,000 to more than \$50,000 by 2014 (in 2009 dollars). A Solow economy with no technological progress would have stopped growing long ago. The Romer model's explanation is that a share of the workforce has spent that whole period producing ideas, and those ideas have been reused by every worker since.
 
-The model's central object, the research share, has real counterparts you can look up. In 2024 the United States spent about 3.4% of GDP on research and development, South Korea about 5.1% and Israel about 6.8%, against an average of 2.7% across the OECD. Spending shares are not the same thing as $\ell$ (the share of *workers* in research), but they measure the same choice: how much of today's resources go to finding new ideas instead of making goods.
+The model's central object, the research share, has real counterparts you can look up. In 2024 the United States spent about 3.4% of GDP on research and development, South Korea about 5.1% and Israel about 6.8%, against 2.7% for the OECD as a whole. Spending shares are not the same thing as $\ell$ (the share of *workers* in research), but they measure the same choice: how much of today's resources go to finding new ideas instead of making goods.
 
-*Sources: Charles Jones, "The Facts of Economic Growth," Handbook of Macroeconomics (2016), for US growth since 1870; OECD Main Science and Technology Indicators (data for 2024, some figures provisional) for R&D shares.*
+*Sources: Charles Jones, "The Facts of Economic Growth," Handbook of Macroeconomics (2016), for US growth since 1870; OECD Main Science and Technology Indicators, March 2026 release, and the National Center for Science and Engineering Statistics (NSF) for R&D shares in 2024.*
 :::
 
 ::: {.im-real-world}

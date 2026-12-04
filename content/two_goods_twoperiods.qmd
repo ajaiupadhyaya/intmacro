@@ -355,7 +355,7 @@ No. The weights cancel only when relative prices are unchanged. In this case the
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Leave everything at the defaults but push **computer quantity (period 2) to 40**, four times the period-1 level. What do the three bars show, and is the ordering $L > F > P$ preserved?
+Leave everything at the defaults but push **computer quantity, period 2** to 40, four times the period-1 level. What do the three bars show, and is the ordering $L > F > P$ preserved?
 
 <details><summary>Reveal answer</summary>
 Laspeyres: period-2 quantities at period-1 prices are 1.00 × 102 + 10 × 40 = \$502, and 502/200 = 2.510, so growth is **151.00%**. Paasche: period 2 at its own prices is 1.10 × 102 + 6 × 40 = \$352.2, and period 1 at period-2 prices is still \$170, so 352.2/170 = 2.0718 and growth is **107.18%**. Fisher: $\sqrt{2.510 \times 2.0718} = 2.2804$, so growth is **128.04%**. The ordering holds, and the gap between $L$ and $P$ widens from 14 points to 44, because the good with the falling relative price now accounts for even more of the growth.

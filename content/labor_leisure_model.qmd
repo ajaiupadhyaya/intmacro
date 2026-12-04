@@ -342,4 +342,20 @@ No. That is the income effect taken alone. Here the substitution effect is large
 </details>
 </div>
 
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+A household has $U = \ln c + \ln \ell$ ($\theta = 1$), 24 hours and non-labor income $\pi = 120$. Below what wage does it choose not to work at all?
+
+<details><summary>a\) 2.5</summary>
+No. That divides by twice the hours. The reservation wage is $\theta\pi/T = 1 \times 120/24 = 5$.
+</details>
+<details><summary>b\) 5</summary>
+**Correct.** The household works zero hours when the formula asks for all 24 hours as leisure, which happens when $w \le \theta\pi/T = 120/24 = 5$. Check at $w = 5$: $\ell^* = \tfrac12(24 + 120/5) = 24$, so hours worked are exactly zero. At $w = 6$: $\ell^* = \tfrac12(24 + 20) = 22$, so it works 2 hours.
+</details>
+<details><summary>c\) 10</summary>
+No. At $w = 10$, $\ell^* = \tfrac12(24 + 12) = 18$, so the household works 6 hours. It stops working only at a wage of 5 or below.
+</details>
+</div>
+
 {{< include ../_includes/generated/labor_leisure_model-related.md >}}

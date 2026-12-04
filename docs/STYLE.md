@@ -2,7 +2,7 @@
 
 Who reads this site: a student in intermediate macro who may be completely lost: behind on the reading, a midterm next week, maybe never comfortable with algebra. Every chapter should leave them able to (1) explain the model in plain words, (2) solve the kind of problem they'll see on homework and exams, and (3) connect it to something real.
 
-The bar is a great TA or a Khan Academy lesson: warm, clear, one idea at a time, lots of worked numbers. Keep every equation and derivation the chapter already has. The point is to make the math *land*, not to remove it.
+The bar is a great TA in office hours: warm, clear, one idea at a time, lots of worked numbers. Keep the equations and derivations; the goal is to make the math make sense, not to hide it.
 
 ## Voice
 
@@ -14,14 +14,14 @@ The bar is a great TA or a Khan Academy lesson: warm, clear, one idea at a time,
 - **Analogies only where they illuminate**: a paycheck, rent, student loans, a coffee shop. Never forced, never cute for its own sake.
 - **Encouraging, not cheesy.** No emoji, no "Great job!", no exclamation marks in exposition.
 
-### Sounds-like-AI tells to avoid
+### Habits to avoid
 
-These make text read as machine-written. Edit them out wherever you find them, including in text you didn't write.
+These make writing feel padded or formulaic. Edit them out wherever you find them.
 
 - Em-dash chains. At most one em dash per paragraph; prefer a period, comma, colon or parentheses.
 - "It's not X — it's Y" / "not just X, but Y" contrast framing as a habit.
 - Lists of three for rhythm; stacked rhetorical questions.
-- Words: delve, crucially, notably, essentially, in essence, it's worth noting, landscape, tapestry, robust, seamless, leverage, unlock, dive in, game-changer, "here's the thing".
+- Filler phrases ("it's worth noting", "essentially", "in essence") and buzzwords.
 - Bolding half of every sentence. Bold only the one phrase a skimmer must not miss.
 - Summaries that repeat the paragraph above them.
 - Over-hedging ("may potentially") and over-claiming ("always", "the whole story").
@@ -79,7 +79,7 @@ Text. Close with the source in italics, e.g. *Source: BLS multifactor productivi
 :::
 ```
 
-`::: {.im-confusion}`, `::: {.im-tldr}`, `::: {.im-sim-hero}`, `::: {.im-math-toggle}` keep working as before. Don't invent other classes; ask the lead if you need one.
+`::: {.im-confusion}`, `::: {.im-tldr}`, `::: {.im-sim-hero}`, `::: {.im-math-toggle}` keep working as before. Don't invent other classes without adding styles for them in `theme/components.scss`.
 
 ### Quiz markup (graded automatically)
 
@@ -105,13 +105,13 @@ Exactly one option body starts with `**Correct.**`. A question with a single `<d
 
 ### Glossary terms
 
-Mark a key term on first use with `[term]{.im-glossary-term}`. The term must exist in `_includes/glossary.yml` (same spelling, lowercase match) or the tooltip shows nothing. Don't edit that file directly: put new terms in the proposals file named in your brief, in the same YAML shape (`term`, `short`, `first_mention`, `aka`). The lead merges them.
+Mark a key term on first use with `[term]{.im-glossary-term}`. The term must exist in `_includes/glossary.yml` (same spelling, lowercase match) or the tooltip shows nothing. Add new terms to that file in the same shape (`term`, `short`, `first_mention`, `aka`), then rerun `scripts/build_glossary.py`.
 
 ## Accuracy
 
 - **Check every formula and number** by computing it (node or python) against the chapter's own simulator code. Worked examples must match what the simulator shows for the same inputs.
-- **Real-world facts must come from a source you actually opened during this task**: FRED, BEA, BLS, Penn World Table, World Bank, the Fed, IMF, or a standard textbook. Name the source and the year in the text. Round sensibly ("about 2% a year"). If you can't verify a number, leave it out or describe it qualitatively.
-- Today's date is December 2026; don't describe old data as "current" without its year.
+- **Real-world facts must come from a source you have checked yourself**: FRED, BEA, BLS, Penn World Table, World Bank, the Fed, IMF, or a standard textbook. Name the source and the year in the text. Round sensibly ("about 2% a year"). If you can't verify a number, leave it out or describe it qualitatively.
+- Always give the year of a data point; don't describe old data as "current".
 - Use mainstream intermediate-macro notation (as in Jones or Mankiw) and stay consistent with the rest of the site. Don't rename variables that the simulator code uses.
 - If you find a real error in a model, an equation or a simulator, fix it and report it. Don't change model behaviour for style.
 

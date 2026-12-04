@@ -146,6 +146,12 @@ With the **log utility** this chapter uses, you can say more. Look at the rule $
 
 In terms of the two effects: for a log-utility saver, the substitution effect is the stronger one whenever some income arrives tomorrow. The two cancel exactly only in the special case $y_2 = 0$, when all income arrives today. The reason is that the income effect grows with the amount you save. The more of your income comes tomorrow, the less you need to save, and the less a higher rate does for you.
 
+### A tax cut today, a tax bill tomorrow
+
+The same logic gives a famous result about government debt. Suppose the government cuts your taxes by 10 today and borrows to pay for it. To repay that loan with interest at $r = 0.10$, it has to raise your taxes by 10 × 1.10 = 11 tomorrow. Your lifetime wealth doesn't change: it gains 10 today and loses 11/1.10 = 10 in present value. Since $c_1^* = W/(1+\beta)$, you consume exactly what you did before and save the whole tax cut to pay the coming bill.
+
+This is called [Ricardian equivalence]{.im-glossary-term}, after David Ricardo, who described the argument in 1820 (and doubted people really behave this way). Robert Barro made the modern case for it in "Are Government Bonds Net Wealth?" (1974). It says that, for a given path of government spending, switching between taxes and borrowing doesn't change consumption. It rests on the model's assumptions: people look ahead, can borrow freely, and expect to pay the future tax themselves. A household that would like to borrow but can't will spend a tax cut, so most economists think the result holds only partly in practice.
+
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
@@ -254,7 +260,7 @@ Finally, lower **$\beta$** from 1.0 to 0.9 (with $r = 0.10$). The person is now 
 
 **Answer.** (a) Half of the one-time payment, 5 out of 10, is spent today. (b) A permanent raise of 10 lifts today's consumption by 9.55, almost the full amount.
 
-**What it tells you.** The fraction of extra income that gets spent is the [marginal propensity to consume]{.im-glossary-term}. In this model it is small for temporary income and close to 1 for permanent income. Here "small" is one half because life has only two periods. Spread a windfall over 40 or 50 years of remaining life and the model says only a few percent of it should be spent in the first year.
+**What it tells you.** The fraction of extra income that gets spent is the [marginal propensity to consume]{.im-glossary-term}. In this model it is small for temporary income and close to 1 for permanent income. Here "small" is one half because life has only two periods. Spread a windfall over 40 or 50 years of remaining life and the model says only a few percent of it should be spent in the first year. And if the person expects the check to be paid for by higher taxes later, lifetime wealth doesn't rise at all and the model says none of it is spent (Ricardian equivalence, above).
 
 **Sanity check.** Set $y_1 = 90$ in the simulator: the optimum reads (99.5, 109.5) ✓.
 :::
@@ -265,7 +271,7 @@ Finally, lower **$\beta$** from 1.0 to 0.9 (with $r = 0.10$). The person is now 
 #### In the real world: what people did with their stimulus checks
 The model makes a sharp prediction: a one-time payment should mostly be saved (or used to pay down debt) and spent gradually. The two big US experiments give a mixed verdict.
 
-**2008.** Economists Jonathan Parker, Nicholas Souleles, David Johnson and Robert McClelland used the fact that the 2008 payments went out on different dates, with the timing randomized, to measure the effect on spending. Households spent about 12 to 30 percent of their payment on nondurable goods and services in the three months it arrived. Counting durable goods, mainly cars, the total was about 50 to 90 percent. That is much more than pure smoothing over a lifetime predicts. Even so, enough was saved to show up in the national data: the personal saving rate jumped from 2.4% in April 2008 to 6.8% in May.
+**2008.** Economists Jonathan Parker, Nicholas Souleles, David Johnson and Robert McClelland measured the effect of the 2008 payments on spending. The week a household got its payment depended on the last two digits of its Social Security number, which is close to random, so households that got the money early could be compared with otherwise similar households that got it later. Households spent about 12 to 30 percent of their payment on nondurable goods and services in the three months it arrived. Counting durable goods, mainly cars, the total was about 50 to 90 percent. That is much more than pure smoothing over a lifetime predicts. Even so, enough was saved to show up in the national data: the personal saving rate jumped from 2.4% in April 2008 to 6.8% in May.
 
 **2020.** A similar study of the 2020 payments found that households spent only a small fraction within a couple of months. The saving rate went from 7.5% in February 2020 to 31.8% in April, the highest in a series that starts in 1959. Some of that is smoothing, and some is that restaurants, travel and shops were closed.
 
@@ -303,6 +309,7 @@ The model makes a sharp prediction: a one-time payment should mostly be saved (o
 - **How it's asked: solve it.** Given $y_1$, $y_2$, $r$, $\beta$ and a log utility function, find $c_1^*$, $c_2^*$ and saving. The recipe is always: (1) compute $W$, (2) write the Euler equation, (3) substitute into the budget constraint, (4) saving is $y_1 - c_1^*$.
 - **How it's asked: draw it.** Draw the budget line with intercepts $W$ on the $c_1$ axis and $(1+r)W$ on the $c_2$ axis, mark the endowment, and show the tangency. Then show what a change in $r$ (rotation through the endowment) or in income (parallel shift) does.
 - **How it's asked: explain it.** "The interest rate rises. What happens to saving for a saver? For a borrower?" Name both effects and say which way each one pushes.
+- **How it's asked: tax cuts.** "A debt-financed tax cut today is repaid with higher taxes tomorrow. What happens to consumption?" Check whether $W$ changes. If the future tax has the same present value as the cut, $W$ and consumption don't move, and saving absorbs the whole cut.
 - **Trap: forgetting to discount.** Lifetime wealth is $y_1 + y_2/(1+r)$. Adding $y_1 + y_2$ is the most common mistake.
 - **Trap: pivoting at the wrong point.** When $r$ changes, the line pivots at the endowment $(y_1, y_2)$, not at an intercept.
 - **Trap: mixing up the income effect's direction.** It depends on whether the person is a saver (better off when $r$ rises) or a borrower (worse off).
@@ -377,6 +384,22 @@ Set $y_1 = 100$, $y_2 = 100$, $r = 0.05$ and $\beta = 0.95$. Before you move the
 
 <details><summary>Reveal answer</summary>
 Check the tilt first: $\beta(1+r) = 0.95 \times 1.05 = 0.9975$, just under 1, so consumption is almost flat and falls very slightly. Then: $W = 100 + 100/1.05 = 195.24$. $c_1^* = 195.24/1.95 = 100.12$ and $c_2^* = 0.9975 \times 100.12 = 99.87$, so the answer is **(100.12, 99.87)**. The person borrows 0.12, close to nothing. When impatience and the interest rate roughly offset and income is already even, there is almost nothing to smooth.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q6 · concept</div>
+
+Start from $y_1 = 80$, $y_2 = 120$, $r = 0.10$, $\beta = 1$. The government cuts this person's taxes by 20 today, borrows to pay for it, and raises their taxes by 22 tomorrow to repay the debt. What happens to $c_1^*$?
+
+<details><summary>a\) It rises by 10, half of the tax cut</summary>
+No. That would be right for a gift of 20 with nothing to repay. Here lifetime wealth is $W = 100 + 98/1.10 = 189.09$, the same as before, because the extra 20 today is exactly offset by 22 less tomorrow, which is worth 20 today.
+</details>
+<details><summary>b\) It stays at 94.55, and saving rises by 20</summary>
+**Correct.** The tax cut doesn't change lifetime wealth, so $c_1^* = W/(1+\beta)$ doesn't change either. The person saves the whole 20 (borrowing falls from 14.55 to a saving of 5.45), and the 22 it grows into pays tomorrow's tax. This is Ricardian equivalence.
+</details>
+<details><summary>c\) It rises by 20, because disposable income today rose by 20</summary>
+No. That treats today's consumption as depending only on today's income. In this model it depends on lifetime wealth, which the tax change leaves the same.
 </details>
 </div>
 

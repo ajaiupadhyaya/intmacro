@@ -6,7 +6,7 @@ subtitle: "How an economy travels to its steady state: fast at first, then slowe
 {{< include ../_includes/generated/solow_transition-prereqs.md >}}
 
 ::: {.im-hook}
-From 1960 to 1973, income per person in Japan grew about 7.5% a year, fast enough to double in under a decade. From 1990 to 2019 it grew less than 1% a year. Same country, same hard-working people. Why would an economy sprint for a while and then slow to a walk?
+From 1960 to 1973, real GDP per person in Japan grew about 7.5% a year, fast enough to double in under a decade. From 1990 to 2019 it grew less than 1% a year. Why would the same economy sprint for a decade and then slow to a walk? Part of the answer is where it started, and this chapter shows why that matters.
 :::
 
 ::: {.im-tldr}
@@ -135,6 +135,8 @@ What changed between those two cases is [diminishing returns]{.im-glossary-term}
 
 The point where they are equal is the [steady state]{.im-glossary-term} $k^{*}$, about 7.9 with these numbers. The path the economy takes on its way there is called its [transition dynamics]{.im-glossary-term}, and it follows one rule: **the further an economy is below its steady state, the faster it grows.** Start above $k^{*}$ and the rule runs in reverse. The leak is larger than the inflow, and capital falls back.
 
+How fast does the gap close? Near the steady state, the economy closes a roughly constant fraction of the remaining gap each year. That fraction is the [speed of convergence]{.im-glossary-term}, and with the default numbers it is about 3.4% a year, so it takes about 21 years to close half the gap. The math below shows where those numbers come from.
+
 One more thing to hold on to: in this chapter productivity $A$ and the workforce are fixed, so once the economy reaches $k^{*}$, growth stops. That is also why $k^{*}$ here (7.9) is larger than the 3.95 in the [Solow model chapter](solow_intro.qmd) for the same $s$ and $\delta$: there, capital also had to keep up with population and technology growth, so the leak was 8% a year, not 5%. The [population and technology chapter](solow_pop&_tech_growth.qmd) switches both back on, and the same catching-up logic carries over.
 
 ::: {.im-math-toggle}
@@ -220,13 +222,13 @@ Changing $k_0$ never moved the dashed targets. Where the economy starts decides 
 
 ::: {.im-real-world}
 #### In the real world: Japan's sprint and slowdown
-Japan came out of World War II with much of its capital stock destroyed but with the skills, institutions and saving habits of a rich country. In Solow terms, it was far below its steady state. The model predicts fast growth that fades as the gap closes, and that is what the data show.
+Japan came out of World War II with much of its capital stock destroyed but with an educated workforce and working institutions, and by 1970 it was investing about 44% of its GDP. A high investment rate means a high steady state, and Japan's actual capital stock was low, so in Solow terms it was far below its steady state. The model predicts fast growth that fades as the gap closes, and that is what the data show.
 
 Japan's real GDP per person grew about 7.5% a year from 1960 to 1973. Over those 13 years it climbed from about 34% of the US level to about 60%. By 1990 it had reached roughly 74% of the US level, and from 1990 to 2019 growth averaged only about 0.8% a year. South Korea followed a similar path later: about 7.7% a year from 1960 to 1990, then about 2.4% a year from 2010 to 2024.
 
 Transition dynamics is one reason for those slowdowns, though other things happened too (Japan's 1990s banking crisis and its shrinking workforce, for example). The model also can't explain why some poor countries never sprint at all. That question is the subject of the [convergence chapter](convergence_hypo.qmd).
 
-*Source: World Bank, World Development Indicators, GDP per capita in constant 2015 US dollars (series NY.GDP.PCAP.KD), data retrieved December 2026.*
+*Source: World Bank, World Development Indicators, GDP per capita in constant 2015 US dollars (series NY.GDP.PCAP.KD) and gross capital formation as a share of GDP (series NE.GDI.TOTL.ZS), data retrieved December 2026.*
 :::
 
 ## Common confusions

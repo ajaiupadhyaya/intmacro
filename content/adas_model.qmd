@@ -242,9 +242,9 @@ One caution for exams: in the standard textbook diagram, an adverse supply shock
 
 Q2 is a stylized version of a real event. Between October 1973 and January 1974 an embargo by Arab oil producers nearly quadrupled the price of oil, from \$2.90 to \$11.65 a barrel. By the end of 1974 US inflation was over 12% and unemployment was above 7%. Prices up and jobs down at the same time is the opposite-direction pattern that marks a supply shock.
 
-It also shows why supply shocks are so hard for policy. Stimulus would have raised output and pushed prices up further. Tightening would have fought inflation and deepened the slump. As Ben Bernanke later put it, monetary policy cannot offset the recessionary and the inflationary effects of higher oil prices at the same time. Q9 below asks you to show that with numbers.
+It also shows why supply shocks are so hard for policy. Stimulus would have raised output and pushed prices up further. Tightening would have fought inflation and deepened the slump. Ben Bernanke made the same point in a 2004 speech: when oil prices jump, monetary policy can lean against the slump or against the inflation, but not both at once. Q9 below asks you to show that with numbers.
 
-*Source: Federal Reserve History, "Oil Shock of 1973–74" and "The Great Inflation" (federalreservehistory.org).*
+*Sources: Federal Reserve History, "Oil Shock of 1973–74" (federalreservehistory.org); FRED series CPIAUCSL (12-month change) and UNRATE for December 1974.*
 :::
 
 <div class="im-mcq">
@@ -282,11 +282,11 @@ Notice the fingerprint: output and inflation both fell. Same direction means a d
 ::: {.im-real-world}
 #### In the real world: the Great Recession in numbers
 
-US real GDP fell 4.3% from its peak in the fourth quarter of 2007 to its trough in the second quarter of 2009. Unemployment rose from 5% in December 2007 to a peak of 10% in October 2009. The Fed cut the federal funds rate from 5.25% in September 2007 to a range of 0–0.25% in December 2008, and then bought about \$1.75 trillion of longer-term assets in its first round of purchases. Congress passed the Economic Stimulus Act of 2008 and the American Recovery and Reinvestment Act of 2009.
+US real GDP fell about 4% between the end of 2007, when the recession began, and the second quarter of 2009, when it ended. Unemployment rose from 5% in December 2007 to a peak of 10% in October 2009. The Fed began cutting the federal funds rate in September 2007, when it stood at 5.25%, and reached a range of 0–0.25% in December 2008, and then bought about \$1.75 trillion of longer-term assets in its first round of purchases. Congress passed the Economic Stimulus Act of 2008 and the American Recovery and Reinvestment Act of 2009.
 
 Compare that with Q4. The model's shock cut output by 10%, more than twice the real fall, and its no-policy cure needs prices to halve. Use the model for the direction of each effect and the logic of the policy choice. Don't read its magnitudes as estimates.
 
-*Source: Federal Reserve History, "The Great Recession" (federalreservehistory.org). The 2009 price fall in the chapter opening is from FRED series CPIAUCSL (12-month change to July 2009).*
+*Sources: Federal Reserve History, "The Great Recession of 2007–09" (federalreservehistory.org); FRED series GDPC1 (BEA real GDP, current vintage), UNRATE, and CPIAUCSL (12-month change to July 2009, for the price fall in the chapter opening).*
 :::
 
 <div class="im-mcq">

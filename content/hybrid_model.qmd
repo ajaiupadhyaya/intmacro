@@ -15,7 +15,7 @@ In 1950, output per person in Japan was about 20% of the US level. By 1990 it wa
 
 ## You'll be able to
 
-- Compute the long-run growth rate $g = \bar z\ell\bar L$ and the height of the balanced growth path from given parameters.
+- Compute the long-run growth rate $g = \bar z\ell\bar L$, the capital-output ratio $s/(g+\delta)$ and the height of the balanced growth path from given parameters.
 - Classify a change in $s$, $\delta$, $\ell$ or $\bar z$ as a level effect or a growth effect, and sketch it on a ratio scale.
 - Explain why an economy below its balanced growth path grows faster than $g$, and why that extra growth fades.
 - Explain why there is no steady state in levels but there is one in capital per effective worker.
@@ -118,6 +118,12 @@ Here $s$ is the savings rate, $\delta$ is the depreciation rate, $\alpha$ is cap
 
 So the economy has a resting point in the *ratio* and none in levels. When $\tilde k$ is constant, capital and output grow exactly as fast as ideas. That situation is the balanced growth path: everything grows at the same steady rate $g$.
 
+A second ratio also settles down: the **capital-output ratio**. Because $K$ and $Y$ grow at the same rate on the path, $K/Y$ is constant there, at
+
+$$\left(\frac{K}{Y}\right)^{*} = \frac{s}{g+\delta},$$
+
+which is 0.20/0.06 ≈ 3.3 at the defaults. In words: the economy holds about three and a third years of output as capital. Save more and that ratio rises; grow faster or depreciate faster and it falls.
+
 **Level effects and growth effects.** This is the part to hold on to for exams.
 
 - Raise the **savings rate** $s$. $\tilde k^*$ goes up, so the whole balanced growth path shifts up. Its slope doesn't change, because $s$ isn't in $g = \bar z\ell\bar L$. The economy grows faster than $g$ for a while as it climbs to the higher path, then goes back to growing at $g$. That is a level effect.
@@ -151,14 +157,19 @@ This is the Solow transition equation with technology growth $g$. The only diffe
 **Step 5: the balanced growth path.** *Why: set the ratio constant and solve.* Put $\tilde k_{t+1} = \tilde k_t = \tilde k^*$. Multiplying through by $(1+g)$ and cancelling gives $s\,\tilde k^{*\alpha} = (g+\delta)\,\tilde k^*$: saving per effective worker equals what is needed to replace worn-out capital and keep up with growing ideas. So
 $$\tilde k^* = \left(\frac{s}{g+\delta}\right)^{\frac{1}{1-\alpha}}, \qquad \tilde y^* = (\tilde k^*)^{\alpha} = \left(\frac{s}{g+\delta}\right)^{\frac{\alpha}{1-\alpha}}.$$
 
-**Step 6: output per person.** *Why: this is what the chart plots.* $y_t = Y_t/\bar L = A_t (1-\ell)\,\tilde k_t^{\alpha}$. On the balanced growth path $\tilde k_t$ is constant, so $y_t$ grows exactly as fast as $A_t$:
+**Step 6: the capital-output ratio.** *Why: it is the cleanest way to state the balanced growth path, and it doesn't depend on how you write the production function.* Since $\tilde y = \tilde k^{\alpha}$, the ratio $K/Y = \tilde k/\tilde y = \tilde k^{1-\alpha}$. On the path,
+$$\left(\frac{K}{Y}\right)^{*} = (\tilde k^*)^{1-\alpha} = \frac{s}{g+\delta}.$$
+You can also get this straight from the capital equation: $\Delta K/K = s\,(Y/K) - \delta$, and on the path capital grows at $g$, so $g = s\,(Y/K) - \delta$.
+
+**Step 7: output per person.** *Why: this is what the chart plots.* $y_t = Y_t/\bar L = A_t (1-\ell)\,\tilde k_t^{\alpha}$. On the balanced growth path $\tilde k_t$ is constant, so $y_t$ grows exactly as fast as $A_t$:
 $$g_y = g = \bar z\,\ell\,\bar L, \qquad y_t^* = \underbrace{\left(\frac{s}{g+\delta}\right)^{\frac{\alpha}{1-\alpha}}(1-\ell)\,A_0}_{\text{level}}\;\underbrace{(1+g)^t}_{\text{growth}}.$$
+Using Step 6, the level term can also be written $\left[(K/Y)^*\right]^{\alpha/(1-\alpha)}(1-\ell)\,A_0$, because $(\tilde k^*)^{\alpha} = \left[(\tilde k^*)^{1-\alpha}\right]^{\alpha/(1-\alpha)}$.
 
-**Step 7: read off level and growth effects.** The savings rate $s$ and depreciation $\delta$ appear only in the level term, so changing them shifts the path by a constant factor and leaves the growth factor $(1+g)^t$ alone. The research share $\ell$ appears in the growth term through $g = \bar z \ell \bar L$. It also appears in the level term twice, through $(1-\ell)$ and, mildly, through $g$ in $g+\delta$, and both of those lower the level. So raising $\ell$ tilts the path up and nudges its starting height down.
+**Step 8: read off level and growth effects.** The savings rate $s$ and depreciation $\delta$ appear only in the level term, so changing them shifts the path by a constant factor and leaves the growth factor $(1+g)^t$ alone. The research share $\ell$ appears in the growth term through $g = \bar z \ell \bar L$. It also appears in the level term twice, through $(1-\ell)$ and, mildly, through $g$ in $g+\delta$, and both of those lower the level. So raising $\ell$ tilts the path up and nudges its starting height down.
 
-**Step 8: off the path.** If $\tilde k_t < \tilde k^*$, Step 4 gives $\tilde k_{t+1} > \tilde k_t$. Output per person is $A_t(1-\ell)\tilde k_t^\alpha$, so it grows at about $g$ plus $\alpha$ times the growth rate of $\tilde k$. That second piece is positive while the economy is below its path and shrinks to zero as it arrives.
+**Step 9: off the path.** If $\tilde k_t < \tilde k^*$, Step 4 gives $\tilde k_{t+1} > \tilde k_t$. Output per person is $A_t(1-\ell)\tilde k_t^\alpha$, so it grows at about $g$ plus $\alpha$ times the growth rate of $\tilde k$. That second piece is positive while the economy is below its path and shrinks to zero as it arrives.
 
-**A note on notation.** This chapter attaches $A$ to labor: $Y = K^{\alpha}(AL_Y)^{1-\alpha}$. Some textbooks (Jones's *Macroeconomics* is one, where the research share also carries a bar, $\bar\ell$) write the combined model as $Y = A K^{1/3} L_Y^{2/3}$, with $A$ multiplying the whole function. Then output per person grows at $g_A/(1-\alpha) = \tfrac{3}{2}\,\bar z \ell \bar L$ in the long run, because faster idea growth also induces more capital accumulation. The economics is identical. The two $A$'s are measured in different units, related by $A_{\text{Jones}} = A^{1-\alpha}$. Use whichever form your course uses, and check which one a problem gives you before computing a growth rate.
+**A note on notation.** This chapter attaches $A$ to labor: $Y = K^{\alpha}(AL_Y)^{1-\alpha}$. Some textbooks (Jones's *Macroeconomics* is one, where the research share also carries a bar, $\bar\ell$) write the combined model as $Y = A K^{1/3} L_Y^{2/3}$, with $A$ multiplying the whole function. Then output per person grows at $g_A/(1-\alpha) = \tfrac{3}{2}\,\bar z \ell \bar L$ in the long run, because faster idea growth also induces more capital accumulation. The capital-output ratio result from Step 6 holds in both forms, $(K/Y)^* = s/(g_Y+\delta)$ with $g_Y$ the growth rate of output, so in Jones's notation the balanced growth path is $y_t^* = \left(\dfrac{\bar s}{g_Y^*+\bar d}\right)^{1/2}(1-\bar\ell)\,A_t^{3/2}$, where he writes $\bar d$ for depreciation. The economics is identical. The two $A$'s are measured in different units, related by $A_{\text{Jones}} = A^{1-\alpha}$. Use whichever form your course uses, and check which one a problem gives you before computing a growth rate.
 
 </details>
 :::
@@ -167,7 +178,7 @@ $$g_y = g = \bar z\,\ell\,\bar L, \qquad y_t^* = \underbrace{\left(\frac{s}{g+\d
 
 **At the defaults** ($s = 0.20$, $\ell = 0.10$, $\bar z = 0.001$, $\delta = 0.05$, $\alpha = 0.33$), the balanced growth path grows at $g = 0.001 \times 0.10 \times 100 = 1.00\%$ a year and starts at a height of about 1.63. The economy starts at about 0.44, only 27% of the way up to its path.
 
-**The catch-up.** The blue line is much steeper than 1% at first: output per person grows more than 20% in the first year and about 4% a year by year 10. That is Solow-style transition growth. By year 30 the economy is at about 85% of its path, by year 100 it is within 1%, and by year 150 it is growing at almost exactly 1.00% a year. From then on, ideas are the only thing driving growth.
+**The catch-up.** The blue line is much steeper than 1% at first: output per person grows more than 20% in the first year and still close to 5% a year in year 10. That is Solow-style transition growth. By year 30 the economy is at about 85% of its path, by year 100 it is within 1%, and by year 150 it is growing at almost exactly 1.00% a year. From then on, ideas are the only thing driving growth.
 
 **Raising $s$ to 0.30.** The dashed path jumps up by about 22%, to a starting height of about 1.99, and keeps the same slope. Level effect. The blue line chases the higher path with a temporary burst of growth.
 
@@ -260,7 +271,7 @@ South Korea saves about a third of its GDP (34% in 2024). The United States save
 ::: {.im-exam-tip}
 #### On the exam
 - **How it's asked, version 1: classify and sketch.** "The savings rate (or depreciation rate, or research share) changes permanently. Sketch output per person over time on a ratio scale." For $s$ or $\delta$: draw the old path, a new parallel path above or below it, and a curve that leaves the old path at the date of the change and bends smoothly onto the new one. Output never jumps, because capital takes time to build. For $\ell$: output drops at once (fewer goods workers), then the economy heads for a steeper path.
-- **How it's asked, version 2: compute.** Find $g = \bar z\ell\bar L$ first. Then $\tilde k^* = \left(\dfrac{s}{g+\delta}\right)^{1/(1-\alpha)}$, then output per person on the path, $A \times (1-\ell) \times (\tilde k^*)^{\alpha}$. Worked example 1 is this question.
+- **How it's asked, version 2: compute.** Find $g = \bar z\ell\bar L$ first. Then $\tilde k^* = \left(\dfrac{s}{g+\delta}\right)^{1/(1-\alpha)}$, then output per person on the path, $A \times (1-\ell) \times (\tilde k^*)^{\alpha}$. If asked for the capital-output ratio, it is $s/(g+\delta)$ on the path. Worked example 1 is this question.
 - **How it's asked, version 3: explain catch-up.** "Why did country X grow faster than the US for decades and then slow down?" It started below its balanced growth path, so it grew faster than $g$, and the extra growth faded as it closed the gap.
 - **Trap.** Saying a higher savings rate raises long-run growth. It raises the level and gives temporarily faster growth.
 - **Trap.** Using Solow's $n + g + \delta$ when the problem has a fixed population. Here $n = 0$, so the break-even term is $g + \delta$.
@@ -341,6 +352,22 @@ An economy has $\bar L = 100$, $\ell = 0.15$, $\bar z = 0.001$, $s = 0.26$, $\de
 (c) $\tilde y^* = \sqrt{16} = 4$, and $y_0^* = A_0(1-\ell)\,\tilde y^* = 1 \times 0.85 \times 4 = \mathbf{3.4}$.
 
 To check in the simulator, set $s = 0.26$, $\ell = 0.15$, $\bar z = 0.001$, $\delta = 0.05$ and $\alpha = 0.50$. The label reads $g = 1.50\%$/yr and the dashed path starts at about 3.4.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q6 · numeric</div>
+
+An economy has $\bar L = 100$, $\ell = 0.10$, $\bar z = 0.001$, $s = 0.24$ and $\delta = 0.05$. What is its capital-output ratio $K/Y$ on the balanced growth path?
+
+<details><summary>a\) 4.8</summary>
+No. That is $s/\delta = 0.24/0.05$, which leaves out growth. On the balanced growth path capital has to grow at $g$ as well as replace what wears out, so the denominator is $g + \delta$.
+</details>
+<details><summary>b\) 4.0</summary>
+**Correct.** First $g = \bar z\ell\bar L = 0.001 \times 0.10 \times 100 = 0.01$. Then $(K/Y)^* = s/(g+\delta) = 0.24/0.06 = 4$. The economy holds four years of output as capital.
+</details>
+<details><summary>c\) 0.25</summary>
+No. That is $(g+\delta)/s$, the ratio upside down. A higher savings rate should raise $K/Y$, so $s$ goes in the numerator.
 </details>
 </div>
 

@@ -6,7 +6,7 @@ subtitle: "Why market exchange rates understate poor countries' output, and how 
 {{< include ../_includes/generated/realgdpacross-prereqs.md >}}
 
 ::: {.im-hook}
-In 2024 the World Bank put India's GDP per person at about \$2,600 and the United States' at about \$86,200. That makes the average American look 33 times richer. But \$2,600 a year would not cover rent in Chicago, and in India it is the *average* income. Something about the conversion is off. This chapter shows you what it is and how to fix it.
+For 2025 the World Bank put India's GDP per person at about \$2,700 and the United States' at about \$90,000. That makes the average American look 33 times richer. But \$2,700 a year would not cover rent in Chicago, and in India it is the *average* income. Something about the conversion is off. This chapter shows you what it is and how to fix it.
 :::
 
 ::: {.im-tldr}
@@ -113,7 +113,9 @@ Start with a made-up example. Suppose a burger costs \$4 in the United States an
 
 That is the problem with converting at the [market exchange rate]{.im-glossary-term}. GDP is meant to measure how much an economy produces. Converting [nominal GDP]{.im-glossary-term} at the market rate values each country's output at its *own* prices, and those prices differ a lot.
 
-**Why are prices lower in poorer countries?** Goods that can be shipped (phones, cars, wheat) cost roughly the same everywhere, because traders move them to wherever they sell for more. Services that can't be shipped are different. A haircut, a restaurant meal, childcare and rent are [nontradables]{.im-glossary-term}: they are produced on the spot by local workers, and wages in poor countries are low. Cheap labor makes cheap services, and cheap services pull down the overall [price level]{.im-glossary-term}. Economists call this the Balassa–Samuelson effect.
+**Why are prices lower in poorer countries?** Goods that can be shipped (phones, cars, wheat) cost roughly the same everywhere, because traders move them to wherever they sell for more. Services that can't be shipped are different.
+
+A haircut, a restaurant meal, childcare and rent are [nontradables]{.im-glossary-term}: they are produced on the spot by local workers. In a poor country those workers earn low wages, mostly because productivity is low in the industries that do trade, and a barber's pay can't drift far from what the local factory pays. Cheap labor makes cheap services, and cheap services pull down the overall [price level]{.im-glossary-term}. Economists call this the Balassa–Samuelson effect.
 
 **The fix.** [Purchasing power parity]{.im-glossary-term} (PPP) conversion asks what each country's output would cost at one common set of prices. In practice you divide market-rate GDP per person by the country's price level relative to the base country. A country whose prices are 30% of US prices has its income scaled up by 1/0.3 ≈ 3.3. It didn't produce more. We were undercounting what it produced.
 
@@ -190,14 +192,14 @@ Moving either country's market income changes both gaps by the same proportion. 
 ## In the real world
 
 ::: {.im-real-world}
-#### In the real world: India, China and Switzerland in 2024
-In 2024, India's GDP per person was about \$2,600 at market exchange rates and about \$10,700 at PPP. Dividing one by the other gives a price level of roughly 0.24: things in India cost about a quarter of what they cost in the US. The US figure was about \$86,200 on both measures, because the US is the base. So the US-to-India gap was about 33× at market rates and about 8× at PPP. That is still a large gap, but it is a very different picture.
+#### In the real world: India, China and Switzerland in 2025
+In 2025, India's GDP per person was about \$2,700 at market exchange rates and about \$11,700 at PPP. Dividing one by the other gives a price level of roughly 0.23: things in India cost a little under a quarter of what they cost in the US. The US figure was about \$90,000 on both measures, because the US is the base. So the US-to-India gap was about 33× at market rates and about 8× at PPP. That is still a large gap, but it is a very different picture.
 
-China's numbers were about \$13,300 at market rates and \$27,100 at PPP, a price level near 0.5. Switzerland goes the other way: about \$107,700 at market rates but \$97,500 at PPP, a price level near 1.1. Switzerland is rich, and it is also expensive, so its market-rate figure overstates what Swiss incomes buy.
+China's numbers were about \$13,900 at market rates and \$29,300 at PPP, a price level near 0.5. Switzerland goes the other way: about \$114,800 at market rates but \$102,500 at PPP, a price level near 1.1. Switzerland is rich, and it is also expensive, so its market-rate figure overstates what Swiss incomes buy.
 
 One caution: PPP numbers rest on price surveys, and they get revised when new surveys come in. Treat them as good estimates, not exact measurements.
 
-*Source: World Bank, World Development Indicators, GDP per capita in current US\$ and in current international \$ (PPP), 2024 values, retrieved December 2026.*
+*Source: World Bank, World Development Indicators, GDP per capita in current US\$ and in current international \$ (PPP), 2025 values (last updated November 2026).*
 :::
 
 ## Common confusions

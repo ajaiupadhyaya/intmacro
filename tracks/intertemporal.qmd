@@ -1,6 +1,6 @@
 ---
 title: "Choices over time"
-subtitle: "Spend now or later, work or rest, invest or wait. Three models of decisions that weigh today against tomorrow."
+subtitle: "Three models of decisions that weigh today against tomorrow: how much to save, how much to work, and when a firm should invest."
 body-classes: im-trackpage im-t-time
 toc: false
 ---
@@ -11,7 +11,7 @@ toc: false
 
 ## The path
 
-Start with the two-period model. The other two chapters reuse its logic, and you can take them in either order.
+Start with the two-period model. The labor–leisure chapter reuses its budget lines and indifference curves, and the Tobin's q chapter reuses its interest rate as the price of waiting. You can take those two in either order.
 
 ::: {.im-chapter-list data-track="time"}
 1. [The Two-Period Consumption Model](../content/two_period_consumption.qmd) [Splitting lifetime income between today and tomorrow, and what the interest rate does to that choice.]{.im-desc}

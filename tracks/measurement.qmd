@@ -11,7 +11,7 @@ toc: false
 
 ## The path
 
-Work through these in order. Each one assumes the one before it.
+The first two chapters can be read in either order: the preliminaries teach the growth-rate arithmetic, and Measuring GDP defines what is being counted. Real vs. Nominal GDP uses both. The last two chapters each build on Real vs. Nominal GDP and do not depend on each other.
 
 ::: {.im-chapter-list data-track="measure"}
 1. [Mathematical Preliminaries](../content/Preliminaries.qmd) [Growth rates, compounding, and the log trick the whole course uses.]{.im-desc}
@@ -28,10 +28,10 @@ An arrow means "read this first". Click a box to open that chapter.
 ::: {.im-map}
 ```{mermaid}
 graph LR
-  PR[Mathematical Preliminaries] --> MG[Measuring GDP]
-  MG --> RN[Real vs Nominal GDP]
+  PR[Mathematical Preliminaries] --> RN[Real vs Nominal GDP]
+  MG[Measuring GDP] --> RN
   RN --> CW[Real GDP with Changing Prices]
-  CW --> XC[Comparing GDP Across Countries]
+  RN --> XC[Comparing GDP Across Countries]
   click PR "../content/Preliminaries.html"
   click MG "../content/measuring_gdp.html"
   click RN "../content/realvsnom.html"

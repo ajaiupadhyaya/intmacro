@@ -6,7 +6,7 @@ subtitle: "How monetary policy stabilizes output and inflation, and when it fail
 {{< include ../_includes/generated/adassim-prereqs.md >}}
 
 ::: {.im-hook}
-In the late 1970s the Federal Reserve raised interest rates as inflation rose, and inflation kept climbing anyway, to more than 14% a year by early 1980. Then Paul Volcker's Fed raised rates much harder, and by the end of 1983 inflation was under 4%. Both Feds were "fighting inflation." Why did only one of them win?
+In the late 1970s the Federal Reserve raised interest rates as inflation rose, and inflation kept climbing anyway, from about 5% a year at the end of 1976 to about 11% by mid-1979. Then Paul Volcker's Fed raised rates much harder. Inflation peaked near 15% in early 1980 and was under 4% by the end of 1983. Both Feds were "fighting inflation." Why did only one of them win?
 :::
 
 ::: {.im-tldr}
@@ -251,7 +251,7 @@ Only *last* period's inflation appears, so on a diagram with this period's infla
 $$Y_t - \bar Y = -\,\frac{\alpha(\varphi_\pi - 1)}{1 - \lambda\alpha(\varphi_\pi - 1)}\,(\pi_t - \pi^*).$$
 Every crossing from $t = 1$ on lies on this line, so it shows the route the economy takes. With the defaults it is $Y_t - \bar Y = -5(\pi_t - \pi^*)$: check it with period 1, where the gap is −2.5 and inflation is 0.5 above target. When $\varphi_\pi < 1$ the line slopes *up* and the dots move out along it, away from target. A caution: this line is not a demand curve. It was built using the supply equation too, so a supply shock would knock the economy off it.
 
-**How this compares with your textbook.** Many textbooks (Jones, for example) have the bank react to *current* inflation. Then demand does depend on this period's inflation, and AD is the familiar downward-sloping line $\tilde Y_t = -\bar b\,\bar m\,(\pi_t - \bar\pi)$: higher inflation, tighter policy, lower output. Here the same reaction arrives one period late, which is why each period's AD is vertical and the whole line moves from period to period.
+**How this compares with your textbook.** Many textbooks (Jones, for example) have the bank react to *current* inflation. Then demand does depend on this period's inflation, and AD is the familiar downward-sloping line $\tilde Y_t = -\bar b\,\bar m\,(\pi_t - \bar\pi)$: higher inflation, tighter policy, lower output. Here the same reaction arrives one period late, which is why each period's AD is vertical and the whole line moves from period to period. Jones also writes his rule directly for the real rate, $R_t - \bar r = \bar m\,(\pi_t - \bar\pi)$. His $\bar m$ plays the role of $\varphi_\pi - 1$ here, so in his notation the Taylor principle is simply $\bar m > 0$: the *real* rate must rise when inflation rises.
 
 </details>
 :::
@@ -405,9 +405,9 @@ $\rho = 0$ is a one-off shock. $\rho$ close to 1 is a long-lasting one.
 
 ::: {.im-real-world}
 #### In the real world: the 1970s, Volcker, and the Taylor principle
-In December 1976 US consumer prices were rising about 5% a year and the Fed's policy rate, the federal funds rate, was about 4.7%. By June 1979 inflation had reached about 11%, a rise of roughly 6 points. The funds rate had risen too, to about 10.3%, but that is a rise of only about 5.6 points. The Fed was raising rates *less* than one-for-one with inflation, so the real rate, already about zero, slipped further below it. That is the $\varphi_\pi < 1$ run in the simulator, and inflation kept climbing: about 14.6% by March 1980.
+In December 1976 US consumer prices were rising about 5% a year and the Fed's policy rate, the federal funds rate, was about 4.7%. By June 1979 inflation had reached about 11%, a rise of roughly 6 points. The funds rate had risen too, to about 10.3%, but that is a rise of only about 5.6 points. The Fed was raising rates *less* than one-for-one with inflation, so the real rate, already about zero, slipped further below it. That is the $\varphi_\pi < 1$ run in the simulator.
 
-Paul Volcker became Fed chair in August 1979 and changed course that October. The funds rate went above 19% in early and mid-1981, while inflation ran between roughly 9% and 12% that year, which put the real rate far above anything in the late 1970s. The cost showed up exactly where the model says it should: in output. Unemployment peaked at 10.8% at the end of 1982. Inflation fell to about 3.8% by December 1983.
+Paul Volcker became Fed chair in August 1979 and changed course that October. Inflation still rose for a few more months, peaking at about 14.6% in March 1980, because policy reaches prices only with a lag (the model's one-period delay is a stand-in for this). The funds rate went above 19% in early and mid-1981, while inflation ran between roughly 9% and 12% that year, which put the real rate far above anything in the late 1970s. The cost showed up exactly where the model says it should: in output. Unemployment peaked at 10.8% at the end of 1982. Inflation fell to about 3.8% by December 1983.
 
 Economists Richard Clarida, Jordi Galí and Mark Gertler later estimated the Fed's rule for both eras. They found that policy before Volcker responded too weakly to inflation to be stabilizing, and that policy under Volcker and Greenspan responded much more strongly.
 

@@ -10,7 +10,7 @@ In 2000, pay to workers added up to about 64% of everything the US economy produ
 :::
 
 ::: {.im-tldr}
-**The big idea.** The [CES production function]{.im-glossary-term} $Y = A[\beta R^{\rho} + (1-\beta)L^{\rho}]^{1/\rho}$ has a dial that Cobb-Douglas lacks: the [elasticity of substitution]{.im-glossary-term} $\sigma$, which says how easily firms can swap robots for workers. When $\sigma$ is below 1, robots and workers are complements, and as long as robots are the scarce input, more robots push wages up fast. When $\sigma$ is above 1 they are substitutes, and the same robot boom raises output while wages barely move. Which case fits the real economy is something you have to measure.
+**The big idea.** The [CES production function]{.im-glossary-term} $Y = A[\beta R^{\rho} + (1-\beta)L^{\rho}]^{1/\rho}$ has a dial that Cobb-Douglas lacks: the [elasticity of substitution]{.im-glossary-term} $\sigma$, which says how easily firms can swap robots for workers. When $\sigma$ is below 1, robots and workers are complements, and as long as robots are the scarce input, more robots push wages up fast. When $\sigma$ is above 1 they are substitutes, and the same robot boom raises output while wages grow much more slowly. Which case fits the real economy is something you have to measure.
 :::
 
 ## You'll be able to
@@ -141,7 +141,7 @@ The elasticity of substitution, written $\sigma$ (sigma), is the number that say
 That one number decides who gains from a robot boom.
 
 - **$\sigma < 1$ (complements).** Robots multiply, workers become the scarce partner, and the scarce partner gets paid. Labor's share of income rises, which means wages grow faster than output per worker. In the simulator and the worked example below, wages also rise faster than they would under Cobb-Douglas.
-- **$\sigma > 1$ (substitutes).** Robots multiply and take on more of the work themselves. Output grows, wages barely move, and labor's share of income falls.
+- **$\sigma > 1$ (substitutes).** Robots multiply and take on more of the work themselves. Output grows, wages grow more slowly than output per worker, and labor's share of income falls. In the simulator's starting economy the wage hardly moves at all.
 - **$\sigma = 1$ (Cobb-Douglas).** The two forces exactly offset. Wages rise in step with output and labor's share stays put.
 
 You already know the $\sigma = 1$ case. It's the Cobb-Douglas function from earlier chapters, where capital's share is always $\alpha$ no matter what. That constant share was built into the function. The CES function ("constant elasticity of substitution") lets you choose $\sigma$. In the formula the choice is made through a parameter $\rho$ (rho), with $\sigma = 1/(1-\rho)$: negative $\rho$ gives complements, positive $\rho$ gives substitutes, and $\rho = 0$ gives Cobb-Douglas.
@@ -183,6 +183,10 @@ $$s_L = \frac{wL}{Y} = \frac{(1-\beta)L^{\rho}}{\beta R^{\rho} + (1-\beta)L^{\rh
 - if $\rho > 0$ ($\sigma > 1$), the $\beta R^{\rho}$ term takes over and $s_L \to 0$;
 - if $\rho < 0$ ($\sigma < 1$), $R^{\rho}$ shrinks toward zero and $s_L \to 1$;
 - if $\rho = 0$ ($\sigma = 1$), $s_L = 1-\beta$ always. Constant shares are the signature of Cobb-Douglas.
+
+**Step 7: how strongly robots raise the wage.** Take logs of the wage from Step 3 and differentiate with respect to $\ln R$. Since $\partial \ln B/\partial \ln R = \rho\, s_R$, where $s_R = 1 - s_L$ is the robots' share of income,
+$$\frac{\partial \ln w}{\partial \ln R} = \Bigl(\frac{1}{\rho} - 1\Bigr)\rho\, s_R = (1-\rho)\, s_R = \frac{s_R}{\sigma}.$$
+*In words:* a 1% rise in robots raises the wage by $s_R/\sigma$ percent. That is always positive, so more robots never lower the wage in this model. It is big when robots earn a large share of income and $\sigma$ is small, and small when $\sigma$ is large. At the simulator's start with $\rho = 0.5$, robots earn about 9% of income and $\sigma = 2$, so each 1% more robots adds only about 0.05% to the wage. With $\rho = -1$, robots earn about 99% and $\sigma = 0.5$, so the same 1% adds about 2%. For Cobb-Douglas it is $\beta$.
 
 </details>
 :::
@@ -253,7 +257,7 @@ For most of the twentieth century, labor's share of US income moved so little th
 
 In this chapter's model, a rising amount of capital per worker can lower labor's share only if $\sigma$ is above 1. So is it? The evidence is split. Loukas Karabarbounis and Brent Neiman (2013) found that cheaper investment goods led firms to shift from labor toward capital and that this explains roughly half of the worldwide fall in labor's share, a story that needs $\sigma$ above 1. Ezra Oberfield and Devesh Raval (2014) estimated $\sigma$ for US manufacturing directly and got about 0.7, which is below 1. They concluded that cheaper capital on its own can't account for the decline, and that something else, such as the kind of technology being adopted, must be at work.
 
-*Sources: Penn World Table labor share for the United States via FRED (series LABSHPUSA156NRUG, downloaded December 2026); Fernald TFP dataset, Federal Reserve Bank of San Francisco, vintage of November 6, 2026; Karabarbounis and Neiman, NBER Working Paper 19136; Oberfield and Raval, NBER Working Paper 20452.*
+*Sources: Penn World Table labor share for the United States via FRED (series LABSHPUSA156NRUG, downloaded December 2026); Fernald TFP dataset, Federal Reserve Bank of San Francisco, November 2026 vintage; Karabarbounis and Neiman, NBER Working Paper 19136; Oberfield and Raval, NBER Working Paper 20452.*
 :::
 
 ::: {.im-real-world}

@@ -6,7 +6,7 @@ subtitle: "Why saving more makes you richer, not faster-growing"
 {{< include ../_includes/generated/solow_intro-prereqs.md >}}
 
 ::: {.im-hook}
-South Korea's income per person grew almost 9% a year in the 1980s. In the 2010s it grew about 2% a year, even though Korea was still investing about 30% of its GDP. Nothing went wrong. The Solow model predicts this kind of slowdown for a country that has been building up its capital, and it explains why saving more cannot keep growth high forever.
+South Korea's real GDP per person grew almost 9% a year in the 1980s. In the 2010s it grew about 2% a year, even though Korea was still investing about 30% of its GDP. The Solow model predicts this kind of slowdown for a country that has spent decades building up its capital, and it explains why saving more cannot keep growth high forever.
 :::
 
 ::: {.im-tldr}
@@ -144,7 +144,7 @@ solowCurves = (sv, bev, av, xmax) => d3.range(0, 121).map(i => {
 
 ```{ojs}
 //| echo: false
-md`**Steady state:** capital per effective worker ${math`\tilde k`} = **${kstar.toFixed(2)}**, output per effective worker ${math`\tilde y`} = **${ystar.toFixed(2)}**, and investment = break-even investment = **${((nval + gval + delta) * kstar).toFixed(3)}**. **Long-run growth rates:** ${math`\tilde k`} and ${math`\tilde y`} 0%, output per person ${math`g`} = **${(100 * gval).toFixed(1)}%**, total output ${math`n + g`} = **${(100 * (nval + gval)).toFixed(1)}%**.`
+md`**Steady state:** capital per effective worker ${math`\tilde k^*`} = **${kstar.toFixed(2)}**, output per effective worker ${math`\tilde y^*`} = **${ystar.toFixed(2)}**, and investment = break-even investment = **${((nval + gval + delta) * kstar).toFixed(3)}**. **Long-run growth rates:** ${math`\tilde k`} and ${math`\tilde y`} 0%, output per person ${math`g`} = **${(100 * gval).toFixed(1)}%**, total output ${math`n + g`} = **${(100 * (nval + gval)).toFixed(1)}%**.`
 ```
 
 **Chart 1** is the Solow diagram. The curved line is investment, $s\cdot f(\tilde k) = s\tilde k^{\alpha}$. The straight line is break-even investment, the amount needed to keep capital per effective worker from falling. They cross at the steady state, labeled $\tilde k^*$ (the star means "steady-state value"). **Chart 2** starts the economy with very little capital ($\tilde k = 0.5$) and follows it toward $\tilde k^*$, the dashed red line. **Chart 3** shows output per person for the same economy on a ratio scale, where the slope of the line is the growth rate.
@@ -160,7 +160,7 @@ Some of that investment only keeps the economy where it is. Each year 5% of the 
 
 Investment is 0.20 and break-even is 0.08, so capital per effective worker rises by 0.12.
 
-Now the key step. As capital builds up, break-even investment rises in proportion: twice the capital, twice the upkeep. Investment rises more slowly, because of [diminishing returns]{.im-glossary-term}: each extra unit of capital adds less output, so it adds less saving. The gap between the two shrinks every year.
+Here is what happens next. As capital builds up, break-even investment rises in proportion: twice the capital, twice the upkeep. Investment rises more slowly, because of [diminishing returns]{.im-glossary-term}: each extra unit of capital adds less output, so it adds less saving. The gap between the two shrinks every year.
 
 When capital per effective worker reaches about 3.95, output is 1.58, investment is 0.2 × 1.58 = 0.316, and break-even investment is 0.08 × 3.95 = 0.316. They are equal, so capital per effective worker stops changing. That resting point is the [steady state]{.im-glossary-term}.
 
@@ -168,7 +168,7 @@ When capital per effective worker reaches about 3.95, output is 1.58, investment
 
 **What "per effective worker" means.** Technology $A$ makes each worker more productive, so a worker with technology $A$ counts as $A$ "effective workers". [Capital per effective worker]{.im-glossary-term} is $\tilde k = K/(AL)$. Measured this way the economy comes to rest. Measured per actual person it keeps growing, because $A$ keeps growing.
 
-**The punchline.** Raise the [savings rate]{.im-glossary-term} and the investment curve shifts up. The crossing moves right, and the economy grows faster for a while as it climbs to the new steady state. Then growth returns to where it was. In the long run, output per person grows at $g$, the growth rate of technology $A$, and the savings rate does not appear in that number. Economists call this a [level effect]{.im-glossary-term}: saving changes how high the path is, and leaves its long-run slope alone.
+**What saving does and doesn't do.** Raise the [savings rate]{.im-glossary-term} and the investment curve shifts up. The crossing moves right, and the economy grows faster for a while as it climbs to the new steady state. Then growth returns to where it was. In the long run, output per person grows at $g$, the growth rate of technology $A$, and the savings rate does not appear in that number. Economists call this a [level effect]{.im-glossary-term}: saving changes how high the path is, and leaves its long-run slope alone.
 
 ::: {.im-math-toggle}
 <details>
@@ -178,7 +178,7 @@ When capital per effective worker reaches about 3.95, output is 1.58, investment
 
 **Step 1: production.** Output is Cobb-Douglas with technology attached to labor:
 $$Y = K^{\alpha}(AL)^{1-\alpha}.$$
-*A note on notation:* the [Cobb-Douglas chapter](cobb_d_prod.qmd) wrote $Y = \bar A K^{\alpha}L^{1-\alpha}$, with [total factor productivity]{.im-glossary-term} $\bar A$ out front. It is the same function with $\bar A = A^{1-\alpha}$. Putting $A$ next to $L$ gives the clean result that output per person grows at exactly $g$. (Measured as TFP, technology would grow at $(1-\alpha)g$.)
+*A note on notation:* the [Cobb-Douglas chapter](cobb_d_prod.qmd) put [total factor productivity]{.im-glossary-term} out front, as in $Y = \bar A K^{\alpha}L^{1-\alpha}$ (it called that term $A$; here it gets a bar to keep the two apart). It is the same function with $\bar A = A^{1-\alpha}$. Putting $A$ next to $L$ gives the clean result that output per person grows at exactly $g$. (Measured as TFP, technology would grow at $(1-\alpha)g$.)
 
 Divide both sides by $AL$. *Why: constant returns to scale lets us work with one variable instead of three.* With $\tilde k = K/(AL)$ and $\tilde y = Y/(AL)$,
 $$\tilde y = \tilde k^{\alpha}.$$
@@ -186,9 +186,15 @@ $$\tilde y = \tilde k^{\alpha}.$$
 **Step 2: how capital accumulates.** Each year the capital stock gains investment and loses depreciation:
 $$K_{t+1} = K_t + sY_t - \delta K_t.$$
 
-**Step 3: put it in per-effective-worker terms.** The number of effective workers $AL$ grows at about $n + g$ a year. For $\tilde k$ to stay constant, $K$ has to grow that fast too, on top of replacing depreciation. So
+**Step 3: put it in per-effective-worker terms.** Three short moves.
+
+(a) Divide Step 2 by $K_t$ to get the growth rate of capital: $\Delta K/K = sY/K - \delta$.
+
+(b) Since $\tilde k = K/(AL)$, its growth rate is the growth rate of $K$ minus the growth rates of $A$ and $L$: $\Delta\tilde k/\tilde k \approx sY/K - \delta - n - g$. *Why: the growth rate of a ratio is approximately the growth rate of the top minus that of the bottom.*
+
+(c) Multiply both sides by $\tilde k$. Because $(Y/K)\,\tilde k = Y/(AL) = \tilde y = \tilde k^{\alpha}$, this gives
 $$\Delta\tilde k = \underbrace{s\,\tilde k^{\alpha}}_{\text{investment}} \;-\; \underbrace{(n + g + \delta)\,\tilde k}_{\text{break-even investment}}.$$
-In continuous time this is written $\dot{\tilde k} = s\tilde k^{\alpha} - (n+g+\delta)\tilde k$. The simulator uses this equation with one period equal to one year. (The exact discrete-time version is $\tilde k_{t+1} = \dfrac{s\tilde k_t^{\alpha} + (1-\delta)\tilde k_t}{(1+n)(1+g)}$. When $n$ and $g$ are a few percent, the two are almost identical.)
+*In words: capital per effective worker rises when investment is more than enough to replace worn-out capital ($\delta$) and to equip new workers ($n$) and new effective labor from better technology ($g$).* In continuous time this is written $\dot{\tilde k} = s\tilde k^{\alpha} - (n+g+\delta)\tilde k$. The simulator uses this equation with one period equal to one year. (The exact discrete-time version is $\tilde k_{t+1} = \dfrac{s\tilde k_t^{\alpha} + (1-\delta)\tilde k_t}{(1+n)(1+g)}$. When $n$ and $g$ are a few percent, the two are almost identical.)
 
 **Step 4: the steady state.** Set $\Delta\tilde k = 0$, so investment equals break-even investment:
 $$s\,\tilde k^{\alpha} = (n+g+\delta)\,\tilde k.$$
@@ -296,6 +302,10 @@ The model's own arithmetic shows why. With $\alpha = 1/3$, doubling the savings 
 
 ::: {.im-confusion}
 **"A change in $s$, $n$ or $\delta$ shifts both curves."** Each parameter moves one curve. The savings rate moves the investment curve. Population growth, technology growth and depreciation move the break-even line. Before you draw anything, ask which of the two the parameter belongs to.
+:::
+
+::: {.im-confusion}
+**"Saving more always leaves people better off."** It always raises steady-state *output*. What people consume is $\tilde c^* = (1-s)\tilde y^*$, and a higher $s$ also means keeping less of each unit of output. With the default $n + g + \delta = 0.08$ and $\alpha = 1/3$, steady-state consumption is 1.26 at $s = 0.20$, peaks at about 1.36 when $s = \alpha$, and falls to about 1.10 at $s = 0.60$. The savings rate that maximizes steady-state consumption is the [golden rule]{.im-glossary-term}, worked through in the [Solow exercises](solow_model.qmd).
 :::
 
 ::: {.im-confusion}

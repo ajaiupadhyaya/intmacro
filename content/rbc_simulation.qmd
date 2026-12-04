@@ -152,6 +152,10 @@ How do households settle on that first-year split? If they consumed too much, th
 
 That is the pattern in the data described in the hook. Investment is a small part of output (about 24% in this model), and it has to supply a 7.9% bigger capital stock, so in percentage terms it moves a lot. Consumption is the large, steady part. The model gets the ranking from sensible planning alone.
 
+### Permanent and temporary shocks
+
+The simulator makes the technology shock permanent to keep the math short. In the models that followed Kydland and Prescott, technology usually follows a persistent process, $\ln A_t = \rho \ln A_{t-1} + \epsilon_t$, with $\rho$ a little below 1, so a shock fades, but slowly. (It is the same AR(1) form as the money process in the [previous chapter](equilibrium_model.qmd).) The less persistent the shock, the less it raises households' long-run income. So they consume an even smaller part of the extra output and invest more of it while productivity is high. Temporary shocks make consumption move even less than output and investment even more.
+
 ### Hours worked: the piece this simulator leaves out
 
 In a full RBC model, people also choose how much to work. When productivity is temporarily high, wages are temporarily high, so it pays to work more now and take time off later. Economists call this [intertemporal substitution of labor]{.im-glossary-term}. It is how the full model produces swings in employment: in a boom people choose to work more, and in a slump they choose to work less.
@@ -287,13 +291,22 @@ $$\frac{\Delta I}{I} = \frac{5.0\% - 0.763 \times 3.14\%}{0.237} \approx 11.0\%.
 ::: {.im-real-world}
 #### In the real world: the facts the model was built to match
 
-Economists who study business cycles work from a short list of facts about how the main series move around their trends. In US data, investment is about three times as volatile as output. Consumption of non-durable goods is less volatile than output. Total hours worked are about as volatile as output. Nearly everything rises and falls together, and the swings persist from one quarter to the next.
+Economists who study business cycles work from a short list of facts about how the main series move around their long-run trends. These are the standard numbers for the United States, from quarterly data for 1947 to 1996 with the trend removed:
+
+| Series | Volatility relative to output | Correlation with output |
+|---|---|---|
+| Output $Y$ | 1.00 | 1.00 |
+| Consumption $C$ (nondurables and services) | 0.74 | 0.88 |
+| Investment $I$ | 2.93 | 0.80 |
+| Hours worked $N$ | 0.99 | 0.88 |
+
+The first column compares the size of each series' swings (its standard deviation) with output's, which is about 1.8%. Investment swings about three times as much as output, consumption about three quarters as much, and hours about as much. The second column says that all of them rise and fall with output. The swings also persist: output's correlation with its own value one quarter earlier is 0.84, so a quarter above trend is usually followed by another.
 
 Kydland and Prescott's 1982 result was that simulated data from their model showed the same patterns of volatility, persistence and co-movement. This surprised people, because the model has no monetary policy in it, and many economists thought money was central to the cycle. In this chapter's simulator the same ranking appears at the moment of the shock: investment moves about twice as much as output (+11.0% against +5.0%), and consumption moves less (+3.1%).
 
 Matching these facts is not proof. A model can reproduce the pattern for the wrong reasons, which is what the objections above argue.
 
-*Source: Sergio Rebelo, "Real Business Cycle Models: Past, Present and Future," Scandinavian Journal of Economics, 2005.*
+*Sources: Robert King and Sergio Rebelo, "Resuscitating Real Business Cycles," Handbook of Macroeconomics, 1999, Table 1 (US per-person data, 1947–1996, detrended with the Hodrick-Prescott filter); Sergio Rebelo, "Real Business Cycle Models: Past, Present and Future," Scandinavian Journal of Economics, 2005.*
 :::
 
 ::: {.im-real-world}
@@ -307,7 +320,7 @@ Two episodes show what RBC thinking gets right and where it runs out.
 
 The limits show up in the same episode. No knowledge was lost, so "technology shock" is a stretch. It is hard to describe 14.8% unemployment as people choosing time off. And the large government transfers and Fed actions of 2020 are things the basic RBC model says have no useful role.
 
-*Sources: Federal Reserve History, "Oil Shock of 1973–74"; Rebelo (2005) on energy shocks in RBC models; FRED series GDPC1 (real GDP) and UNRATE (unemployment rate), as revised by December 2026. The first estimates published in 2020 were a 31.4% annual rate and 14.7%.*
+*Sources: Federal Reserve History, "Oil Shock of 1973–74"; Rebelo (2005) on energy shocks in RBC models; FRED series GDPC1 (real GDP) and UNRATE (unemployment rate), accessed December 2026. The first estimates, published in 2020, were a 32.9% annual rate for GDP and 14.7% for unemployment.*
 :::
 
 ## Common confusions
@@ -413,6 +426,22 @@ Keep $\Delta A = 5\%$, $\alpha = 0.36$ and $\beta = 0.96$, but raise depreciatio
 
 <details><summary>Reveal answer</summary>
 The steady-state rise depends only on $\Delta A$ and $\alpha$, so it is still **+7.9%**. Investment's share of output is now $\alpha\delta/(1/\beta - 1 + \delta)$ = 0.36 × 0.10 / 0.1417 = 0.254, so consumption's share is 0.746. Output rose 5.0 per 100. Consumption took 0.746 × 3.2 = 2.4, leaving 2.6 for investment, which is 2.6/25.4 ≈ **+10.2%**, down from +11.0%. With faster depreciation, normal replacement investment is larger, so the same extra building is a smaller percentage increase on top of it.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q6 · numeric</div>
+
+In US data the cyclical swings in output have a standard deviation of about 1.8%, and investment's swings are 2.93 times as large. About how large is the standard deviation of investment's swings?
+
+<details><summary>a\) About 1.3%</summary>
+No. That is consumption, whose swings are about 0.74 times output's: 0.74 × 1.8% ≈ 1.3%.
+</details>
+<details><summary>b\) About 1.8%</summary>
+No. That is about the size of the swings in output itself, and in hours worked, whose relative volatility is 0.99.
+</details>
+<details><summary>c\) About 5.3%</summary>
+**Correct.** 2.93 × 1.8% ≈ 5.3%. Investment is a small share of output that has to do most of the adjusting, so its percentage swings are large. The model in this chapter gets the same ranking: at the moment of the shock investment jumps +11.0% against output's +5.0%.
 </details>
 </div>
 
