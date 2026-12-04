@@ -6,28 +6,13 @@ body-classes: im-home
 ---
 
 ```{=html}
-<div class="im-home-slab im-lost">
-  <div>
-    <div class="im-home-title" role="heading" aria-level="1">This page drifted off its steady state.</div>
-    <p class="im-home-sub">The address doesn't match any chapter. It may have been renamed or
-    merged into another one. Your progress is safe, and every chapter is one click from the home page.</p>
-    <div class="im-cta-row">
-      <a class="im-btn im-btn-primary" href="/">Go to the home page</a>
-      <a class="im-btn im-btn-ghost" href="/content/Preliminaries.html">Start from chapter one</a>
-    </div>
-  </div>
-  <div class="im-demo" aria-hidden="true">
-    <svg viewBox="0 0 480 330">
-      <path class="d-axis" d="M50 24 V292 H456"/>
-      <path class="d-line" d="M50 292 L450 26"/>
-      <path class="d-curve" d="M50 292 C 110 190, 220 150, 450 118"/>
-      <line class="d-drop" x1="205" x2="205" y1="189" y2="292"/>
-      <circle class="d-dot" r="8" cx="205" cy="189"/>
-      <circle r="8" cx="392" cy="232" fill="none" stroke="var(--im-sim)" stroke-width="2.5" stroke-dasharray="3 5"/>
-      <path d="M380 228 C 330 222, 270 214, 224 196" fill="none" stroke="var(--im-sim)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
-      <text class="d-lbl-eq" x="392" y="262" text-anchor="middle">you are here</text>
-      <text class="d-lbl-eq" x="205" y="314" text-anchor="middle">home</text>
-    </svg>
-  </div>
-</div>
+<header class="im-home-head">
+  <div class="im-home-title" role="heading" aria-level="1">Page not found</div>
+  <p class="im-home-sub">There is no page at this address. The chapter may have been renamed or
+  merged into another one. Your progress is safe.</p>
+  <p class="im-home-links">
+    <a href="/">All chapters</a>
+    <a href="/content/Preliminaries.html">Mathematical Preliminaries</a>
+  </p>
+</header>
 ```

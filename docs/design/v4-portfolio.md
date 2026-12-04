@@ -81,9 +81,10 @@ v2 also used mono labels and hairlines and still looked generic. What separates 
   - no dotted background.
 - **Questions.** Square answer options with a 1px border and the option letter in mono. Right answers get a green rule and label; wrong answers get red ones. Feedback sits under a top rule with a kicker.
 - **Tables.** Hairline rows, with headers in small mono uppercase, as in BASIS.
-- **Home page.** The model is the portfolio homepage:
-  - a blue slab carrying the title in huge bold, a mono line, and big bold white links to the four tracks with ◦ bullets;
-  - below it, chapter and track lists in ruled rows (mono number, bold title, one line of description), like the BASIS issue list.
-  The text stays the same; only wrappers and classes may change.
+- **Home page.** A plain contents page, like the front of a book, with no slogan, no demo and no slab:
+  - the course title in big bold black, one factual sentence, and two links (first chapter, glossary);
+  - a progress line that appears only once a chapter is finished, and the first link turns into "Continue: …";
+  - the four parts as numbered headings (each links to its track page), with the chapters in ruled rows under them.
+  The 404 page uses the same header.
 - **Glossary tooltip.** Square, white, with a 1px black border and no shadow.
 - **Footer.** Small mono type.

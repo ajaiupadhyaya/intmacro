@@ -16,7 +16,7 @@ project:
 
 website:
   title: "Intermediate Macroeconomics"
-  description: "An interactive course companion: every chapter builds one macroeconomic model and hands you the controls."
+  description: "Course notes for intermediate macroeconomics in 28 chapters, from measuring GDP to real business cycles."
   site-url: https://intermediatemacroeconomics.com/
   favicon: theme/favicon.svg
   open-graph: true
@@ -28,7 +28,7 @@ website:
   repo-actions: [edit, issue]
   page-navigation: true
   page-footer:
-    left: "Intermediate Macroeconomics: an interactive course companion. Every chapter hands you the controls."
+    left: "Intermediate Macroeconomics"
     right:
       - text: "Source on GitHub"
         href: https://github.com/ajaiupadhyaya/intmacro
