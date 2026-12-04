@@ -1,35 +1,35 @@
 /*-- scss:defaults --*/
 
 // =====================================================================
-//  intmacro v3 — "the workbook"
-//  See docs/design/v3-direction.md for the reasoning behind every value.
+//  intmacro v4 — the portfolio look
+//  Swiss / International style: black Helvetica on white, one electric
+//  blue slab, hairline rules, square corners, monospace for metadata.
+//  See docs/design/v4-portfolio.md for the reasoning behind every value.
 // =====================================================================
 
-// ---- Type families ----
-// Gabarito was drawn for an online learning platform: geometric, round,
-// confident at heavy weights. Atkinson Hyperlegible Next is built so that
-// l / I / 1 and O / 0 never look alike, which matters on a site full of
-// k, l, 1, α and subscripts.
-$font-display: 'Gabarito', 'Atkinson Hyperlegible Next', system-ui, sans-serif !default;
-// Numbers: Atkinson draws a slashed zero, which makes every figure look like
-// code. 'IM Digits' is only the digits of Figtree (see components.scss), so
-// numbers read the way they would on paper while letters stay Atkinson.
-$font-ui:      'IM Digits', 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif !default;
-$font-mono:    'Atkinson Hyperlegible Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace !default;
+// ---- Type families: system fonts only, nothing is downloaded ----
+$font-ui:      "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif !default;
+$font-display: $font-ui !default;
+// Metadata only (numbers, kickers, counts). Never reading text.
+$font-mono:    ui-monospace, Menlo, Monaco, "Liberation Mono", "Courier New", monospace !default;
 
 $font-family-sans-serif: $font-ui;
 $font-family-monospace:  $font-mono;
 $headings-font-family:   $font-display;
 $headings-font-weight:   700;
 
-// ---- Type scale (1.2 minor third on a 17px body) ----
+// ---- Type scale on a 17px body ----
 $font-size-root: 17px !default;
-$h1-font-size: 2.35rem !default;
+$line-height-base: 1.6 !default;
+$h1-font-size: 2.6rem !default;
 $h2-font-size: 1.65rem !default;
-$h3-font-size: 1.28rem !default;
-$h4-font-size: 1.08rem !default;
+$h3-font-size: 1.25rem !default;
+$h4-font-size: 1.05rem !default;
 
-// ---- Radius: soft, but with a hierarchy (controls < cards < panels) ----
-$radius-sm: 8px; $radius-md: 14px; $radius-lg: 22px;
-$border-radius: $radius-sm;
-$border-radius-lg: $radius-md;
+// ---- Square corners everywhere ----
+$enable-rounded: false;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$border-radius-xl: 0;
+$border-radius-pill: 0;

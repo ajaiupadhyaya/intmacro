@@ -248,7 +248,7 @@ Plot.plot({
   y: {label: null, domain: usga.map(d => d.period)},
   color: {
     domain: ["Capital", "Labor", "TFP (residual)"],
-    range: ["var(--im-sim)", "#9aa0a6", "var(--im-accent)"],
+    range: ["var(--im-sim)", "var(--im-fg-muted)", "var(--im-accent)"],
     legend: true
   },
   marks: [

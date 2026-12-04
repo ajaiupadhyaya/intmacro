@@ -87,9 +87,9 @@ mathSvg(Plot.plot({
   x: {label: "time $t$ (years)"},
   y: {label: "TFP growth rate $g_{A,t}$", tickFormat: d => (d * 100).toFixed(1) + "%", grid: true},
   marks: [
-    Plot.ruleY([0], {stroke: "#9aa0a6"}),
+    Plot.ruleY([0], {stroke: "var(--im-fg-muted)"}),
     Plot.line(sim_sg.base.gA.map((g, t) => ({t, g})),
-      {x: "t", y: "g", stroke: "#9aa0a6", strokeDasharray: "4 4"}),
+      {x: "t", y: "g", stroke: "var(--im-fg-muted)", strokeDasharray: "4 4"}),
     Plot.line(sim_sg.slow.gA.map((g, t) => ({t, g})),
       {x: "t", y: "g", stroke: "var(--im-accent)", strokeWidth: 2}),
     ...(sim_sg.tZero !== null && sim_sg.tZero <= sim_sg.T ? [
@@ -108,11 +108,11 @@ mathSvg(Plot.plot({
   y: {label: "total output $Y_t$ (log scale)", type: "log", grid: true},
   marks: [
     Plot.line(sim_sg.base.Y.map((y, t) => ({t, y})),
-      {x: "t", y: "y", stroke: "#9aa0a6", strokeWidth: 2, strokeDasharray: "4 4"}),
+      {x: "t", y: "y", stroke: "var(--im-fg-muted)", strokeWidth: 2, strokeDasharray: "4 4"}),
     Plot.line(sim_sg.slow.Y.map((y, t) => ({t, y})),
       {x: "t", y: "y", stroke: "var(--im-accent)", strokeWidth: 2}),
     Plot.text([{t: sim_sg.T, y: sim_sg.base.Y[sim_sg.T]}],
-      {x: "t", y: "y", text: () => "constant $g_A$", dx: -6, dy: -8, textAnchor: "end", fill: "#9aa0a6"}),
+      {x: "t", y: "y", text: () => "constant $g_A$", dx: -6, dy: -8, textAnchor: "end", fill: "var(--im-fg-muted)"}),
     Plot.text([{t: sim_sg.T, y: sim_sg.slow.Y[sim_sg.T]}],
       {x: "t", y: "y", text: () => "declining $g_A$", dx: -6, dy: 12, textAnchor: "end", fill: "var(--im-accent)"})
   ]

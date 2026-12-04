@@ -88,8 +88,8 @@ path_sx = {
       Plot.text([{t: 190, k: base.kstar_sx}], {x: "t", y: "k", text: () => "comparison", dy: 12, textAnchor: "end", fill: "var(--im-fg-muted)"}),
       Plot.ruleY([kstar_sx], {stroke: "var(--im-sim)", strokeDasharray: "4 4"}),
       Plot.text([{t: 150, k: kstar_sx}], {x: "t", y: "k", text: d => `$k^*$ = ${kstar_sx.toFixed(2)}`, dy: -8, fill: "var(--im-sim)"}),
-      Plot.ruleY([kgold_sx], {stroke: "#c77d2e", strokeDasharray: "2 4", opacity: 0.8}),
-      Plot.text([{t: 30, k: kgold_sx}], {x: "t", y: "k", text: d => `golden rule $k$ = ${kgold_sx.toFixed(2)}`, dy: -8, fill: "#c77d2e"}),
+      Plot.ruleY([kgold_sx], {stroke: "var(--im-warn)", strokeDasharray: "2 4", opacity: 0.8}),
+      Plot.text([{t: 30, k: kgold_sx}], {x: "t", y: "k", text: d => `golden rule $k$ = ${kgold_sx.toFixed(2)}`, dy: -8, fill: "var(--im-warn)"}),
       Plot.line(path_sx, {x: "t", y: "k", stroke: "var(--im-accent)", strokeWidth: 2})
     ]
   }));

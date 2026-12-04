@@ -106,19 +106,19 @@ rbc = {
     y: {label: "% deviation from initial steady state", grid: true},
     color: {
       domain: ["technology A", "output Y", "consumption C", "investment I"],
-      range: ["#9aa0a6", "var(--im-accent)", "var(--im-sim)", "#c77d2e"],
+      range: ["var(--im-fg-muted)", "var(--im-accent)", "var(--im-sim)", "var(--im-warn)"],
       legend: true
     },
     marks: [
       Plot.ruleY([0], {stroke: "#ccc"}),
-      Plot.ruleY([rbc.ssPct], {stroke: "#9aa0a6", strokeDasharray: "2 4"}),
-      Plot.ruleX([rbc.st], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
+      Plot.ruleY([rbc.ssPct], {stroke: "var(--im-fg-muted)", strokeDasharray: "2 4"}),
+      Plot.ruleX([rbc.st], {stroke: "var(--im-fg-muted)", strokeDasharray: "4 4"}),
       Plot.line(base.resp, {x: "t", y: "v", z: "series", ...ghost}),
       Plot.line(rbc.pts, {x: "t", y: "v", stroke: "series", strokeWidth: 2}),
       Plot.text([{t: 39, v: rbc.ssPct}], {
         x: "t", y: "v",
         text: () => `new steady state: +${rbc.ssPct.toFixed(1)}%`,
-        dy: -8, textAnchor: "end", fill: "#9aa0a6"
+        dy: -8, textAnchor: "end", fill: "var(--im-fg-muted)"
       })
     ]
   }));

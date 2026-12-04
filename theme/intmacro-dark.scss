@@ -1,59 +1,63 @@
 /*-- scss:defaults --*/
 @import "_brand";
 
-$body-bg:    #121428;
-$body-color: #eef0fb;
-$link-color: #8ea2ff;
-$primary:    #8ea2ff;
-$navbar-bg:  #121428;
+$body-bg:    #0b0b0f;
+$body-color: #f2f2f2;
+$link-color: #7a73ff;
+$primary:    #7a73ff;
+$navbar-bg:  #0b0b0f;
 
-// Night study: the same roles on a deep navy desk.
+// The same roles on a near-black page. The slab keeps its blue; blue used
+// as text or a line lifts to a lighter tint so it still reads.
 :root {
-  --im-bg-page: #121428;
-  --im-bg-surface: #1a1d38;
-  --im-bg-elevated: #1f2344;
-  --im-fg-primary: #eef0fb;
-  --im-fg-secondary: #bcc1de;
-  --im-fg-muted: #9296b0;
-  --im-border: #2c3157;
-  --im-border-strong: #474e7d;
-  --im-border-control: #6f77a8;
+  --im-bg-page: #0b0b0f;
+  --im-bg-surface: #121217;
+  --im-bg-elevated: #17171d;
+  --im-fg-primary: #f2f2f2;
+  --im-fg-secondary: #c9c9cf;
+  --im-fg-muted: #9a9aa3;
+  --im-border: #2a2a32;
+  --im-border-strong: #f2f2f2;
+  --im-border-control: #f2f2f2;
 
-  --im-accent: #8ea2ff;
-  --im-accent-2: #b6c2ff;
-  --im-accent-contrast: #101226;
-  --im-accent-soft: #232a5c;
-  --im-sim: #ff7a85;
-  --im-sim-soft: #3d1b20;
-  --im-warn: #f2b84b;
+  --im-accent: #7a73ff;
+  --im-accent-2: #a29dff;
+  --im-accent-contrast: #0b0b0f;
+  --im-accent-soft: #1d1a4d;
+  --im-slab: #160bff;
+  --im-on-slab: #ffffff;
+  --im-btn-bg: #160bff;
+  --im-btn-fg: #ffffff;
+  --im-sim: #ff6a5f;
+  --im-sim-soft: #3a1714;
+  --im-warn: #f2b04b;
   --im-warn-soft: #33290f;
-  --im-danger: #ff8a73;
-  --im-danger-soft: #3c1d18;
-  --im-ok: #5fd39a;
-  --im-ok-soft: #133324;
-  --im-sun: #ffd84d;
-  --im-sun-soft: #37300f;
-  --im-on-sun: #171a36;
-  --im-world: #4fd1d9;
-  --im-world-soft: #10333a;
+  --im-danger: #ff7a70;
+  --im-danger-soft: #3a1714;
+  --im-ok: #4ccf86;
+  --im-ok-soft: #10301f;
+  --im-sun: #160bff;
+  --im-sun-soft: #1d1a4d;
+  --im-on-sun: #ffffff;
+  --im-world: #f2f2f2;
+  --im-world-soft: #17171d;
 
-  --im-t-basics: #f2b84b;   --im-t-basics-soft: #33290f;
-  --im-t-measure: #4fd1d9;  --im-t-measure-soft: #10333a;
-  --im-t-growth: #6fd08a;   --im-t-growth-soft: #15321e;
-  --im-t-time: #b9a4ff;     --im-t-time-soft: #2a2157;
-  --im-t-cycles: #ffa05c;   --im-t-cycles-soft: #3b2412;
+  --im-t-basics: var(--im-accent);   --im-t-basics-soft: var(--im-accent-soft);
+  --im-t-measure: var(--im-accent);  --im-t-measure-soft: var(--im-accent-soft);
+  --im-t-growth: var(--im-accent);   --im-t-growth-soft: var(--im-accent-soft);
+  --im-t-time: var(--im-accent);     --im-t-time-soft: var(--im-accent-soft);
+  --im-t-cycles: var(--im-accent);   --im-t-cycles-soft: var(--im-accent-soft);
 
-  --im-grid-line: rgba(238, 240, 251, 0.10);
-  --im-shadow-tooltip: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
-  --im-ring: 0 0 0 2px var(--im-bg-page), 0 0 0 5px var(--im-accent);
+  --im-grid-line: rgba(242, 242, 242, 0.14);
+  --im-shadow-tooltip: none;
+  --im-ring: 0 0 0 2px var(--im-bg-page), 0 0 0 4px var(--im-accent);
 
-  --im-radius-sm: 8px;
-  --im-radius-md: 14px;
-  --im-radius-lg: 22px;
-  --im-radius-pill: 999px;
-  --im-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
-  --im-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --im-radius-sm: 0;
+  --im-radius-md: 0;
+  --im-radius-lg: 0;
+  --im-radius-pill: 0;
+  --im-ease: cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
 /*-- scss:rules --*/
-body { font-family: $font-ui; line-height: 1.65; }
+body { font-family: $font-ui; line-height: 1.6; }

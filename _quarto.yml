@@ -107,11 +107,6 @@ format:
       sidebar-width: 250px
       body-width: 950px
       margin-width: 210px
-    include-in-header:
-      - text: |
-          <link rel="preconnect" href="https://fonts.googleapis.com">
-          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-          <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&family=Gabarito:wght@500..800&display=swap" rel="stylesheet">
     include-after-body:
       - theme/glossary-tooltips.js
       - theme/learn.html

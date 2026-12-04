@@ -95,7 +95,7 @@ eq = {
     y: {label: "price-level deviation $p$", grid: true},
     color: {
       domain: ["AS", "AD (expected)", "AD (shock)"],
-      range: ["var(--im-sim)", "#9aa0a6", "var(--im-accent)"],
+      range: ["var(--im-sim)", "var(--im-fg-muted)", "var(--im-accent)"],
       legend: true
     },
     marks: [
@@ -223,7 +223,7 @@ islands = {
     y: {label: "% gap from normal", grid: true},
     color: {
       domain: ["aggregate price surprise", "average output across islands"],
-      range: ["#9aa0a6", "var(--im-accent)"],
+      range: ["var(--im-fg-muted)", "var(--im-accent)"],
       legend: true
     },
     marks: [

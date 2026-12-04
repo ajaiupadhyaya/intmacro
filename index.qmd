@@ -6,6 +6,7 @@ body-classes: im-home
 ---
 
 ```{=html}
+<div class="im-home-slab">
 <div class="im-home-hero">
   <div>
     <div class="im-home-title" role="heading" aria-level="1">Move a slider. Watch an economy respond.</div>
@@ -38,6 +39,38 @@ body-classes: im-home
     </div>
     <p class="im-demo-say" id="im-demo-say" aria-live="polite">Try it: drag the saving rate. The red dot is where this economy settles in the long run.</p>
   </div>
+</div>
+
+<div class="im-home-tracks">
+<h2 class="im-home-h" id="tracks">Four tracks</h2>
+<p class="im-home-lede">Each track is a run of chapters that build on each other. Start a track at the top.</p>
+<div class="im-track-grid">
+  <a class="im-track-card im-t-measure" href="tracks/measurement.html">
+    <span class="im-icon-track" aria-hidden="true"></span>
+    <h3>Foundations and measurement</h3>
+    <p>The math toolkit, then how economists count GDP, strip out prices and compare countries.</p>
+    <div class="im-progress" data-im-progress="measure">5 chapters</div>
+  </a>
+  <a class="im-track-card im-t-growth" href="tracks/growth.html">
+    <span class="im-icon-track" aria-hidden="true"></span>
+    <h3>Growth</h3>
+    <p>Why some countries are rich, what keeps them growing, and where ideas come in. Solow to Romer.</p>
+    <div class="im-progress" data-im-progress="growth">14 chapters</div>
+  </a>
+  <a class="im-track-card im-t-time" href="tracks/intertemporal.html">
+    <span class="im-icon-track" aria-hidden="true"></span>
+    <h3>Choices over time</h3>
+    <p>Spend now or later, work or rest, invest or wait: decisions that weigh today against tomorrow.</p>
+    <div class="im-progress" data-im-progress="time">3 chapters</div>
+  </a>
+  <a class="im-track-card im-t-cycles" href="tracks/business_cycles.html">
+    <span class="im-icon-track" aria-hidden="true"></span>
+    <h3>Business cycles</h3>
+    <p>Booms, recessions and inflation, and how a central bank's interest-rate rule pushes back.</p>
+    <div class="im-progress" data-im-progress="cycles">6 chapters</div>
+  </a>
+</div>
+</div>
 </div>
 
 <script>
@@ -95,35 +128,6 @@ body-classes: im-home
 <div class="im-progress im-progress-all" data-im-progress="all">
   <strong>Your progress</strong>
   <p class="im-progress-note" data-im-keep>Answer every self-check question in a chapter and it gets ticked off here. Progress is saved in this browser only.</p>
-</div>
-
-<h2 class="im-home-h" id="tracks">Four tracks</h2>
-<p class="im-home-lede">Each track is a run of chapters that build on each other. Start a track at the top.</p>
-<div class="im-track-grid">
-  <a class="im-track-card im-t-measure" href="tracks/measurement.html">
-    <span class="im-icon-track" aria-hidden="true"></span>
-    <h3>Foundations and measurement</h3>
-    <p>The math toolkit, then how economists count GDP, strip out prices and compare countries.</p>
-    <div class="im-progress" data-im-progress="measure">5 chapters</div>
-  </a>
-  <a class="im-track-card im-t-growth" href="tracks/growth.html">
-    <span class="im-icon-track" aria-hidden="true"></span>
-    <h3>Growth</h3>
-    <p>Why some countries are rich, what keeps them growing, and where ideas come in. Solow to Romer.</p>
-    <div class="im-progress" data-im-progress="growth">14 chapters</div>
-  </a>
-  <a class="im-track-card im-t-time" href="tracks/intertemporal.html">
-    <span class="im-icon-track" aria-hidden="true"></span>
-    <h3>Choices over time</h3>
-    <p>Spend now or later, work or rest, invest or wait: decisions that weigh today against tomorrow.</p>
-    <div class="im-progress" data-im-progress="time">3 chapters</div>
-  </a>
-  <a class="im-track-card im-t-cycles" href="tracks/business_cycles.html">
-    <span class="im-icon-track" aria-hidden="true"></span>
-    <h3>Business cycles</h3>
-    <p>Booms, recessions and inflation, and how a central bank's interest-rate rule pushes back.</p>
-    <div class="im-progress" data-im-progress="cycles">6 chapters</div>
-  </a>
 </div>
 
 <h2 class="im-home-h" id="all-chapters">All chapters</h2>

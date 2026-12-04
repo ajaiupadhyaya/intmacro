@@ -75,8 +75,8 @@ large_se = ({L: Lmax_se, g: zbar_se * ell_se * Lmax_se * 100})
     x: {label: "population / labor force $\\bar L$ →"},
     y: {label: "predicted long-run growth $g$ (%/yr)", grid: true},
     marks: [
-      Plot.ruleY([2], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
-      Plot.text([{L: Lmax_se * 0.02, g: 2}], {x: "L", y: "g", text: () => "U.S. long-run growth ≈ 2%/yr", dy: -8, textAnchor: "start", fill: "#9aa0a6"}),
+      Plot.ruleY([2], {stroke: "var(--im-fg-muted)", strokeDasharray: "4 4"}),
+      Plot.text([{L: Lmax_se * 0.02, g: 2}], {x: "L", y: "g", text: () => "U.S. long-run growth ≈ 2%/yr", dy: -8, textAnchor: "start", fill: "var(--im-fg-muted)"}),
       Plot.line(base.curve_se, {x: "L", y: "g", ...ghost}),
       Plot.dot([base.small_se, base.large_se], {x: "L", y: "g", r: 5, stroke: "var(--im-fg-muted)", strokeWidth: 1.5, fill: "none"}),
       Plot.line(curve_se, {x: "L", y: "g", stroke: "var(--im-accent)", strokeWidth: 2}),

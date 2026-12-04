@@ -106,8 +106,8 @@ adLine_ax = {
     x: {label: "time (periods) →"},
     y: {grid: true, label: "output $Y$"},
     marks: [
-      Plot.ruleY([ybar_ax], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
-      Plot.text([{t: T_ax - 1, Y: ybar_ax}], {x: "t", y: "Y", text: () => `$\\bar{Y}$ = ${ybar_ax}`, dy: -8, fill: "#9aa0a6", textAnchor: "end"}),
+      Plot.ruleY([ybar_ax], {stroke: "var(--im-fg-muted)", strokeDasharray: "4 4"}),
+      Plot.text([{t: T_ax - 1, Y: ybar_ax}], {x: "t", y: "Y", text: () => `$\\bar{Y}$ = ${ybar_ax}`, dy: -8, fill: "var(--im-fg-muted)", textAnchor: "end"}),
       Plot.line(base.adasSim_ax, {x: "t", y: "Y", ...ghost}),
       Plot.line(adasSim_ax, {x: "t", y: "Y", stroke: "var(--im-accent)", strokeWidth: 2}),
       Plot.dot(adasSim_ax, {x: "t", y: "Y", r: 2.5, fill: "var(--im-accent)"})
@@ -122,13 +122,13 @@ adLine_ax = {
   x: {label: "output $Y$ →"},
   y: {grid: true, label: "price level $P$"},
   marks: [
-    Plot.ruleX([ybar_ax], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
+    Plot.ruleX([ybar_ax], {stroke: "var(--im-fg-muted)", strokeDasharray: "4 4"}),
     Plot.ruleY([pstar_ax], {stroke: "var(--im-sim)", strokeDasharray: "4 4"}),
     Plot.line(base.adLine_ax, {x: "Y", y: "P", ...ghost}),
     Plot.dot([{Y: base.ybar_ax, P: base.pstar_ax}], {x: "Y", y: "P", r: 5, stroke: "var(--im-fg-muted)", fill: "none"}),
     Plot.line(adLine_ax, {x: "Y", y: "P", stroke: "var(--im-accent)", strokeWidth: 1.5}),
-    Plot.line(adasSim_ax, {x: "Y", y: "P", stroke: "#c77d2e", strokeWidth: 1.5}),
-    Plot.dot(adasSim_ax, {x: "Y", y: "P", r: 2.5, fill: "#c77d2e"}),
+    Plot.line(adasSim_ax, {x: "Y", y: "P", stroke: "var(--im-warn)", strokeWidth: 1.5}),
+    Plot.dot(adasSim_ax, {x: "Y", y: "P", r: 2.5, fill: "var(--im-warn)"}),
     Plot.dot([adasSim_ax[0]], {x: "Y", y: "P", r: 5, fill: "var(--im-fg-primary)"}),
     Plot.text([{Y: ybar_ax, P: pstar_ax}], {x: "Y", y: "P", text: () => `long run ($\\bar{Y}$, $P^*$) = (${ybar_ax}, ${pstar_ax.toFixed(2)})`, dy: -10, dx: 4, fill: "var(--im-sim)", textAnchor: "start"})
   ]

@@ -81,7 +81,7 @@ calc_ppp = {
   y: {label: "GDP per capita ($)", grid: true, tickFormat: "$,.0f"},
   color: {
     domain: ["Market-rate GDP/cap", "PPP-adjusted GDP/cap"],
-    range: ["#c77d2e", "var(--im-accent)"],
+    range: ["var(--im-warn)", "var(--im-accent)"],
     legend: true
   },
   marks: [
@@ -93,7 +93,7 @@ calc_ppp = {
       text: d => `$${Math.round(d.value).toLocaleString("en-US")}`,
       dy: -8, fill: "var(--im-fg-primary)"
     }),
-    Plot.ruleY([0], {stroke: "#9aa0a6"})
+    Plot.ruleY([0], {stroke: "var(--im-fg-muted)"})
   ]
   });
 }

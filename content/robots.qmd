@@ -108,13 +108,13 @@ end_rb = path_rb[path_rb.length - 1]
     x: {label: "time (years) →"},
     y: {label: "real wage index $w(t)/w(0)$", grid: true},
     marks: [
-      Plot.ruleY([1], {stroke: "#9aa0a6", strokeOpacity: 0.5}),
+      Plot.ruleY([1], {stroke: "var(--im-fg-muted)", strokeOpacity: 0.5}),
       Plot.line(base.path, {x: "t", y: "wIndex", ...ghost}),
       Plot.text([{t: base.end.t, w: base.end.wIndex}], {x: "t", y: "w", text: () => "comparison", dx: 8, dy: 12, textAnchor: "start", fill: "var(--im-fg-muted)"}),
-      Plot.line(path_rb, {x: "t", y: "wIndexCD", stroke: "#9aa0a6", strokeDasharray: "4 4", strokeWidth: 1.5}),
+      Plot.line(path_rb, {x: "t", y: "wIndexCD", stroke: "var(--im-fg-muted)", strokeDasharray: "4 4", strokeWidth: 1.5}),
       Plot.line(path_rb, {x: "t", y: "wIndex", stroke: "var(--im-accent)", strokeWidth: 2.5}),
       Plot.text([{t: end_rb.t, w: end_rb.wIndex}], {x: "t", y: "w", text: d => `$\\sigma$ = ${sigma_rb.toFixed(2)}`, dx: 8, textAnchor: "start", fill: "var(--im-accent)"}),
-      Plot.text([{t: end_rb.t, w: end_rb.wIndexCD}], {x: "t", y: "w", text: d => "$\\sigma = 1$", dx: 8, textAnchor: "start", fill: "#9aa0a6"})
+      Plot.text([{t: end_rb.t, w: end_rb.wIndexCD}], {x: "t", y: "w", text: d => "$\\sigma = 1$", dx: 8, textAnchor: "start", fill: "var(--im-fg-muted)"})
     ]
   }));
 }

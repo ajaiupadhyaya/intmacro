@@ -69,8 +69,8 @@ gdp_calc = {
 
 gdp_color = ({
   "Consumption (C)": "var(--im-accent)",
-  "Investment (I)": "#c77d2e",
-  "Government (G)": "#9aa0a6",
+  "Investment (I)": "var(--im-warn)",
+  "Government (G)": "var(--im-fg-muted)",
   "Net exports (NX)": "var(--im-sim)"
 })
 

@@ -75,7 +75,7 @@ gN_rvn = (1 + g_rvn) * (1 + pi_rvn) - 1
   x: {label: "years from base year →"},
   y: {label: "GDP ($B)", grid: true},
   marks: [
-    Plot.areaY(paths_rvn, {x: "t", y1: "real", y2: "nominal", fill: "#9aa0a6", fillOpacity: 0.15}),
+    Plot.areaY(paths_rvn, {x: "t", y1: "real", y2: "nominal", fill: "var(--im-fg-muted)", fillOpacity: 0.15}),
     Plot.line(base.rows, {x: "t", y: "nominal", ...ghost}),
     Plot.line(base.rows, {x: "t", y: "real", ...ghost}),
     Plot.line(paths_rvn, {x: "t", y: "nominal", stroke: "var(--im-accent)", strokeWidth: 2}),
@@ -130,7 +130,7 @@ gImpl_rvn = (1 + gN2_rvn) / (1 + pi2_rvn) - 1
   x: {label: "years →"},
   y: {label: "GDP ($B, base = 1000)", grid: true},
   marks: [
-    Plot.areaY(deflate_rvn, {x: "t", y1: "real", y2: "nominal", fill: "#9aa0a6", fillOpacity: 0.15}),
+    Plot.areaY(deflate_rvn, {x: "t", y1: "real", y2: "nominal", fill: "var(--im-fg-muted)", fillOpacity: 0.15}),
     Plot.line(base.rows, {x: "t", y: "nominal", ...ghost}),
     Plot.line(base.rows, {x: "t", y: "real", ...ghost}),
     Plot.line(deflate_rvn, {x: "t", y: "nominal", stroke: "var(--im-accent)", strokeWidth: 2}),

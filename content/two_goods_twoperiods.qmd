@@ -85,11 +85,11 @@ gdp_cw = {
   x: {label: null, domain: gdp_cw.bars.map(d => d.measure)},
   y: {label: "real GDP growth, period 1 → 2 (%)", grid: true},
   marks: [
-    Plot.ruleY([0], {stroke: "#9aa0a6"}),
+    Plot.ruleY([0], {stroke: "var(--im-fg-muted)"}),
     Plot.barY(gdp_cw.bars, {x: "measure", y: "g",
       fill: d => d.measure.startsWith("Laspeyres") ? "var(--im-accent)"
                : d.measure.startsWith("Paasche") ? "var(--im-sim)"
-               : "#c77d2e"}),
+               : "var(--im-warn)"}),
     // comparison run: dashed outlines drawn over the live bars so they stay visible
     Plot.barY(base.bars, {x: "measure", y: "g", fill: "none", ...ghost}),
     Plot.text(gdp_cw.bars.filter(d => d.g >= 0), {x: "measure", y: "g",

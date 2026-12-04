@@ -87,7 +87,7 @@ sim = {
   const last = sim.filter(d => d.t === T - 1);
   return Plot.plot({
     marginLeft: 50, height: 340,
-    color: {legend: true},
+    color: {legend: true, domain: ["inflation", "output gap", "real interest rate"], range: ["var(--im-warn)", "var(--im-accent)", "var(--im-sim)"]},
     x: {label: "time (periods) →"},
     y: {grid: true, label: "inflation and real rate (%), output gap (% of potential)"},
     marks: [

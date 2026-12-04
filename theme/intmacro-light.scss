@@ -2,62 +2,65 @@
 @import "_brand";
 
 $body-bg:    #ffffff;
-$body-color: #171a36;
-$link-color: #2f4fe0;
-$primary:    #2f4fe0;
+$body-color: #000000;
+$link-color: #160bff;
+$primary:    #160bff;
 $navbar-bg:  #ffffff;
 
 // Component colour tokens consumed in components.scss and by every chart.
 // Roles, not decoration: blue = the model / anything you can press,
 // red = the live answer (equilibrium, the value that just moved),
-// sun = "look here", green/red = right/wrong and nothing else.
+// green/red = right/wrong, gray dashed = the comparison run.
 :root {
   --im-bg-page: #ffffff;
-  --im-bg-surface: #ffffff;       // cards, chart paper
-  --im-bg-elevated: #f2f4fb;      // panels that hold cards (simulator, quizzes)
-  --im-fg-primary: #171a36;       // ink navy
-  --im-fg-secondary: #454a6b;
-  --im-fg-muted: #666a7a;         // also the dashed "comparison run" gray in charts
-  --im-border: #e1e5f0;
-  --im-border-strong: #b3b9cf;
-  --im-border-control: #7d84a3;   // edges of things you can press (3:1 on white)
+  --im-bg-surface: #ffffff;       // chart paper, control cells
+  --im-bg-elevated: #f4f4f4;      // the simulator panel
+  --im-fg-primary: #000000;
+  --im-fg-secondary: #2b2b2b;
+  --im-fg-muted: #6b6b6b;         // also the dashed "comparison run" gray in charts
+  --im-border: #dcdcdc;           // hairlines between rows
+  --im-border-strong: #000000;    // the rule that starts a section or block
+  --im-border-control: #000000;   // edges of things you can press
 
-  --im-accent: #2f4fe0;           // cobalt: primary curve, links, buttons
-  --im-accent-2: #1f36b0;         // pressed / hover / button underside
+  --im-accent: #160bff;           // electric blue as text or line
+  --im-accent-2: #0e07b8;
   --im-accent-contrast: #ffffff;
-  --im-accent-soft: #e9edff;
-  --im-sim: #cc2540;              // signal red: equilibrium points, second curve
-  --im-sim-soft: #ffe9ec;
-  --im-warn: #9a5b00;             // amber text
-  --im-warn-soft: #fff1cf;
-  --im-danger: #c2321d;           // wrong answer (same family as --im-sim, never in a chart legend with it)
-  --im-danger-soft: #ffe9e4;
-  --im-ok: #0f7a4a;               // right answer, finished
-  --im-ok-soft: #dff6e9;
-  --im-sun: #ffd84d;              // highlighter
-  --im-sun-soft: #fff6cf;
-  --im-on-sun: #171a36;
-  --im-world: #0a757c;            // real-world blocks
-  --im-world-soft: #dff5f5;
+  --im-accent-soft: #ecebff;
+  --im-slab: #160bff;             // the blue slab; same in both themes
+  --im-on-slab: #ffffff;
+  --im-btn-bg: #160bff;           // primary action fill / text
+  --im-btn-fg: #ffffff;
+  --im-sim: #e0261b;              // signal red: equilibrium points, second curve
+  --im-sim-soft: #fdeae8;
+  --im-warn: #a35c00;             // third series in a chart; chapters call it "orange" or "gold"
+  --im-warn-soft: #fbefd9;
+  --im-danger: #c21f17;           // wrong answer
+  --im-danger-soft: #fdeae8;
+  --im-ok: #0a7a3e;               // right answer, finished
+  --im-ok-soft: #e3f4ea;
+  --im-sun: #160bff;              // legacy "look here" role: now the blue
+  --im-sun-soft: #ecebff;
+  --im-on-sun: #ffffff;
+  --im-world: #000000;
+  --im-world-soft: #f4f4f4;
 
-  // one colour per track
-  --im-t-basics: #9a5b00;   --im-t-basics-soft: #fff1cf;
-  --im-t-measure: #0a757c;  --im-t-measure-soft: #dff5f5;
-  --im-t-growth: #1f7a3d;   --im-t-growth-soft: #e2f5e6;
-  --im-t-time: #6a3fd0;     --im-t-time-soft: #eee8ff;
-  --im-t-cycles: #b04600;   --im-t-cycles-soft: #ffeadb;
+  // tracks are told apart by number, not colour
+  --im-t-basics: var(--im-accent);   --im-t-basics-soft: var(--im-accent-soft);
+  --im-t-measure: var(--im-accent);  --im-t-measure-soft: var(--im-accent-soft);
+  --im-t-growth: var(--im-accent);   --im-t-growth-soft: var(--im-accent-soft);
+  --im-t-time: var(--im-accent);     --im-t-time-soft: var(--im-accent-soft);
+  --im-t-cycles: var(--im-accent);   --im-t-cycles-soft: var(--im-accent-soft);
 
-  --im-grid-line: rgba(23, 26, 54, 0.10);
-  --im-shadow-tooltip: 0 10px 30px -10px rgba(23, 26, 54, 0.35);
-  --im-ring: 0 0 0 2px var(--im-bg-page), 0 0 0 5px var(--im-accent);
+  --im-grid-line: rgba(0, 0, 0, 0.12);
+  --im-shadow-tooltip: none;
+  --im-ring: 0 0 0 2px var(--im-bg-page), 0 0 0 4px var(--im-accent);
 
-  --im-radius-sm: 8px;
-  --im-radius-md: 14px;
-  --im-radius-lg: 22px;
-  --im-radius-pill: 999px;
-  --im-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
-  --im-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --im-radius-sm: 0;
+  --im-radius-md: 0;
+  --im-radius-lg: 0;
+  --im-radius-pill: 0;
+  --im-ease: cubic-bezier(0.2, 0.6, 0.2, 1);
 }
 
 /*-- scss:rules --*/
-body { font-family: $font-ui; line-height: 1.65; }
+body { font-family: $font-ui; line-height: 1.6; }

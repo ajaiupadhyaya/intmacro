@@ -75,7 +75,7 @@ rule70_pre  = 70 / (100 * g_pre)
   marks: [
     Plot.line(base.path, {x: "t", y: "y", ...ghost}),
     ...(tdouble_pre <= T_pre ? [
-      Plot.ruleY([2 * Y0_pre], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
+      Plot.ruleY([2 * Y0_pre], {stroke: "var(--im-fg-muted)", strokeDasharray: "4 4"}),
       Plot.ruleX([tdouble_pre], {stroke: "var(--im-sim)", strokeDasharray: "4 4"}),
       Plot.text([{t: tdouble_pre, y: 2 * Y0_pre}], {x: "t", y: "y", text: () => `doubles at $t$ ≈ ${tdouble_pre.toFixed(1)} yrs (rule of 70 says ${rule70_pre.toFixed(1)})`, dx: 8, dy: -10, textAnchor: "start", fill: "var(--im-sim)"})
     ] : []),

@@ -110,12 +110,12 @@ eq_fades = lam_eq < 1 - 1e-9
     y: {label: "log deviation from steady state", grid: true, ...(eq_fades ? {} : {domain: [-lim, lim]})},
     color: {
       domain: ["money m (impulse)", "price level p", "output y", "capital k (propagation)"],
-      range: ["#9aa0a6", "#c77d2e", "var(--im-accent)", "var(--im-sim)"],
+      range: ["var(--im-fg-muted)", "var(--im-warn)", "var(--im-accent)", "var(--im-sim)"],
       legend: true
     },
     marks: [
       Plot.ruleY([0], {stroke: "#ccc"}),
-      Plot.ruleX([sim.shock_time], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
+      Plot.ruleX([sim.shock_time], {stroke: "var(--im-fg-muted)", strokeDasharray: "4 4"}),
       Plot.line(ghostPts, {x: "t", y: "v", z: "series", clip: true, ...ghost}),
       Plot.line(series("money m (impulse)"), {x: "t", y: "v", stroke: "series", strokeWidth: 2, clip: true}),
       Plot.line(series("price level p"), {x: "t", y: "v", stroke: "series", strokeWidth: 1.5, clip: true}),
@@ -129,7 +129,7 @@ eq_fades = lam_eq < 1 - 1e-9
       }),
       ...(eq_fades ? [] : [
         Plot.text([`$\\lambda$ = ${lam_eq.toFixed(3)} is not below 1: the echo does not fade`], {
-          frameAnchor: "top-right", dx: -6, dy: 6, fontWeight: 600, fill: "#c77d2e"
+          frameAnchor: "top-right", dx: -6, dy: 6, fontWeight: 600, fill: "var(--im-warn)"
         })
       ])
     ]
