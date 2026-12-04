@@ -142,7 +142,7 @@ That one number decides who gains from a robot boom.
 
 - **$\sigma < 1$ (complements).** Robots multiply, workers become the scarce partner, and the scarce partner gets paid. Labor's share of income rises, which means wages grow faster than output per worker. In the simulator and the worked example below, wages also rise faster than they would under Cobb-Douglas.
 - **$\sigma > 1$ (substitutes).** Robots multiply and take on more of the work themselves. Output grows, wages grow more slowly than output per worker, and labor's share of income falls. In the simulator's starting economy the wage hardly moves at all.
-- **$\sigma = 1$ (Cobb-Douglas).** The two forces exactly offset. Wages rise in step with output and labor's share stays put.
+- **$\sigma = 1$ (Cobb-Douglas).** The two forces exactly offset. Wages rise in step with output per worker and labor's share stays put.
 
 You already know the $\sigma = 1$ case. It's the Cobb-Douglas function from earlier chapters, where capital's share is always $\alpha$ no matter what. That constant share was built into the function. The CES function ("constant elasticity of substitution") lets you choose $\sigma$. In the formula the choice is made through a parameter $\rho$ (rho), with $\sigma = 1/(1-\rho)$: negative $\rho$ gives complements, positive $\rho$ gives substitutes, and $\rho = 0$ gives Cobb-Douglas.
 

@@ -22,7 +22,7 @@ The first three chapters are the core. Most of what follows builds on the Solow 
 6. [Human Capital](../content/humancapital.qmd) [Adding skills and schooling as a second thing a country can build up.]{.im-desc}
 7. [The Convergence Hypothesis](../content/convergence_hypo.qmd) [When poorer economies catch up, and when they don't.]{.im-desc}
 8. [The Romer Model of Endogenous Growth](../content/romer_model.qmd) [Ideas can be used by everyone at once, and that drives growth from within.]{.im-desc}
-9. [Scale Effects in the Romer Model](../content/scale_effects.qmd) [How population size changes the pace of new ideas.]{.im-desc}
+9. [Scale Effects in the Romer Model](../content/scale_effects.qmd) [Why the model says bigger countries grow faster, and why the data disagree.]{.im-desc}
 10. [The Solow–Romer Hybrid Model](../content/hybrid_model.qmd) [Capital accumulation and idea creation in one model.]{.im-desc}
 11. [Growth Accounting](../content/growth_acc.qmd) [Splitting growth into capital, labor and productivity.]{.im-desc}
 12. [Slowing Growth and Declining TFP](../content/slowinggrowth.qmd) [What happens when technology improves more slowly.]{.im-desc}

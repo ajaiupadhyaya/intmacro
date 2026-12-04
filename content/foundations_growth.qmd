@@ -69,7 +69,7 @@ series = {
   return Plot.plot({
   marginLeft: 50, marginRight: 60,
   x: {label: "year →"},
-  y: {label: logY ? "level (ratio scale)" : "level of the variable", grid: true, type: logY ? "log" : "linear"},
+  y: {label: logY ? "level (ratio scale)" : "level of the variable", grid: true, type: logY ? "log" : "linear", tickFormat: d => d.toLocaleString("en-US")},
   marks: [
     Plot.line(base.series, {x: "t", y: "value", z: "who", ...ghost}),
     Plot.line(series.filter(d => d.who === "A"), {x: "t", y: "value", stroke: "var(--im-accent)", strokeWidth: 2.5}),
@@ -231,7 +231,7 @@ No. In dollars X's first-year gain (\$400) does beat Y's (\$350), but Y's gain g
 Set **A: start level = 2, growth rate = 0.20** and **B: start level = 6, growth rate = 0.00**. Roughly what year does A overtake B?
 
 <details><summary>Reveal answer</summary>
-Solve $2(1.2)^t = 6$, so $t = \ln 3/\ln 1.2 \approx 6.0$. A passes B around **year 6**. On the chart, A is at 5.97 in year 6 (just short) and 7.2 in year 7.
+Solve $2(1.2)^t = 6$, so $t = \ln 3/\ln 1.2 \approx 6.0$. A passes B around **year 6**. In year 6, A is at 5.97, just short of B's 6 (the chart label rounds it to 6.0). In year 7 it is at 7.2.
 </details>
 </div>
 

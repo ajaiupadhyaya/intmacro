@@ -61,12 +61,11 @@ sim = {
   //   i_t = r̄ + π* + φπ(π_{t−1} − π*),  r_t = i_t − πᵉ_t
   //       = r̄ + (φπ − 1)(π_{t−1} − π*)
   // Only φπ > 1 raises the REAL rate when inflation is high — the Taylor principle.
+  // Period 0 is the inherited state: only π₀ is given. The bank first reacts to
+  // it in period 1, so the real rate and output gap start at t = 1.
   const Ybar = 100, rbar = 2;
   const pi = [], Y = [], r = [], i = [];
   pi[0] = pi_e;
-  i[0]  = rbar + pi_star + phi_pi * (pi[0] - pi_star);
-  r[0]  = rbar + (phi_pi - 1) * (pi[0] - pi_star);
-  Y[0]  = Ybar - alpha * (r[0] - rbar);
   for (let t = 1; t < T; t++) {
     i[t]  = rbar + pi_star + phi_pi * (pi[t-1] - pi_star);
     r[t]  = rbar + (phi_pi - 1) * (pi[t-1] - pi_star);
@@ -76,6 +75,7 @@ sim = {
   const rows = [];
   for (let t = 0; t < T; t++) {
     rows.push({t, value: pi[t],        series: "inflation"});
+    if (t === 0) continue;
     rows.push({t, value: Y[t] - Ybar,  series: "output gap"});
     rows.push({t, value: r[t],         series: "real interest rate"});
   }
@@ -173,11 +173,11 @@ adasPathOf = rows => {
 }
 ```
 
-**Top chart (time paths).** Inflation, the output gap and the real interest rate, period by period. At the starting settings the real rate (dashed) runs right on top of inflation from period 1 on, and both settle at 2.
+**Top chart (time paths).** Inflation, the output gap and the real interest rate, period by period. Period 0 shows only the inflation the economy inherits; the bank first reacts to it in period 1, so the real rate and output gap start there. At the starting settings the real rate (dashed) runs right on top of inflation from period 1 on, and both settle at 2.
 
 **Bottom chart (AD–AS).** The same run drawn the way your textbook draws it: output gap across, inflation up. Each blue dot is one period, for periods 1 to 6. (Period 0 is the set-up period, where inflation is simply inherited.) The thin gold lines are the short-run aggregate supply curves for periods 1, 2 and 3. Each one crosses the zero-gap line at *last period's* inflation, because that is what people expect, so the AS curve slides down as inflation comes down.
 
-The thin vertical blue lines are aggregate demand in the same three periods. They are vertical because the bank sets its rate from last period's inflation, so this period's spending is already decided before this period's prices are. Each dot sits where that period's AD and AS lines cross. The dotted blue line joins the crossings so you can see where the economy is heading. (It disappears when the bank reacts so strongly that inflation overshoots the target.) The red circle is where the economy ends up if policy is stable: zero output gap, inflation on target.
+The thin vertical blue lines are aggregate demand in the same three periods. They are vertical because the bank sets its rate from last period's inflation, so this period's spending is already decided before this period's prices are. Each dot sits where that period's AD and AS lines cross. The dotted blue line joins the crossings so you can see where the economy is heading. (It disappears when the bank reacts so strongly that inflation reaches the target in one period or overshoots it.) The red circle is where the economy ends up if policy is stable: zero output gap, inflation on target.
 
 In both charts the gray dashed lines are a **comparison run**. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios. Try lowering $\varphi_\pi$ below 1 and watch the dots walk *away* from the red circle.
 :::
@@ -220,11 +220,10 @@ $$Y_t = \bar{Y} - \alpha\,(r_t - \bar{r})$$
 $$\pi_t = \pi^e_t + \lambda\,(Y_t - \bar{Y}) = \pi_{t-1} + \lambda\,(Y_t - \bar{Y})$$
 *Why:* inflation equals what people expected, plus a push from the output gap. A negative gap pulls inflation below last period's.
 
-**Starting period** $t = 0$: $\pi_0$ comes from the slider, then $r_0 = \bar{r} + (\varphi_\pi - 1)(\pi_0 - \pi^*)$ and $Y_0 = \bar{Y} - \alpha(r_0 - \bar{r})$.
+**Starting period** $t = 0$: only $\pi_0$ is given (from the slider). It is the inflation the bank reacts to in period 1, so steps 1 to 4 run from $t = 1$ on.
 
 **Check with the default numbers** ($\pi_0 = 3$, $\pi^* = 2$, $\bar{Y} = 100$, $\bar{r} = 2$, $\alpha = 5$, $\varphi_\pi = 1.5$, $\lambda = 0.2$):
-$$r_0 = 2 + 0.5(3 - 2) = 2.5, \quad Y_0 = 100 - 5(2.5 - 2) = 97.5.$$
-$$r_1 = 2.5, \quad Y_1 = 97.5, \quad \pi_1 = 3 + 0.2(97.5 - 100) = 2.5.$$
+$$r_1 = 2 + 0.5(3 - 2) = 2.5, \quad Y_1 = 100 - 5(2.5 - 2) = 97.5, \quad \pi_1 = 3 + 0.2(97.5 - 100) = 2.5.$$
 
 **Step 5: stability.** Put steps 2 and 3 into step 4. Writing the inflation gap as $\tilde\pi_t = \pi_t - \pi^*$:
 $$\tilde\pi_t = \bigl[1 - \lambda\alpha\,(\varphi_\pi - 1)\bigr]\,\tilde\pi_{t-1}.$$

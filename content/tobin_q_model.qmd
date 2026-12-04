@@ -301,7 +301,7 @@ Don't expect the fit to be this neat every year. Average $q$ was 1.68 in 2019, c
 :::
 
 ::: {.im-confusion}
-**"$q$ is the firm's stock-market value over what its capital would cost to replace, and that's what the model is about."** That describes *average* $q$, the version you can measure. (It is also not the same as price-to-book: $q$ divides by the cost of *replacing* the capital today, not by its accounting value.) The firm's decision runs on *marginal* $q$: what one *more* unit of capital adds. The two are equal only under special conditions (constant returns to scale and competitive markets, a result due to Fumio Hayashi). A firm can have a high average $q$ because of a strong brand and still have no new project worth doing.
+**"$q$ is the firm's stock-market value over what its capital would cost to replace, and that's what the model is about."** That describes *average* $q$, the version you can measure. (It is also not the same as price-to-book: $q$ divides by the cost of *replacing* the capital today, not by its accounting value.) The firm's decision runs on *marginal* $q$: what one *more* unit of capital adds. The two are equal only under special conditions (price-taking firms whose production and capital-installation costs both have constant returns to scale, a result due to Fumio Hayashi in 1982). A firm can have a high average $q$ because of a strong brand and still have no new project worth doing.
 :::
 
 ::: {.im-confusion}

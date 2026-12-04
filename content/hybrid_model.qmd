@@ -40,7 +40,7 @@ No. That temporary burst is what happens when the economy catches up after a *sa
 
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider. The economy starts with too little capital and climbs toward the dashed balanced growth path.
+Drag a slider. At the default settings the economy starts with too little capital and climbs toward the dashed balanced growth path.
 :::
 
 ```{ojs}
@@ -84,14 +84,14 @@ sim_hy = {
   return mathSvg(Plot.plot({
     marginLeft: 55,
     x: {label: "time (years) →"},
-    y: {label: "output per person $y$ (log scale)", type: "log", grid: true},
+    y: {label: "output per person $y$ (log scale)", type: "log", grid: true, tickFormat: d => d.toLocaleString("en-US")},
     marks: [
       Plot.line(base.sim, {x: "t", y: "y", z: "series", ...ghost}),
       Plot.text([base.sim.filter(d => d.series === "bgp").at(-1)], {x: "t", y: "y", text: () => "comparison", dx: -8, dy: 12, textAnchor: "end", fill: "var(--im-fg-muted)"}),
       Plot.line(sim_hy.filter(d => d.series === "bgp"), {x: "t", y: "y", stroke: "var(--im-sim)", strokeDasharray: "4 4", strokeWidth: 1.5}),
       Plot.text([sim_hy.filter(d => d.series === "bgp").at(-1)], {x: "t", y: "y", text: () => `balanced growth path, $g$ = ${(g_hy * 100).toFixed(2)}%/yr`, dx: -8, dy: -10, textAnchor: "end", fill: "var(--im-sim)"}),
       Plot.line(sim_hy.filter(d => d.series === "economy"), {x: "t", y: "y", stroke: "var(--im-accent)", strokeWidth: 2}),
-      Plot.text([sim_hy.filter(d => d.series === "economy").at(0)], {x: "t", y: "y", text: () => "economy starts capital-poor", dx: 8, dy: 10, textAnchor: "start", fill: "var(--im-accent)"})
+      Plot.text([sim_hy.filter(d => d.series === "economy").at(0)], {x: "t", y: "y", text: () => (sim_hy[0].y < sim_hy[1].y ? "economy starts capital-poor" : "economy starts capital-rich"), dx: 8, dy: 10, textAnchor: "start", fill: "var(--im-accent)"})
     ]
   }));
 }
@@ -178,7 +178,7 @@ Using Step 6, the level term can also be written $\left[(K/Y)^*\right]^{\alpha/(
 
 **At the defaults** ($s = 0.20$, $\ell = 0.10$, $\bar z = 0.001$, $\delta = 0.05$, $\alpha = 0.33$), the balanced growth path grows at $g = 0.001 \times 0.10 \times 100 = 1.00\%$ a year and starts at a height of about 1.63. The economy starts at about 0.44, only 27% of the way up to its path.
 
-**The catch-up.** The blue line is much steeper than 1% at first: output per person grows more than 20% in the first year and still close to 5% a year in year 10. That is Solow-style transition growth. By year 30 the economy is at about 85% of its path, by year 100 it is within 1%, and by year 150 it is growing at almost exactly 1.00% a year. From then on, ideas are the only thing driving growth.
+**The catch-up.** The blue line is much steeper than 1% at first: output per person grows more than 20% in the first year and still above 4% a year in year 10. That is Solow-style transition growth. By year 30 the economy is at about 85% of its path, by year 100 it is within 1%, and by year 150 it is growing at almost exactly 1.00% a year. From then on, ideas are the only thing driving growth.
 
 **Raising $s$ to 0.30.** The dashed path jumps up by about 22%, to a starting height of about 1.99, and keeps the same slope. Level effect. The blue line chases the higher path with a temporary burst of growth.
 
@@ -243,7 +243,7 @@ That is the blue line in the simulator. An economy far below its balanced growth
 
 ::: {.im-real-world}
 #### In the real world: high saving buys a level
-South Korea saves about a third of its GDP (34% in 2024). The United States saves less than a fifth (18.5% in 2024). In the hybrid model that difference raises South Korea's balanced growth path relative to what it would otherwise be. It doesn't give South Korea a permanently higher growth rate. In the long run both countries draw on the same growing world stock of ideas, which is why growth in the rich countries tends toward similar rates.
+South Korea saves about a third of its GDP (34% in 2024). The United States saves less than a fifth (18.5% in 2024). In the hybrid model that difference raises South Korea's balanced growth path relative to what it would otherwise be. It doesn't give South Korea a permanently higher growth rate. The model itself gives each economy its own $g = \bar z\ell\bar L$. If you think of ideas as shared across borders, as they largely are among rich countries, both draw on the same growing stock of ideas, which is one explanation for why growth in rich countries tends toward similar rates.
 
 *Source: World Bank World Development Indicators, gross domestic savings as a share of GDP (2024).*
 :::
@@ -270,7 +270,7 @@ South Korea saves about a third of its GDP (34% in 2024). The United States save
 
 ::: {.im-exam-tip}
 #### On the exam
-- **How it's asked, version 1: classify and sketch.** "The savings rate (or depreciation rate, or research share) changes permanently. Sketch output per person over time on a ratio scale." For $s$ or $\delta$: draw the old path, a new parallel path above or below it, and a curve that leaves the old path at the date of the change and bends smoothly onto the new one. Output never jumps, because capital takes time to build. For $\ell$: output drops at once (fewer goods workers), then the economy heads for a steeper path.
+- **How it's asked, version 1: classify and sketch.** "The savings rate (or depreciation rate, or research share) changes permanently. Sketch output per person over time on a ratio scale." For $s$ or $\delta$: draw the old path, a new parallel path above or below it, and a curve that leaves the old path at the date of the change and bends smoothly onto the new one. Output never jumps, because capital takes time to build. For $\ell$: output drops at once (fewer goods workers) and the economy heads for a steeper path, but the new path starts lower still, so for a while output sits above it and grows a little slower than the new $g$ before settling onto it.
 - **How it's asked, version 2: compute.** Find $g = \bar z\ell\bar L$ first. Then $\tilde k^* = \left(\dfrac{s}{g+\delta}\right)^{1/(1-\alpha)}$, then output per person on the path, $A \times (1-\ell) \times (\tilde k^*)^{\alpha}$. If asked for the capital-output ratio, it is $s/(g+\delta)$ on the path. Worked example 1 is this question.
 - **How it's asked, version 3: explain catch-up.** "Why did country X grow faster than the US for decades and then slow down?" It started below its balanced growth path, so it grew faster than $g$, and the extra growth faded as it closed the gap.
 - **Trap.** Saying a higher savings rate raises long-run growth. It raises the level and gives temporarily faster growth.

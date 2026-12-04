@@ -59,7 +59,7 @@ Choosing a model's parameter values from outside evidence (such as capital's sha
 
 ### capital deepening
 
-A rise in capital per worker. It drives growth during the transition to the steady state and stops once the steady state is reached. — [↪ first used in *Solow Model: Exercises & Case Studies*](content/solow_model.html)
+A rise in capital per worker. It drives extra growth during the transition to the steady state. Once there, capital per worker grows only as fast as technology, and not at all if technology is fixed. — [↪ first used in *Solow Model: Exercises & Case Studies*](content/solow_model.html)
 
 ### capital dilution
 
@@ -79,7 +79,7 @@ Constant-elasticity-of-substitution production function, $Y = A[\beta R^{\rho} +
 
 ### chain-weighting
 
-Measuring each year's real growth with an average of the growth rates at the old and the new year's prices, then linking the yearly rates together. It avoids picking one base year, and US statistics have used it since 1996. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+Measuring each year's real growth as the geometric average of the growth factors at the old and the new year's prices (the Fisher index), then linking the yearly rates together. It avoids picking one base year, and US statistics have used it since 1996. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
 
 ### compounding _(also: compound growth)_
 
@@ -379,7 +379,7 @@ TFP growth measured as what is left of output growth after subtracting the contr
 
 ### speed of convergence _(also: $\lambda$, half-life)_
 
-The fraction $\lambda$ of the gap to the steady state that closes each year. In the Solow model near the steady state, $\lambda = (1-\alpha)(n+g+\delta)$, and the gap halves in about $0.69/\lambda$ years. — [↪ first used in *Solow Transition Dynamics*](content/solow_transition.html)
+The fraction $\lambda$ of the gap to the steady state that closes each year. In the Solow model near the steady state, $\lambda = (1-\alpha)(n+g+\delta)$, which is $(1-\alpha)\delta$ when $n = g = 0$, and the gap halves in about $0.69/\lambda$ years. — [↪ first used in *Solow Transition Dynamics*](content/solow_transition.html)
 
 ### stagflation
 
@@ -403,7 +403,7 @@ A change in firms' costs at a given level of output, such as an oil-price spike.
 
 ### Taylor principle
 
-The nominal interest rate must rise more than one-for-one with inflation ($\varphi_\pi > 1$), so that the real rate rises when inflation rises. Otherwise policy eases as inflation climbs and inflation gaps feed on themselves. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+The nominal interest rate must rise more than one-for-one with inflation ($\varphi_\pi > 1$), so that the real rate rises when inflation rises. Below 1, policy eases as inflation climbs and inflation gaps feed on themselves; at exactly 1 the real rate never moves and gaps never close. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
 
 ### Taylor rule
 

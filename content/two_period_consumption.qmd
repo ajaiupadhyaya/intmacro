@@ -94,7 +94,7 @@ indiff = {
       Plot.line([{c1: 0, c2: 0}, {c1: eulerEnd, c2: beta * (1 + r) * eulerEnd}], {x: "c1", y: "c2", stroke: "var(--im-fg-muted)", strokeDasharray: "2 3", strokeWidth: 1.25}),
       Plot.text([{c1: eulerEnd, c2: beta * (1 + r) * eulerEnd}], {x: "c1", y: "c2", text: () => "Euler line", dx: -6, dy: 12, textAnchor: "end", fill: "var(--im-fg-muted)"}),
       Plot.line(budget, {x: "c1", y: "c2", stroke: "var(--im-accent)", strokeWidth: 2}),
-      Plot.line(indiff, {x: "c1", y: "c2", stroke: "var(--im-sim)", strokeWidth: 2}),
+      Plot.line(indiff, {x: "c1", y: "c2", stroke: "var(--im-sim)", strokeWidth: 2, clip: true}),
       Plot.dot([{c1: y1, c2: y2}], {x: "c1", y: "c2", r: 5, fill: "var(--im-warn)", symbol: "square"}),
       Plot.text([{c1: y1, c2: y2}], {x: "c1", y: "c2", text: () => "endowment $(y_1, y_2)$", dx: -16, dy: -10, textAnchor: "end", fill: "var(--im-warn)"}),
       Plot.dot([{c1: c1star, c2: c2star}], {x: "c1", y: "c2", r: 5, fill: "var(--im-accent)"}),
@@ -150,7 +150,7 @@ In terms of the two effects: for a log-utility saver, the substitution effect is
 
 The same logic gives a famous result about government debt. Suppose the government cuts your taxes by 10 today and borrows to pay for it. To repay that loan with interest at $r = 0.10$, it has to raise your taxes by 10 × 1.10 = 11 tomorrow. Your lifetime wealth doesn't change: it gains 10 today and loses 11/1.10 = 10 in present value. Since $c_1^* = W/(1+\beta)$, you consume exactly what you did before and save the whole tax cut to pay the coming bill.
 
-This is called [Ricardian equivalence]{.im-glossary-term}, after David Ricardo, who described the argument in 1820 (and doubted people really behave this way). Robert Barro made the modern case for it in "Are Government Bonds Net Wealth?" (1974). It says that, for a given path of government spending, switching between taxes and borrowing doesn't change consumption. It rests on the model's assumptions: people look ahead, can borrow freely, and expect to pay the future tax themselves. A household that would like to borrow but can't will spend a tax cut, so most economists think the result holds only partly in practice.
+This is called [Ricardian equivalence]{.im-glossary-term}, after David Ricardo, who described the argument in 1820 (and doubted people really behave this way). Robert Barro made the modern case for it in "Are Government Bonds Net Wealth?" (1974). It says that, for a given path of government spending, switching between taxes and borrowing doesn't change consumption. It rests on the model's assumptions: people look ahead, can borrow freely, expect to pay the future tax themselves, and pay taxes that are lump sums (a fixed amount that doesn't change how much anyone works or saves). A household that would like to borrow but can't will spend a tax cut, so most economists think the result holds only partly in practice.
 
 ::: {.im-math-toggle}
 <details>

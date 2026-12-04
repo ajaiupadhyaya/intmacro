@@ -71,7 +71,7 @@ rule70_pre  = 70 / (100 * g_pre)
   return mathSvg(Plot.plot({
   marginLeft: 60,
   x: {label: "years →"},
-  y: {label: `value $Y$ (${scale_pre} scale)`, type: scale_pre === "log" ? "log" : "linear", grid: true},
+  y: {label: `value $Y$ (${scale_pre} scale)`, type: scale_pre === "log" ? "log" : "linear", grid: true, tickFormat: d => d.toLocaleString("en-US")},
   marks: [
     Plot.line(base.path, {x: "t", y: "y", ...ghost}),
     ...(tdouble_pre <= T_pre ? [

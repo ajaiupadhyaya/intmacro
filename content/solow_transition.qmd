@@ -207,7 +207,7 @@ Changing $k_0$ never moved the dashed targets. Where the economy starts decides 
 
 **Step 1: the starting point.** $k^{*} = (0.20/0.05)^{1/0.67} = 4^{1.49} \approx 7.9$ and $y^{*} = 7.9^{0.33} \approx 1.98$.
 
-**Step 2: output after the earthquake.** Capital falls to about 4.0. Output becomes $4.0^{0.33} \approx 1.58$, which is $1.58/1.98 \approx 80\%$ of what it was. Losing half the capital costs only about 20% of output. Diminishing returns work in your favor on the way down: the machines you lost were the least productive ones.
+**Step 2: output after the earthquake.** Capital falls to about 4.0. Output becomes $4.0^{0.33} \approx 1.58$, which is $1.58/1.98 \approx 80\%$ of what it was. Losing half the capital costs only about 20% of output. Diminishing returns work in your favor on the way down: at the margin, the last units of capital were the ones adding the least output.
 
 **Step 3: growth right after.** Investment is $0.20 \times 1.58 \approx 0.316$. Depreciation is $0.05 \times 4.0 = 0.20$. So $\Delta k \approx 0.116$, and capital grows $0.116/4.0 \approx 2.9\%$. Output grows about $\alpha$ times that: $0.33 \times 2.9\% \approx 1\%$. Before the earthquake both growth rates were zero.
 

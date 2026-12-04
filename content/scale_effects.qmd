@@ -111,7 +111,7 @@ Even at the level of the whole world, the first test still fails. The number of 
 
 **The repair: ideas get harder to find.** The simple model assumes a researcher today is exactly as effective at raising the growth rate as a researcher in 1900. Suppose instead that the easy discoveries come first, so each new advance takes more effort than the last. Then a growing number of researchers is needed just to keep growth constant. You can think of it as a treadmill: the research workforce has to keep expanding for the growth rate to stay where it is.
 
-This version is called [semi-endogenous growth]{.im-glossary-term}, and it is due to Charles Jones. Its long-run growth rate depends on the *growth rate* of the population and on how fast ideas get harder to find. A bigger population still helps, because more researchers have found more ideas, but it shows up as a higher *level* of income per person. The growth rate no longer depends on size.
+This version is called [semi-endogenous growth]{.im-glossary-term}, and it is due to Charles Jones (1995), with related models by Samuel Kortum (1997) and Paul Segerstrom (1998). Its long-run growth rate depends on the *growth rate* of the population and on how fast ideas get harder to find. A bigger population still helps, because more researchers have found more ideas, but it shows up as a higher *level* of income per person. The growth rate no longer depends on size.
 
 ::: {.im-math-toggle}
 <details>

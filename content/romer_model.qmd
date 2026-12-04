@@ -77,7 +77,7 @@ paths = {
   return mathSvg(Plot.plot({
     marginLeft: 55,
     x: {label: "time (years) →"},
-    y: {label: "output per person $y$ (log scale)", type: "log", grid: true},
+    y: {label: "output per person $y$ (log scale)", type: "log", grid: true, tickFormat: d => d.toLocaleString("en-US")},
     marks: [
       Plot.line(base.chosen, {x: "t", y: "y", ...ghost}),
       Plot.line(paths.filter(d => d.series === "reference"), {x: "t", y: "y", stroke: "var(--im-sim)", strokeDasharray: "4 4", strokeWidth: 1.5}),

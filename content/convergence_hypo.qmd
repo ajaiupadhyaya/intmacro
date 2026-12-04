@@ -179,7 +179,7 @@ The symbols: $k$ is capital per worker, $y$ is output per worker, a subscript $t
 
 **Step 1: the law of motion.**
 $$k_{t+1} = k_t + s\,k_t^{\alpha} - (\delta + n)\,k_t, \qquad y = k^{\alpha}.$$
-*Why:* investment adds to capital per worker. Depreciation and a growing workforce reduce it.
+*Why:* investment adds to capital per worker. Depreciation and a growing workforce reduce it. (The exact version divides the right side by $1+n$; for small $n$ the difference is negligible, and this is the form the simulator uses.)
 
 **Step 2: the steady state.** Set $k_{t+1} = k_t$:
 $$k^{*} = \left(\frac{s}{\delta+n}\right)^{\frac{1}{1-\alpha}}, \qquad y^{*} = (k^{*})^{\alpha}.$$

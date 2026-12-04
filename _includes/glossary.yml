@@ -45,7 +45,7 @@
   first_mention: adassim
   aka: []
 - term: Taylor principle
-  short: 'The nominal interest rate must rise more than one-for-one with inflation ($\varphi_\pi > 1$), so that the real rate rises when inflation rises. Otherwise policy eases as inflation climbs and inflation gaps feed on themselves.'
+  short: 'The nominal interest rate must rise more than one-for-one with inflation ($\varphi_\pi > 1$), so that the real rate rises when inflation rises. Below 1, policy eases as inflation climbs and inflation gaps feed on themselves; at exactly 1 the real rate never moves and gaps never close.'
   first_mention: adassim
   aka: []
 - term: output gap
@@ -74,7 +74,7 @@
   first_mention: realvsnom
   aka: []
 - term: chain-weighting
-  short: Measuring each year's real growth with an average of the growth rates at the old and the new year's prices, then linking the yearly rates together. It avoids picking one base year, and US statistics have used it since 1996.
+  short: Measuring each year's real growth as the geometric average of the growth factors at the old and the new year's prices (the Fisher index), then linking the yearly rates together. It avoids picking one base year, and US statistics have used it since 1996.
   first_mention: realvsnom
   aka: []
 - term: purchasing power parity
@@ -255,13 +255,13 @@
   first_mention: convergence_hypo
   aka: []
 - term: speed of convergence
-  short: 'The fraction $\lambda$ of the gap to the steady state that closes each year. In the Solow model near the steady state, $\lambda = (1-\alpha)(n+g+\delta)$, and the gap halves in about $0.69/\lambda$ years.'
+  short: 'The fraction $\lambda$ of the gap to the steady state that closes each year. In the Solow model near the steady state, $\lambda = (1-\alpha)(n+g+\delta)$, which is $(1-\alpha)\delta$ when $n = g = 0$, and the gap halves in about $0.69/\lambda$ years.'
   first_mention: solow_transition
   aka:
   - λ
   - half-life
 - term: capital deepening
-  short: A rise in capital per worker. It drives growth during the transition to the steady state and stops once the steady state is reached.
+  short: A rise in capital per worker. It drives extra growth during the transition to the steady state. Once there, capital per worker grows only as fast as technology, and not at all if technology is fixed.
   first_mention: solow_model
   aka: []
 - term: dynamic inefficiency

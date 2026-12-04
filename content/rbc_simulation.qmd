@@ -210,13 +210,13 @@ $$\text{Capital:}\quad K_{t+1} = (1-\delta)K_t + A K_t^{\alpha} - C_t$$
 $$\text{Euler:}\quad \frac{C_{t+1}}{C_t} = \beta\,\big(\alpha A K_{t+1}^{\alpha-1} + 1 - \delta\big)$$
 *In words:* the first says capital grows by whatever is produced and not consumed. The second says consumption grows over time when the return on capital is above its steady-state level, because a high return makes saving worth it.
 
-**Step 5: why there is only one sensible path (the saddle path).** At the moment of the shock, capital is fixed by history but consumption is free to jump. Almost every choice of consumption goes wrong eventually. Consume too much today and capital shrinks year after year until it runs out. Consume too little and capital piles up forever, far past the point where it pays. Exactly one starting level of consumption leads to the new steady state. That route is called the **saddle path**, and it is what forward-looking households choose.
+**Step 5: why there is only one sensible path (the saddle path).** At the moment of the shock, capital is fixed by history but consumption is free to jump. Almost every choice of consumption goes wrong eventually. Consume too much today and capital shrinks year after year until it runs out. Consume too little and capital keeps piling up, far past the point where it pays. Exactly one starting level of consumption leads to the new steady state. That route is called the **saddle path**, and it is what forward-looking households choose.
 
 **Step 6: solve for the saddle path near the steady state.** Write $x_t = K_t - K^*$ and $z_t = C_t - C^*$ for the gaps from the new steady state. For small gaps the two equations in Step 4 become straight lines:
 $$x_{t+1} = \tfrac{1}{\beta}\,x_t - z_t, \qquad z_{t+1} = z_t - g\,x_{t+1}, \qquad g = \beta\,(1-\alpha)\,r^*\,\frac{C^*}{K^*},$$
 where $r^* = \tfrac{1}{\beta} - 1 + \delta$ is the steady-state marginal product of capital and $C^*/K^* = r^*/\alpha - \delta$. Now look for a path on which the capital gap shrinks by the same factor every period, $x_{t+1} = \lambda x_t$, with consumption proportional to it. Substituting gives a quadratic:
 $$\lambda^2 - \Big(\tfrac{1}{\beta} + 1 + g\Big)\lambda + \tfrac{1}{\beta} = 0.$$
-Its two roots multiply to $1/\beta > 1$, so one is above 1 (the paths that blow up) and one is below 1. The saddle path uses the root below 1:
+Its two roots multiply to $1/\beta > 0$ and add up to a positive number, so both are positive. At $\lambda = 1$ the left-hand side equals $-g < 0$, so 1 lies between them: one root is above 1 (the paths that blow up) and one is below 1. The saddle path uses the root below 1:
 $$\lambda = \frac{b - \sqrt{b^2 - 4/\beta}}{2}, \qquad b = \tfrac{1}{\beta} + 1 + g.$$
 On that path, consumption responds to capital with elasticity
 $$\eta = \Big(\tfrac{1}{\beta} - \lambda\Big)\frac{K^*}{C^*},$$
@@ -314,7 +314,7 @@ Matching these facts is not proof. A model can reproduce the pattern for the wro
 
 Two episodes show what RBC thinking gets right and where it runs out.
 
-**Oil, 1973.** Between October 1973 and January 1974 an embargo by Arab oil producers nearly quadrupled the price of oil, from \$2.90 to \$11.65 a barrel. This was a real shock: it had nothing to do with money, and it made production more costly. That fits the RBC view that cycles can start on the supply side. But economists who put energy prices into RBC models found that they help a little and are not a major cause of output swings, because energy is too small a share of total costs.
+**Oil, 1973.** Between October 1973 and January 1974 an embargo by Arab oil producers quadrupled the price of oil, from \$2.90 to \$11.65 a barrel. This was a real shock: it had nothing to do with money, and it made production more costly. That fits the RBC view that cycles can start on the supply side. But economists who put energy prices into RBC models found that they help a little and are not a major cause of output swings, because energy is too small a share of total costs.
 
 **COVID, 2020.** In the second quarter of 2020 US real GDP fell 7.9% in a single quarter, which is 28% at an annual rate. The unemployment rate went from 4.4% in March to 14.8% in April. Again the cause was real: for a while the economy could not safely produce what it had produced before. An RBC economist would say much of the fall in output was a sensible response to that, and that no policy could or should have kept restaurants full.
 

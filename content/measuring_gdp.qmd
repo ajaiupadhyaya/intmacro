@@ -169,7 +169,7 @@ Here $C$ is consumption, $I$ is investment, $G$ is government purchases, $X$ is 
 
 **Step 2: why it is an identity and not a theory.** A theory can turn out to be wrong. This can't, because of how the terms are defined.
 
-Any good that is produced is sold to a household ($C$), a firm ($I$), the government ($G$) or a foreigner ($X$). If it is sold to no one, it goes into the firm's inventories, which the accounts define as part of $I$. So the two sides are equal in every period.
+Any final good that is produced is sold to a household ($C$), a firm ($I$), the government ($G$) or a foreigner ($X$). If it is sold to no one, it goes into the firm's inventories, which the accounts define as part of $I$. So the two sides are equal in every period.
 
 The identity does not tell you *why* $C$ or $I$ take the values they do. The behavioral models later in the course do that.
 

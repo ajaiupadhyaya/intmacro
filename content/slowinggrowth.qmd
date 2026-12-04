@@ -105,7 +105,7 @@ mathSvg(Plot.plot({
   marginLeft: 55,
   height: 300,
   x: {label: "time $t$ (years)"},
-  y: {label: "total output $Y_t$ (log scale)", type: "log", grid: true},
+  y: {label: "total output $Y_t$ (log scale)", type: "log", grid: true, tickFormat: d => d.toLocaleString("en-US")},
   marks: [
     Plot.line(sim_sg.base.Y.map((y, t) => ({t, y})),
       {x: "t", y: "y", stroke: "var(--im-fg-muted)", strokeWidth: 2, strokeDasharray: "4 4"}),
@@ -152,6 +152,8 @@ $$A_{t+1} = A_t\,(1 + g_{A,t}).$$
 
 **Step 3: produce output with a Cobb-Douglas function.** $Y_t$ is output, $K_t$ is the capital stock, $L$ is labor (held constant here) and $\alpha$ is capital's share of income:
 $$Y_t = A_t K_t^{\alpha} L^{1-\alpha}.$$
+
+Here $A_t$ multiplies the whole production function, as in the Cobb–Douglas chapter. The Solow chapters attach technology to labor instead, $Y = K^{\alpha}(AL)^{1-\alpha}$. The economics is the same, but the growth rates read differently: with $A_t$ in front, long-run output grows at $g_A/(1-\alpha)$ rather than at $g_A$.
 
 **Step 4: accumulate capital as in the Solow model.** A constant fraction $s$ of output is saved and invested, and a fraction $\delta$ of capital wears out each year:
 $$K_{t+1} = K_t + s\,Y_t - \delta K_t.$$

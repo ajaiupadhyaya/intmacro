@@ -79,7 +79,9 @@ pathSpt = {
   const grid = d3.range(0, 121).map(i => xmax * i / 120);
   const live = grid.map(k => ({k, inv: sSpt * Math.pow(k, alphaSpt), brk: be * k}));
   const old  = grid.map(k => ({k, inv: base.s * Math.pow(k, base.a), brk: base.be * k}));
-  const ymax = Math.max(be * kstarSpt, base.be * base.kstar) * 1.6;
+  // Also leave room for the investment curves at the right edge, which a large k̃₀ can push above 1.6× break-even.
+  const ymax = Math.max(be * kstarSpt * 1.6, base.be * base.kstar * 1.6,
+                        sSpt * Math.pow(xmax, alphaSpt) * 1.1, base.s * Math.pow(xmax, base.a) * 1.1);
   const clip = rows => rows.filter(d => d.brk <= ymax);
   const lab = xmax * 0.97;
   return mathSvg(Plot.plot({
@@ -197,7 +199,7 @@ $$\tilde k^{*} = \left(\frac{s}{n + g + \delta}\right)^{\frac{1}{1-\alpha}}, \qq
 $$y_t = A_t\,\tilde y^{*}, \qquad Y_t = A_t L_t\,\tilde y^{*}.$$
 Since $\tilde y^{*}$ is constant, $y$ grows at the rate of $A$ and $Y$ grows at the rate of $A \times L$:
 $$\frac{\Delta y}{y} = g, \qquad \frac{\Delta Y}{Y} = n + g.$$
-*What it means:* the level of income per worker at any date depends on $s$, $n$ and $\delta$ through $\tilde y^{*}$. Its growth rate depends only on $g$.
+*What it means:* the level of income per worker at any date depends on $s$, $n$, $g$, $\delta$ and $\alpha$ through $\tilde y^{*}$. Its growth rate depends only on $g$.
 
 </details>
 :::

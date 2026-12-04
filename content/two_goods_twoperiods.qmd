@@ -105,7 +105,7 @@ gdp_cw = {
 
 ```{ojs}
 //| echo: false
-md`Nominal GDP: **$${gdp_cw.nom1.toFixed(0)} → $${gdp_cw.nom2.toFixed(1)}** (nominal growth ${gdp_cw.gN.toFixed(1)}%). Real growth: Laspeyres **${((gdp_cw.L - 1) * 100).toFixed(2)}%**, Paasche **${((gdp_cw.P - 1) * 100).toFixed(2)}%**, chained Fisher **${((gdp_cw.F - 1) * 100).toFixed(2)}%**. ${Math.abs(gdp_cw.L - gdp_cw.P) < 1e-9 ? "All three agree, because relative prices are the same in both periods." : gdp_cw.L > gdp_cw.P ? "The chained measure lands between the other two." : "Here the good that became relatively more expensive also grew faster, so Paasche is above Laspeyres. Fisher still lands between."}`
+md`Nominal GDP: **$${gdp_cw.nom1.toFixed(0)} → $${gdp_cw.nom2.toFixed(1)}** (nominal growth ${gdp_cw.gN.toFixed(1)}%). Real growth: Laspeyres **${((gdp_cw.L - 1) * 100).toFixed(2)}%**, Paasche **${((gdp_cw.P - 1) * 100).toFixed(2)}%**, chained Fisher **${((gdp_cw.F - 1) * 100).toFixed(2)}%**. ${Math.abs(gdp_cw.L - gdp_cw.P) < 1e-9 ? (Math.abs(pc2_cw / pa2_cw - 10) < 1e-9 ? "All three agree, because relative prices are the same in both periods." : "All three agree, because both goods grew at the same rate, so the price weights do not matter.") : gdp_cw.L > gdp_cw.P ? "The chained measure lands between the other two." : "Here the good that became relatively more expensive also grew faster, so Paasche is above Laspeyres. Fisher still lands between."}`
 ```
 
 ```{ojs}
@@ -173,7 +173,7 @@ This is also why changing the base year used to rewrite history. Under the old f
 
 The fix is to stop picking one base year. For each pair of neighboring years, compute growth both ways and take the geometric average of the two growth factors. That average is the Fisher index. Here it is $\sqrt{1.510 \times 1.366} = 1.436$, so chained growth is **43.6%**.
 
-Then link the years together: real GDP this year equals real GDP last year times this year's Fisher factor. Prices in neighboring years are never far apart, so the gap between the Laspeyres and Paasche numbers in each link is small, and no single base year drives the answer.
+Then link the years together: real GDP this year equals real GDP last year times this year's Fisher factor. Prices in neighboring years are usually close together, so the gap between the Laspeyres and Paasche numbers in each link is small, and no single base year drives the answer.
 
 Chained real GDP is reported in the dollars of a *reference year*, for example "chained 2017 dollars". In the reference year real GDP is set equal to nominal GDP. Every other year is reached by multiplying or dividing by the chain of growth factors. The reference year sets the level of the series and has no effect on its growth rates.
 

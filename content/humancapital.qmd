@@ -85,8 +85,10 @@ pathHc = {
     // flatten the actual paths against the axis; the dashed target may sit off-screen.
     // The cap covers both the live paths and the stored comparison run.
     y: {label: "level", grid: true,
-        domain: [0, Math.min(Math.max(kstarHc, hstarHc, ystarHc, base.kstarHc, base.hstarHc, base.ystarHc) * 1.1,
-                             Math.max(peak(pathHc), peak(base.pathHc)) * 1.7)]},
+        // The outer max keeps paths that start above their targets (large k₀/h₀) inside the frame.
+        domain: [0, Math.max(Math.max(peak(pathHc), peak(base.pathHc)) * 1.05,
+                             Math.min(Math.max(kstarHc, hstarHc, ystarHc, base.kstarHc, base.hstarHc, base.ystarHc) * 1.1,
+                                      Math.max(peak(pathHc), peak(base.pathHc)) * 1.7))]},
     marks: [
       Plot.line(base.pathHc, {x: "t", y: "k", ...ghost}),
       Plot.line(base.pathHc, {x: "t", y: "h", ...ghost}),

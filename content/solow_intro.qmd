@@ -126,7 +126,7 @@ solowCurves = (sv, bev, av, xmax) => d3.range(0, 121).map(i => {
   const yplot = mathSvg(Plot.plot({
     height: 270, width: 420, marginLeft: 45,
     x: {label: "year →"},
-    y: {label: "output per person $y$ (ratio scale)", type: "log", grid: true},
+    y: {label: "output per person $y$ (ratio scale)", type: "log", grid: true, tickFormat: d => d.toLocaleString("en-US")},
     marks: [
       Plot.line(base.path.filter(first100), {x: "t", y: "y", ...ghost}),
       Plot.line(path.filter(first100), {x: "t", y: "y", stroke: "var(--im-accent)", strokeWidth: 2}),

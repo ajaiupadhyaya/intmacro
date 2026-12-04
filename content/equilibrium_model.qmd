@@ -137,16 +137,14 @@ eq_fades = lam_eq < 1 - 1e-9
 }
 
 // readout text: one version while the echo fades, another when it does not
-eq_readout = {
+{
   if (sy === 0) return md`**Readout.** Output peaks at **${sim.peakY.toFixed(3)}** in period ${sim.peakT}. With ${math`s_y = 0`} none of the boom is invested, so no extra capital is built and there is no echo: output is back to normal one period later.`;
   if (eq_fades) return md`**Readout.** Output peaks at **${sim.peakY.toFixed(3)}** in period ${sim.peakT}. One period after the shock it is **${sim.echoY.toFixed(5)}**: that is the echo left by capital. From then on the echo is multiplied each period by ${math`\lambda = 1 - \delta + s_y\phi`} = **${lam_eq.toFixed(3)}**, so it halves about every **${(Math.log(2) / -Math.log(lam_eq)).toFixed(1)} periods**.`;
   return md`**Readout.** Output is **${sim.impactY.toFixed(3)}** in period ${sim.shock_time} and **${sim.echoY.toFixed(5)}** one period later. With these settings ${math`\lambda = 1 - \delta + s_y\phi`} = **${lam_eq.toFixed(3)}**, which is not below 1, so **the echo does not fade**. Each unit of extra capital adds ${math`s_y\phi`} = ${(sy * phi).toFixed(3)} of new capital a period, and only ${math`\delta`} = ${deltap.toFixed(3)} of it wears out${lam_eq > 1 + 1e-9 ? `, so the echo grows by ${((lam_eq - 1) * 100).toFixed(1)}% a period` : `, so the echo stays the same size`}. The economy never returns to its steady state, which is the one thing this model assumes it does. Lower ${math`s_y`} or ${math`\phi`}, or raise ${math`\delta`}, until ${math`s_y\phi`} is below ${math`\delta`}.`;
 }
-
-eq_readout
 ```
 
-How to read it. Every line is a gap from normal, in logs, so 0.03 means 3% above normal. The solid gray line is money $m$, the orange line is the price level $p$, the blue line is output $y$, and the red dashed line is the capital stock $k$. The dotted vertical line marks the one-time surprise at $t = 5$.
+How to read it. Every line is a gap from normal, in logs, so 0.03 means 3% above normal. The solid gray line is money $m$, the orange line is the price level $p$, the blue line is output $y$, and the red dashed line is the capital stock $k$. The dashed vertical line marks the one-time surprise at $t = 5$.
 
 The gray dashed lines are a **comparison run** of output and capital. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
