@@ -2,6 +2,12 @@
 
 Interactive course notes for intermediate macroeconomics, written as an undergraduate at the University of Virginia. The site is live at **[intermediatemacroeconomics.com](https://intermediatemacroeconomics.com)**.
 
+Claude Code credited as Co-Author as it served as the main coding agent. Site content, including but not limited to all the modules, practice examples, etc. inspired by free to use, public sources.
+
+Git history, viewable on this repo, pre-dates the existence of Claude Code.
+
+## What's here
+
 There are 28 chapters in four tracks:
 
 | Track | Chapters | Covers |
@@ -45,4 +51,4 @@ Pushes to `main` deploy to GitHub Pages.
 
 ## Credits
 
-Written and maintained by [Ajai Upadhyaya](https://github.com/ajaiupadhyaya). You are welcome to reuse it for teaching; issues and pull requests are open.
+Built and maintained by [Ajai Upadhyaya](https://github.com/ajaiupadhyaya).
