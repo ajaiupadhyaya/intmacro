@@ -1,0 +1,73 @@
+# Glossary proposals from batch 1
+# Chapters: Preliminaries, measuring_gdp, realvsnom, two_goods_twoperiods
+# Same shape as _includes/glossary.yml. Every term below is marked with
+# [term]{.im-glossary-term} in the chapter named in first_mention.
+
+- term: growth rate
+  short: "The change in a variable divided by its starting value: g = (new − old) / old. A growth rate of 0.02 means 2% per period."
+  first_mention: Preliminaries
+  aka: ["g", "percent change"]
+- term: compounding
+  short: "Growth on top of earlier growth. Each period's growth applies to a base that already includes past growth, so Y_T = Y_0(1+g)^T."
+  first_mention: Preliminaries
+  aka: ["compound growth"]
+- term: log scale
+  short: "An axis where equal distances mean equal percentage changes. Constant growth plots as a straight line whose slope is the growth rate."
+  first_mention: Preliminaries
+  aka: ["ratio scale", "logarithmic scale"]
+- term: rule of 70
+  short: "A quantity growing at g percent a year doubles in about 70/g years. At 2% a year that is 35 years."
+  first_mention: Preliminaries
+  aka: ["doubling time"]
+- term: annualized growth rate
+  short: "The constant yearly rate that would produce an observed change. Between two dates T years apart: (Y_T/Y_0)^(1/T) − 1. From one quarter's growth g_q: (1+g_q)^4 − 1."
+  first_mention: Preliminaries
+  aka: ["average annual growth rate", "annual rate", "annualized rate"]
+- term: gross domestic product
+  short: "The market value of all final goods and services produced inside a country in a given period."
+  first_mention: measuring_gdp
+  aka: ["GDP"]
+- term: intermediate good
+  short: "A good used up in producing another good, like steel sold to a car maker. Left out of GDP because its value is already in the final good's price."
+  first_mention: measuring_gdp
+  aka: ["intermediate goods"]
+- term: government purchases
+  short: "Government spending on goods and services (G), such as roads and teachers' salaries. Excludes transfer payments."
+  first_mention: measuring_gdp
+  aka: ["G"]
+- term: net exports
+  short: "Exports minus imports, NX = X − M. Negative when a country imports more than it exports (a trade deficit)."
+  first_mention: measuring_gdp
+  aka: ["NX", "trade balance"]
+- term: inventory investment
+  short: "The change in firms' stocks of unsold goods. Counted in investment (I), so output is counted in the year it is produced even if it has not sold."
+  first_mention: measuring_gdp
+  aka: ["change in inventories"]
+- term: value added
+  short: "A firm's sales minus what it paid other firms for inputs. Summing value added across all firms gives GDP."
+  first_mention: measuring_gdp
+  aka: []
+- term: transfer payments
+  short: "Payments made without any good or service received in return, such as Social Security or unemployment benefits. Not part of G or of GDP."
+  first_mention: measuring_gdp
+  aka: ["transfers"]
+- term: base year
+  short: "The year whose prices are held fixed to compute real GDP. In the base year, real GDP equals nominal GDP and the deflator is 100."
+  first_mention: realvsnom
+  aka: ["reference year"]
+- term: inflation rate
+  short: "The percent change in the price level from one period to the next, written π. Measured here by the percent change in the GDP deflator."
+  first_mention: realvsnom
+  aka: ["inflation", "π"]
+- term: seasonal adjustment
+  short: "Removing regular calendar patterns (such as holiday shopping) from quarterly or monthly data, so that changes reflect the economy and not the season."
+  first_mention: realvsnom
+  aka: ["seasonally adjusted"]
+- term: relative price
+  short: "The price of one good measured in units of another, such as how many apples one computer costs. Real GDP measures disagree only when relative prices change."
+  first_mention: two_goods_twoperiods
+  aka: []
+- term: substitution bias
+  short: "The overstatement of real growth from using old prices: goods that got relatively cheaper are bought in greater quantity, and old prices give them too much weight."
+  first_mention: two_goods_twoperiods
+  aka: []

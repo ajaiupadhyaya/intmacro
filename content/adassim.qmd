@@ -1,35 +1,59 @@
 ---
 title: "Dynamic AD-AS with a Taylor Rule"
-subtitle: "How monetary policy stabilizes output and inflation — and when it fails"
+subtitle: "How monetary policy stabilizes output and inflation, and when it fails"
 ---
 
 {{< include ../_includes/generated/adassim-prereqs.md >}}
 
+::: {.im-hook}
+In the late 1970s the Federal Reserve raised interest rates as inflation rose, and inflation kept climbing anyway, to more than 14% a year by early 1980. Then Paul Volcker's Fed raised rates much harder, and by the end of 1983 inflation was under 4%. Both Feds were "fighting inflation." Why did only one of them win?
+:::
+
 ::: {.im-tldr}
-**TL;DR** — Three equations (demand, supply, policy) generate joint output/inflation dynamics. An IS curve links the real interest rate to output; an expectations-augmented Phillips curve links the output gap to inflation; and a Taylor rule sets the interest rate in response to inflation. Whether the system settles down hinges on the **Taylor principle**: because spending responds to the *real* rate, the central bank must raise the *nominal* rate more than one-for-one with inflation (φπ > 1) for policy to tighten at all — which is what makes the dynamics self-correcting.
+**The big idea.** Spending responds to the *real* interest rate: the central bank's rate minus inflation. So when inflation rises by one point, the bank has to raise its rate by *more* than one point, or borrowing actually gets cheaper and inflation feeds on itself. That more-than-one-for-one rule is the Taylor principle, and it decides whether the economy settles back to target or drifts away.
 :::
 
 ## You'll be able to
 
-- Trace how a Taylor-rule interest rate feeds through the IS curve into output, and then through the Phillips curve into inflation.
-- Explain why φπ > 1 (the Taylor principle) is necessary for the inflation path to converge.
-- Read a time-series chart of the dynamic AD-AS model and identify convergent versus oscillatory/divergent paths.
+- Use a Taylor rule to compute the interest rate a central bank sets, and the real rate that results.
+- Trace one period by hand: policy rate → real rate → output gap → next period's inflation.
+- Check whether a given rule is stable using the condition $0 < \lambda\alpha(\varphi_\pi - 1) < 2$, and explain why $\varphi_\pi$ must be above 1.
+- Tell a demand shock from a supply shock by how output and inflation move together, on a time path and on the AD–AS diagram.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: inflation starts at 3%, one point above the 2% target. The central bank turns timid: lower the **Taylor coefficient** $\varphi_\pi$ from 1.5 to 0.5, so for every point inflation is above target, the bank raises its interest rate by only half a point. What happens to inflation?
+
+<details><summary>a\) It still falls back to 2%, just more slowly</summary>
+No. Spending responds to the *real* interest rate: the bank's rate minus the inflation people expect. If inflation is a point higher but the bank's rate is only half a point higher, the real rate has *fallen*. That encourages spending and pushes inflation up, not down. Lower $\varphi_\pi$ to 0.5 below and compare the inflation line with the gray dashed comparison run.
+</details>
+<details><summary>b\) It climbs further and further above target</summary>
+**Correct.** A half-point response means the real interest rate falls when inflation is high, which boosts spending and pushes inflation higher still: 3.0, 3.5, 4.25, 5.375, … Lower $\varphi_\pi$ to 0.5 below and watch inflation pull away from the gray dashed comparison run, which settles at 2.
+</details>
+<details><summary>c\) It stays stuck at 3%</summary>
+No. That happens only at $\varphi_\pi = 1$ exactly, where the bank's rate moves one-for-one with inflation and the real rate never changes. At 0.5 the real rate actually falls, so inflation rises. Lower $\varphi_\pi$ to 0.5 below, then try 1.0, to see both cases.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — the output, inflation, and interest-rate paths update live
+Drag a slider: the time paths and the AD–AS diagram below them update together
 :::
 
 ```{ojs}
 //| echo: false
-viewof pi_e    = Inputs.range([0, 5], {value: 3.0, step: 0.1, label: "initial inflation π₀"})
-viewof pi_star = Inputs.range([0, 5], {value: 2.0, step: 0.1, label: "target inflation π*"})
-viewof phi_pi  = Inputs.range([0, 3], {value: 1.5, step: 0.1, label: "Taylor coefficient φπ"})
-viewof alpha   = Inputs.range([1, 10], {value: 5.0, step: 0.5, label: "IS sensitivity α"})
-viewof lamb    = Inputs.range([0.05, 1], {value: 0.2, step: 0.05, label: "Phillips slope λ"})
-viewof T       = Inputs.range([10, 60], {value: 25, step: 5, label: "periods T"})
+viewof pi_e    = Inputs.range([0, 5], {value: 3.0, step: 0.1, label: html`initial inflation ${math`\pi_0`}`})
+viewof pi_star = Inputs.range([0, 5], {value: 2.0, step: 0.1, label: html`target inflation ${math`\pi^*`}`})
+viewof phi_pi  = Inputs.range([0, 3], {value: 1.5, step: 0.1, label: html`Taylor coefficient ${math`\varphi_\pi`}`})
+viewof alpha   = Inputs.range([1, 10], {value: 5.0, step: 0.5, label: html`IS sensitivity ${math`\alpha`}`})
+viewof lamb    = Inputs.range([0.05, 1], {value: 0.2, step: 0.05, label: html`Phillips slope ${math`\lambda`}`})
+viewof T       = Inputs.range([10, 60], {value: 25, step: 5, label: html`periods ${math`T`}`})
+viewof pinA    = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 sim = {
   // Taylor rule sets the NOMINAL rate; Fisher converts it to the real rate that
@@ -51,97 +75,217 @@ sim = {
   }
   const rows = [];
   for (let t = 0; t < T; t++) {
-    rows.push({t, value: pi[t],        series: "inflation π"});
-    rows.push({t, value: Y[t] - Ybar,  series: "output gap (Y − Ȳ)"});
-    rows.push({t, value: r[t],         series: "real interest rate r"});
+    rows.push({t, value: pi[t],        series: "inflation"});
+    rows.push({t, value: Y[t] - Ybar,  series: "output gap"});
+    rows.push({t, value: r[t],         series: "real interest rate"});
   }
   return rows;
 }
 
-Plot.plot({
-  marginLeft: 50, height: 340,
-  color: {legend: true},
-  x: {label: "time (periods) →"},
-  y: {grid: true, label: "level / gap"},
-  marks: [
-    Plot.ruleY([0], {stroke: "#cccccc"}),
-    Plot.line(sim, {x: "t", y: "value", stroke: "series", strokeWidth: 2})
-  ]
-})
+{
+  const base = pinned("adassim-1", {sim}, pinA);
+  const last = sim.filter(d => d.t === T - 1);
+  return Plot.plot({
+    marginLeft: 50, height: 340,
+    color: {legend: true},
+    x: {label: "time (periods) →"},
+    y: {grid: true, label: "inflation and real rate (%), output gap (% of potential)"},
+    marks: [
+      Plot.ruleY([0], {stroke: "#cccccc"}),
+      Plot.line(base.sim, {x: "t", y: "value", z: "series", ...ghost}),
+      Plot.line(sim.filter(d => d.series !== "real interest rate"), {x: "t", y: "value", stroke: "series", strokeWidth: 2}),
+      // drawn dashed and on top: at the defaults the real rate sits exactly on the inflation line
+      Plot.line(sim.filter(d => d.series === "real interest rate"), {x: "t", y: "value", stroke: "series", strokeWidth: 2, strokeDasharray: "7 4"}),
+      Plot.text(last.filter(d => d.series === "inflation"), {x: "t", y: "value", text: "series", fill: "series", textAnchor: "end", dy: -10}),
+      Plot.text(last.filter(d => d.series === "real interest rate"), {x: "t", y: "value", text: "series", fill: "series", textAnchor: "end", dy: 14})
+    ]
+  });
+}
+
+// --- the same run on the classic AD–AS diagram (output gap across, inflation up) ---
+// Points are periods 1…6 of `sim`. AS_t is the Phillips curve for period t: it
+// passes through (gap 0, last period's inflation) with slope λ. AD_t is vertical:
+// the bank reacts to LAST period's inflation, so gap_t = −α(φπ−1)(π_{t−1} − π*)
+// does not depend on π_t. Each dot is where AD_t meets AS_t. For t ≥ 1 the dots
+// also satisfy gap = −[α(φπ−1)/ρ]·(π − π*), ρ = 1 − λα(φπ−1): the dotted
+// "adjustment line" that joins the crossings (drawn when ρ > 0). It is not a
+// demand curve, because it is derived using the Phillips curve as well.
+adasPathOf = rows => {
+  const p = rows.filter(d => d.series === "inflation");
+  const g = rows.filter(d => d.series === "output gap");
+  return p.filter(d => d.t >= 1 && d.t <= 6)
+          .map(d => ({t: d.t, pi: d.value, gap: g.find(e => e.t === d.t).value}));
+}
+
+{
+  const base = pinned("adassim-1", {sim}, pinA);
+  const live = adasPathOf(sim), old = adasPathOf(base.sim);
+  const xsAll = [...live, ...old].map(d => d.gap).concat([0]);
+  const ysAll = [...live, ...old].map(d => d.pi).concat([pi_star, pi_e]);
+  const span = (lo, hi, min) => { const w = Math.max(hi - lo, min), m = (lo + hi) / 2; return [m - 0.6 * w, m + 0.6 * w]; };
+  const [xLo, xHi] = span(Math.min(...xsAll), Math.max(...xsAll), 2);
+  const [yLo, yHi] = span(Math.min(...ysAll), Math.max(...ysAll), 1);
+  // short-run AS lines for periods 1–3 (each anchored on the previous period's inflation)
+  const asLines = [1, 2, 3].map(t => {
+    const prev = t === 1 ? pi_e : live[t - 2].pi;
+    return {t, pts: [{gap: xLo, pi: prev + lamb * xLo}, {gap: xHi, pi: prev + lamb * xHi}]};
+  });
+  const rho = 1 - lamb * alpha * (phi_pi - 1);
+  const kAD = rho > 1e-9 ? -alpha * (phi_pi - 1) / rho : null;
+  const adLine = kAD === null ? [] : [{gap: kAD * (yLo - pi_star), pi: yLo}, {gap: kAD * (yHi - pi_star), pi: yHi}];
+  // vertical AD lines for periods 1–3 (skip one that would sit on top of the previous one)
+  const adV = live.filter(d => d.t <= 3)
+                  .filter((d, j, a) => j === 0 || Math.abs(d.gap - a[j - 1].gap) > 0.03 * (xHi - xLo));
+  // label the adjustment line at a point that is inside both axes
+  const adLabel = (() => {
+    if (kAD === null) return null;
+    const piL = yLo + 0.88 * (yHi - yLo);
+    let gapL = kAD * (piL - pi_star);
+    const lo = xLo + 0.04 * (xHi - xLo), hi = xHi - 0.24 * (xHi - xLo);
+    if (gapL >= lo && gapL <= hi) return {gap: gapL, pi: piL};
+    gapL = Math.min(Math.max(gapL, lo), hi);
+    return {gap: gapL, pi: Math.abs(kAD) > 1e-9 ? pi_star + gapL / kAD : piL};
+  })();
+  return mathSvg(Plot.plot({
+    marginLeft: 50, height: 340,
+    x: {label: "output gap $(Y - \\bar Y)$ →", domain: [xLo, xHi]},
+    y: {label: "inflation $\\pi$", grid: true, domain: [yLo, yHi]},
+    marks: [
+      Plot.ruleX([0], {stroke: "var(--im-fg-muted)", strokeOpacity: 0.6}),
+      Plot.ruleY([pi_star], {stroke: "var(--im-sim)", strokeDasharray: "4 4"}),
+      Plot.line(old, {x: "gap", y: "pi", ...ghost, clip: true}),
+      ...asLines.map(l => Plot.line(l.pts, {x: "gap", y: "pi", stroke: "var(--im-warn)", strokeWidth: 1.25, strokeOpacity: 1 - 0.25 * (l.t - 1), clip: true})),
+      ...asLines.map(l => Plot.text([l.pts[1]], {x: "gap", y: "pi", text: () => `$AS_${l.t}$`, fill: "var(--im-warn)", textAnchor: "end", dx: -4, dy: -8, clip: true})),
+      ...adV.map(d => Plot.ruleX([d.gap], {stroke: "var(--im-accent)", strokeWidth: 1.25, strokeOpacity: 1 - 0.25 * (d.t - 1)})),
+      ...adV.map(d => Plot.text([{gap: d.gap, pi: yHi}], {x: "gap", y: "pi", text: () => `$AD_${d.t}$`, fill: "var(--im-accent)", textAnchor: "start", dx: 4, dy: 10})),
+      ...(adLine.length ? [
+        Plot.line(adLine, {x: "gap", y: "pi", stroke: "var(--im-accent)", strokeWidth: 1.25, strokeDasharray: "2 3", clip: true}),
+        Plot.text([adLabel], {x: "gap", y: "pi", text: () => "adjustment line", fill: "var(--im-accent)", dx: 10, dy: -8, textAnchor: "start"})
+      ] : []),
+      Plot.line(live, {x: "gap", y: "pi", stroke: "var(--im-accent)", strokeWidth: 2}),
+      Plot.dot(live, {x: "gap", y: "pi", fill: "var(--im-accent)", r: 3.5}),
+      Plot.text(live.filter(d => d.t <= 3), {x: "gap", y: "pi", text: d => `$t$ = ${d.t}`, dx: -8, dy: 12, textAnchor: "end", fill: "var(--im-accent)"}),
+      Plot.dot([{gap: 0, pi: pi_star}], {x: "gap", y: "pi", stroke: "var(--im-sim)", fill: "none", r: 6, strokeWidth: 2}),
+      Plot.text([{gap: 0, pi: pi_star}], {x: "gap", y: "pi", text: () => "long run: gap 0, $\\pi = \\pi^*$", dx: -8, dy: 14, textAnchor: "end", fill: "var(--im-sim)"})
+    ],
+    caption: html`AD–AS view of the same run, periods 1 to 6. Vertical blue lines are demand and gold lines are short-run supply in periods 1 to 3. Each period the inflation gap is multiplied by ${math`1 - \lambda\alpha(\varphi_\pi - 1)`} = ${rho.toFixed(2)}${Math.abs(rho) < 1 ? ", so it shrinks" : Math.abs(rho) > 1 ? ", so it grows" : ", so it never shrinks"}.`
+  }));
+}
 ```
 
-Watch what happens as you lower φπ below 1 — the Taylor principle fails and the paths stop converging.
+**Top chart (time paths).** Inflation, the output gap and the real interest rate, period by period. At the starting settings the real rate (dashed) runs right on top of inflation from period 1 on, and both settle at 2.
+
+**Bottom chart (AD–AS).** The same run drawn the way your textbook draws it: output gap across, inflation up. Each blue dot is one period, for periods 1 to 6. (Period 0 is the set-up period, where inflation is simply inherited.) The thin gold lines are the short-run aggregate supply curves for periods 1, 2 and 3. Each one crosses the zero-gap line at *last period's* inflation, because that is what people expect, so the AS curve slides down as inflation comes down.
+
+The thin vertical blue lines are aggregate demand in the same three periods. They are vertical because the bank sets its rate from last period's inflation, so this period's spending is already decided before this period's prices are. Each dot sits where that period's AD and AS lines cross. The dotted blue line joins the crossings so you can see where the economy is heading. (It disappears when the bank reacts so strongly that inflation overshoots the target.) The red circle is where the economy ends up if policy is stable: zero output gap, inflation on target.
+
+In both charts the gray dashed lines are a **comparison run**. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios. Try lowering $\varphi_\pi$ below 1 and watch the dots walk *away* from the red circle.
 :::
 
 ## Core intuition
 
-The model has three moving parts that interact every period. The [Taylor rule]{.im-glossary-term} sets the central bank's *nominal* interest rate: if last period's inflation was above target, the bank raises rates. But spending responds to the *real* rate, and by the Fisher relation the real rate is the nominal rate minus expected inflation. That is the whole subtlety: raising the nominal rate one-for-one with inflation leaves the real rate *unchanged* and does nothing. Only a response steeper than one-for-one — φπ > 1, the [Taylor principle]{.im-glossary-term} — actually tightens in real terms. When it does, the higher real rate discourages spending through the IS curve, pulling output below potential and creating a negative [output gap]{.im-glossary-term}, and the negative gap pushes inflation down through the [expectations-augmented Phillips curve]{.im-glossary-term}. The loop is then self-correcting. Below φπ = 1 it runs in reverse: a burst of inflation *cuts* the real rate, demand strengthens, and inflation climbs further.
+Start with a number. Say inflation is 3% and the central bank's interest rate is 5.5%. If you borrow at 5.5% and prices rise 3% over the year, the loan really costs you about 2.5% in purchasing power. That 2.5% is the [real interest rate]{.im-glossary-term}, and it is what households and firms respond to when they decide whether to borrow and spend. The 5.5% printed on the loan is the [nominal interest rate]{.im-glossary-term}.
 
-The key institutional detail is the **lag** in the Taylor rule: the central bank responds to *last period's* inflation, not this period's. This one-period delay is realistic (central banks observe lagged data) and is what gives the model its dynamic character — the economy cannot jump instantly to equilibrium.
+The model is a loop with three links, repeated every period.
+
+1. **Policy.** The central bank looks at last period's inflation and sets its nominal rate with a [Taylor rule]{.im-glossary-term}: a formula that says "for each point inflation is above target, raise the rate by $\varphi_\pi$ points."
+2. **Demand.** A higher real rate makes borrowing dearer, so spending falls and output drops below its normal level. The shortfall is a negative [output gap]{.im-glossary-term}. This link is the [IS curve]{.im-glossary-term}.
+3. **Supply.** When output is below normal, firms have idle capacity and workers have less bargaining power, so inflation comes down. This link is the [expectations-augmented Phillips curve]{.im-glossary-term}.
+
+Lower inflation then feeds back into link 1, and the loop runs again.
+
+Now the catch. Suppose inflation rises by one point and the bank raises its rate by exactly one point. The real rate (nominal minus inflation) hasn't moved, so nothing in link 2 changes and policy has done nothing. If the bank raises its rate by only half a point, the real rate has *fallen*: borrowing got cheaper just when the economy was overheating. To tighten at all, the bank must raise the nominal rate by more than the rise in inflation. That is the [Taylor principle]{.im-glossary-term}: $\varphi_\pi > 1$.
+
+One more detail gives the model its motion. The bank reacts to *last period's* inflation, because data arrive late and policy takes time to work. So the economy can't jump straight back to target. It gets there in steps, and you can watch each step in the simulator.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full model + stability condition)</summary>
 
-**Three equations, simulated period-by-period:**
+**The symbols.** $\pi_t$ is inflation in period $t$ and $\pi^*$ is the central bank's target. $i_t$ is the nominal interest rate the bank sets and $r_t$ is the real rate. $\bar r$ is the natural real rate: the real rate at which output sits at its normal level. $Y_t$ is output and $\bar Y$ is potential (normal) output, so $Y_t - \bar Y$ is the output gap. $\varphi_\pi$, $\alpha$ and $\lambda$ are positive numbers that say how strongly each link responds.
 
-Taylor rule — the central bank sets the *nominal* rate in response to *lagged* inflation:
+**Step 1: the Taylor rule.** The bank sets the *nominal* rate in response to *lagged* inflation:
 $$i_t = \bar{r} + \pi^* + \varphi_\pi\,(\pi_{t-1} - \pi^*)$$
+*Why:* when inflation is on target the rate is $\bar r + \pi^*$ (2 + 2 = 4 in the simulator). Each point of excess inflation adds $\varphi_\pi$ points.
 
-Fisher equation — spending responds to the *real* rate, and with adaptive expectations $\pi^e_t = \pi_{t-1}$:
+**Step 2: the Fisher equation.** The real rate is the nominal rate minus expected inflation. People here expect last period's inflation to continue ([adaptive expectations]{.im-glossary-term}, $\pi^e_t = \pi_{t-1}$):
 $$r_t = i_t - \pi^e_t = \bar{r} + (\varphi_\pi - 1)\,(\pi_{t-1} - \pi^*)$$
+*Why:* subtract $\pi_{t-1}$ from the rule in step 1. Notice the $-1$. This is where the Taylor principle comes from: the real rate rises with inflation only if $\varphi_\pi > 1$.
 
-IS curve (demand):
+**Step 3: the IS curve (demand).**
 $$Y_t = \bar{Y} - \alpha\,(r_t - \bar{r})$$
+*Why:* each point the real rate is above its natural level costs $\alpha$ units of output.
 
-Expectations-augmented Phillips curve (AS / supply):
+**Step 4: the Phillips curve (supply).**
 $$\pi_t = \pi^e_t + \lambda\,(Y_t - \bar{Y}) = \pi_{t-1} + \lambda\,(Y_t - \bar{Y})$$
+*Why:* inflation equals what people expected, plus a push from the output gap. A negative gap pulls inflation below last period's.
 
-**Initial period** $t = 0$: set $\pi_0$ from the slider, then $r_0 = \bar{r} + (\varphi_\pi - 1)(\pi_0 - \pi^*)$ and $Y_0 = \bar{Y} - \alpha(r_0 - \bar{r})$.
+**Starting period** $t = 0$: $\pi_0$ comes from the slider, then $r_0 = \bar{r} + (\varphi_\pi - 1)(\pi_0 - \pi^*)$ and $Y_0 = \bar{Y} - \alpha(r_0 - \bar{r})$.
 
-**Parity check** (defaults: $\pi_0 = 3$, $\pi^* = 2$, $\bar{Y} = 100$, $\bar{r} = 2$, $\alpha = 5$, $\varphi_\pi = 1.5$, $\lambda = 0.2$):
+**Check with the default numbers** ($\pi_0 = 3$, $\pi^* = 2$, $\bar{Y} = 100$, $\bar{r} = 2$, $\alpha = 5$, $\varphi_\pi = 1.5$, $\lambda = 0.2$):
 $$r_0 = 2 + 0.5(3 - 2) = 2.5, \quad Y_0 = 100 - 5(2.5 - 2) = 97.5.$$
 $$r_1 = 2.5, \quad Y_1 = 97.5, \quad \pi_1 = 3 + 0.2(97.5 - 100) = 2.5.$$
 
-**Stability (the Taylor principle).** Substituting the Fisher-adjusted rule and the IS curve into the Phillips curve gives a first-order difference equation in the inflation gap $\tilde\pi_t = \pi_t - \pi^*$:
+**Step 5: stability.** Put steps 2 and 3 into step 4. Writing the inflation gap as $\tilde\pi_t = \pi_t - \pi^*$:
 $$\tilde\pi_t = \bigl[1 - \lambda\alpha\,(\varphi_\pi - 1)\bigr]\,\tilde\pi_{t-1}.$$
-For convergence the coefficient must have absolute value less than 1:
+*What it means:* each period the inflation gap is multiplied by one fixed number. If that number is between −1 and 1, the gap shrinks toward zero. If not, it doesn't.
 $$\bigl|1 - \lambda\alpha\,(\varphi_\pi - 1)\bigr| < 1 \quad\Longleftrightarrow\quad 0 < \lambda\alpha\,(\varphi_\pi - 1) < 2.$$
-The left inequality is the **Taylor principle**: it requires $\varphi_\pi > 1$, full stop. The reason is the Fisher equation. Spending responds to the *real* rate $r = i - \pi^e$, so when inflation rises by a point the nominal rate must rise by *more* than a point for the real rate to rise at all. At $\varphi_\pi < 1$ a burst of inflation actually *lowers* the real rate, stimulating demand and raising inflation further — the gap feeds on itself.
+The left inequality is the **Taylor principle**: since $\lambda$ and $\alpha$ are positive, it requires $\varphi_\pi > 1$. The right inequality says the response can't be too violent either, or each correction overshoots by more than the last.
 
-With the defaults $\lambda = 0.2$, $\alpha = 5$ (so $\lambda\alpha = 1$) the coefficient is simply $2 - \varphi_\pi$: convergence for $1 < \varphi_\pi < 3$, a knife-edge at $\varphi_\pi = 1$ (the gap neither grows nor shrinks) and at $\varphi_\pi = 3$ (permanent oscillation), and divergence outside. At the default $\varphi_\pi = 1.5$ the gap shrinks by half each period.
+With the defaults $\lambda = 0.2$ and $\alpha = 5$ we have $\lambda\alpha = 1$, so the multiplier is $2 - \varphi_\pi$:
+
+| $\varphi_\pi$ | multiplier | what inflation does |
+|---|---|---|
+| below 1 | above 1 | moves further from target every period |
+| 1 | 1 | stays stuck where it started |
+| 1.5 | 0.5 | closes half the gap each period |
+| 2 | 0 | hits target in one period |
+| 2.5 | −0.5 | overshoots, then settles in shrinking zigzags |
+| 3 | −1 | flips between 3 and 1 forever |
+
+**AD and AS in the diagram.** Put step 2 into step 3 and you have aggregate demand for period $t$:
+$$Y_t - \bar Y = -\,\alpha(\varphi_\pi - 1)\,(\pi_{t-1} - \pi^*).$$
+Only *last* period's inflation appears, so on a diagram with this period's inflation on the vertical axis, $AD_t$ is a vertical line. Step 4 is aggregate supply, $AS_t$: a line with slope $\lambda$ through the point (zero gap, $\pi_{t-1}$). The economy is where the two cross. With the defaults in period 1: AD is at a gap of $-5 \times 0.5 \times 1 = -2.5$, and AS gives $\pi_1 = 3 + 0.2 \times (-2.5) = 2.5$.
+
+**The dotted adjustment line.** Use step 4 to replace $\pi_{t-1}$ with $\pi_t - \lambda(Y_t - \bar Y)$ in the AD equation and solve for the gap:
+$$Y_t - \bar Y = -\,\frac{\alpha(\varphi_\pi - 1)}{1 - \lambda\alpha(\varphi_\pi - 1)}\,(\pi_t - \pi^*).$$
+Every crossing from $t = 1$ on lies on this line, so it shows the route the economy takes. With the defaults it is $Y_t - \bar Y = -5(\pi_t - \pi^*)$: check it with period 1, where the gap is −2.5 and inflation is 0.5 above target. When $\varphi_\pi < 1$ the line slopes *up* and the dots move out along it, away from target. A caution: this line is not a demand curve. It was built using the supply equation too, so a supply shock would knock the economy off it.
+
+**How this compares with your textbook.** Many textbooks (Jones, for example) have the bank react to *current* inflation. Then demand does depend on this period's inflation, and AD is the familiar downward-sloping line $\tilde Y_t = -\bar b\,\bar m\,(\pi_t - \bar\pi)$: higher inflation, tighter policy, lower output. Here the same reaction arrives one period late, which is why each period's AD is vertical and the whole line moves from period to period.
 
 </details>
 :::
 
 ## What the simulator showed
 
-At the default φπ = 1.5 the three series settle down: inflation starts at π₀ = 3, one point above the π* = 2 target, and closes half the remaining gap every period — 3.0, 2.5, 2.25, 2.125, … — while the output gap and the real rate shrink toward zero alongside it. The economy starts out of equilibrium and the adjustment plays out over several periods; inflation does not jump to target instantly. Set π₀ = π* = 2 and nothing moves at all: the economy is already at rest.
+At the starting setting $\varphi_\pi = 1.5$, inflation begins at 3, one point above the 2 target, and closes half the remaining gap every period: 3.0, 2.5, 2.25, 2.125, and so on. The output gap starts at −2.5 and shrinks alongside it. On the AD–AS diagram the dots step down the dotted line toward the red circle. Each period the AS line slides down, because people expect less inflation, and the vertical AD line moves right, because the bank eases as inflation falls. Inflation comes down only because output spends several periods below normal. That lost output is the cost of disinflation.
 
-Now lower φπ below 1 — try φπ = 0.5. The paths *diverge*: inflation climbs 3.0, 3.5, 4.25, 5.375, … and the output gap grows with it, because a nominal-rate response weaker than one-for-one lets the real rate *fall* as inflation rises. Set φπ = 1 exactly and the gap freezes at its initial value forever — the knife-edge. Push φπ to 2 and inflation snaps to target in a single period; push it to 3 and the correction overshoots so hard the economy oscillates permanently between 3 and 1. Stabilizing requires a response that is more than one-for-one, but not unboundedly aggressive.
+Set $\pi_0 = \pi^* = 2$ and nothing moves. The economy is already at rest.
+
+Lower $\varphi_\pi$ to 0.5 and the paths run away: inflation goes 3.0, 3.5, 4.25, 5.375, and the output gap grows with it. Look at the real-rate line. It *falls* as inflation rises (1.5, then 1.25, then 0.875), so policy is adding fuel. On the diagram the dotted line now tilts upward and the dots climb away from the red circle, with AD moving further right every period.
+
+Set $\varphi_\pi = 1$ exactly and inflation stays frozen at 3. Push $\varphi_\pi$ to 2 and inflation reaches target in a single period. At 2.5 it overshoots (3, 1.5, 2.25, 1.875) and zigzags in. At 3 it bounces between 3 and 1 and never settles. A stable rule needs a response that is more than one-for-one, and not wildly more.
 
 ## Shocks and adjustment
 
-So far the economy was displaced from equilibrium only because expectations started away from target (πᵉ ≠ π\*). Real economies are also hit by **shocks** — sudden disturbances to demand or supply. The same three equations handle them: add a disturbance term ε^AD to the IS curve and ε^AS to the Phillips curve, and the model traces out an *impulse response* — the path of output and inflation back to the steady state after the shock hits.
+So far the economy was off target only because inflation started high. Real economies also get hit by **shocks**: sudden changes in spending or in costs. The same three links handle them. Add a disturbance $\varepsilon^{AD}$ to the IS curve and $\varepsilon^{AS}$ to the Phillips curve, and the model traces out an [impulse response]{.im-glossary-term}: the path output and inflation follow after the shock hits.
 
-The standard catalogue:
+- **A [demand shock]{.im-glossary-term}** changes spending directly. Say households get nervous and cut back ($\varepsilon^{AD} < 0$). Output falls, and the negative output gap pulls inflation down with it. Output and inflation move in the **same direction**, so the bank's job is easy: cutting rates helps both.
+- **A [supply shock]{.im-glossary-term}** changes costs directly. The classic case is an oil-price spike ($\varepsilon^{AS} > 0$). Inflation jumps, the bank raises the real rate in response, and output falls. Output and inflation move in **opposite directions**. High inflation with weak output is called [stagflation]{.im-glossary-term}, and it leaves the bank with no painless choice: fighting the inflation deepens the slump, and cushioning the slump lets inflation run.
 
-- **Demand shocks (ε^AD).** A drop in consumer confidence or government spending (ε^AD < 0) shifts AD left: output falls, and the negative output gap pulls inflation down with it. Output and inflation move in the **same direction**, so the Taylor rule faces no dilemma — cutting rates supports output *and* pushes inflation back toward target.
-- **Supply shocks (ε^AS).** A rise in production costs — the classic case is an oil-price spike (ε^AS > 0) — shifts AS up: inflation rises while the policy response depresses output. Output and inflation move in **opposite directions**; this is the "stagflationary" case, and it confronts the central bank with a genuine dilemma: fighting inflation requires raising the rate, which deepens the output loss, while supporting output would let inflation run further above target. A favorable supply shock (ε^AS < 0, e.g. falling oil prices) is the mirror image: inflation falls and output rises.
-- **Expectations shocks.** A sudden jump in initial inflation (or expected inflation) is exactly the configuration the first simulator starts from — πᵉ = 3 above π* = 2 — so you have already seen its impulse response above.
-
-Shocks also differ in **persistence**. A one-off shock hits for a single period and then vanishes; a persistent shock decays gradually (here, geometrically at rate ρ). The more persistent the shock, the longer the Taylor rule must keep the interest rate away from its natural level, and the longer output and inflation stay displaced.
+Shocks also differ in how long they last. A one-off shock hits for one period and is gone. A persistent shock fades gradually, here by a factor $\rho$ each period. The longer it lasts, the longer the bank has to keep its rate away from normal.
 
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Pick a shock — the impulse response of output and inflation updates live (it also responds to the φπ and T sliders above)
+Pick a shock: the response of output and inflation updates live (it also uses the $\varphi_\pi$ and $T$ sliders above)
 :::
 
 ```{ojs}
 //| echo: false
 viewof shock_kind = Inputs.radio(["demand", "supply"], {value: "demand", label: "shock type"})
-viewof shock_size = Inputs.range([-8, 8], {value: -5, step: 0.5, label: "shock size ε"})
-viewof shock_rho  = Inputs.range([0, 0.9], {value: 0, step: 0.05, label: "persistence ρ"})
+viewof shock_size = Inputs.range([-8, 8], {value: -5, step: 0.5, label: html`shock size ${math`\varepsilon`}`})
+viewof shock_rho  = Inputs.range([0, 0.9], {value: 0, step: 0.05, label: html`persistence ${math`\rho`}`})
+viewof pinB       = Inputs.button("Pin this run for comparison")
 
 shockSim = {
   // Same three equations as above (nominal Taylor rule + Fisher + adaptive
@@ -165,65 +309,151 @@ shockSim = {
   }
   const rows = [];
   for (let t = 0; t < T; t++) {
-    rows.push({t, value: YS[t] - YbarS,   series: "output gap (Y − Ȳ)"});
-    rows.push({t, value: piS[t] - piStarS, series: "inflation gap (π − π*)"});
+    rows.push({t, value: YS[t] - YbarS,   series: "output gap"});
+    rows.push({t, value: piS[t] - piStarS, series: "inflation gap"});
   }
   return rows;
 }
 
-Plot.plot({
-  marginLeft: 50, height: 320,
-  color: {
-    legend: true,
-    domain: ["output gap (Y − Ȳ)", "inflation gap (π − π*)"],
-    range: ["var(--im-accent)", "var(--im-warn)"]
-  },
-  x: {label: "time (periods) →"},
-  y: {grid: true, label: "deviation from steady state"},
-  marks: [
-    Plot.ruleY([0], {stroke: "var(--im-sim)", strokeDasharray: "4 4"}),
-    Plot.ruleX([2], {stroke: "var(--im-fg-muted)", strokeDasharray: "2 4"}),
-    Plot.line(shockSim, {x: "t", y: "value", stroke: "series", strokeWidth: 2})
-  ]
-})
+{
+  const base = pinned("adassim-2", {shockSim}, pinB);
+  return Plot.plot({
+    marginLeft: 50, height: 320,
+    color: {
+      legend: true,
+      domain: ["output gap", "inflation gap"],
+      range: ["var(--im-accent)", "var(--im-warn)"]
+    },
+    x: {label: "time (periods) →"},
+    y: {grid: true, label: "deviation from steady state"},
+    marks: [
+      Plot.ruleY([0], {stroke: "var(--im-sim)", strokeDasharray: "4 4"}),
+      Plot.ruleX([2], {stroke: "var(--im-fg-muted)", strokeDasharray: "2 4"}),
+      Plot.line(base.shockSim, {x: "t", y: "value", z: "series", ...ghost}),
+      Plot.line(shockSim, {x: "t", y: "value", stroke: "series", strokeWidth: 2})
+    ]
+  });
+}
 ```
 
-The dashed red line is the steady state (zero gaps); the vertical dashed line marks the shock's arrival in period 2. Switch to a **supply** shock with ε = +5 — output and inflation now move in opposite directions.
+The dashed red line is the resting point (both gaps zero), and the vertical dashed line marks the shock's arrival in period 2. Start with the default: a one-off drop in demand of 5. Output falls by 5 and inflation dips 0.75 below target. Then switch to a **supply** shock with $\varepsilon = +5$: inflation jumps 5 points at once, and output falls by 5 one period later, when the bank responds. The gray dashed lines are a **comparison run**: they start at the default settings, and *Pin this run* replaces them with whatever is on screen.
 :::
 
 ::: {.im-math-toggle}
 <details>
-<summary>Show the math (shock-augmented model)</summary>
+<summary>Show the math (model with shocks)</summary>
 
-The IS and Phillips curves gain disturbance terms; the policy block is unchanged:
+The IS and Phillips curves each gain a shock term. The policy rule is unchanged:
 
 $$Y_t = \bar{Y} - \alpha\,(r_t - \bar{r}) + \varepsilon^{AD}_t$$
 $$\pi_t = \pi_{t-1} + \lambda\,(Y_t - \bar{Y}) + \varepsilon^{AS}_t$$
 $$r_t = \bar{r} + (\varphi_\pi - 1)\,(\pi_{t-1} - \pi^*)$$
 
-The shock arrives in period $t_0 = 2$ with size $\varepsilon$ and decays geometrically at rate $\rho$:
+The shock arrives in period $t_0 = 2$ with size $\varepsilon$ and fades by a factor $\rho$ each period:
 $$\varepsilon_t = \varepsilon\,\rho^{\,t - t_0} \quad \text{for } t \ge t_0, \qquad \varepsilon_t = 0 \text{ before.}$$
-$\rho = 0$ is a one-off shock; $\rho$ close to 1 is a persistent one.
+$\rho = 0$ is a one-off shock. $\rho$ close to 1 is a long-lasting one.
 
-**Local calibration.** This simulator starts the economy *at* target ($\pi_0 = \pi^* = 2$) so the impulse response isolates the shock, and uses flatter slopes $\alpha = 2$, $\lambda = 0.15$. The feedback coefficient is $1 - 0.3(\varphi_\pi - 1)$, which is inside $(-1, 1)$ for every $\varphi_\pi > 1$ on the slider — so with the Taylor principle satisfied the responses always decay back to steady state, gently at $\varphi_\pi$ just above 1 and fastest near $\varphi_\pi = 3$. Drop $\varphi_\pi$ below 1 and even a one-off shock never dies out, the same failure the first simulator shows.
+**This simulator's numbers.** The economy starts *at* target ($\pi_0 = \pi^* = 2$) so the shock is the only thing moving it, and the slopes are flatter: $\alpha = 2$, $\lambda = 0.15$, so $\lambda\alpha = 0.3$. The per-period multiplier is $1 - 0.3(\varphi_\pi - 1)$, which is between 0 and 1 for every $\varphi_\pi$ above 1 on the slider. So whenever the Taylor principle holds, the responses fade back to zero: slowly when $\varphi_\pi$ is just above 1, fastest near 3. Drop $\varphi_\pi$ below 1 and even a one-off shock never dies out.
 
-**Reading the responses.** A demand shock moves output on impact and inflation with it ($\lambda \varepsilon^{AD}$ in the same direction). A supply shock moves inflation on impact while output is untouched *in the impact period*; the output loss arrives one period later, when the Taylor rule reacts to the higher inflation — the policy response, not the shock itself, is what depresses output.
+**Reading the two cases** (at $\varphi_\pi = 1.5$, one-off shock):
+
+- *Demand shock of −5.* On impact the output gap is −5 and inflation falls by $\lambda \times 5 = 0.75$. Next period the bank, seeing inflation below target, cuts the real rate to 1.625, which lifts output slightly *above* potential (+0.75). Inflation then climbs back toward target.
+- *Supply shock of +5.* On impact inflation rises by 5 and output doesn't move at all. Next period the bank raises the real rate to 4.5 and output falls by $2 \times 2.5 = 5$. The slump comes from the policy response to the shock, one period later.
 
 </details>
+:::
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: trace the economy by hand for two periods
+**The question.** An economy has $\bar r = 2$, $\pi^* = 2$, $\bar Y = 100$, $\alpha = 5$, $\lambda = 0.2$, and the central bank follows a Taylor rule with $\varphi_\pi = 1.5$. Last period's inflation was 3%. Find the nominal rate, the real rate, output and inflation for the next two periods.
+
+**Step 1: the bank sets the nominal rate.** $i_1 = \bar r + \pi^* + \varphi_\pi(\pi_0 - \pi^*) = 2 + 2 + 1.5 \times 1 = 5.5\%$.
+
+**Step 2: convert to the real rate.** People expect last period's inflation, 3%. So $r_1 = 5.5 - 3 = 2.5\%$. That is half a point above the natural rate of 2, so policy is tight.
+
+**Step 3: output from the IS curve.** $Y_1 = 100 - 5 \times (2.5 - 2) = 97.5$. The output gap is −2.5.
+
+**Step 4: inflation from the Phillips curve.** $\pi_1 = 3 + 0.2 \times (-2.5) = 2.5\%$.
+
+**Step 5: repeat with the new inflation.** $i_2 = 4 + 1.5 \times 0.5 = 4.75\%$, $r_2 = 4.75 - 2.5 = 2.25\%$, $Y_2 = 100 - 5 \times 0.25 = 98.75$, $\pi_2 = 2.5 + 0.2 \times (-1.25) = 2.25\%$.
+
+**Answer.** Inflation goes 3 → 2.5 → 2.25 while output goes 97.5 → 98.75. The gap from target halves each period.
+
+**Sanity check.** The multiplier is $1 - \lambda\alpha(\varphi_\pi - 1) = 1 - 1 \times 0.5 = 0.5$, so the inflation gap should go 1, 0.5, 0.25. It does, and the simulator's default run shows the same numbers. ✓
+:::
+
+::: {.im-worked}
+#### Worked example: is this policy rule stable?
+**The question.** In another economy $\lambda = 0.5$ and $\alpha = 4$. (a) For which values of $\varphi_\pi$ does inflation return to target? (b) The bank picks $\varphi_\pi = 1.75$. Starting from an inflation gap of 2 points, what are the next three gaps?
+
+**Step 1: write down the condition.** Inflation converges when $0 < \lambda\alpha(\varphi_\pi - 1) < 2$.
+
+**Step 2: plug in.** $\lambda\alpha = 0.5 \times 4 = 2$, so we need $0 < 2(\varphi_\pi - 1) < 2$.
+
+**Step 3: solve for $\varphi_\pi$.** Divide by 2: $0 < \varphi_\pi - 1 < 1$, so $1 < \varphi_\pi < 2$.
+
+**Step 4: find the multiplier for part (b).** $1 - 2 \times (1.75 - 1) = 1 - 1.5 = -0.5$. The negative sign means the gap flips sign each period.
+
+**Answer.** (a) Stable for $1 < \varphi_\pi < 2$. (b) The gaps go 2 → −1 → 0.5 → −0.25: inflation overshoots below target, then above, in shrinking swings.
+
+**Sanity check.** $\varphi_\pi = 1.75$ is inside the range from part (a), and the swings do shrink. Set $\lambda = 0.5$, $\alpha = 4$, $\varphi_\pi = 1.7$ or 1.8 in the simulator (the slider moves in steps of 0.1) and you'll see the same zigzag. ✓
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: the 1970s, Volcker, and the Taylor principle
+In December 1976 US consumer prices were rising about 5% a year and the Fed's policy rate, the federal funds rate, was about 4.7%. By June 1979 inflation had reached about 11%, a rise of roughly 6 points. The funds rate had risen too, to about 10.3%, but that is a rise of only about 5.6 points. The Fed was raising rates *less* than one-for-one with inflation, so the real rate, already about zero, slipped further below it. That is the $\varphi_\pi < 1$ run in the simulator, and inflation kept climbing: about 14.6% by March 1980.
+
+Paul Volcker became Fed chair in August 1979 and changed course that October. The funds rate went above 19% in early and mid-1981, while inflation ran between roughly 9% and 12% that year, which put the real rate far above anything in the late 1970s. The cost showed up exactly where the model says it should: in output. Unemployment peaked at 10.8% at the end of 1982. Inflation fell to about 3.8% by December 1983.
+
+Economists Richard Clarida, Jordi Galí and Mark Gertler later estimated the Fed's rule for both eras. They found that policy before Volcker responded too weakly to inflation to be stabilizing, and that policy under Volcker and Greenspan responded much more strongly.
+
+*Sources: FRED series FEDFUNDS and CPIAUCSL (12-month change) and UNRATE; Federal Reserve History, "Volcker's Announcement of Anti-Inflation Measures"; Clarida, Galí and Gertler, Quarterly Journal of Economics, 2000.*
+:::
+
+::: {.im-real-world}
+#### In the real world: Taylor's rule, and the 2022–23 test
+The rule is named for John Taylor, who showed in 1993 that a simple formula tracked what the Fed had actually done from 1987 to 1992. In the form the Federal Reserve publishes, it sets the funds rate at $r^{LR} + \pi + 0.5(\pi - \pi^*) + 0.5 \times (\text{output gap})$, with a 2% inflation target. Add up the inflation terms and you get a total response of 1.5 points per point of inflation. That is where this simulator's default $\varphi_\pi = 1.5$ comes from. (Taylor's version also responds to the output gap, which this chapter's rule leaves out.)
+
+In December 2021 US inflation was about 7% and the funds rate was still near zero, so the real rate was deeply negative. Starting in March 2022 the Fed raised the funds rate from about 0.1% to 5.3% by August 2023. Inflation fell from a peak of about 9% in June 2022 to about 3% a year later. By late 2023 the funds rate was about 2 points above inflation: the real rate had gone from far below normal to above it.
+
+Here the model gets one thing wrong. It says inflation only comes down through a spell of weak output, yet unemployment stayed below 4% throughout 2023. The usual explanation is that part of the 2021–22 inflation was a supply shock (tangled supply chains, energy prices) that faded on its own. In the model's terms, a positive $\varepsilon^{AS}$ went away, which lowers inflation without any need for a slump.
+
+*Sources: Federal Reserve Board, "Policy Rules and How Policymakers Use Them"; Taylor, "Discretion versus Policy Rules in Practice," 1993; FRED series FEDFUNDS, CPIAUCSL (12-month change) and UNRATE.*
 :::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"The central bank can hit the target instantly."** No — the Taylor rule responds to *lagged* inflation, so even perfect policy (φπ > 1) takes several periods of adjustment before inflation reaches its long-run level. The one-period lag is baked into the model structure and reflects real-world data lags and policy transmission delays.
+**"The bank raised interest rates, so policy got tighter."** A lot of people stop there. What matters is the *real* rate. If inflation rose 2 points and the bank's rate rose 1 point, borrowing got cheaper in real terms and policy got *looser*. Always subtract inflation before you decide which way policy moved. This is why the Taylor principle asks for $\varphi_\pi$ above 1. Above 0 isn't enough.
 :::
 
 ::: {.im-confusion}
-**"Any positive φπ stabilizes the economy."** No — the Taylor principle requires φπ > 1, and the reason is the Fisher equation. If the bank raises the *nominal* rate by less than one point for each point of excess inflation, the *real* rate — which is what spending responds to — actually **falls**. Policy is then loosening exactly when it should tighten, so inflation gaps become self-reinforcing and the economy diverges. Note the other end too: with λα = 1 the response can also be *too* aggressive (φπ ≥ 3 here), overshooting into permanent oscillation. Stability needs 1 < φπ < 3.
+**"A stronger response is always better."** Up to a point. With $\lambda\alpha = 1$, raising $\varphi_\pi$ from 1.5 to 2 gets inflation to target faster. Past 2 the bank overcorrects: inflation shoots below target, then above. At $\varphi_\pi = 3$ the swings never die out. Stability here needs $1 < \varphi_\pi < 3$, and in general $0 < \lambda\alpha(\varphi_\pi - 1) < 2$.
 :::
 
 ::: {.im-confusion}
-**"Demand and supply shocks look the same in the data."** No — the co-movement of output and inflation identifies them. Under a demand shock the two move in the *same* direction (a slump lowers both); under a supply shock they move in *opposite* directions (an oil-price spike raises inflation while output falls — stagflation). This is also why the policy problem differs: a demand shock lets the Taylor rule fight both gaps with one instrument, while a supply shock forces a trade-off between them.
+**"A good central bank can put inflation back on target right away."** The bank acts on last period's data, and its rate works through spending before it reaches prices. Even with a sound rule, inflation comes down over several periods, and output is below normal while it does. Fast, costless disinflation isn't on the menu in this model.
+:::
+
+::: {.im-confusion}
+**"A recession with inflation is the same problem as a recession without it."** Check which way the two variables moved. If output and inflation fell together, demand dropped, and one rate cut helps both. If inflation rose while output fell, costs jumped (a supply shock), and the bank has to choose which problem to make worse. The supply-shock run in the second simulator shows the trade-off.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked (compute).** "Inflation is 5%, the target is 2%, the natural real rate is 2%, and the Taylor coefficient is 1.5. What rate does the bank set, and what is the real rate?" Answer the nominal rate first (2 + 2 + 1.5 × 3 = 8.5%), then subtract inflation (8.5 − 5 = 3.5%).
+- **How it's asked (graph).** "Show the effect of an oil-price shock on an AD–AS diagram, and how the economy adjusts." Shift AS up, mark the new point with higher inflation and lower output, then show AS drifting back down over time as inflation expectations fall. Draw AD sloping down, as your textbook does. The vertical AD lines in this page's diagram come from the one-period lag in this model's policy rule.
+- **How it's asked (explain).** "Why did inflation rise through the 1970s even though the Fed was raising rates?" The expected answer is the Taylor principle: nominal rates rose less than inflation, so real rates fell.
+- **Trap: nominal vs. real.** The IS curve uses the real rate. If you plug the nominal rate into it, every number after that is wrong.
+- **Trap: timing.** In this model the bank reacts to *last* period's inflation. Use $\pi_{t-1}$ in the rule, then find $Y_t$, then $\pi_t$, in that order.
+- **Trap: demand vs. supply.** Same direction means demand. Opposite directions means supply.
+- **If you only remember three things:** (1) real rate = nominal rate − expected inflation; (2) the bank must move its rate more than one-for-one with inflation ($\varphi_\pi > 1$); (3) inflation comes down through a negative output gap, so disinflation costs output.
 :::
 
 ## Self-check
@@ -233,24 +463,60 @@ $\rho = 0$ is a one-off shock; $\rho$ close to 1 is a persistent one.
 
 What does the Taylor principle require, and why does it matter for stability?
 
-<details><summary>a\) φπ > 0 — any positive response to inflation is stabilizing</summary>
-No — a positive response is necessary but not sufficient. If φπ < 1 the central bank raises rates by less than the inflation gap, leaving the real interest rate adjustment too small to close the gap. Inflation deviations feed on themselves.
+<details><summary>a\) $\varphi_\pi > 0$: any positive response to inflation is stabilizing</summary>
+No. A positive response isn't enough. If $\varphi_\pi$ is below 1, the bank's rate rises by less than inflation does, so the real rate falls and spending gets a boost just when the economy is too hot. Inflation moves further from target.
 </details>
-<details><summary>b\) φπ > 1 — the rate response must exceed the inflation gap one-for-one</summary>
-**Correct**. Spending responds to the real rate $r = i - \pi^e$, so only a *more*-than-proportionate nominal hike actually raises the real rate. When it does, output falls via the IS curve and inflation falls via the Phillips curve — a self-correcting loop. Below 1 the real rate moves the wrong way and the loop amplifies rather than dampens.
+<details><summary>b\) $\varphi_\pi > 1$: the bank's rate must rise more than one-for-one with inflation</summary>
+**Correct.** Spending responds to the real rate $r = i - \pi^e$, so only a more-than-one-for-one rise in the nominal rate raises the real rate. When it does, output falls through the IS curve and inflation falls through the Phillips curve, and the loop corrects itself. Below 1 the real rate moves the wrong way and the loop makes things worse.
 </details>
-<details><summary>c\) φπ = 1 exactly — the rate response must match inflation one-for-one</summary>
-No — at φπ = 1 the economy is on the boundary: the nominal rate moves one-for-one with inflation, so by the Fisher relation the *real* rate never moves, the feedback coefficient equals 1, and the inflation gap neither grows nor shrinks. You need the strict inequality φπ > 1 for convergence.
+<details><summary>c\) $\varphi_\pi = 1$ exactly: the bank's rate must match inflation one-for-one</summary>
+No. At $\varphi_\pi = 1$ the nominal rate moves one-for-one with inflation, so the real rate never moves. The inflation gap neither grows nor shrinks. You need $\varphi_\pi$ strictly above 1 for inflation to come back to target.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set φπ = 0.5 in the simulator (keep all other defaults: π₀ = 3, π* = 2, α = 5, λ = 0.2, T = 25). Describe what happens to the inflation path, and say what the real interest rate is doing.
+Set $\varphi_\pi = 0.5$ in the first simulator (keep the other defaults: $\pi_0 = 3$, $\pi^* = 2$, $\alpha = 5$, $\lambda = 0.2$, $T = 25$). Describe what happens to the inflation path, and say what the real interest rate is doing.
 
 <details><summary>Reveal answer</summary>
-The Taylor principle is violated, and inflation **diverges**: 3.0, 3.5, 4.25, 5.375, 7.06, … growing by half the gap each period (the coefficient is $1 - \lambda\alpha(\varphi_\pi-1) = 1.5$). Watch the real-rate series to see why — with φπ = 0.5, inflation *above* target pushes the real rate *below* $\bar r$, so policy stimulates an already-overheating economy. Contrast φπ = 1.5, where the same gap shrinks by half each period and the real rate rises above $\bar r$ exactly when inflation is high.
+The Taylor principle fails and inflation **moves away from target**: 3.0, 3.5, 4.25, 5.375, 7.06, … The inflation gap grows by half each period, because the multiplier is $1 - \lambda\alpha(\varphi_\pi-1) = 1.5$. The real-rate line shows why. With $\varphi_\pi = 0.5$, inflation *above* target pushes the real rate *below* $\bar r$ (1.5, 1.25, 0.875, …), so policy is stimulating an economy that is already overheating. On the AD–AS diagram the dots climb up and to the right, away from the red circle. Compare $\varphi_\pi = 1.5$, where the same gap halves each period and the real rate is above $\bar r$ whenever inflation is high.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+A central bank follows $i_t = \bar r + \pi^* + \varphi_\pi(\pi_{t-1} - \pi^*)$ with $\bar r = 2$, $\pi^* = 2$ and $\varphi_\pi = 1.5$. Last period's inflation was 4%. What nominal rate does it set, and what is the real rate (people expect 4% inflation)? Is policy tight or loose?
+
+<details><summary>Reveal answer</summary>
+Nominal rate: $i = 2 + 2 + 1.5 \times (4 - 2) = 7\%$. Real rate: $7 - 4 = 3\%$. That is one point above the natural rate of 2%, so policy is **tight**. Quick check with the shortcut $r = \bar r + (\varphi_\pi - 1)(\pi - \pi^*) = 2 + 0.5 \times 2 = 3$. ✓
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+Over a year, inflation rises from 2% to 5% while output falls below potential. Which shock best fits, and what problem does it create for the central bank?
+
+<details><summary>a\) A negative demand shock; the bank should cut rates</summary>
+No. A drop in demand lowers output *and* inflation together. Here inflation rose while output fell, so demand isn't the source.
+</details>
+<details><summary>b\) An adverse supply shock; raising rates fights inflation but deepens the output loss</summary>
+**Correct.** Output and inflation moving in opposite directions is the mark of a supply shock, such as an oil-price spike. The bank has one tool and two problems pulling opposite ways. Try a supply shock of +5 in the second simulator to see it.
+</details>
+<details><summary>c\) A positive demand shock; the bank should raise rates</summary>
+No. A boom in demand would raise inflation, but it would push output *above* potential, not below.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+An economy has $\lambda = 0.25$ and $\alpha = 2$. The central bank uses $\varphi_\pi = 2$. (a) What is the per-period multiplier on the inflation gap? (b) If inflation starts 4 points above target, how far above target is it two periods later?
+
+<details><summary>Reveal answer</summary>
+(a) $1 - \lambda\alpha(\varphi_\pi - 1) = 1 - 0.5 \times 1 = 0.5$. It is between −1 and 1, so the rule is stable. (b) The gap halves each period: 4 → 2 → **1 point above target** after two periods. You can check it in the first simulator with $\lambda = 0.25$, $\alpha = 2$, $\varphi_\pi = 2$, $\pi_0 = 5$ and $\pi^* = 1$: inflation goes 5, 3, 2.
 </details>
 </div>
 

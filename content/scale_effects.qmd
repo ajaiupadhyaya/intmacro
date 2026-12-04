@@ -1,32 +1,56 @@
 ---
 title: "Scale Effects in the Romer Model"
-subtitle: "Why the model says bigger countries should grow faster — and why the data says otherwise"
+subtitle: "The model says more people means faster growth. The data disagree, and the fix teaches you something."
 ---
 
 {{< include ../_includes/generated/scale_effects-prereqs.md >}}
 
+::: {.im-hook}
+Since the 1930s, the amount of research effort in the United States has risen by a factor of 23. The simple Romer model says the growth rate should have risen 23-fold with it. It didn't. US output per person has grown at about 2% a year for nearly 150 years, and if anything growth has slowed. So what is wrong with the model, and what survives?
+:::
+
 ::: {.im-tldr}
-**TL;DR** — In the Romer model the growth rate is g = z̄ℓL̄: linear in population. Double the number of people and — holding the research share fixed — you double the number of researchers, and because ideas are nonrival you double *everyone's* growth rate, forever. That is the *scale effect*, and it is the model's sharpest testable prediction. It fails: researchers have multiplied twenty-fold since the 1930s while U.S. growth has sat near 2% per year. The semi-endogenous fix (Jones) keeps the ideas engine but drops the knife-edge that produces the scale effect.
+**The big idea.** In the simple Romer model the growth rate is $g = \bar z \cdot \ell \cdot \bar L$: researcher productivity $\bar z$, times the share of people doing research $\ell$, times the population $\bar L$. So doubling the population doubles the growth rate forever. That prediction is called the [scale effect]{.im-glossary-term}, and the data reject it. The standard repair keeps ideas as the engine of growth and adds one thing: new ideas get harder to find. Then long-run growth depends on how fast the number of researchers *grows*, and the size of the population affects the level of income instead of its growth rate.
 :::
 
 ## You'll be able to
 
-- State the scale-effect prediction g = z̄ℓL̄ and explain why nonrivalry makes growth proportional to the *number* of idea-makers.
-- Confront the prediction with the data: researchers exploded, growth rates did not — and say why that is a problem for the level-of-population term.
-- Sketch the semi-endogenous escape hatch: when ideas get harder to find (φ < 1), population *growth*, not population *level*, sustains growth.
+- Compute the scale-effect prediction: what $g = \bar z \ell \bar L$ says happens to growth when population changes.
+- Explain why nonrival ideas produce a scale effect when rival capital doesn't.
+- Use real numbers on research effort and growth to show the prediction fails.
+- Compute long-run growth in the semi-endogenous model, $g = n/(1 - \phi)$, where $n$ is the growth rate of the number of researchers and $\phi$ measures how much old ideas help in finding new ones, and say what changed.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: at the defaults, the big red dot is a country of 1,000 people, predicted to grow 5% a year. Now move **largest population** $\bar L$ to 2000, so that country has twice as many people (with the same research share $\ell$ and idea productivity $\bar z$). What growth rate does the big red dot now show?
+
+<details><summary>a\) Still 5% a year, because a country's size shouldn't change its growth rate</summary>
+No. That's what the data suggest, but it isn't what the Romer model says. In the model, twice the people means twice the researchers, and so twice as many new ideas each year. Move **largest population** $\bar L$ to 2000 and read the big red dot's label.
+</details>
+<details><summary>b\) 10% a year, because twice the people means twice the researchers</summary>
+**Correct.** Growth is $g = \bar z \ell \bar L$, so doubling $\bar L$ doubles $g$: 0.0005 × 0.10 × 2000 = 10% a year. Because ideas are nonrival, every new idea helps everyone, so twice the idea-makers means twice the growth for everyone. Move **largest population** $\bar L$ to 2000 and read the big red dot's label.
+</details>
+<details><summary>c\) 2.5% a year, because the same ideas are shared among twice as many people</summary>
+No. That would be true of machines, which one worker uses at a time. Ideas are nonrival: everyone can use the same idea at once, so more people don't dilute them. Move **largest population** $\bar L$ to 2000 and read the big red dot's label.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — the predicted growth rate for every country size updates; the red dots compare a small country with one 10× its size
+Drag a slider. The predicted growth rate for every country size updates, and the red dots compare a small country with one 10 times its size.
 :::
 
 ```{ojs}
 //| echo: false
-viewof zbar_se = Inputs.range([0.0001, 0.002], {value: 0.0005, step: 0.0001, label: "idea productivity z̄"})
-viewof ell_se  = Inputs.range([0.01, 0.50], {value: 0.10, step: 0.01, label: "research share ℓ"})
-viewof Lmax_se = Inputs.range([200, 5000], {value: 1000, step: 100, label: "largest population L̄"})
+viewof zbar_se = Inputs.range([0.0001, 0.002], {value: 0.0005, step: 0.0001, label: html`idea productivity ${math`\bar z`}`})
+viewof ell_se  = Inputs.range([0.01, 0.50], {value: 0.10, step: 0.01, label: html`research share ${math`\ell`}`})
+viewof Lmax_se = Inputs.range([200, 5000], {value: 1000, step: 100, label: html`largest population ${math`\bar L`}`})
+viewof pinA    = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 // prediction:  g_Y = g_A = z̄·ℓ·L̄   (researchers L_A = ℓ·L̄; growth is linear in scale)
@@ -43,72 +67,181 @@ curve_se = {
 small_se = ({L: Lmax_se / 10, g: zbar_se * ell_se * (Lmax_se / 10) * 100})
 large_se = ({L: Lmax_se, g: zbar_se * ell_se * Lmax_se * 100})
 
-Plot.plot({
-  marginLeft: 55,
-  marginRight: 20,
-  x: {label: "population / labor force L̄ →"},
-  y: {label: "predicted long-run growth g (%/yr)", grid: true},
-  marks: [
-    Plot.ruleY([2], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
-    Plot.text([{L: Lmax_se * 0.02, g: 2}], {x: "L", y: "g", text: () => "U.S. long-run growth ≈ 2%/yr", dy: -8, textAnchor: "start", fill: "#9aa0a6"}),
-    Plot.line(curve_se, {x: "L", y: "g", stroke: "var(--im-accent)", strokeWidth: 2}),
-    Plot.dot(curve_se, {x: "L", y: "g", r: 2, fill: "var(--im-accent)"}),
-    Plot.dot([small_se, large_se], {x: "L", y: "g", r: 5, fill: "var(--im-sim)"}),
-    Plot.text([small_se], {x: "L", y: "g", text: d => `small: g = ${d.g.toFixed(2)}%/yr`, dx: 8, dy: -10, textAnchor: "start", fill: "var(--im-sim)"}),
-    Plot.text([large_se], {x: "L", y: "g", text: d => `10× larger: g = ${d.g.toFixed(2)}%/yr`, dx: -8, dy: 16, textAnchor: "end", fill: "var(--im-sim)"})
-  ]
-})
+{
+  const base = pinned("scale_effects-1", {curve_se, small_se, large_se}, pinA);
+  return mathSvg(Plot.plot({
+    marginLeft: 55,
+    marginRight: 20,
+    x: {label: "population / labor force $\\bar L$ →"},
+    y: {label: "predicted long-run growth $g$ (%/yr)", grid: true},
+    marks: [
+      Plot.ruleY([2], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
+      Plot.text([{L: Lmax_se * 0.02, g: 2}], {x: "L", y: "g", text: () => "U.S. long-run growth ≈ 2%/yr", dy: -8, textAnchor: "start", fill: "#9aa0a6"}),
+      Plot.line(base.curve_se, {x: "L", y: "g", ...ghost}),
+      Plot.dot([base.small_se, base.large_se], {x: "L", y: "g", r: 5, stroke: "var(--im-fg-muted)", strokeWidth: 1.5, fill: "none"}),
+      Plot.line(curve_se, {x: "L", y: "g", stroke: "var(--im-accent)", strokeWidth: 2}),
+      Plot.dot(curve_se, {x: "L", y: "g", r: 2, fill: "var(--im-accent)"}),
+      Plot.dot([small_se, large_se], {x: "L", y: "g", r: 5, fill: "var(--im-sim)"}),
+      Plot.text([small_se], {x: "L", y: "g", text: d => `small: $g$ = ${d.g.toFixed(2)}%/yr`, dx: 8, dy: -10, textAnchor: "start", fill: "var(--im-sim)"}),
+      Plot.text([large_se], {x: "L", y: "g", text: d => `10× larger: $g$ = ${d.g.toFixed(2)}%/yr`, dx: -8, dy: 16, textAnchor: "end", fill: "var(--im-sim)"})
+    ]
+  }));
+}
 ```
 
-Each blue dot is a hypothetical country; the line is the Romer prediction g = z̄ℓL̄. The two red dots mark a small country and one ten times its size — the larger one is predicted to grow exactly ten times faster, forever. The dashed gray line is the sobering benchmark: actual U.S. growth has hovered near 2%/yr for about 150 years, for a population that grew more than four-fold.
+Each blue dot is a hypothetical country, and the line is the Romer prediction $g = \bar z \ell \bar L$. The two red dots mark a small country and one ten times its size. The model predicts the larger one grows exactly ten times faster, permanently. The flat dashed gray line is the benchmark from the data: US growth in output per person has stayed near 2% a year since 1870, while the US population grew more than eightfold.
+
+The slanted gray dashed line and hollow gray circles are a **comparison run**. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
 
 ## Core intuition
 
-The scale effect follows directly from the [Romer model](romer_model.qmd)'s two building blocks. Ideas are nonrival, so a new idea raises the productivity of *every* worker at once — its social payoff scales with the whole economy. And ideas come from researchers: with a fraction ℓ of the population L̄ in research, the flow of new ideas is proportional to ℓL̄. Put the two together and the growth rate g = z̄ℓL̄ is *linear in population*. Twice the people means twice the idea-makers, and because nobody has to share an idea the way they'd share a machine, twice the idea-makers means twice the growth rate for everyone. Unlike capital accumulation, there are no [diminishing returns]{.im-glossary-term} to dilute the effect — [total factor productivity]{.im-glossary-term} itself is what's being produced.
+**Where the scale effect comes from.** Go back to the two building blocks of the [Romer model](romer_model.qmd). First, ideas are [nonrival]{.im-glossary-term}: once found, an idea can be used by every worker at once. Second, ideas are produced by researchers, and researchers are a fraction $\ell$ of the population $\bar L$.
 
-The prediction is admirably sharp, and the data flatly reject it. Charles Jones's famous critique: the number of scientists and engineers in R&D in the U.S. and other advanced economies grew roughly *twenty-fold* over the postwar era, and world population quadrupled over the twentieth century — yet growth rates of output per person did not rise at all, let alone proportionally. U.S. growth has been strikingly stable near 2% per year since the late 1800s. Nor do bigger countries systematically outgrow smaller ones: India did not persistently outgrow Denmark by virtue of its billion people. (Part of that cross-country failure is that ideas cross borders — the relevant scale is closer to the researching world than to any one country — but even at world scale, the time-series version of the prediction fails.)
+Now put numbers on it. A country of 400 people with 10% in research has 40 researchers. If each one raises the idea stock by 0.05% a year ($\bar z = 0.0005$), ideas grow 40 × 0.05% = 2% a year. A country of 800 people has 80 researchers, so ideas grow 4% a year. Twice the people, twice the growth rate.
 
-The escape hatch: if new ideas get progressively harder to find as the stock of knowledge grows (φ < 1 in the idea production function), then a growing *level* of research effort is needed just to sustain a constant growth rate — so long-run growth is tied to population *growth*, not population *level*, which is Jones's semi-endogenous growth model.
+**Why capital doesn't do this.** Double a country's population and double its machines, and each worker has the same equipment as before. Nobody is better off, because machines are rival and have to be shared out. Ideas don't have to be shared out. In the bigger country, each person benefits from the discoveries of 80 researchers instead of 40. So a bigger population means faster growth in income *per person*. There are no [diminishing returns]{.im-glossary-term} here to offset it, because in this model [total factor productivity]{.im-glossary-term} itself is the thing being produced.
+
+**What the data say.** The prediction is easy to test, and it fails two ways.
+
+- *Over time.* The US had about 38.6 million people at the 1870 census and 331 million at the 2020 census, about 8.6 times as many. Research effort grew much faster still. The model says the growth rate should have multiplied. It stayed near 2% a year.
+- *Across countries.* Bigger countries should grow faster than smaller ones, year after year. They don't. This test is weaker, though, because ideas cross borders: an engine design invented in Germany can be used in Brazil. The pool of researchers that matters for any one country is closer to the whole world's.
+
+Even at the level of the whole world, the first test still fails. The number of researchers has grown enormously and growth rates have not.
+
+**The repair: ideas get harder to find.** The simple model assumes a researcher today is exactly as effective at raising the growth rate as a researcher in 1900. Suppose instead that the easy discoveries come first, so each new advance takes more effort than the last. Then a growing number of researchers is needed just to keep growth constant. You can think of it as a treadmill: the research workforce has to keep expanding for the growth rate to stay where it is.
+
+This version is called [semi-endogenous growth]{.im-glossary-term}, and it is due to Charles Jones. Its long-run growth rate depends on the *growth rate* of the population and on how fast ideas get harder to find. A bigger population still helps, because more researchers have found more ideas, but it shows up as a higher *level* of income per person. The growth rate no longer depends on size.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
 
-**Recap of the growth rate.** Researchers are a constant share of the population, $L_{at} = \ell \bar L$, and new ideas are produced by researchers standing on the existing stock:
+**Step 1: recall the growth rate.** *Why: the scale effect is already sitting in it.* Researchers are a constant share $\ell$ of the population $\bar L$, so $L_{at} = \ell \bar L$. New ideas are produced by researchers building on the existing stock $A_t$, with researcher productivity $\bar z$:
 $$\Delta A_{t+1} = \bar z\, A_t L_{at} = \bar z\, \ell \bar L\, A_t \quad\Longrightarrow\quad g_A = \frac{\Delta A_{t+1}}{A_t} = \bar z\, \ell\, \bar L.$$
-Since output per person is $y_t = A_t(1-\ell)$, it inherits the same growth rate: $g_{y} = g_A = \bar z \ell \bar L$.
+Output per person is $y_t = A_t(1-\ell)$, so it grows at the same rate: $g_{y} = g_A = \bar z \ell \bar L$.
 
-**The scale-effect comparative static.** Differentiate with respect to scale:
+**Step 2: change the scale.** *Why: this is the prediction we want to test.* Hold $\bar z$ and $\ell$ fixed and vary $\bar L$:
 $$\frac{\partial g}{\partial \bar L} = \bar z\, \ell > 0, \qquad \frac{g(2\bar L)}{g(\bar L)} = 2.$$
-Growth is *linear* in population: doubling $\bar L$ permanently doubles $g$. That is the relationship the simulator plots — a straight line through the origin in $(\bar L, g)$ space.
+Growth is *linear* in population. Doubling $\bar L$ doubles $g$ permanently. That is the straight line through the origin in the simulator.
 
-**What breaks empirically.** Two versions of the test, both failed:
+**Step 3: state the two tests.**
 
-1. *Time series.* If population grows at rate $n > 0$, then $g_{A,t} = \bar z \ell L_t$ grows without bound — growth should have been visibly *accelerating* for a century. Instead, research employment rose roughly twenty-fold while U.S. per-capita growth stayed near 2%/yr (Jones 1995).
-2. *Cross section.* Countries with larger $L$ should grow permanently faster, all else equal. They don't — though this test is weakened by ideas flowing across borders.
+1. *Time series.* If population grows at rate $n > 0$, then $g_{A,t} = \bar z \ell L_t$ rises without limit, so growth should speed up decade after decade. In US data the number of scientists and engineers in R&D rose about fivefold between 1950 and 1987 with no rise in growth (Jones 1995), and research effort rose 23-fold between the 1930s and the 2000s (Bloom, Jones, Van Reenen and Webb 2020).
+2. *Cross section.* Countries with larger $L$ should grow permanently faster, all else equal. They don't, though this test is weakened by ideas flowing across borders.
 
-**The semi-endogenous fix.** Generalize the idea production function:
-$$\Delta A_{t+1} = \bar z\, L_{at}\, A_t^{\phi}, \qquad \phi < 1 \text{ ("fishing out": ideas get harder to find)}.$$
-Along a balanced growth path $g_A$ is constant, which requires $\bar z L_{at} A_t^{\phi-1}$ constant, i.e. research effort growing fast enough to offset $A^{\phi-1}$ shrinking. With population growth $n$, this pins down
-$$g_A = \frac{n}{1-\phi}.$$
-The *level* of population now affects only the *level* of income; long-run growth depends on population **growth**. The baseline Romer model is the knife-edge $\phi = 1$, where the scale effect is at its starkest.
+**Step 4: generalize idea production.** *Why: to let ideas get harder to find.* Add an exponent $\phi$ (the Greek letter phi) on the stock of ideas:
+$$\Delta A_{t+1} = \bar z\, L_{at}\, A_t^{\phi}, \qquad \phi < 1.$$
+The exponent $\phi$ measures how much the existing stock of ideas helps in finding new ones. The simple Romer model is the special case $\phi = 1$. With $\phi < 1$ the stock helps less (or, if $\phi < 0$, actually makes new ideas harder to find).
+
+**Step 5: write the growth rate.** Divide by $A_t$:
+$$g_{A,t} = \frac{\Delta A_{t+1}}{A_t} = \bar z\, L_{at}\, A_t^{\phi-1}.$$
+Because $\phi - 1 < 0$, the term $A_t^{\phi-1}$ shrinks as ideas accumulate. With a fixed number of researchers, growth would fade toward zero.
+
+**Step 6: find the constant growth rate.** *Why: on a balanced growth path $g_A$ doesn't change.* For $g_A$ to stay constant, the rise in $L_{at}$ must exactly offset the fall in $A_t^{\phi-1}$. In growth rates (using the rule that the growth rate of a product is approximately the sum of the growth rates, and the growth rate of $x^a$ is $a$ times the growth rate of $x$):
+$$0 = n + (\phi - 1)\, g_A \quad\Longrightarrow\quad g_A = \frac{n}{1-\phi}.$$
+Here $n$ is the growth rate of the number of researchers, which equals population growth when $\ell$ is constant.
+
+**Step 7: read the result.** The population *level* $\bar L$ and the research share $\ell$ have dropped out of the long-run growth rate. They still matter for how *high* the path of $A$ is, so a larger or more research-intensive economy is richer, but it doesn't grow faster forever. Long-run growth now depends on population *growth* $n$ and on $\phi$. The simple Romer model sits at the edge case $\phi = 1$, where the formula breaks down and the scale effect appears in its strongest form.
 
 </details>
 :::
 
 ## What the simulator showed
 
-At the default settings (z̄ = 0.0005, ℓ = 0.10, largest L̄ = 1000), the prediction is a straight line through the origin: the small country (L̄ = 100) grows at **0.50%/yr** and the country ten times larger grows at exactly **5.00%/yr** — ten times the population, ten times the growth rate, forever. Against the gray 2%/yr benchmark, every country with L̄ above 400 is predicted to beat 150 years of U.S. experience just by being populous. Doubling the research share to ℓ = 0.20 tilts the whole line up — the large red dot jumps to 10.00%/yr and the 2% threshold falls to L̄ = 200. Nothing you can do with the sliders changes the line's essential shape: growth *always* rises linearly with scale. That relentless linearity is exactly what the data refuse to show, and it is why the simple model needed fixing rather than tuning.
+**At the defaults** ($\bar z = 0.0005$, $\ell = 0.10$, largest $\bar L = 1000$), the prediction is a straight line through the origin. The small country ($\bar L = 100$) grows at 0.50% a year and the country ten times larger grows at 5.00% a year. Ten times the people gives ten times the growth rate.
+
+**Against the 2% benchmark.** The line crosses the gray 2% line at $\bar L = 400$. Every country bigger than that is predicted to outgrow the United States' 150-year record just by having more people.
+
+**Changing $\ell$ or $\bar z$.** Doubling the research share to $\ell = 0.20$ tilts the whole line up. The large red dot moves to 10.00% a year and the 2% crossing falls to $\bar L = 200$. No slider setting changes the shape, though. Growth always rises in a straight line with population. That straight line is the feature the data don't show, which is why economists changed the model's structure and didn't just pick different parameter values.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example 1: what the scale effect predicts for the United States
+
+**The question.** Suppose the simple Romer model is true, with $\ell$ and $\bar z$ constant. US population was about 38.6 million in 1870 and about 331 million in 2020. Output per person grew about 2% a year around 1870. What growth rate does the model predict for 2020? What happened instead?
+
+**Step 1: write the growth rate at each date.** $g$ in 1870 = $\bar z \times \ell \times L$ in 1870, and $g$ in 2020 = $\bar z \times \ell \times L$ in 2020.
+
+**Step 2: take the ratio.** The $\bar z$ and $\ell$ cancel, so $g_{2020} \div g_{1870} = L_{2020} \div L_{1870} = 331 \div 38.6 \approx 8.6$.
+
+**Step 3: apply it.** Predicted growth in 2020 = 8.6 × 2% ≈ 17% a year.
+
+**Step 4: compare.** Actual US growth in output per person has averaged about 2% a year across the whole period.
+
+**Answer.** The model predicts growth of roughly 17% a year by 2020. The data show about 2%. The prediction is off by a factor of more than eight.
+
+**Sanity check.** In the simulator, find a setting where a country grows at 2% (the defaults with $\bar L = 400$). A country 8.6 times bigger has $\bar L \approx 3{,}440$. Set **largest population** $\bar L$ to 3400 and the big red dot reads 17.00% ✓.
+:::
+
+::: {.im-worked}
+#### Worked example 2: growth in the semi-endogenous model
+
+**The question.** Idea production is $\Delta A = \bar z \times L_a \times A^{\phi}$ with $\phi = 0.5$. The research share is constant and population grows at $n = 1\%$ a year. (a) What is the long-run growth rate of ideas? (b) Population suddenly doubles in size but keeps growing at 1%. What happens to long-run growth? (c) Population growth falls to 0.5% a year. What happens to long-run growth?
+
+**Step 1: write down the condition.** For the growth rate of ideas to be constant, researchers must grow just fast enough to offset ideas getting harder to find: $g_A = n \div (1 - \phi)$.
+
+**Step 2: plug in.** $g_A = 0.01 \div (1 - 0.5) = 0.02$, so 2% a year.
+
+**Step 3: double the level of population.** The formula contains $n$ and $\phi$ and nothing else. The level of population isn't in it, so long-run growth stays at 2%. The extra researchers produce a burst of extra ideas, which raises the *level* of $A$ and of income per person, and then growth returns to 2%.
+
+**Step 4: halve population growth.** $g_A = 0.005 \div 0.5 = 0.01$, so 1% a year.
+
+**Answer.** (a) 2% a year. (b) Still 2% in the long run, with a permanently higher level of income. (c) Long-run growth falls to 1%.
+
+**Sanity check.** Try $\phi = 0$, where past ideas neither help nor hurt. Then $g_A = n$: ideas grow exactly as fast as the number of people producing them, which makes sense. As $\phi$ gets close to 1 the formula blows up, which is the simple Romer model's exploding growth ✓.
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: 23 times the research, the same growth
+Nicholas Bloom, Charles Jones, John Van Reenen and Michael Webb measured US research effort decade by decade from the 1930s to the 2000s (their last observation covers 2000 to 2014). It rose by a factor of 23, an average of about 4.3% a year. Over the same period, growth in total factor productivity was stable or declining. Put those together and the output of ideas per researcher (they call it research productivity) fell by a factor of 41. That is a decline of about 5% a year, which cuts it in half roughly every 14 years.
+
+Their sharpest case is computer chips. Moore's Law says the number of transistors on a chip doubles about every two years, a growth rate of about 35% a year that held for decades. Keeping that pace required more than 18 times as many researchers in 2014 as in the early 1970s.
+
+An earlier version of the same point is in Jones (1995): US scientists and engineers in R&D rose from under 200,000 in 1950 to nearly 1 million by 1987, a fivefold increase, and growth rates showed nothing like a fivefold rise. Both findings are what $\phi < 1$ looks like in data.
+
+*Sources: Bloom, Jones, Van Reenen and Webb, "Are Ideas Getting Harder to Find?", American Economic Review (2020); Jones, "R&D-Based Models of Economic Growth," Journal of Political Economy (1995). Population figures in this chapter are US Census counts.*
+:::
+
+::: {.im-real-world}
+#### In the real world: the treadmill is still running
+Worldwide, the number of researchers is still growing faster than population. UNESCO counted about 8.9 million full-time-equivalent researchers in 2018, up 13.7% from 2014, while world population grew 4.6%. In the semi-endogenous model that kind of expansion is what keeps growth going. It also carries a warning: research effort can't outgrow population forever, so if population growth slows, the model predicts that long-run growth in living standards slows too.
+
+*Source: UNESCO Science Report 2021 (data for 2014 to 2018).*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"So the model says China must outgrow Luxembourg."** Only under two readings the model itself doesn't insist on. First, "all else equal" — z̄ and ℓ differ enormously across countries. Second, and more importantly, ideas cross borders: a blueprint invented anywhere can be used everywhere, so the scale that matters is the idea-producing *world*, not one country's census. The honest failure of the scale effect is the time-series one — the world's research effort exploded and growth did not.
+**"So the model says China must outgrow Luxembourg."** Only if you read it in a way the model doesn't require. First, the prediction is "all else equal", and $\bar z$ and $\ell$ differ a great deal across countries. Second, ideas cross borders. A design invented anywhere can be used everywhere, so the scale that matters is the world's research community, and Luxembourg draws on it too. The failure that really counts is the one over time: the world's research effort multiplied and growth did not.
 :::
 
 ::: {.im-confusion}
-**"The scale effect fails, so the Romer model is dead."** No — what fails is the knife-edge φ = 1, not the core insight. Nonrivalry of ideas is still why sustained growth is possible at all, and in the semi-endogenous (Jones) version ideas remain the engine of growth; the model simply concedes that ideas get harder to find, so a *growing* research workforce is needed to keep growth constant. The failed prediction disciplined the theory rather than destroying it.
+**"The scale effect fails, so the Romer model is wrong and we can forget it."** What fails is one assumption, $\phi = 1$. The core of the model survives: ideas are nonrival, and that is still why growth in income per person can continue at all. The semi-endogenous version keeps ideas as the engine and accepts that they get harder to find, so a growing research workforce is needed to hold growth steady. The failed prediction told economists which part of the model to change.
+:::
+
+::: {.im-confusion}
+**"In the fixed-up model, population size doesn't matter."** It matters for the level. More people means more researchers, more ideas found so far, and a higher level of income per person. That is sometimes called a weak scale effect. What disappears is the strong version, where a bigger population means a permanently higher *growth rate*. Keep the level and the growth rate apart here, exactly as you do with the savings rate in the Solow model.
+:::
+
+::: {.im-confusion}
+**"More people means lower income per person, because resources get spread thinner."** That is the right instinct for rival things such as land and machines, and it is how the Solow model treats population growth. For ideas it runs the other way: more people produce more ideas, and each idea is shared by everyone without being divided. Both forces are real, and which one dominates in a given country at a given time is an empirical question.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked, version 1: compute the prediction.** "Country B has twice the population of country A and the same $\bar z$ and $\ell$. Compare their growth rates." Use $g = \bar z \ell \bar L$ and take a ratio. Everything except $\bar L$ cancels.
+- **How it's asked, version 2: confront the data.** "What does the Romer model predict about growth when the number of researchers rises? Is that consistent with the evidence?" State the prediction (growth rises in proportion), state the fact (researchers up many-fold, growth flat near 2%), and conclude that the strong scale effect is rejected.
+- **How it's asked, version 3: the repair.** "How does the model change if ideas get harder to find?" Say that $\phi < 1$, that long-run growth becomes $g = n/(1 - \phi)$, and that population size now affects the level of income while population *growth* affects the growth rate.
+- **Trap.** Saying the Romer model is rejected. Say which assumption is rejected ($\phi = 1$) and what survives (nonrivalry).
+- **Trap.** Using cross-country comparisons as the main evidence. Ideas cross borders, so the time-series evidence is the strong one.
+- **Trap.** In the semi-endogenous model, claiming a higher research share $\ell$ raises long-run growth. It raises the level of the path and growth only during a transition.
+- **If you only remember three things:** (1) $g = \bar z \ell \bar L$ means double the people, double the growth. (2) Research effort rose 23-fold since the 1930s and US growth stayed near 2%. (3) With ideas getting harder to find, $g = n/(1 - \phi)$: growth depends on population growth, and size affects the level.
 :::
 
 ## Self-check
@@ -116,26 +249,70 @@ At the default settings (z̄ = 0.0005, ℓ = 0.10, largest L̄ = 1000), the pred
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-In the simple Romer model (φ = 1), country B has twice the population of country A but the same z̄ and ℓ. What does the model predict?
+In the simple Romer model ($\phi = 1$), country B has twice the population of country A but the same $\bar z$ and $\ell$. What does the model predict?
 
 <details><summary>a\) B has twice the level of output per person, but the same growth rate</summary>
-No — that's how a *level* variable like the savings rate works in Solow. Here population enters the growth rate itself: g = z̄ℓL̄.
+No. That is how the savings rate works in the Solow model, where it changes a level. Here population is part of the growth rate itself: $g = \bar z \ell \bar L$.
 </details>
 <details><summary>b\) B grows twice as fast as A, permanently</summary>
-**Correct**. g = z̄ℓL̄ is linear in L̄, so doubling population doubles the growth rate forever — the scale effect. Its empirical failure (researchers grew ~20×, growth didn't budge) is what motivated semi-endogenous growth theory.
+**Correct.** $g = \bar z \ell \bar L$ is linear in $\bar L$, so doubling population doubles the growth rate for good. This is the scale effect. The data don't show it, which is what led to semi-endogenous growth theory.
 </details>
 <details><summary>c\) B grows faster only until it reaches its steady state</summary>
-No — there is no steady state to converge to here; the simple Romer model has no transition dynamics in g. The predicted growth gap is permanent.
+No. The simple Romer model has no steady state to settle into and no transition period. The predicted growth gap is permanent.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Using the simulator above, set **z̄ = 0.0005, ℓ = 0.20, largest population L̄ = 1000**. What growth rates do the two red dots report, and at what population does the prediction line cross the gray 2%/yr benchmark?
+Using the simulator above, set **$\bar z = 0.0005$, $\ell = 0.20$, largest population $\bar L = 1000$**. What growth rates do the two red dots report, and at what population does the prediction line cross the gray 2%/yr benchmark?
 
 <details><summary>Reveal answer</summary>
-Large dot: `g = 0.0005 × 0.20 × 1000 = 0.10` → **10.00%/yr**. Small dot (L̄ = 100): `g = 0.0005 × 0.20 × 100 = 0.01` → **1.00%/yr** — exactly a 10× ratio for a 10× population. The line crosses 2%/yr at `L̄ = 0.02/(0.0005 × 0.20) = 200`: every country bigger than 200 is predicted to outgrow 150 years of U.S. experience.
+Large dot: $g = 0.0005 \times 0.20 \times 1000 = 0.10$, so **10.00%/yr**. Small dot ($\bar L = 100$): $g = 0.0005 \times 0.20 \times 100 = 0.01$, so **1.00%/yr**. That is exactly ten times the growth for ten times the population. The line crosses 2%/yr at $\bar L = 0.02/(0.0005 \times 0.20) = 200$, so every country bigger than 200 is predicted to outgrow 150 years of US experience.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+In the semi-endogenous model, ideas get harder to find with $\phi = 0.5$, and the number of researchers grows at $n = 1.5\%$ a year. What is the long-run growth rate of ideas?
+
+<details><summary>a\) 0.75% a year</summary>
+No. That multiplies $n$ by $(1 - \phi)$. The formula divides: $g = n/(1 - \phi) = 0.015/0.5$.
+</details>
+<details><summary>b\) 1.5% a year</summary>
+No. That would be right if $\phi = 0$. With $\phi = 0.5$, existing ideas give some help in finding new ones, so ideas grow faster than the number of researchers.
+</details>
+<details><summary>c\) 3% a year</summary>
+**Correct.** $g = n/(1 - \phi) = 0.015/(1 - 0.5) = 0.03$. Notice that neither the size of the population nor the research share appears.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+Which piece of evidence is the strongest case against the scale effect in the simple Romer model?
+
+<details><summary>a\) Small rich countries such as Denmark exist</summary>
+No. Denmark can use ideas invented anywhere in the world, so its own population isn't the scale that matters. Cross-country comparisons are weak evidence here.
+</details>
+<details><summary>b\) US research effort rose 23-fold since the 1930s while US growth stayed near 2% a year</summary>
+**Correct.** The model says growth is proportional to the number of researchers. A 23-fold rise in research with no rise in growth contradicts that directly, and it can't be explained away by ideas crossing borders.
+</details>
+<details><summary>c\) Some countries spend more on R&D than others</summary>
+No. Differences in the research share $\ell$ are allowed by the model. They don't test whether growth rises with scale.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+Think of the growth rate as (ideas produced per researcher) × (number of researchers). Suppose the number of researchers rises 23-fold over some decades and the growth rate at the end is the same as at the start. By what factor did output per researcher change? What would the simple Romer model have said?
+
+<details><summary>Reveal answer</summary>
+Growth = productivity × researchers. If researchers are multiplied by 23 and growth is unchanged, productivity must have been multiplied by **1/23**: each researcher contributes about one twenty-third as much to the growth rate as before.
+
+The simple Romer model holds productivity fixed at $\bar z$, so it would have predicted the growth rate rising 23-fold. (In the actual US data, Bloom and co-authors find research productivity fell even more, by a factor of 41, because growth also slowed somewhat.)
 </details>
 </div>
 

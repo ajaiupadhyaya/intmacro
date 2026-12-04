@@ -5,27 +5,51 @@ subtitle: "How imperfect information turns monetary surprises into real fluctuat
 
 {{< include ../_includes/generated/lucas_island_model-prereqs.md >}}
 
+::: {.im-hook}
+In 1964, US inflation was about 1% and unemployment about 5%. Many economists believed a government could buy lower unemployment by accepting a bit more inflation. Ten years later inflation was above 12% and unemployment was above 7%. Why did the deal stop working once everyone knew it was on offer? Robert Lucas's island model was built to answer that question.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — Producers see the price in *their* market but not the economy-wide average, so they can't tell a relative price change ("my good is in demand") from an aggregate one ("all prices rose"). When an *unanticipated* monetary injection lifts all prices, some of that increase gets misread as real opportunity and output rises. But only the *surprise* works: anticipated money is priced in and does nothing real.
+**The big idea.** Each producer sees the price of her own good right away, but learns about prices in general only later. When her price rises she can't be sure whether her good is in demand or whether all prices are rising, so she produces a little more just in case. That means money can raise output only when it catches people by surprise. Money growth that everyone expected changes prices and nothing else.
 :::
 
 ## You'll be able to
 
-- Solve the AD–Lucas-supply system for the equilibrium response to a monetary surprise: `p = εₘ/(1+γ)`, `y = γεₘ/(1+γ)`.
-- Explain why γ — how easily producers are "fooled" — controls the split of a shock between output and prices.
-- State the policy punchline: systematic, predictable monetary policy can't stabilize output in this model, because only surprises have real effects.
+- Solve the aggregate-demand and Lucas-supply equations for the effect of a monetary surprise: $p = \epsilon_m/(1+\gamma)$ and $y = \gamma\epsilon_m/(1+\gamma)$.
+- Explain why expected money growth moves only prices, while a surprise moves output too.
+- Say where $\gamma$ comes from, and predict which kind of economy has a flat supply curve and which a steep one.
+- Evaluate the model: state its policy conclusion and two reasons many economists doubt it.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: keep the **monetary surprise** $\epsilon_m$ at 2 and raise the **supply sensitivity** $\gamma$ from 1 to 4. $\gamma$ measures how strongly producers raise output when they see their own price go up, that is, how readily they take a price rise as a sign that *their* good is in demand. How does the surprise now split between extra output and higher prices?
+
+<details><summary>a\) More of it shows up as output, less as higher prices</summary>
+**Correct.** Producers who respond strongly to their own price turn more of the surprise into extra production, and with more goods around, prices rise less. Output goes from 1.00 to 1.60 and prices from 1.00 to 0.40. Raise $\gamma$ to 4 below and compare the dot with the hollow gray comparison dot.
+</details>
+<details><summary>b\) Less output, because producers with a high $\gamma$ are smarter and harder to fool</summary>
+No, it's the other way round. A high $\gamma$ means producers read more of any price rise as real demand for their own good, so they are *easier* to fool, and output responds more. Raise $\gamma$ to 4 below and compare the dot with the hollow gray comparison dot.
+</details>
+<details><summary>c\) No change: a surprise always splits half and half</summary>
+No. The even split at the default happens only because $\gamma = 1$ there. The bigger $\gamma$ is, the bigger output's share. Raise $\gamma$ to 4 below and watch the dot move away from the hollow gray comparison dot.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — the AD curve shifts with the surprise, and the AS slope tilts with γ
+Drag a slider. The surprise shifts the demand line, and $\gamma$ tilts the supply line.
 :::
 
 ```{ojs}
 //| echo: false
-viewof gamma_lucas = Inputs.range([0.1, 5.0], {value: 1.0, step: 0.1, label: "supply sensitivity γ"})
-viewof shock_lucas = Inputs.range([-3.0, 3.0], {value: 2.0, step: 0.1, label: "monetary surprise εₘ"})
+viewof gamma_lucas = Inputs.range([0.1, 5.0], {value: 1.0, step: 0.1, label: html`supply sensitivity ${math`\gamma`}`})
+viewof shock_lucas = Inputs.range([-3.0, 3.0], {value: 2.0, step: 0.1, label: html`monetary surprise ${math`\epsilon_m`}`})
+viewof pinA = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 // AD: y = m − p   AS: y = γ(p − pᵉ), with pᵉ = 0 (shock is unanticipated)
@@ -40,66 +64,124 @@ eq = {
   for (let j = 0; j <= N; j++) {
     const y = -yMax + (2 * yMax * j) / N;
     pts.push({y, p: y / g, curve: "AS"});
-    pts.push({y, p: -y, curve: "AD (expected, m = 0)"});
+    pts.push({y, p: -y, curve: "AD (expected)"});
     pts.push({y, p: shock_lucas - y, curve: "AD (shock)"});
   }
   return {pts, p_eq, y_eq, yMax};
 }
 
-Plot.plot({
-  marginLeft: 55,
-  x: {label: "output deviation y →", domain: [-eq.yMax, eq.yMax]},
-  y: {label: "price-level deviation p", grid: true},
-  color: {
-    domain: ["AS", "AD (expected, m = 0)", "AD (shock)"],
-    range: ["var(--im-sim)", "#9aa0a6", "var(--im-accent)"],
-    legend: true
-  },
-  marks: [
-    Plot.ruleY([0], {stroke: "#ccc"}),
-    Plot.ruleX([0], {stroke: "#ccc"}),
-    Plot.line(eq.pts, {x: "y", y: "p", stroke: "curve", strokeWidth: 2,
-      strokeDasharray: d => d.curve === "AD (expected, m = 0)" ? "4 4" : null}),
-    Plot.dot([{y: eq.y_eq, p: eq.p_eq}], {x: "y", y: "p", fill: "var(--im-accent)", r: 5}),
-    Plot.text([{y: eq.y_eq, p: eq.p_eq}], {
-      x: "y", y: "p",
-      text: () => `y = ${eq.y_eq.toFixed(2)}, p = ${eq.p_eq.toFixed(2)}`,
-      dy: -12, dx: 6, textAnchor: "start", fill: "var(--im-accent)"
-    })
-  ]
-})
+{
+  const g = Math.max(gamma_lucas, 1e-6);
+  const base = pinned("lucas_island_model-1",
+    {g, shock: shock_lucas, y_eq: eq.y_eq, p_eq: eq.p_eq, yMax: eq.yMax}, pinA);
+  // Widen the window so the comparison run stays on screen, and draw both sets
+  // of lines (same AS/AD equations as `eq`) across the whole window.
+  const yMax = Math.max(eq.yMax, base.yMax);
+  const curves = (gg, sh) => {
+    const pts = [];
+    for (let j = 0; j <= 200; j++) {
+      const y = -yMax + (2 * yMax * j) / 200;
+      pts.push({y, p: y / gg, curve: "AS"});
+      pts.push({y, p: -y, curve: "AD (expected)"});
+      pts.push({y, p: sh - y, curve: "AD (shock)"});
+    }
+    return pts;
+  };
+  const live = curves(g, shock_lucas);
+  const old = curves(base.g, base.shock).filter(d => d.curve !== "AD (expected)");
+  return mathSvg(Plot.plot({
+    marginLeft: 55,
+    x: {label: "output deviation $y$ →", domain: [-yMax, yMax]},
+    y: {label: "price-level deviation $p$", grid: true},
+    color: {
+      domain: ["AS", "AD (expected)", "AD (shock)"],
+      range: ["var(--im-sim)", "#9aa0a6", "var(--im-accent)"],
+      legend: true
+    },
+    marks: [
+      Plot.ruleY([0], {stroke: "#ccc"}),
+      Plot.ruleX([0], {stroke: "#ccc"}),
+      Plot.line(old, {x: "y", y: "p", z: "curve", ...ghost}),
+      Plot.dot([{y: base.y_eq, p: base.p_eq}], {x: "y", y: "p", r: 5, stroke: "var(--im-fg-muted)", strokeWidth: 1.5, fill: "none"}),
+      Plot.line(live, {x: "y", y: "p", stroke: "curve", strokeWidth: 2}),
+      Plot.dot([{y: eq.y_eq, p: eq.p_eq}], {x: "y", y: "p", fill: "var(--im-accent)", r: 5}),
+      Plot.text([{y: eq.y_eq, p: eq.p_eq}], {
+        x: "y", y: "p",
+        text: () => `$y$ = ${eq.y_eq.toFixed(2)}, $p$ = ${eq.p_eq.toFixed(2)}`,
+        dy: -12, dx: 6, textAnchor: "start", fill: "var(--im-accent)"
+      })
+    ]
+  }));
+}
 ```
 
-The gray dashed line is aggregate demand where agents expected it (m = 0); the solid line is where the surprise actually put it. The supply curve's slope is 1/γ: a larger γ makes it flatter, so more of the same shock shows up as output.
+How to read it. Both axes are measured as gaps from what people expected, in percent: $y = 1$ means output is 1% above normal, and $p = 1$ means prices are 1% higher than expected. The solid gray line is aggregate demand where people expected it to be (no surprise, $m = 0$). The blue line is where the surprise actually put it. The red supply line has slope $1/\gamma$, so a larger $\gamma$ makes it flatter and sends more of the same surprise into output.
+
+The hollow gray dot and the two gray dashed lines crossing at it are a **comparison run**. They start at the default settings ($\gamma = 1$, $\epsilon_m = 2$), and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
 
 ## Core intuition
 
-Picture an economy of separate islands, each with its own market. A producer on one island observes exactly one price — the price of her own good. When that price rises, two very different things could be happening: demand for *her* good rose (a relative price change worth responding to), or *all* prices rose (pure inflation, worth ignoring). She cannot tell which from her island, so she rationally responds to a weighted average of the two possibilities — she raises production *somewhat*.
+Start with one person. Maya runs a bakery on a small island. This morning her bread sells for 10% more than she expected. What should she do?
 
-Now let the central bank inject money no one expected. Every price in the economy rises, every producer sees her own price rise, and every producer attributes part of it to real demand. Output rises economy-wide — a boom built entirely on a misperception, a positive [output gap]{.im-glossary-term} with no real cause. The supply curve this generates, `y = γ(p − pᵉ)`, says output responds only to the *gap between actual and expected prices* — the same surprise logic as the [expectations-augmented Phillips curve]{.im-glossary-term}.
+It depends on *why* the price rose, and there are two possibilities.
 
-The sting is in what happens next. Producers are not fools: once the money injection is public knowledge, they expect the higher prices, `pᵉ` catches up, the misperception vanishes, and output snaps back. Only *unanticipated* money moves output. A central bank that follows a predictable rule is fully priced in and moves nothing real — the **policy ineffectiveness** result that made this model famous.
+- **Her bread is in demand.** Only her price rose. Bread now buys more of everything else, so baking extra loaves is worth the early mornings. This is a change in her *relative price*.
+- **All prices rose.** Flour, rent and wages are 10% dearer too. Her bread buys exactly what it bought before. Nothing real has changed, and extra baking gains her nothing.
 
-```{ojs}
-//| echo: false
-md`**Below:** many islands at once. Each period, every island's price is aggregate shock + island-specific shock; producers respond to the gap between their price and the average they expected. Aggregate output fluctuates purely from misperceptions.`
-```
+Maya sees her own price today. She sees the prices of everything else only later. So she has to guess. If her experience says about half of past price jumps were about her bread, a sensible guess is "half of this 10% is real", and she bakes somewhat more. She is not being foolish. She is making the best guess she can with the information she has.
+
+Now make it an economy. There are many islands, each with a producer like Maya. Suppose the central bank creates more money than anyone expected. Spending rises everywhere, so every producer sees her own price rise. Every one of them thinks "part of this is probably demand for my good", and every one produces a bit more. Total output rises above normal, which is a positive [output gap]{.im-glossary-term}. Yet no island's good was actually in special demand. The boom rests on a mistake that everyone made at once.
+
+That story gives the [Lucas supply curve]{.im-glossary-term}:
+
+$$y = \gamma\,(p - p^e)$$
+
+Here $y$ is output relative to normal, $p$ is the actual price level, $p^e$ is the price level people expected, and $\gamma$ (gamma) is how strongly producers respond. Output is above normal only when prices turn out higher than expected. It is the same logic as the [expectations-augmented Phillips curve]{.im-glossary-term}, written with output and prices in place of unemployment and inflation.
+
+### Why only surprises work
+
+Lucas assumed [rational expectations]{.im-glossary-term}: people use everything they know, including how the central bank usually behaves, and they don't make the same mistake over and over. Suppose the central bank announces 5% money growth and delivers 5%. Maya expects prices to rise 5%. When her price rises 5% she has no reason to think her bread is special, so she bakes the usual amount. Prices rise 5% and output does not move.
+
+Only the part of money growth that nobody expected can be mistaken for real demand. And once the news gets around, expectations catch up and output returns to normal.
+
+This leads to a striking policy claim, the [policy ineffectiveness proposition]{.im-glossary-term} (Sargent and Wallace, 1975). If the central bank follows any rule people understand, such as "print more money whenever a recession starts", then people expect the extra money and it changes only prices. A predictable policy cannot steady output. Only random surprises move output, and random surprises make the economy less stable.
+
+### Where $\gamma$ comes from
+
+How much should Maya respond to a price jump? That depends on her island's history. Statisticians call her problem [signal extraction]{.im-glossary-term}: pulling the useful part out of a noisy signal.
+
+Take two numbers. Suppose island-specific price changes typically run about 5% and economy-wide price surprises about 2%. Most of what Maya sees is local, so she should treat most of any jump as real. The exact share is
+
+$$\theta = \frac{\sigma_{\text{local}}^2}{\sigma_{\text{local}}^2 + \sigma_{\text{agg}}^2} = \frac{0.05^2}{0.05^2 + 0.02^2} = \frac{0.0025}{0.0029} \approx 0.86$$
+
+where the $\sigma$'s are the typical sizes (standard deviations) of the two kinds of price change. She treats 86% of any jump as real demand.
+
+Now move her to a country with erratic inflation, where economy-wide surprises typically run 10%. Then $\theta = 0.0025 / (0.0025 + 0.01) = 0.20$. She treats only a fifth of any jump as real, because experience says price jumps there are usually just inflation.
+
+$\gamma$ is proportional to $\theta$. So the model makes a prediction you can check against data: **the more erratic a country's inflation has been, the less output it gets from a monetary surprise.** Countries with calm prices have a flat supply curve (high $\gamma$). Countries with wild prices have a steep one (low $\gamma$). The simulator below lets you try it.
 
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Raise the aggregate noise relative to local noise — misperceptions, and output swings, grow
+Fifty islands, fifty periods. Make aggregate prices noisier and watch producers stop responding.
 :::
 
 ```{ojs}
 //| echo: false
-viewof std_agg   = Inputs.range([0.0, 0.10], {value: 0.05, step: 0.005, label: "aggregate shock σ_agg"})
-viewof std_local = Inputs.range([0.0, 0.10], {value: 0.02, step: 0.005, label: "island-specific shock σ_local"})
+viewof std_agg   = Inputs.range([0.0, 0.10], {value: 0.02, step: 0.005, label: html`aggregate price noise ${math`\sigma_{\text{agg}}`}`})
+viewof std_local = Inputs.range([0.0, 0.10], {value: 0.05, step: 0.005, label: html`island-specific noise ${math`\sigma_{\text{local}}`}`})
+viewof pinB      = Inputs.button("Pin this run for comparison")
 
-// --- model (ported 1:1 from the v1 Python notebook; JS PRNG replaces numpy's,
-//     seeded so the picture is reproducible) ---
+// --- model: 50 islands, each seeing only its own price p_it = g_t + z_it
+//     (aggregate surprise + island-specific shock). Producers solve the
+//     signal-extraction problem: they treat the share
+//     θ = σ_local² / (σ_local² + σ_agg²) of their price surprise as a change in
+//     their relative price, and produce y_it = b·θ·p_it with b = 1.
+//     (The v1 notebook used a fixed response of 1 whatever the noise levels,
+//     which made output swings grow one-for-one with σ_agg, the opposite of the
+//     model's prediction. JS PRNG is seeded so the picture is reproducible.) ---
 islands = {
-  const periods = 50, numIslands = 50, a = 1.0;
+  const periods = 50, numIslands = 50, b = 1.0;
   // deterministic PRNG (mulberry32) + Box-Muller, so redraws are stable
   let s = 123456789;
   const rand = () => {
@@ -112,85 +194,189 @@ islands = {
     const u = Math.max(rand(), 1e-12), v = rand();
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   };
+  const vz = std_local * std_local, vp = std_agg * std_agg;
+  const theta = vz + vp > 0 ? vz / (vz + vp) : 0;   // share of a price surprise read as real
   const agg = Array.from({length: periods}, () => randn() * std_agg);
   const prices = Array.from({length: numIslands}, () =>
     agg.map(g => g + randn() * std_local));
   const avgOut = new Array(periods).fill(0);
-  for (let t = 1; t < periods; t++) {
-    let lastAvg = 0;
-    for (let i = 0; i < numIslands; i++) lastAvg += prices[i][t - 1];
-    lastAvg /= numIslands;                       // expected aggregate = last period's average
+  for (let t = 0; t < periods; t++) {
     let out = 0;
-    for (let i = 0; i < numIslands; i++) out += a * (prices[i][t] - lastAvg);
+    for (let i = 0; i < numIslands; i++) out += b * theta * prices[i][t];
     avgOut[t] = out / numIslands;
   }
-  let cum = 0;
   const pts = [];
   for (let t = 0; t < periods; t++) {
-    cum += agg[t];
-    pts.push({t, v: cum, series: "cumulative aggregate price shock"});
-    pts.push({t, v: avgOut[t], series: "average output across islands"});
+    pts.push({t, v: 100 * agg[t], series: "aggregate price surprise"});
+    pts.push({t, v: 100 * avgOut[t], series: "average output across islands"});
   }
-  return pts;
+  const sd = arr => 100 * Math.sqrt(arr.reduce((acc, x) => acc + x * x, 0) / arr.length);
+  return {pts, theta, sdAgg: sd(agg), sdOut: sd(avgOut)};
 }
 
-Plot.plot({
-  marginLeft: 55,
-  x: {label: "time t →"},
-  y: {label: "deviation", grid: true},
-  color: {
-    domain: ["cumulative aggregate price shock", "average output across islands"],
-    range: ["#9aa0a6", "var(--im-accent)"],
-    legend: true
-  },
-  marks: [
-    Plot.ruleY([0], {stroke: "#ccc"}),
-    Plot.line(islands, {x: "t", y: "v", stroke: "series", strokeWidth: 2,
-      strokeDasharray: d => d.series === "average output across islands" ? null : "4 3"})
-  ]
-})
+{
+  const out = islands.pts.filter(d => d.series === "average output across islands");
+  const base = pinned("lucas_island_model-2", {out}, pinB);
+  return mathSvg(Plot.plot({
+    marginLeft: 55,
+    x: {label: "time $t$ →"},
+    y: {label: "% gap from normal", grid: true},
+    color: {
+      domain: ["aggregate price surprise", "average output across islands"],
+      range: ["#9aa0a6", "var(--im-accent)"],
+      legend: true
+    },
+    marks: [
+      Plot.ruleY([0], {stroke: "#ccc"}),
+      Plot.line(base.out, {x: "t", y: "v", ...ghost}),
+      Plot.line(islands.pts, {x: "t", y: "v", stroke: "series", strokeWidth: 2})
+    ]
+  }));
+}
+
+md`**Readout.** Producers treat **${(100 * islands.theta).toFixed(0)}%** of a price surprise as real demand (${math`\theta`} = ${islands.theta.toFixed(2)}). A typical economy-wide price surprise is ${islands.sdAgg.toFixed(1)}%, and a typical swing in average output is ${islands.sdOut.toFixed(1)}%.`
 ```
+
+The solid gray line is the economy-wide price surprise each period. The blue line is average output across the 50 islands. The gray dashed line is a **comparison run** of average output. It starts at the default settings, and *Pin this run* replaces it with whatever is on screen.
 :::
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
 
-All variables are log-deviations from their expected/baseline levels.
+Every variable is a percentage gap from its normal level (a log-deviation). So $y = 1$ means output is 1% above normal.
 
-**Aggregate demand** comes from the quantity theory $MV = PY$ with constant velocity:
+**Step 1: aggregate demand.** Start from the quantity equation $MV = PY$: money $M$ times how often it changes hands $V$ equals the price level $P$ times real output $Y$. Hold $V$ fixed and take percentage changes:
 $$y_t = m_t - p_t.$$
+*Why:* if money is 2% higher than expected, total spending is 2% higher, and that 2% must show up as higher prices, higher output, or a mix.
 
-**Aggregate supply** is the Lucas supply curve — output responds only to price surprises:
+**Step 2: aggregate supply.** The Lucas supply curve says output is above normal only when prices are higher than people expected:
 $$y_t = \gamma\,(p_t - p_t^e).$$
+*Why:* this is the bakery story. $p_t^e$ is the price level people expected before the period began, and $\gamma > 0$ is how strongly producers respond.
 
-**Expectations.** Agents expect no money growth, $E_{t-1}[m_t] = 0$. Taking expectations of both equations and imposing rationality gives $p_t^e = 0$.
+**Step 3: what do rational people expect?** Take the expected value of both equations, using what people know before the period starts. Supply gives $E[y_t] = \gamma\,(E[p_t] - p_t^e) = 0$, because rational people's expectation is $p_t^e = E[p_t]$. Demand then gives $0 = E[m_t] - p_t^e$, so
+$$p_t^e = m_t^e.$$
+*Why:* people expect prices to rise exactly as much as they expect money to rise.
 
-**Equilibrium after a surprise** $m_t = \epsilon_m$. Set AD = AS with $p_t^e = 0$:
-$$\gamma p_t = \epsilon_m - p_t \quad\Longrightarrow\quad p_t = \frac{\epsilon_m}{1+\gamma}, \qquad y_t = \frac{\gamma}{1+\gamma}\,\epsilon_m.$$
-The shock splits between prices and output in proportions $1 : \gamma$. As $\gamma \to 0$ (producers never fooled) money is neutral even on impact; as $\gamma \to \infty$ the shock goes entirely into output.
+**Step 4: solve.** Set demand equal to supply, $m_t - p_t = \gamma\,(p_t - m_t^e)$, and solve for $p_t$:
+$$p_t = m_t^e + \frac{m_t - m_t^e}{1+\gamma}, \qquad y_t = \frac{\gamma}{1+\gamma}\,(m_t - m_t^e).$$
+*Why it matters:* expected money $m_t^e$ goes into prices one for one and does not appear in output at all. Only the surprise $m_t - m_t^e$ moves output.
 
-**Where γ comes from.** In the full signal-extraction model, a producer seeing her price $p_i = p + z_i$ (aggregate plus local) attributes to the *relative* component the regression fraction
-$$\theta = \frac{\sigma_z^2}{\sigma_z^2 + \sigma_p^2},$$
-and γ is increasing in θ. An economy with historically *stable* aggregate prices (small $\sigma_p^2$) has producers who trust their local signals — a *flat* AS, so a given monetary surprise causes a big output boom. An economy used to volatile inflation has a *steep* AS: everyone assumes price moves are aggregate noise and ignores them. This is the model's second famous prediction: the output–inflation tradeoff is weakest exactly where inflation is most volatile — and cross-country data (Lucas 1973) supports it.
+**Step 5: the simulator's case.** The simulator sets expected money to zero, so the whole of money is a surprise, $m_t = \epsilon_m$ and $p_t^e = 0$:
+$$p_t = \frac{\epsilon_m}{1+\gamma}, \qquad y_t = \frac{\gamma}{1+\gamma}\,\epsilon_m.$$
+The surprise splits between prices and output in the ratio $1 : \gamma$, and the two parts add up to $\epsilon_m$. As $\gamma \to 0$ (producers ignore price surprises) the whole surprise goes into prices. As $\gamma \to \infty$ it goes into output.
 
-**The islands simulation** implements the mechanism directly: island $i$'s price is $p_{it} = g_t + z_{it}$ with $g_t \sim N(0, \sigma_{agg}^2)$, $z_{it} \sim N(0, \sigma_{local}^2)$; producers expect the aggregate to equal last period's cross-island average and set $y_{it} = a\,(p_{it} - E[p_t])$. Averaging over islands, the local shocks wash out and what remains is the economy-wide misperception of the aggregate shock.
+**Step 6: where $\gamma$ comes from.** A producer sees her own price $p_i = p + z_i$, the price level plus an island-specific part $z_i$. She wants to respond to $z_i$ only. Her best guess of it, given what she sees, is the share $\theta$ of her price surprise:
+$$E[z_i \mid p_i] = \theta\,(p_i - p^e), \qquad \theta = \frac{\sigma_z^2}{\sigma_z^2 + \sigma_p^2},$$
+where $\sigma_z^2$ is the variance of island-specific price changes and $\sigma_p^2$ the variance of economy-wide price surprises. (These are the squares of the sliders' $\sigma_{\text{local}}$ and $\sigma_{\text{agg}}$.) If she would raise output by $b$ for each 1% rise in her relative price, then she raises it by $b\theta$ for each 1% rise in her observed price. Averaging over islands, the $z_i$ cancel and
+$$y = b\,\theta\,(p - p^e), \qquad\text{so}\qquad \gamma = b\,\theta.$$
+*Why it matters:* calm aggregate prices (small $\sigma_p^2$) mean $\theta$ near 1 and a flat supply curve. Erratic aggregate prices (large $\sigma_p^2$) mean $\theta$ near 0 and a steep one.
+
+**Step 7: the islands simulation.** Island $i$'s price surprise in period $t$ is $p_{it} = g_t + z_{it}$, with $g_t \sim N(0, \sigma_{\text{agg}}^2)$ common to all islands and $z_{it} \sim N(0, \sigma_{\text{local}}^2)$. Each producer sets $y_{it} = b\,\theta\,p_{it}$ with $b = 1$ and $\theta = \sigma_{\text{local}}^2/(\sigma_{\text{local}}^2 + \sigma_{\text{agg}}^2)$. The chart shows $g_t$ and the average of $y_{it}$ over 50 islands, which is close to $\theta\, g_t$. With only 50 islands the local shocks don't cancel perfectly, so a little noise is left.
 
 </details>
 :::
 
 ## What the simulator showed
 
-At the defaults (γ = 1, εₘ = 2), the surprise splits evenly: `p = 1.00` and `y = 1.00`. Slide γ up to 4 and the AS line flattens — the same shock now delivers `y = 1.60` of output and only `p = 0.40` of prices: confused producers absorb money into quantities. Slide γ down toward 0.1 and it's the reverse — money is nearly neutral even on impact. In the islands panel, raising σ_agg with σ_local low produces large output swings tracking the (misperceived) aggregate shocks; raising σ_local instead adds island-level noise that mostly *averages out* of aggregate output.
+**The first chart.** At the defaults ($\gamma = 1$, $\epsilon_m = 2$) the surprise splits evenly: $p = 1.00$ and $y = 1.00$. Slide $\gamma$ up to 4 and the supply line flattens. The same surprise now gives $y = 1.60$ and $p = 0.40$. Slide $\gamma$ down to 0.1 and almost all of it goes into prices ($y = 0.18$, $p = 1.82$). In every case $y + p = 2$: the surprise has to go somewhere.
+
+Make the surprise negative ($\epsilon_m = -2$) and everything flips. Prices come in lower than expected, producers think demand for their own good has dropped, and output falls below normal. That is a recession caused by less money than people expected.
+
+**The islands chart.** At the defaults ($\sigma_{\text{agg}} = 0.02$, $\sigma_{\text{local}} = 0.05$) producers treat 86% of any price surprise as real, and the blue output line follows the gray surprise line closely. Raise $\sigma_{\text{agg}}$ to 0.10. The gray line now swings five times as far, but the blue line is about the same size as its dashed comparison run. Producers now treat only 20% of a surprise as real, so bigger monetary surprises buy no more output. That is the cross-country prediction from the section above.
+
+Now set $\sigma_{\text{agg}}$ back to 0.02 and raise $\sigma_{\text{local}}$ to 0.10. $\theta$ rises to 0.96, so producers pass almost all of each surprise into output. The blue line also gets more jagged. That extra wobble is not a response to money: with only 50 islands, large local shocks don't fully cancel out in the average.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example 1: splitting a surprise
+
+**The question.** In a Lucas economy with $\gamma = 3$, the money supply turns out 2% higher than anyone expected. Find the change in output and in the price level. Which gets the bigger share, and why?
+
+**Step 1: write the two equations.** Demand: $y = m - p$. Supply: $y = \gamma(p - p^e)$. The whole 2% is a surprise, so $m = 2$ and $p^e = 0$.
+
+**Step 2: set them equal and solve for $p$.** $2 - p = 3p$, so $4p = 2$ and $p = 0.5$. This is the formula $p = \epsilon_m/(1+\gamma) = 2/4$.
+
+**Step 3: get output.** $y = \gamma p = 3 \times 0.5 = 1.5$. This is the formula $y = \gamma\epsilon_m/(1+\gamma) = 6/4$.
+
+**Answer.** Output rises 1.5% above normal and prices rise 0.5% above what was expected. Output gets three quarters of the surprise because $\gamma = 3$ means the split is 1 : 3 in output's favour.
+
+**Sanity check.** Demand says $y + p$ must equal the money surprise: 1.5 + 0.5 = 2. ✓ Set $\gamma = 3$ and $\epsilon_m = 2$ in the first simulator and the label reads $y$ = 1.50, $p$ = 0.50. ✓
+:::
+
+::: {.im-worked}
+#### Worked example 2: expected and unexpected money together
+
+**The question.** Everyone expects the central bank to raise the money supply by 4%. It actually raises it by 6%. With $\gamma = 1$, what happens to prices and output? What would have happened if all 6% had been expected?
+
+**Step 1: split money into expected and surprise.** Expected: $m^e = 4$. Surprise: $m - m^e = 6 - 4 = 2$.
+
+**Step 2: the expected part goes straight into prices.** People expected 4% more money, so they expected 4% higher prices: $p^e = 4$.
+
+**Step 3: the surprise splits $1 : \gamma$.** Extra prices: $2/(1+1) = 1$. Output: $1 \times 2/(1+1) = 1$.
+
+**Answer.** Prices rise $4 + 1 = 5\%$ and output is 1% above normal. If all 6% had been expected, prices would rise 6% and output would not move.
+
+**Sanity check.** Demand: $y = m - p = 6 - 5 = 1$. ✓ Supply: $y = \gamma(p - p^e) = 1 \times (5 - 4) = 1$. ✓ The surprise part is exactly the simulator's default ($\gamma = 1$, $\epsilon_m = 2$), which shows $y$ = 1.00 and $p$ = 1.00 above expected. ✓
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: Lucas's 18 countries
+
+Lucas tested the prediction about $\gamma$ himself. He took yearly data for 18 countries from the early 1950s to 1967 and estimated, for each one, what share of a change in total spending showed up in real output in the same year. In this chapter's notation that share is $\gamma/(1+\gamma)$.
+
+Sixteen of the countries had fairly steady prices. Their estimated shares ran from about 0.29 to 0.91, and the United States was the 0.91. The other two, Argentina and Paraguay, had far more erratic spending growth (Lucas puts its variance at around ten times that of the stable countries). Their shares were 0.011 and 0.022. In the countries where inflation was erratic, extra spending went almost entirely into prices, which is what the signal-extraction story predicts.
+
+Two cautions for an "evaluate" question. The evidence rests on two high-inflation countries. And other theories predict the same pattern: if firms change prices more often when inflation is high, prices also absorb more of a spending change.
+
+*Source: Robert Lucas, "Some International Evidence on Output-Inflation Tradeoffs," American Economic Review, 1973, Tables 1 and 2.*
+:::
+
+::: {.im-real-world}
+#### In the real world: the 1970s, and then Volcker
+
+The model's first success was the 1970s. In 1964 US inflation was 1% and unemployment 5%. Policymakers of the day generally believed that permanently lower unemployment could be bought with modestly higher inflation. Ten years later inflation was over 12% and unemployment was above 7%. Once people came to expect inflation, it stopped buying extra output. Milton Friedman and Edmund Phelps had predicted this in the late 1960s, and Lucas's model gave the prediction a precise form.
+
+The model's hardest test came next. Paul Volcker became Fed chair in August 1979 with inflation above 11%, and the Fed tightened in full public view. The federal funds rate averaged about 19% in the middle of 1981. If announced policy changed only prices, inflation should have fallen without much lost output. Instead unemployment reached nearly 11% in late 1982, at that point the highest since World War II, and only then did inflation come down below 5%.
+
+Defenders reply that people did not believe the Fed would stick to its plan, so the tightening was partly a surprise. Critics say a surprise cannot last three years when money and price data come out every month. Most economists today keep Lucas's insistence on rational expectations but explain the real effects of money with prices and wages that are slow to change.
+
+*Sources: Federal Reserve History essays "The Great Inflation" and "Recession of 1981–82" (federalreservehistory.org); FRED series FEDFUNDS and CPIAUCSL (12-month change).*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"So money doesn't matter in this model."** It does — but only when it's a surprise. An unanticipated injection raises real output on impact; γ decides by how much. What has no real effect is *anticipated* money: anything agents saw coming is already in `pᵉ` and passes straight into prices.
+**"So money doesn't matter in this model."** It matters when it is a surprise. An unexpected injection raises real output, and $\gamma$ decides by how much. What has no real effect is money that people saw coming. That part is already in $p^e$ and passes straight into prices.
 :::
 
 ::: {.im-confusion}
-**"Higher γ means smarter producers."** The opposite. γ is large when producers attribute price moves to *relative* demand — i.e., when they are easily fooled by aggregate shocks. Ironically, that happens in economies where the central bank has historically been well behaved (stable aggregate prices), which is exactly what makes surprise inflation potent there.
+**"Higher $\gamma$ means smarter producers."** A lot of people read it that way, and it is backwards. $\gamma$ is large when producers put most price changes down to demand for their own good, which is exactly when an economy-wide surprise fools them most. That happens in countries whose central banks have kept prices steady. A good track record is what makes a surprise powerful.
+:::
+
+::: {.im-confusion}
+**"Being fooled means producers are irrational."** No. Each producer makes the best guess possible from what she can see. She is right on average. She is wrong in the particular period when a monetary surprise hits, because a surprise is by definition something she could not have known. Rational means no *systematic* mistakes. It does not mean no mistakes.
+:::
+
+::: {.im-confusion}
+**"This is the sticky-price story in different words."** The two stories give a similar-looking supply curve, but the reasons differ. Here every price is free to change at once and markets clear. Output moves because of missing information. In sticky-price (Keynesian) models, output moves because some prices or wages can't adjust quickly. The difference matters for policy: in the Lucas model a predictable policy has no effect on output, and in sticky-price models it does.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+
+- **How it's asked (compute).** "Money is $x$% higher than expected and $\gamma$ = …; find output and prices." Use $p = \epsilon_m/(1+\gamma)$ and $y = \gamma\epsilon_m/(1+\gamma)$, then check that $y + p = \epsilon_m$.
+- **How it's asked (explain).** "Compare an anticipated and an unanticipated increase in the money supply." Anticipated: $p^e$ rises with $p$, the supply curve shifts up by the full amount, and output stays put. Unanticipated: $p^e$ is unchanged, the economy moves along the supply curve, and output rises.
+- **How it's asked (graph).** Draw demand shifting right. For a surprise, keep the supply curve where it is. For anticipated money, shift the supply curve up so the new crossing is directly above the old one.
+- **How it's asked (evaluate).** "Does the Lucas model show that monetary policy is useless?" Give the model's logic, then the evidence on both sides: Lucas's 1973 cross-country result for it, and the cost of the Volcker disinflation against it.
+- **Trap.** Splitting *all* money growth by $1/(1+\gamma)$. Only the surprise is split. The expected part goes fully into prices (worked example 2).
+- **Trap.** Reading a high $\gamma$ as "hard to fool". High $\gamma$ means a flat supply curve and a big output response.
+- **Remember three things.** (1) Output responds to $p - p^e$, never to $p$ alone. (2) A surprise splits $1 : \gamma$ between prices and output. (3) Erratic inflation lowers $\gamma$, so the trade-off is weakest where it has been used most.
 :::
 
 ## Self-check
@@ -201,23 +387,65 @@ At the defaults (γ = 1, εₘ = 2), the surprise splits evenly: `p = 1.00` and 
 Why does an *anticipated* increase in the money supply have no effect on output in the Lucas model?
 
 <details><summary>a\) Because prices are sticky, output cannot respond</summary>
-No — prices here are fully flexible. Stickiness is the *Keynesian* route to monetary non-neutrality; the Lucas model deliberately avoids it.
+No. Prices here are fully flexible. Sticky prices are the Keynesian reason money affects output, and the Lucas model was built to do without them.
 </details>
 <details><summary>b\) Because expected money is already built into expected prices, so there is no price surprise to misread</summary>
-**Correct**. Output moves only with `p − pᵉ`. If agents saw the money coming, `pᵉ` rises one-for-one with `p`, the surprise term is zero, and the AS curve pins output at potential.
+**Correct.** Output moves only with $p - p^e$. If people saw the money coming, $p^e$ rises one for one with $p$, the surprise term is zero, and output stays at its normal level.
 </details>
 <details><summary>c\) Because the central bank cannot actually change the money supply</summary>
-No — it can, and unanticipated changes have real effects. The claim is about *anticipated* changes only.
+No. It can, and unexpected changes have real effects. The claim is only about changes people expected.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set **γ = 1.0** and **εₘ = 2.0** (the defaults). What are the equilibrium output and price deviations? Then double γ to 2.0 — which way does the split move?
+Set **$\gamma = 1.0$** and **$\epsilon_m = 2.0$** (the defaults). What are the equilibrium output and price deviations? Then double $\gamma$ to 2.0. Which way does the split move?
 
 <details><summary>Reveal answer</summary>
-At γ = 1: `p = εₘ/(1+γ) = 2/2 = 1.00` and `y = γ·p = 1.00` — an even split; the marker reads **y = 1.00, p = 1.00**. At γ = 2: `p = 2/3 ≈ 0.67`, `y = 4/3 ≈ 1.33` — the flatter AS sends *more* of the same shock into output and less into prices.
+At $\gamma = 1$: $p = \epsilon_m/(1+\gamma) = 2/2 = 1.00$ and $y = \gamma\cdot p = 1.00$, an even split. The marker reads **$y$ = 1.00, $p$ = 1.00**. At $\gamma = 2$: $p = 2/3 \approx 0.67$ and $y = 4/3 \approx 1.33$. The flatter supply line sends more of the same surprise into output and less into prices.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+The central bank unexpectedly *cuts* the money supply by 3% ($\epsilon_m = -3$) in an economy with $\gamma = 4$. What happens?
+
+<details><summary>a\) Output falls 2.4% and prices come in 0.6% lower than expected</summary>
+**Correct.** $p = -3/(1+4) = -0.6$ and $y = 4 \times (-0.6) = -2.4$. The two add to −3, the size of the surprise. Lower-than-expected prices look to each producer like weak demand for her own good, so she cuts production.
+</details>
+<details><summary>b\) Output falls 0.6% and prices come in 2.4% lower than expected</summary>
+No, that swaps the two. With $\gamma = 4$ output takes four parts of the surprise for every one part that prices take: $y = \gamma\epsilon_m/(1+\gamma) = -2.4$ and $p = \epsilon_m/(1+\gamma) = -0.6$.
+</details>
+<details><summary>c\) Prices fall 3% and output does not change</summary>
+No. That would be the result if the cut had been *expected*. An unexpected cut leaves $p^e$ where it was, so prices fall short of expectations and output drops.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+Country A has had steady, low inflation for decades. Country B's inflation has swung wildly from year to year. Each central bank now springs the same surprise 5% increase in money. According to the Lucas model, where does output rise more?
+
+<details><summary>a\) Country A, because its producers read most of a price rise as real demand</summary>
+**Correct.** With steady aggregate prices, $\theta$ is close to 1, $\gamma$ is high and the supply curve is flat. Lucas's 1973 estimates fit this: the United States had the largest output response and Argentina and Paraguay almost none.
+</details>
+<details><summary>b\) Country B, because its people are used to monetary stimulus</summary>
+No. Being used to it is the problem. Producers in country B have learned that price jumps are usually just inflation, so they hardly respond. $\theta$ and $\gamma$ are low and the surprise goes into prices.
+</details>
+<details><summary>c\) The same in both, because the surprise is the same size</summary>
+No. The size of the surprise is the same, but the split between output and prices depends on $\gamma$, and $\gamma$ depends on each country's inflation history.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+People expect money to grow 3%. It grows 7%. $\gamma = 3$. Find the rise in the price level and the output gap. Work it out before you check.
+
+<details><summary>Reveal answer</summary>
+Split the money growth: expected 3, surprise $7 - 3 = 4$. The expected part goes fully into prices. The surprise splits 1 : 3, so prices get $4/(1+3) = 1$ and output gets $3 \times 4/(1+3) = 3$. **Prices rise 3 + 1 = 4% and output is 3% above normal.** Check with demand: $y = m - p = 7 - 4 = 3$. ✓ Check with supply: $y = \gamma(p - p^e) = 3 \times (4 - 3) = 3$. ✓
 </details>
 </div>
 

@@ -1,36 +1,60 @@
 ---
 title: "Investment and Tobin's q"
-subtitle: "A firm buys another machine only when the value it adds beats the cost of owning it — q above one is the signal to invest"
+subtitle: "A firm buys another machine only when the value it adds beats the cost of owning it. A $q$ above one is the signal to invest"
 ---
 
 {{< include ../_includes/generated/tobin_q_model-prereqs.md >}}
 
+::: {.im-hook}
+A delivery company can buy a new van for \$40,000. The van would bring in about \$6,000 a year in extra profit, a bit less each year as it wears out. When the interest rate is 4%, buying it is a good deal. When the interest rate is 10%, the same van loses money. The van didn't change. What did?
+:::
+
 ::: {.im-tldr}
-**TL;DR** — Tobin's q compresses the whole investment decision into one ratio: the value of an extra unit of capital over its cost. In the simple marginal version, $q = MPK/(r+\delta)$. When $q > 1$ the machine earns more than it costs to own, so the firm invests; when $q < 1$ it lets capital run down; at $q = 1$ the capital stock is exactly where the firm wants it.
+**The big idea.** A firm should buy one more machine when the extra output it produces is worth more than what it costs to own. Tobin's q puts that comparison in a single ratio: value over cost, here $q = MPK/(r+\delta)$. If $q$ is above 1 the firm invests, if $q$ is below 1 it lets its capital wear down, and at $q = 1$ it has exactly the amount of capital it wants.
 :::
 
 ## You'll be able to
 
-- Compute marginal q from the marginal product of capital and the user cost $r + \delta$, and read off the invest / don't-invest signal.
-- Explain why a higher interest rate or faster depreciation depresses investment, while higher productivity stimulates it.
-- Distinguish marginal q (one more unit of capital) from average q (the whole firm's market value over replacement cost).
+- Compute marginal $q$ from the marginal product of capital and the user cost $r + \delta$, and say whether the firm invests.
+- Solve for the firm's desired capital stock $K^*$ from the condition $MPK = r + \delta$.
+- Explain why a higher interest rate or faster depreciation lowers investment, and why higher productivity raises it.
+- Tell marginal $q$ (one more machine) from average $q$ (the whole firm's stock-market value over the cost of rebuilding it).
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: at the starting settings the firm's marginal $q$ is about 5.25, far above 1, so it is investing heavily. Now the central bank raises the **real interest rate** $r$ from 4% to 10%, with nothing else changed. What happens?
+
+<details><summary>a\) $q$ falls to about 3.3; the firm still invests, but much less</summary>
+**Correct.** The cost of holding a machine, $r + \delta$, rises from 0.10 to 0.16 while the extra output it produces (MPK) is unchanged, so $q$ falls from 5.25 to about 3.28 and net investment drops from about 42.5 to about 22.8. Raise $r$ to 0.10 below and compare the dot with the faded comparison dot.
+</details>
+<details><summary>b\) $q$ rises, because a higher interest rate makes investing more rewarding</summary>
+No. For the firm, the interest rate is a *cost*: money tied up in a machine could have earned $r$ instead. A higher $r$ raises the cost of holding capital, $r + \delta$, which is the bottom of the $q$ ratio, so $q$ goes down. Raise $r$ to 0.10 below and watch the dot move left of the faded comparison dot.
+</details>
+<details><summary>c\) $q$ falls below 1 and the firm stops investing altogether</summary>
+No. $q$ does fall, but at this capital stock an extra machine still earns far more than it costs to hold, so $q$ stays well above 1. A rate rise cuts investment here; it doesn't switch it off. Raise $r$ to 0.10 below and check that the dot stays right of the dashed $q = 1$ line.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — marginal q and the firm's investment response update live
+Drag a slider: marginal $q$, the firm's investment and its desired capital stock update live
 :::
 
 ```{ojs}
 //| echo: false
-viewof A     = Inputs.range([0.5, 3.0], {value: 1.0, step: 0.1, label: "TFP A"})
-viewof alpha = Inputs.range([0.10, 0.80], {value: 0.33, step: 0.01, label: "capital share α"})
-viewof K     = Inputs.range([1, 200], {value: 50, step: 1, label: "current capital K"})
-viewof L     = Inputs.range([10, 1000], {value: 100, step: 10, label: "labor L (held fixed)"})
-viewof r     = Inputs.range([0.00, 0.15], {value: 0.04, step: 0.005, label: "real interest rate r"})
-viewof delta = Inputs.range([0.00, 0.15], {value: 0.06, step: 0.005, label: "depreciation δ"})
-viewof phi   = Inputs.range([0, 50], {value: 10, step: 1, label: "investment sensitivity φ"})
+viewof A     = Inputs.range([0.5, 3.0], {value: 1.0, step: 0.1, label: html`TFP ${math`A`}`})
+viewof alpha = Inputs.range([0.10, 0.80], {value: 0.33, step: 0.01, label: html`capital share ${math`\alpha`}`})
+viewof K     = Inputs.range([1, 200], {value: 50, step: 1, label: html`current capital ${math`K`}`})
+viewof L     = Inputs.range([10, 1000], {value: 100, step: 10, label: html`labor ${math`L`} (held fixed)`})
+viewof r     = Inputs.range([0.00, 0.15], {value: 0.04, step: 0.005, label: html`real interest rate ${math`r`}`})
+viewof delta = Inputs.range([0.00, 0.15], {value: 0.06, step: 0.005, label: html`depreciation ${math`\delta`}`})
+viewof phi   = Inputs.range([0, 50], {value: 10, step: 1, label: html`investment sensitivity ${math`\varphi`}`})
+viewof pinA  = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 userCost = r + delta
@@ -54,90 +78,248 @@ responseCurve = {
 }
 
 signal = !Number.isFinite(q)
-  ? "q undefined (user cost is zero)"
+  ? html`${math`q`} undefined (user cost is zero)`
   : Math.abs(q - 1) < 0.005
-    ? `indifferent: q ≈ 1, K ≈ K* = ${Kstar.toFixed(1)}`
+    ? html`indifferent: ${math`q \approx 1`}, ${math`K \approx K^*`} = ${Kstar.toFixed(1)}`
     : q > 1
-      ? `invest: q = ${q.toFixed(2)} > 1, K < K* = ${Kstar.toFixed(1)}`
-      : `no net investment: q = ${q.toFixed(2)} < 1, K > K* = ${Kstar.toFixed(1)}`
+      ? html`invest: ${math`q`} = ${q.toFixed(2)} &gt; 1, ${math`K < K^*`} = ${Kstar.toFixed(1)}`
+      : html`no net investment: ${math`q`} = ${q.toFixed(2)} &lt; 1, ${math`K > K^*`} = ${Kstar.toFixed(1)}`
 
-Plot.plot({
-  marginLeft: 55,
-  x: {label: "marginal q = MPK / (r + δ)"},
-  y: {label: "net investment Iₙ = φ · max(0, q − 1)", grid: true},
-  marks: [
-    Plot.ruleY([0], {stroke: "currentColor", strokeOpacity: 0.4}),
-    Plot.ruleX([1], {stroke: "var(--im-sim)", strokeDasharray: "4 4", strokeWidth: 1.5}),
-    Plot.text([{q: 1, I: phi > 0 ? phi * Math.max(1.0, (Number.isFinite(q) ? Math.max(2.0, q * 1.2) : 2.0) - 1) * 0.9 : 1}],
-      {x: "q", y: "I", text: () => "q = 1 threshold", fill: "var(--im-sim)", dx: 6, textAnchor: "start"}),
-    Plot.line(responseCurve, {x: "q", y: "I", stroke: "var(--im-accent)", strokeWidth: 2}),
-    ...(Number.isFinite(q) ? [
-      Plot.dot([{q, I: netInvestment}], {x: "q", y: "I", fill: "var(--im-accent)", r: 5}),
-      Plot.text([{q, I: netInvestment}],
-        {x: "q", y: "I", text: () => `current q = ${q.toFixed(2)}`, dy: -12, fill: "var(--im-accent)"})
-    ] : [])
-  ],
-  caption: `MPK = ${mpk.toFixed(4)} · user cost r + δ = ${userCost.toFixed(3)} · ${signal} · net I = ${Number.isFinite(netInvestment) ? netInvestment.toFixed(2) : "—"} · gross I = Iₙ + δK = ${Number.isFinite(grossInvestment) ? grossInvestment.toFixed(2) : "—"}`
-})
+{
+  const base = pinned("tobin_q_model-1", tobinRun, pinA);
+  return mathSvg(Plot.plot({
+    marginLeft: 55,
+    x: {label: "marginal $q = MPK / (r + \\delta)$"},
+    y: {label: "net investment $I_{net} = \\varphi \\cdot \\max(0, q - 1)$", grid: true},
+    marks: [
+      Plot.line(base.responseCurve, {x: "q", y: "I", ...ghost}),
+      ...(Number.isFinite(base.q) ? [
+        Plot.dot([{q: base.q, I: base.netInvestment}], {x: "q", y: "I", fill: "var(--im-fg-muted)", fillOpacity: 0.5, r: 5}),
+        Plot.text([{q: base.q, I: base.netInvestment}],
+          {x: "q", y: "I", text: () => "comparison", dy: 14, fill: "var(--im-fg-muted)"})
+      ] : []),
+      Plot.ruleY([0], {stroke: "currentColor", strokeOpacity: 0.4}),
+      Plot.ruleX([1], {stroke: "var(--im-sim)", strokeDasharray: "4 4", strokeWidth: 1.5}),
+      Plot.text([{q: 1, I: phi > 0 ? phi * Math.max(1.0, (Number.isFinite(q) ? Math.max(2.0, q * 1.2) : 2.0) - 1) * 0.9 : 1}],
+        {x: "q", y: "I", text: () => "$q = 1$ threshold", fill: "var(--im-sim)", dx: 6, textAnchor: "start"}),
+      Plot.line(responseCurve, {x: "q", y: "I", stroke: "var(--im-accent)", strokeWidth: 2}),
+      ...(Number.isFinite(q) ? [
+        Plot.dot([{q, I: netInvestment}], {x: "q", y: "I", fill: "var(--im-accent)", r: 5}),
+        Plot.text([{q, I: netInvestment}],
+          {x: "q", y: "I", text: () => `current $q$ = ${q.toFixed(2)}`, dy: -12, fill: "var(--im-accent)"})
+      ] : [])
+    ],
+    caption: html`MPK = ${mpk.toFixed(4)} · user cost ${math`r + \delta`} = ${userCost.toFixed(3)} · ${signal} · net ${math`I`} = ${Number.isFinite(netInvestment) ? netInvestment.toFixed(2) : "—"} · gross ${math`I = I_{net} + \delta K`} = ${Number.isFinite(grossInvestment) ? grossInvestment.toFixed(2) : "—"}`
+  }));
+}
+
+// --- the same decision as "MPK curve vs. user cost" (from the archived MPK notebook) ---
+// The firm wants capital up to the point where the falling MPK curve meets the
+// flat user-cost line: that crossing is K*. q is the ratio of the two heights
+// at the current K.
+kMaxPlot = Number.isFinite(Kstar) ? Math.min(Math.max(200, Kstar * 1.15), 3000) : 200
+
+mpkCurve = {
+  const pts = [];
+  for (let j = 0; j < 200; j++) {
+    const Kv = 1 + (kMaxPlot - 1) * j / 199;
+    pts.push({K: Kv, mpk: alpha * A * Math.pow(Kv, alpha - 1) * Math.pow(L, 1 - alpha)});
+  }
+  return pts;
+}
+
+// everything the comparison ("pinned") run needs, for both charts
+tobinRun = ({responseCurve, q, netInvestment, mpkCurve, userCost})
+
+{
+  const base = pinned("tobin_q_model-1", tobinRun, pinA);
+  const yTop = Math.max(3 * userCost, 1.6 * mpk, 0.05);
+  const showKstar = Number.isFinite(Kstar) && Kstar <= kMaxPlot;
+  return mathSvg(Plot.plot({
+    marginLeft: 55, height: 300,
+    x: {label: "capital stock $K$ →", domain: [0, kMaxPlot]},
+    y: {label: "MPK and user cost (per unit of capital)", grid: true, domain: [0, yTop]},
+    marks: [
+      Plot.line(base.mpkCurve, {x: "K", y: "mpk", ...ghost, clip: true}),
+      Plot.ruleY([base.userCost], {...ghost, clip: true}),
+      Plot.line(mpkCurve, {x: "K", y: "mpk", stroke: "var(--im-accent)", strokeWidth: 2, clip: true}),
+      Plot.ruleY([userCost], {stroke: "var(--im-sim)", strokeWidth: 1.5}),
+      Plot.text([{K: kMaxPlot, c: userCost}], {x: "K", y: "c", text: () => `user cost $r + \\delta$ = ${userCost.toFixed(3)}`, textAnchor: "end", dy: -8, fill: "var(--im-sim)"}),
+      ...(showKstar ? [
+        Plot.ruleX([Kstar], {stroke: "var(--im-fg-muted)", strokeDasharray: "2 4"}),
+        Plot.text([{K: Kstar, c: yTop}], {x: "K", y: "c", text: () => `$K^*$ = ${Kstar.toFixed(1)}`, textAnchor: "end", dx: -6, dy: 12, fill: "var(--im-fg-muted)"})
+      ] : []),
+      Plot.line([{K, mpk: 0}, {K, mpk}], {x: "K", y: "mpk", stroke: "var(--im-accent)", strokeOpacity: 0.5}),
+      Plot.dot([{K, mpk}], {x: "K", y: "mpk", fill: "var(--im-accent)", r: 5}),
+      Plot.text([{K, mpk}], {x: "K", y: "mpk", text: () => `current $K$ = ${K}: MPK = ${mpk.toFixed(3)}`, textAnchor: "start", dx: 8, dy: -8, fill: "var(--im-accent)"})
+    ],
+    caption: html`Blue curve: the marginal product of capital, falling as ${math`K`} rises. Red line: the user cost. ${math`q`} is the ratio of the two heights at the current ${math`K`}: ${mpk.toFixed(3)} ÷ ${userCost.toFixed(3)} = ${Number.isFinite(q) ? q.toFixed(2) : "—"}. They cross at the desired capital stock ${math`K^*`}.`
+  }));
+}
 ```
 
-The dashed red line marks **q = 1**, the boundary between investing and standing pat. The dot is the firm's current position given your sliders.
+**Top chart.** Net investment against $q$. The dashed red line marks $q = 1$, the boundary between investing and standing pat, and the blue dot is the firm's position for your slider settings.
+
+**Bottom chart.** The same decision drawn a second way. The blue curve is the extra output from one more unit of capital (MPK), which falls as the firm piles up capital. The flat red line is what a unit of capital costs to own for a year. Where they cross is the capital stock the firm wants, $K^*$. $q$ is the height of the curve divided by the height of the line at the firm's current $K$.
+
+**The sliders.** $A$ is productivity (how much output the firm gets from given capital and labor), $\alpha$ is capital's share in production, $K$ is the capital the firm has now and $L$ is its workforce. $r$ is the real interest rate and $\delta$ the depreciation rate, both typed as decimals (0.04 means 4%). $\varphi$ sets how strongly investment responds when $q$ is above 1.
+
+In both charts the gray dashed marks are a **comparison run**. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can see how far $q$, investment and $K^*$ moved.
 :::
 
 ## Core intuition
 
-Think about a firm deciding whether to buy one more machine. The machine produces extra output — the *marginal product of capital* (MPK). But owning it isn't free: the firm ties up funds that could have earned the real interest rate $r$, and the machine wears out at the [depreciation]{.im-glossary-term} rate $\delta$. The sum $r + \delta$ is the **user cost of capital** — what one unit of capital costs to hold for one period.
+Go back to the van. It costs \$40,000 and brings in \$6,000 a year, so each dollar tied up in it earns 15 cents a year. That return on one more unit of capital is the [marginal product of capital]{.im-glossary-term}, or MPK: here 0.15.
 
-Tobin's insight was to take the ratio. Marginal q is the value of one more unit of capital over its cost, and in this simplified version that is just $MPK/(r+\delta)$. A ratio above one says the machine pays for itself with room to spare, so buy it; below one, don't.
+Owning the van has two costs. The first is interest. If the firm borrows the \$40,000, it pays the real interest rate $r$ on it. If it uses its own cash, it gives up the interest that cash could have earned. Either way the cost is $r$ per dollar. The second is wear and tear: the van loses value every year, at the [depreciation]{.im-glossary-term} rate $\delta$. Say 10% a year. Add them and you have the [user cost of capital]{.im-glossary-term}, $r + \delta$: what one dollar of capital costs to own for one year.
 
-Because capital has [diminishing returns]{.im-glossary-term}, each machine the firm adds pushes MPK — and therefore q — down. Investment is self-limiting: the firm keeps buying until q falls to exactly 1, which pins down its desired capital stock $K^*$. Anything that shifts MPK up, such as higher [total factor productivity]{.im-glossary-term} or a larger workforce, raises q at the current capital stock and triggers a burst of investment; anything that raises the user cost — tighter credit, faster obsolescence — pushes q down and chokes investment off. This is the core channel through which interest rates move business investment.
+Now compare. At $r = 4\%$ the user cost is 0.04 + 0.10 = 0.14. The van earns 0.15 per dollar and costs 0.14 per dollar: buy it. At $r = 10\%$ the user cost is 0.20, more than the van earns: don't.
 
-Strictly speaking, this MPK-over-user-cost ratio is a one-period shortcut. The full theory defines marginal q as the *present value of all future marginal products* an extra unit of capital will generate, relative to its purchase and installation cost; and the *average* q you can measure in data compares a firm's total stock-market value to the replacement cost of its entire capital stock. The investment logic — invest when q exceeds one — is the same in every version.
+[Tobin's q]{.im-glossary-term} is that comparison written as a ratio, benefit over cost. In this chapter's simple version:
+
+$$q = \frac{MPK}{r + \delta}.$$
+
+For the van, $q = 0.15/0.14 \approx 1.07$ at the low interest rate and $0.15/0.20 = 0.75$ at the high one. Above 1 means invest. Below 1 means don't.
+
+Why doesn't a firm with $q$ above 1 buy vans without limit? Because of [diminishing returns]{.im-glossary-term}. The first van serves the busiest routes. The tenth serves whatever is left. Each extra unit of capital has a lower MPK than the one before, so $q$ falls as the firm invests, and it stops when $q$ reaches 1. The capital stock where that happens is the firm's desired capital stock, $K^*$.
+
+That gives you a way to predict investment. Anything that raises MPK at the current capital stock, such as better technology (higher [total factor productivity]{.im-glossary-term}) or more workers to use the machines, raises $q$ and sets off investment. Anything that raises the user cost, such as a higher real interest rate or faster obsolescence, lowers $q$ and slows investment down. This is the main route by which a central bank's interest rate reaches business investment.
+
+One more thing to know about the name. Economists use "$q$" for two related ratios.
+
+- **Marginal $q$** is about *one more unit* of capital: the value it adds over what it costs. This is what drives the firm's decision, and it is what this chapter computes.
+- **Average $q$** is about the *whole firm*: its total stock-market value divided by what it would cost to replace all its capital. This is the one you can measure from published data, and it is the version the economist James Tobin made famous.
+
+The reasoning is the same for both. If the stock market values a firm's capital at more than it costs to buy, the firm can create value by buying more.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
 
-Production is Cobb–Douglas with labor held fixed:
+**Step 1: the production function.** Output $Y$ is produced from capital $K$ and labor $L$, with productivity $A$ and a capital share $\alpha$ between 0 and 1. Labor is held fixed:
 $$Y = A K^{\alpha} L^{1-\alpha}.$$
-The marginal product of capital is
-$$MPK = \frac{\partial Y}{\partial K} = \alpha A K^{\alpha-1} L^{1-\alpha},$$
-which is positive but declining in $K$ since $\alpha < 1$.
 
-Holding one unit of capital for one period costs the foregone real return plus wear and tear:
+**Step 2: the marginal product of capital.** Differentiate with respect to $K$:
+$$MPK = \frac{\partial Y}{\partial K} = \alpha A K^{\alpha-1} L^{1-\alpha}.$$
+*What it says:* MPK is positive, and because $\alpha - 1$ is negative it falls as $K$ rises. That is diminishing returns.
+
+**Step 3: the user cost.** Holding one unit of capital for one period costs the interest given up plus the wear and tear:
 $$\text{user cost} = r + \delta.$$
 
-Simplified marginal q is the benefit–cost ratio:
+**Step 4: marginal $q$.** Benefit over cost:
 $$q = \frac{MPK}{r + \delta} = \frac{\alpha A K^{\alpha-1} L^{1-\alpha}}{r+\delta}.$$
 
-The firm's desired capital stock $K^*$ is where the benefit of the last unit exactly equals its cost — the first-order condition
+**Step 5: the desired capital stock.** The firm keeps adding capital until the last unit just pays for itself:
 $$MPK = r + \delta \quad\Longleftrightarrow\quad q = 1.$$
-Solving $\alpha A (K^*)^{\alpha-1} L^{1-\alpha} = r+\delta$ for $K^*$:
+Solve $\alpha A (K^*)^{\alpha-1} L^{1-\alpha} = r+\delta$ for $K^*$:
 $$K^* = \left(\frac{\alpha A L^{1-\alpha}}{r+\delta}\right)^{\frac{1}{1-\alpha}}.$$
-If $K < K^*$ then $q > 1$ and the firm invests; if $K > K^*$ then $q < 1$ and it lets capital run down.
+*How to use it:* if $K < K^*$ then $q > 1$ and the firm invests. If $K > K^*$ then $q < 1$ and it lets capital wear down.
 
-The simulator closes the model with a simple linear response of net investment to the q-gap:
-$$I_{net} = \varphi \cdot \max(0,\, q - 1),$$
-and gross investment adds replacement of worn-out capital:
+**Step 6: how investment responds (the simulator's rule).** The simulator assumes net investment rises in proportion to how far $q$ is above 1, with $\varphi$ setting how strong the response is:
+$$I_{net} = \varphi \cdot \max(0,\, q - 1).$$
+Gross investment adds the replacement of worn-out capital:
 $$I_{gross} = I_{net} + \delta K.$$
 
-The precise dynamic definition of marginal q replaces current MPK with the present value of all future marginal products per unit of acquisition-plus-installation cost; the static ratio above is the one-period simplification used throughout this chapter.
+**Why divide by $r + \delta$? A present-value view.** Suppose a unit of capital costs \$1 and earns MPK next year. Each year after that, a fraction $\delta$ of it has worn away, and earnings a year further off are worth $1/(1+r)$ as much today. The value today of everything the unit will ever earn is
+$$\frac{MPK}{1+r} + \frac{(1-\delta)\,MPK}{(1+r)^2} + \frac{(1-\delta)^2\,MPK}{(1+r)^3} + \dots = \frac{MPK}{r+\delta}.$$
+So $MPK/(r+\delta)$ is the present value of the machine's future earnings per dollar it costs, *if* MPK is expected to stay where it is. That is the precise definition of marginal $q$: present value of future marginal products over the purchase price. For the van: $6{,}000/0.14 \approx$ \$42,900 of value for a \$40,000 price at $r = 4\%$, and $6{,}000/0.20 =$ \$30,000 at $r = 10\%$. When firms expect MPK to change, or when installing capital is costly, the full formula is more involved, but the rule (invest when $q$ is above 1) is the same.
 
 </details>
 :::
 
 ## What the simulator showed
 
-Raising **r** or **δ** raises the user cost, so q falls and the dot slides down the response line toward — and past — the q = 1 threshold: dearer capital, less investment. Raising **A** or **L** raises MPK at the current capital stock, so q jumps above 1 and net investment turns on. Raising **K** itself drags q down through diminishing returns — a firm that has already accumulated a lot of capital has less reason to add more, which is exactly why investment stops at $K^*$. Finally, **φ** doesn't move q at all; it only steepens the response line, controlling how aggressively a given q-gap translates into investment spending.
+Raising $r$ or $\delta$ lifted the red user-cost line in the bottom chart. MPK didn't change, so $q$ fell, the dot in the top chart slid left toward the $q = 1$ line, and $K^*$ moved left. Capital got more expensive to own, so the firm wanted less of it.
+
+Raising $A$ or $L$ lifted the whole MPK curve. At the same $K$ the firm now earns more per machine, so $q$ rose, investment rose, and $K^*$ moved right.
+
+Raising $K$ itself moved the dot down the MPK curve. A firm that already has a lot of capital gets less from one more unit, so $q$ falls. If you push $K$ past $K^*$ (you'll need a high $r$ and $\delta$ to bring $K^*$ inside the slider's range), $q$ drops below 1 and net investment goes to zero.
+
+$\varphi$ doesn't move $q$ at all. It only makes the response line steeper: the same $q$ produces more investment.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: compute $q$ and investment
+**The question.** A firm produces $Y = K^{0.5} L^{0.5}$ (so $A = 1$, $\alpha = 0.5$) with $L = 100$ workers and $K = 200$ units of capital. The real interest rate is 10% and capital depreciates at 15% a year. Net investment follows $I_{net} = 10 \cdot \max(0, q - 1)$. Find MPK, $q$, and net and gross investment.
+
+**Step 1: MPK.** $MPK = \alpha A K^{\alpha - 1} L^{1-\alpha} = 0.5 \times 200^{-0.5} \times 100^{0.5} = 0.5 \times \sqrt{100/200} = 0.5 \times 0.7071 = 0.354$.
+
+**Step 2: user cost.** $r + \delta = 0.10 + 0.15 = 0.25$.
+
+**Step 3: $q$.** $q = 0.3536 / 0.25 = 1.414$. It is above 1, so the firm invests. (Keep the extra decimals for now. Rounding $q$ to 1.41 too early would throw off the next step.)
+
+**Step 4: net investment.** $I_{net} = 10 \times (1.414 - 1) = 4.14$.
+
+**Step 5: gross investment.** Worn-out capital to replace is $\delta K = 0.15 \times 200 = 30$, so $I_{gross} = 4.14 + 30 = 34.14$.
+
+**Answer.** MPK ≈ 0.354, $q \approx 1.41$, net investment ≈ 4.14, gross investment ≈ 34.14.
+
+**Sanity check.** Set $A = 1$, $\alpha = 0.50$, $K = 200$, $L = 100$, $r = 0.10$, $\delta = 0.15$, $\varphi = 10$ in the simulator. The caption reads MPK = 0.3536, user cost 0.250, $q = 1.41$, net $I$ = 4.14, gross $I$ = 34.14. ✓
+:::
+
+::: {.im-worked}
+#### Worked example: desired capital and a rate cut
+**The question.** Same firm. (a) What capital stock $K^*$ does it want? (b) The central bank cuts the real interest rate from 10% to 5%. What is the new $K^*$, and what is $q$ at the firm's current $K = 200$?
+
+**Step 1: write the condition.** The firm wants the capital stock where $MPK = r + \delta$.
+
+**Step 2: solve part (a).** $0.5 \times \sqrt{100/K^*} = 0.25$, so $\sqrt{100/K^*} = 0.5$, so $100/K^* = 0.25$ and $K^* = 400$.
+
+**Step 3: redo it with the lower rate.** The user cost is now $0.05 + 0.15 = 0.20$. Then $\sqrt{100/K^*} = 0.4$, so $100/K^* = 0.16$ and $K^* = 625$.
+
+**Step 4: $q$ at the current capital stock.** MPK at $K = 200$ is still 0.3536, because the interest rate is not in the MPK formula. So $q = 0.3536/0.20 = 1.768$.
+
+**Answer.** (a) $K^* = 400$. (b) $K^*$ rises to 625 and $q$ rises from 1.41 to 1.77, so net investment goes from 4.14 to $10 \times (1.768 - 1) = 7.68$.
+
+**Sanity check.** A lower interest rate should raise both $q$ and $K^*$. It does. And with the formula: $K^* = (\alpha A L^{1-\alpha}/(r+\delta))^{1/(1-\alpha)} = (0.5 \times 10/0.20)^2 = 25^2 = 625$. ✓
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: average $q$ and the 2008–09 investment collapse
+The US Bureau of Economic Analysis publishes an average $q$ for nonfinancial corporations: the stock-market value of their shares divided by the replacement cost of their buildings, equipment and other produced assets. From 1960 to 2019 it ranged from a low of 0.35 in 1981 to a high of 1.76 in 1999, at the height of the dot-com boom.
+
+The 1981 low fits this chapter's formula. That year the Federal Reserve pushed its policy rate as high as 19% to fight inflation. Inflation was running at about 10%, so the real rate was unusually high too, and a high $r$ in the bottom of the ratio means a low $q$.
+
+In 2008, as the financial crisis hit, the ratio fell to 0.74: the stock market valued corporate capital at about three-quarters of what it would cost to rebuild. $q$ theory says firms should cut back on new capital when that happens, and they did. Real business investment (nonresidential fixed investment) fell from about \$2,054 billion at an annual rate in the first quarter of 2008 to about \$1,695 billion in the third quarter of 2009, a drop of about 17%.
+
+Don't expect the fit to be this neat every year. Average $q$ was 1.68 in 2019, close to its 1999 peak. Stock prices move for many reasons, and a firm's average value can be high because of things an extra machine wouldn't add to, such as brands, patents or market power. Treat $q$ as a useful signal about investment, and remember that the measured version is average $q$, while the decision depends on marginal $q$.
+
+*Sources: BEA, "Returns for Domestic Nonfinancial Business," Survey of Current Business, February 2021 (Q ratios, Table E); FRED series PNFIC1 (BEA, chained 2017 dollars), FEDFUNDS and CPIAUCSL (12-month change).* <!-- math-ok -->
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"q is the firm's stock price over its book value, and that's what the model is about."** That is *average* q — total market value over total replacement cost — which is what we can measure in data. The theory's investment decision runs on *marginal* q: the value of one *additional* unit of capital relative to its cost. The two coincide only under special conditions (constant returns and competitive markets, the Hayashi conditions). A firm can have average q above 1 yet no profitable marginal project.
+**"A higher interest rate makes investing more attractive."** That is true for a saver buying bonds. For a firm buying machines it runs the other way: the interest rate is what the money tied up in the machine costs. A higher $r$ raises the user cost, lowers $q$ and cuts investment. In macro, "investment" means buying new capital goods, not buying financial assets.
 :::
 
 ::: {.im-confusion}
-**"If q drops below 1 the firm should sell off all its capital immediately."** No — q < 1 says the *marginal* unit isn't worth its cost, so the firm stops *net* investment and lets depreciation shrink the stock gradually toward $K^*$. Installed capital is costly to resell and the inframarginal units still have MPK above the user cost. That is why the simulator's response function is flat at zero below q = 1 rather than plunging negative.
+**"The firm pays cash, so the interest rate doesn't matter to it."** It still matters. Cash spent on a machine could have been lent out at $r$. Giving up that interest is a cost of owning the machine, exactly as paying interest on a loan would be. That is why $r$ is in the user cost no matter how the purchase is financed.
+:::
+
+::: {.im-confusion}
+**"$q$ is the firm's stock price over its book value, and that's what the model is about."** That describes *average* $q$, the version you can measure. The firm's decision runs on *marginal* $q$: what one *more* unit of capital adds. The two are equal only under special conditions (constant returns to scale and competitive markets, a result due to Fumio Hayashi). A firm can have a high average $q$ because of a strong brand and still have no new project worth doing.
+:::
+
+::: {.im-confusion}
+**"If $q$ drops below 1 the firm should sell all its capital."** $q$ below 1 says the *next* unit isn't worth its cost. So the firm stops adding capital and lets depreciation shrink the stock toward $K^*$. It doesn't dump everything: used machines usually sell for much less than they cost, and most of the capital it already has still earns more than the user cost. That is why the simulator's investment line is flat at zero below $q = 1$ and doesn't go negative.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked (compute).** "Given $Y = AK^{\alpha}L^{1-\alpha}$, values for $A$, $K$, $L$, $r$ and $\delta$, find the MPK, the user cost, and whether the firm should invest." Compute MPK, compare it with $r + \delta$ (or form q), state the decision.
+- **How it's asked (solve for $K^*$).** "Find the firm's desired capital stock." Set $MPK = r + \delta$ and solve for $K$.
+- **How it's asked (explain a policy).** "The central bank raises the real interest rate. Use $q$ theory to explain what happens to investment." User cost up, $q$ down, $K^*$ down, investment down.
+- **How it's asked (stock market).** "Stock prices fall sharply. What does $q$ theory predict for investment?" Average $q$ falls, so investment falls.
+- **Trap: which side moved.** $r$ and $\delta$ change the *cost* (the bottom of q). $A$, $K$ and $L$ change the *benefit* (MPK, the top). A rate rise does not change MPK.
+- **Trap: percent vs. decimal.** Use $r = 0.04$, not 4.
+- **Trap: net vs. gross.** At $q = 1$ net investment is zero, but the firm still buys $\delta K$ to replace what wore out.
+- **If you only remember three things:** (1) $q = MPK/(r+\delta)$; (2) invest when $q > 1$, and $K^*$ is where $q = 1$, which is $MPK = r + \delta$; (3) higher $r$ lowers $q$ and investment.
 :::
 
 ## Self-check
@@ -145,26 +327,52 @@ Raising **r** or **δ** raises the user cost, so q falls and the dot slides down
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-The central bank raises the real interest rate $r$, with technology and the capital stock unchanged. What happens in the q framework?
+The central bank raises the real interest rate $r$, with technology and the capital stock unchanged. What happens in the $q$ framework?
 
-<details><summary>a\) MPK falls, so q falls</summary>
-No — MPK depends on $A$, $K$, $L$, none of which changed. It's the *cost* side that moves, not the benefit side.
+<details><summary>a\) MPK falls, so $q$ falls</summary>
+No. MPK depends on $A$, $K$ and $L$, and none of those changed. The *cost* side moves here, not the benefit side.
 </details>
-<details><summary>b\) The user cost r + δ rises, so q falls and the desired capital stock K* falls</summary>
-**Correct**. A higher $r$ raises the denominator of $q = MPK/(r+\delta)$, pushing q toward or below 1 and shrinking $K^* = (\alpha A L^{1-\alpha}/(r+\delta))^{1/(1-\alpha)}$. Investment falls — the interest-rate channel of monetary policy on investment.
+<details><summary>b\) The user cost $r + \delta$ rises, so $q$ falls and the desired capital stock $K^*$ falls</summary>
+**Correct.** A higher $r$ raises the bottom of $q = MPK/(r+\delta)$, which pushes $q$ toward or below 1 and shrinks $K^* = (\alpha A L^{1-\alpha}/(r+\delta))^{1/(1-\alpha)}$. Investment falls. This is how interest rates reach business investment.
 </details>
-<details><summary>c\) Nothing — interest rates matter for savers, not for firms</summary>
-No — even a firm investing its own funds forgoes interest it could have earned, so $r$ is an opportunity cost of holding capital.
+<details><summary>c\) Nothing: interest rates matter for savers, not for firms</summary>
+No. Even a firm spending its own cash gives up the interest that cash could have earned, so $r$ is a cost of holding capital.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set **A = 1.0, α = 0.50, K = 100, L = 100, r = 4%, δ = 6%, φ = 10**. What marginal q does the simulator report, and how much net investment does the firm undertake?
+Set $A = 1.0$, $\alpha = 0.50$, $K = 100$, $L = 100$, $r = 4\%$, $\delta = 6\%$, $\varphi = 10$. What marginal $q$ does the simulator report, and how much net investment does the firm undertake?
 
 <details><summary>Reveal answer</summary>
-With $\alpha = 0.5$ and $K = L = 100$, $MPK = 0.5 \cdot 100^{-0.5} \cdot 100^{0.5} = 0.5$. The user cost is $r + \delta = 0.10$, so $q = 0.5/0.10 = \mathbf{5.00}$, and net investment is $\varphi(q-1) = 10 \times 4 = \mathbf{40}$. The firm is far below its desired capital stock ($K^* = (0.5 \cdot 10 / 0.1)^2 = 2500$), so the invest signal is strong.
+With $\alpha = 0.5$ and $K = L = 100$, $MPK = 0.5 \cdot 100^{-0.5} \cdot 100^{0.5} = 0.5$. The user cost is $r + \delta = 0.10$, so $q = 0.5/0.10 = \mathbf{5.00}$, and net investment is $\varphi(q-1) = 10 \times 4 = \mathbf{40}$. The firm is far below its desired capital stock ($K^* = (0.5 \cdot 10 / 0.1)^2 = 2500$), so the signal to invest is strong.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+Keep the firm from Q2 ($MPK = 0.5$ at $K = 100$, $\delta = 6\%$, $\varphi = 10$). The real interest rate rises from 4% to 9%. What are the new $q$ and the new net investment?
+
+<details><summary>Reveal answer</summary>
+The user cost rises to $0.09 + 0.06 = 0.15$. MPK is unchanged at 0.5, so $q = 0.5/0.15 \approx \mathbf{3.33}$ (down from 5.00). Net investment is $10 \times (3.33 - 1) \approx \mathbf{23.3}$ (down from 40). The desired capital stock falls too: $K^* = (0.5 \times 10/0.15)^2 \approx 1{,}111$, down from 2,500.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+A firm's marginal $q$ is 0.8. According to the model, what does it do?
+
+<details><summary>a\) Invests, but 20% less than usual</summary>
+No. $q$ below 1 means the next unit of capital costs more to own than it earns. There is no reason to add any.
+</details>
+<details><summary>b\) Sells off its entire capital stock right away</summary>
+No. $q$ is about the *next* unit. Most of the capital the firm already owns still earns its keep, and used capital sells at a discount.
+</details>
+<details><summary>c\) Stops net investment and lets depreciation shrink its capital toward $K^*$</summary>
+**Correct.** With $q$ below 1 the firm has more capital than it wants ($K > K^*$). It stops adding to the stock and lets wear and tear bring it down. As $K$ falls, MPK rises, and $q$ climbs back toward 1.
 </details>
 </div>
 

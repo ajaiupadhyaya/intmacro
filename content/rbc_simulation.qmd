@@ -5,135 +5,345 @@ subtitle: "Fluctuations as the economy's efficient response to technology shocks
 
 {{< include ../_includes/generated/rbc_simulation-prereqs.md >}}
 
+::: {.im-hook}
+Over the business cycle, investment swings about three times as much as output, while consumption swings less than output. Any theory of recessions has to explain that pattern. In 1982 Finn Kydland and Edward Prescott showed that a model with no money, no sticky prices and no mistakes by anyone could reproduce it. If they were right, a recession might not be a malfunction at all.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — RBC theory flips the usual story: business cycles need no market failure, no sticky prices, no misperception. A shock to [total factor productivity]{.im-glossary-term} changes what the economy *can* produce, and optimizing households and firms respond — investing hard, smoothing consumption. Output, investment, and consumption then comove with realistic relative volatilities. The controversy is the implication: if cycles are efficient responses to technology, stabilization policy fixes nothing.
+**The big idea.** Take an economy where everyone plans sensibly and every market clears, and change what it is *able* to produce. Technology improves, say. Output rises at once, firms invest heavily to build the larger capital stock that now pays off, and households raise their consumption part of the way now and the rest gradually. Booms and slumps then look like the economy's best response to changing real conditions. That is why real business cycle (RBC) theory is controversial: if it is right, policy aimed at smoothing the cycle fixes nothing.
 :::
 
 ## You'll be able to
 
-- Trace a permanent TFP shock through the neoclassical growth model: impact on output, then a capital-accumulation transition to a higher [steady state]{.im-glossary-term}.
-- Explain the volatility ranking the model delivers — investment ≫ output > consumption — and why consumption smoothing produces it.
-- Compute the new steady state: every quantity scales by $(1+\Delta A)^{1/(1-\alpha)}$, so a 5% TFP shock raises long-run output by about 7.9% (at α = 0.36).
+- Trace a permanent technology shock through the model: the jump in output, the investment boom, and the slow climb to a higher [steady state]{.im-glossary-term}.
+- Compute the new steady state: every quantity is multiplied by $(1+\Delta A)^{1/(1-\alpha)}$, so a 5% shock raises long-run output by about 7.9% when $\alpha = 0.36$.
+- Explain why investment moves more than output and consumption moves less.
+- Evaluate RBC theory: state its main claims and the standard objections to each.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: technology improves permanently by 10% instead of 5% (the **tech shock $\Delta A$ (%)** goes from 5 to 10). Once the economy has fully adjusted, how much higher is output than before the shock?
+
+<details><summary>a\) 10% higher, the same as the technology improvement</summary>
+No. 10% is only the jump at the moment of the shock, before the economy has had time to build any new machines. Better technology makes extra capital worth having, so firms invest, capital grows, and output keeps rising after the jump. Set **$\Delta A$** to 10 below and compare the output line with the gray dashed comparison run.
+</details>
+<details><summary>b\) More than 10% higher (about 16%)</summary>
+**Correct.** Output jumps 10% at $t = 5$, then the investment boom adds capital and lifts it further, to about +16.1%. Set **$\Delta A$** to 10 below: the steady-state label reads +16.1%, and the output line ends well above the gray dashed comparison run, which settles at +7.9%.
+</details>
+<details><summary>c\) It jumps 10% and then fades back to where it started</summary>
+No. This shock is permanent: the better technology stays, so output stays higher for good. Set **$\Delta A$** to 10 below and watch the output line settle well above zero.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — a permanent TFP shock hits at t = 5; watch investment surge while consumption creeps
+Drag a slider. Technology improves for good at $t = 5$. Compare how far investment, output and consumption jump.
 :::
 
 ```{ojs}
 //| echo: false
-viewof shock_pct = Inputs.range([0, 20], {value: 5, step: 0.5, label: "tech shock ΔA (%)"})
-viewof alpha_rbc = Inputs.range([0.20, 0.60], {value: 0.36, step: 0.01, label: "capital share α"})
-viewof beta_rbc  = Inputs.range([0.85, 0.99], {value: 0.96, step: 0.01, label: "discount factor β"})
-viewof delta_rbc = Inputs.range([0.01, 0.15], {value: 0.08, step: 0.005, label: "depreciation δ"})
+viewof shock_pct = Inputs.range([0, 20], {value: 5, step: 0.5, label: html`tech shock ${math`\Delta A`} (%)`})
+viewof alpha_rbc = Inputs.range([0.20, 0.60], {value: 0.36, step: 0.01, label: html`capital share ${math`\alpha`}`})
+viewof beta_rbc  = Inputs.range([0.85, 0.99], {value: 0.96, step: 0.01, label: html`discount factor ${math`\beta`}`})
+viewof delta_rbc = Inputs.range([0.01, 0.15], {value: 0.08, step: 0.005, label: html`depreciation ${math`\delta`}`})
+viewof pinA      = Inputs.button("Pin this run for comparison")
 
-// --- model (ported from the v1 Python notebook; investment rule per its stated
-//     spec — see the math toggle for the one deliberate fix) ---
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
+
+// --- model: the Ramsey growth model with log utility and fixed labor ---
+// After the shock the economy travels along the saddle path to the new steady
+// state. The path is computed from the sliders each time: linearize the Euler
+// equation and the capital equation around the steady state, keep the stable
+// root lam (K' - K* = lam (K - K*)), and read off eta, the elasticity of
+// saddle-path consumption with respect to capital.
 rbc = {
-  const T = 40, st = 5, adj = 0.2, Abar = 1.0;
+  const T = 40, st = 5, Abar = 1.0;
   const Anew = Abar * (1 + shock_pct / 100);
   const a = alpha_rbc, b = beta_rbc, d = delta_rbc;
-  const ucf = 1 / b - (1 - d);                       // user cost of capital ≈ r + δ
+  const ucf = 1 / b - (1 - d);                       // steady-state MPK = r + δ
   const kss = A => Math.pow((a * A * b) / (1 - b * (1 - d)), 1 / (1 - a));
   const k1 = kss(Abar), y1 = Abar * Math.pow(k1, a), i1 = d * k1, c1 = y1 - i1;
   const k2 = kss(Anew), y2 = Anew * Math.pow(k2, a), i2 = d * k2, c2 = y2 - i2;
+
+  // saddle path (none of this depends on the level of A)
+  const ck = ucf / a - d;                            // C*/K*
+  const g = b * (1 - a) * ucf * ck;                  // pull of the Euler equation
+  const tr = 1 / b + 1 + g;
+  const lam = (tr - Math.sqrt(tr * tr - 4 / b)) / 2; // stable root, between 0 and 1
+  const eta = (1 / b - lam) / ck;                    // %ΔC per 1% of K along the path
 
   const k = new Array(T + 1).fill(0);
   const A = Array.from({length: T}, (_, t) => (t >= st ? Anew : Abar));
   k[0] = k1;
   const pts = [];
+  let impact = {y: 0, c: 0, i: 0};
   for (let t = 0; t < T; t++) {
     const y = A[t] * Math.pow(k[t], a);
-    const ktarget = t >= st ? k2 : k1;
-    const knext = k[t] + adj * (ktarget - k[t]);      // partial adjustment toward new K*
-    const i = Math.max(knext - (1 - d) * k[t], 0);    // I_t = K_{t+1} − (1−δ)K_t
-    const c = Math.max(y - i, 0);                     // resource constraint: C = Y − I
-    k[t + 1] = (1 - d) * k[t] + i;
+    const c = t >= st ? c2 * Math.pow(k[t] / k2, eta) : c1;   // consumption on the saddle path
+    const i = y - c;                                  // resource constraint: I = Y − C
+    k[t + 1] = (1 - d) * k[t] + i;                    // K_{t+1} = (1−δ)K_t + I_t
     pts.push({t, v: (A[t] / Abar - 1) * 100, series: "technology A"});
     pts.push({t, v: (y / y1 - 1) * 100, series: "output Y"});
     pts.push({t, v: (c / c1 - 1) * 100, series: "consumption C"});
     pts.push({t, v: (i / i1 - 1) * 100, series: "investment I"});
+    if (t === st) impact = {y: (y / y1 - 1) * 100, c: (c / c1 - 1) * 100, i: (i / i1 - 1) * 100};
   }
   const ssPct = (k2 / k1 - 1) * 100;
-  return {pts, st, ssPct};
+  return {pts, st, ssPct, impact, lam, eta};
 }
 
-Plot.plot({
-  marginLeft: 55,
-  x: {label: "time t →"},
-  y: {label: "% deviation from initial steady state", grid: true},
-  color: {
-    domain: ["technology A", "output Y", "consumption C", "investment I"],
-    range: ["#9aa0a6", "var(--im-accent)", "var(--im-sim)", "#c77d2e"],
-    legend: true
-  },
-  marks: [
-    Plot.ruleY([0], {stroke: "#ccc"}),
-    Plot.ruleY([rbc.ssPct], {stroke: "#9aa0a6", strokeDasharray: "2 4"}),
-    Plot.ruleX([rbc.st], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
-    Plot.line(rbc.pts, {x: "t", y: "v", stroke: "series", strokeWidth: 2,
-      strokeDasharray: d => d.series === "technology A" ? "4 3" : null}),
-    Plot.text([{t: 39, v: rbc.ssPct}], {
-      x: "t", y: "v",
-      text: () => `new steady state: +${rbc.ssPct.toFixed(1)}%`,
-      dy: -8, textAnchor: "end", fill: "#9aa0a6"
-    })
-  ]
-})
+{
+  // comparison run for the economy's responses (Y, C, I); the technology line
+  // is the input, so it is left out to keep the gray lines readable
+  const resp = rbc.pts.filter(d => d.series !== "technology A");
+  const base = pinned("rbc_simulation-1", {resp}, pinA);
+  return mathSvg(Plot.plot({
+    marginLeft: 55,
+    x: {label: "time $t$ →"},
+    y: {label: "% deviation from initial steady state", grid: true},
+    color: {
+      domain: ["technology A", "output Y", "consumption C", "investment I"],
+      range: ["#9aa0a6", "var(--im-accent)", "var(--im-sim)", "#c77d2e"],
+      legend: true
+    },
+    marks: [
+      Plot.ruleY([0], {stroke: "#ccc"}),
+      Plot.ruleY([rbc.ssPct], {stroke: "#9aa0a6", strokeDasharray: "2 4"}),
+      Plot.ruleX([rbc.st], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
+      Plot.line(base.resp, {x: "t", y: "v", z: "series", ...ghost}),
+      Plot.line(rbc.pts, {x: "t", y: "v", stroke: "series", strokeWidth: 2}),
+      Plot.text([{t: 39, v: rbc.ssPct}], {
+        x: "t", y: "v",
+        text: () => `new steady state: +${rbc.ssPct.toFixed(1)}%`,
+        dy: -8, textAnchor: "end", fill: "#9aa0a6"
+      })
+    ]
+  }));
+}
+
+// signed, one-decimal percentage for the readout (avoids "-0.0")
+fmt_rbc = v => { const r = Math.round(v * 10) / 10; return (r >= 0 ? "+" : "") + r.toFixed(1) + "%"; }
+
+md`**Readout at ${math`t = 5`} (the moment of the shock).** Output ${fmt_rbc(rbc.impact.y)}, investment ${fmt_rbc(rbc.impact.i)}, consumption ${fmt_rbc(rbc.impact.c)}. In the long run all three settle at ${fmt_rbc(rbc.ssPct)}. After the shock, capital closes about **${((1 - rbc.lam) * 100).toFixed(0)}%** of its remaining gap each period (${math`\lambda`} = ${rbc.lam.toFixed(3)}, ${math`\eta`} = ${rbc.eta.toFixed(3)}; see the math section).`
 ```
 
-The dashed gray line is the TFP shock itself; the dotted horizontal rule marks the new steady state that *every* series eventually reaches. Investment (orange) overshoots hardest; consumption (red) barely moves on impact and glides up.
+How to read it. Every line shows a percentage gap from where that series started. The solid gray line is technology $A$ itself. The dotted horizontal line marks the new steady state that output, consumption and investment all reach in the end. Investment (orange) jumps furthest. Consumption (red) jumps least and then climbs.
+
+The gray dashed lines are a **comparison run** of output, consumption and investment. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
 
 ## Core intuition
 
-Every other business-cycle model on this site needs a friction — misperceived prices in the [Lucas island model](lucas_island_model.qmd), slow expectations in [AD-AS](adassim.qmd). RBC theory asks: what if we need *nothing*? Take the frictionless neoclassical growth model — rational households, competitive firms, flexible prices — and hit it with shocks to technology. The result already looks like a business cycle.
+The other business-cycle models on this site each rely on something going wrong: producers misread prices in the [Lucas island model](lucas_island_model.qmd), and prices adjust slowly in [AD-AS](adassim.qmd). RBC theory asks what happens with none of that. Take the standard growth model, with households who plan ahead, competitive firms and flexible prices, and let technology change from time to time.
 
-The mechanism runs through capital. A positive TFP shock makes existing capital and labor more productive, so output jumps immediately. But it also raises the *marginal product of capital*: the optimal capital stock is now higher, so firms invest heavily to build toward it. Households, meanwhile, know the windfall is spread over the whole future — [consumption smoothing]{.im-glossary-term} says raise consumption a little now and let it grow, rather than binge on impact. Investment is the shock absorber: it takes the full brunt of the impulse. That is exactly the pattern in the data — investment is several times more volatile than output, consumption less volatile than output — and the model produces it from optimization alone, not from any assumed rigidity.
+"Technology" here means [total factor productivity]{.im-glossary-term}, written $A$: how much output the economy gets from a given amount of capital and labor. A [technology shock]{.im-glossary-term} is any change in $A$. It could be a new invention, and it could also be a drought, a new regulation or a jump in the price of imported oil.
 
-The deep claim — and the controversy — is welfare. In this model the recession after a *negative* technology shock is not a failure to be fixed: it is the economy's *optimal* response to genuinely worse production possibilities. Households rationally work less when productivity is low. If you believe the model, stabilization policy attacks a symptom that isn't a disease. Critics respond that measured TFP drops (was technology *forgotten*?) are hard to interpret, and that unemployment in recessions doesn't look voluntary. That debate — real shocks plus optimal responses versus nominal frictions plus demand failures — still organizes modern macroeconomics.
+Follow a shock through with numbers. An economy produces 100 a year. Then $A$ rises 5% and stays there.
+
+1. **Output jumps at once.** The same machines and the same workers now make 105. Nothing else has had time to change.
+2. **Firms want more capital.** Every machine is 5% more productive, so machines that weren't worth buying yesterday are worth buying today. The capital stock the economy wants is now about 7.9% bigger. Getting there takes years of investment well above normal.
+3. **Households raise consumption part of the way.** They are permanently richer and they know it, so they do consume more. But the return on new capital is unusually high while capital is scarce, so in the first year they consume a bit less than half of the extra output and invest the rest. This is [consumption smoothing]{.im-glossary-term} at work: consumption steps up about 3% and then follows a gentle upward path, while investment takes the jolt.
+4. **Output keeps climbing.** Each year's new capital raises output a little more, until capital, output, consumption and investment are all about 7.9% above where they started.
+
+How do households settle on that first-year split? If they consumed too much, the new capital would never get built. If they consumed too little, they would pile up machines far beyond what pays. Only one starting level of consumption leads smoothly to the new steady state. Economists call that route the [saddle path]{.im-glossary-term}, and the simulator computes it from your slider settings.
+
+That is the pattern in the data described in the hook. Investment is a small part of output (about 24% in this model), and it has to supply a 7.9% bigger capital stock, so in percentage terms it moves a lot. Consumption is the large, steady part. The model gets the ranking from sensible planning alone.
+
+### Hours worked: the piece this simulator leaves out
+
+In a full RBC model, people also choose how much to work. When productivity is temporarily high, wages are temporarily high, so it pays to work more now and take time off later. Economists call this [intertemporal substitution of labor]{.im-glossary-term}. It is how the full model produces swings in employment: in a boom people choose to work more, and in a slump they choose to work less.
+
+The simulator above holds labor fixed to keep the math short. Remember that the employment story exists, because it is the part of RBC theory that critics attack hardest.
+
+### What RBC theory claims, and what critics say
+
+You will be asked to evaluate this model, so learn both sides.
+
+**The claims.**
+
+- Business cycles can come from real (non-monetary) shocks to what the economy can produce. Money plays no part.
+- The economy's response is efficient. A slump after a bad shock is the best that can be done with worse conditions. People work less because working is less productive for a while.
+- So stabilization policy has nothing to fix, and trying may do harm.
+
+**The standard objections.**
+
+- **What are the bad shocks?** To match real recessions, RBC models need technology to get *worse*. US output fell in about 15% of quarters between 1947 and 2005 (Rebelo, 2005). Read literally, that means frequent episodes of technological regress, which most economists find hard to believe.
+- **Measured technology is unreliable.** $A$ is measured as a leftover, the part of output that capital and labor don't account for. In a recession firms keep workers and machines they aren't fully using, so the leftover falls even if technology hasn't changed.
+- **Labor supply.** The model needs people to change their hours a lot in response to small, temporary wage changes. Studies of individual workers find that they don't. And people who lose jobs in recessions do not look like they are choosing time off.
+- **Technology and hours.** Jordi Galí (1999) estimated that hours worked *fall* after a positive technology shock, the opposite of the basic model's prediction. Other researchers dispute the result, and the debate is not settled.
+- **Money seems to matter.** When the Fed tightened sharply after 1979, unemployment rose to nearly 11%. A model with no role for money has no explanation for that.
+
+**What survived.** Few economists today think technology shocks alone drive the cycle. But the method won: build the model from households and firms who plan over time, choose realistic parameter values ([calibration]{.im-glossary-term}), simulate it, and compare its statistics with the data. Modern central-bank models are RBC models with sticky prices and monetary policy added, and technology shocks remain one of several sources of fluctuations in them.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
 
-The economy is the neoclassical growth model with fixed labor (L = 1):
+**Step 1: the three building blocks.** Labor is fixed at $L = 1$.
 
 $$\text{Production:}\quad Y_t = A_t K_t^{\alpha}$$
-$$\text{Accumulation:}\quad K_{t+1} = (1-\delta) K_t + I_t$$
+$$\text{Capital:}\quad K_{t+1} = (1-\delta) K_t + I_t$$
 $$\text{Resources:}\quad Y_t = C_t + I_t$$
 
-**Steady state.** In the optimizing model, capital is held where its marginal product covers the user cost:
-$$\alpha A (K^*)^{\alpha-1} = \frac{1}{\beta} - (1-\delta) \quad\Longrightarrow\quad K^* = \left(\frac{\alpha A \beta}{1 - \beta(1-\delta)}\right)^{\frac{1}{1-\alpha}},$$
-with $Y^* = A (K^*)^{\alpha}$, $I^* = \delta K^*$, $C^* = Y^* - I^*$. Since $K^* \propto A^{1/(1-\alpha)}$ and $Y^* = A(K^*)^\alpha \propto A^{1/(1-\alpha)}$, a permanent shock $A \to A(1+\Delta)$ scales **all** steady-state quantities by $(1+\Delta)^{1/(1-\alpha)}$. At $\alpha = 0.36$: $1.05^{1/0.64} - 1 \approx 7.9\%$ — the shock's long-run effect exceeds its direct 5% because induced capital deepening compounds it.
+*In words:* output $Y$ comes from technology $A$ and capital $K$, where $\alpha$ is capital's share of income. A fraction $\delta$ of capital wears out each period and investment $I$ replaces and adds to it. Everything produced is either consumed ($C$) or invested.
 
-**Transition.** After the shock, capital closes a fraction of the gap to the new target each period:
-$$K_{t+1} = K_t + \lambda\,(K^{*}_{new} - K_t), \qquad \lambda = 0.2,$$
-so investment is $I_t = K_{t+1} - (1-\delta)K_t = \delta K_t + \lambda (K^{*}_{new} - K_t)$ — replacement plus gap-closing — and consumption is the residual $C_t = Y_t - I_t$. This partial-adjustment rule stands in for the full Euler-equation dynamics (the true policy function of the optimizing model has the same qualitative shape).
+**Step 2: the steady state.** Households are indifferent between consuming now and saving when one unit saved returns just enough to make up for waiting. With discount factor $\beta$ (how much they value next period relative to this one), that is the [Euler equation]{.im-glossary-term} in a steady state: $1 = \beta\,(\text{MPK} + 1 - \delta)$. The marginal product of capital is $\text{MPK} = \alpha A K^{\alpha - 1}$, so
+$$\alpha A (K^*)^{\alpha-1} = \frac{1}{\beta} - (1-\delta) \quad\Longrightarrow\quad K^* = \left(\frac{\alpha A \beta}{1 - \beta(1-\delta)}\right)^{\frac{1}{1-\alpha}}.$$
+Then $Y^* = A (K^*)^{\alpha}$, $I^* = \delta K^*$ (just enough to replace worn-out capital) and $C^* = Y^* - I^*$.
 
-**A note on the port.** The v1 notebook's *text* specified exactly this investment rule, but its *code* instead smoothed consumption toward the new steady state and made investment the residual. That rule is not internally consistent: consumption reaches its (higher) target before output can support it, investment turns negative relative to replacement, and capital ends *below* its original steady state 40 periods after a **positive** technology shock. This v2 implements the rule the notebook specified; the steady-state formulas and all other equations are ported 1:1.
+At the defaults ($A = 1$, $\alpha = 0.36$, $\beta = 0.96$, $\delta = 0.08$): $K^* = (0.3456/0.1168)^{1.5625} \approx 5.45$, $Y^* \approx 1.84$, $I^* \approx 0.44$, $C^* \approx 1.41$. Investment is about 24% of output.
 
-**Impact decomposition at the defaults** ($\Delta A = 5\%$, $\alpha = 0.36$, $\beta = 0.96$, $\delta = 0.08$): output jumps exactly 5% at t = 5 (capital is predetermined, so only the $A$ term moves). Investment jumps
-$$\frac{\delta K_1 + \lambda(K_2^* - K_1)}{\delta K_1} - 1 = \frac{\lambda}{\delta}\cdot\frac{K_2^* - K_1}{K_1} = \frac{0.2}{0.08} \times 7.9\% \approx 19.8\%,$$
-while consumption rises only about 0.4% — the ranking $\sigma_I \gg \sigma_Y > \sigma_C$ on display.
+**Step 3: a permanent shock scales everything.** From the formula, $K^* \propto A^{1/(1-\alpha)}$. Output is $Y^* = A (K^*)^{\alpha} \propto A \cdot A^{\alpha/(1-\alpha)} = A^{1/(1-\alpha)}$ as well, and so are $I^*$ and $C^*$. So when $A$ rises to $A(1+\Delta)$, **every** steady-state quantity is multiplied by
+$$(1+\Delta)^{\frac{1}{1-\alpha}}.$$
+At $\alpha = 0.36$ and $\Delta = 5\%$: $1.05^{1/0.64} = 1.05^{1.5625} \approx 1.079$, a rise of 7.9%.
+*Why more than 5%:* better technology raises output directly, and it also makes more capital worth having, which raises output again.
+
+**Step 4: the two equations that govern the path.** Households get utility $\ln C_t$ each period. Away from the steady state, two equations hold every period:
+$$\text{Capital:}\quad K_{t+1} = (1-\delta)K_t + A K_t^{\alpha} - C_t$$
+$$\text{Euler:}\quad \frac{C_{t+1}}{C_t} = \beta\,\big(\alpha A K_{t+1}^{\alpha-1} + 1 - \delta\big)$$
+*In words:* the first says capital grows by whatever is produced and not consumed. The second says consumption grows over time when the return on capital is above its steady-state level, because a high return makes saving worth it.
+
+**Step 5: why there is only one sensible path (the saddle path).** At the moment of the shock, capital is fixed by history but consumption is free to jump. Almost every choice of consumption goes wrong eventually. Consume too much today and capital shrinks year after year until it runs out. Consume too little and capital piles up forever, far past the point where it pays. Exactly one starting level of consumption leads to the new steady state. That route is called the **saddle path**, and it is what forward-looking households choose.
+
+**Step 6: solve for the saddle path near the steady state.** Write $x_t = K_t - K^*$ and $z_t = C_t - C^*$ for the gaps from the new steady state. For small gaps the two equations in Step 4 become straight lines:
+$$x_{t+1} = \tfrac{1}{\beta}\,x_t - z_t, \qquad z_{t+1} = z_t - g\,x_{t+1}, \qquad g = \beta\,(1-\alpha)\,r^*\,\frac{C^*}{K^*},$$
+where $r^* = \tfrac{1}{\beta} - 1 + \delta$ is the steady-state marginal product of capital and $C^*/K^* = r^*/\alpha - \delta$. Now look for a path on which the capital gap shrinks by the same factor every period, $x_{t+1} = \lambda x_t$, with consumption proportional to it. Substituting gives a quadratic:
+$$\lambda^2 - \Big(\tfrac{1}{\beta} + 1 + g\Big)\lambda + \tfrac{1}{\beta} = 0.$$
+Its two roots multiply to $1/\beta > 1$, so one is above 1 (the paths that blow up) and one is below 1. The saddle path uses the root below 1:
+$$\lambda = \frac{b - \sqrt{b^2 - 4/\beta}}{2}, \qquad b = \tfrac{1}{\beta} + 1 + g.$$
+On that path, consumption responds to capital with elasticity
+$$\eta = \Big(\tfrac{1}{\beta} - \lambda\Big)\frac{K^*}{C^*},$$
+meaning that when capital is 1% below its steady state, consumption is $\eta$% below its steady state.
+
+At the defaults: $r^* = 0.1217$, $C^*/K^* = 0.258$, $g = 0.96 \times 0.64 \times 0.1217 \times 0.258 = 0.0193$, $b = 2.0609$, so $\lambda = (2.0609 - 0.2843)/2 = 0.888$ and $\eta = (1.0417 - 0.8883)/0.2580 = 0.595$. Capital closes about $1 - \lambda = 11\%$ of its remaining gap each period, so half the gap is gone in about six periods.
+
+**Step 7: what the simulator does.** Each period after the shock it sets consumption on the saddle path,
+$$C_t = C^*_{new}\left(\frac{K_t}{K^*_{new}}\right)^{\eta},$$
+then uses the exact equations from Step 1: $I_t = Y_t - C_t$ and $K_{t+1} = (1-\delta)K_t + I_t$. It recomputes $\lambda$ and $\eta$ whenever you move $\alpha$, $\beta$ or $\delta$. Neither depends on the size of the shock.
+
+**Step 8: the impact at the defaults.** At $t = 5$ capital has not changed, so output rises by exactly the 5% rise in $A$. Old capital is $1/1.079$ of the new target, and old consumption was $C^*_{old} = C^*_{new}/1.079$, so
+$$\frac{C_5}{C^*_{old}} = 1.079 \times 1.079^{-\eta} = 1.079^{\,1-\eta} = 1.079^{0.405} \approx 1.031.$$
+Consumption jumps 3.14%, which the readout shows as **+3.1%**. Investment gets the rest of the extra output. Investment is 23.7% of output and consumption 76.3%, so
+$$\frac{\Delta I}{I} = \frac{5.0\% - 0.763 \times 3.14\%}{0.237} \approx 11.0\%.$$
+
+**How exact is this?** The rule in Step 7 comes from the straight-line version of the model, so it is an approximation. Solving the full curved model numerically at the defaults gives consumption +3.2% and investment +10.9% on impact, against the simulator's +3.1% and +11.0%. For a 5% shock the consumption line stays within 0.03 percentage points of the exact path at every slider setting. The gap grows with the size of the shock, to at most about 0.4 points for a 20% shock. The steady states are exact.
 
 </details>
 :::
 
 ## What the simulator showed
 
-At the defaults, the shock at t = 5 produces three very different responses from one impulse: output jumps **+5.0%** on impact (pure TFP — capital hasn't moved yet), investment spikes **+19.8%** (replacement plus a λ/δ-amplified gap-closing term), and consumption rises just **+0.4%** (households smooth). All three then converge to **+7.9%**, the new steady state. Now experiment: raise **α** and the long-run multiplier $(1+\Delta)^{1/(1-\alpha)}$ steepens — at α = 0.6 a 5% shock ends up +13% in the long run. Raise **δ** and investment's impact spike shrinks (λ/δ falls) while the transition speeds up. β barely moves the *shape* — it scales the steady-state capital level itself.
+**At the defaults.** One shock at $t = 5$ produces three different jumps: output **+5.0%**, investment **+11.0%** and consumption **+3.1%**. Output's jump is pure technology, since capital hasn't moved yet. Then all three converge on **+7.9%**. Investment gets there from above, and output and consumption from below. Capital closes about 11% of its remaining gap each period, so half the gap is gone in about six periods and 90% in about twenty.
+
+**Raise $\Delta A$ to 10.** The jumps roughly double (investment +22.2%, consumption +6.2%) and the new steady state is +16.1%. The long-run gain is always bigger than the shock itself, because extra capital gets built. The speed of the climb does not change: $\lambda$ does not depend on the size of the shock.
+
+**Raise $\alpha$.** The long-run multiplier $(1+\Delta)^{1/(1-\alpha)}$ grows. At $\alpha = 0.6$ a 5% shock ends at about +13%. When capital matters more in production, building more of it adds more. The climb is also slower, because returns to capital fall off more gently: capital closes only about 6% of its gap each period, and at $t = 39$ output is still at +11.8%.
+
+**Change $\delta$.** The new steady state in percentage terms does not move. What changes is the investment line. With a high $\delta$, normal replacement investment is large, so the extra building is a smaller percentage on top: at $\delta = 0.15$ investment jumps +9.1%. With a low $\delta$, normal investment is tiny and the same building effort is a huge percentage: at $\delta = 0.01$ it jumps +36.4%. A higher $\delta$ also speeds up the climb (17% of the gap each period at $\delta = 0.15$).
+
+**Change $\beta$.** Again the new steady state in percentage terms stays put. A more patient economy (higher $\beta$) already has a large capital stock and a large investment share, so the investment boom is smaller in percentage terms: +8.8% at $\beta = 0.99$ against +19.1% at $\beta = 0.85$. Consumption's jump barely changes (about +3.2% at both). Whatever you set, consumption rises on impact and investment rises by more than output.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example 1: the new steady state
+
+**The question.** Capital's share is $\alpha = 0.36$. Technology improves permanently by 5%. By what percentage do output, capital, consumption and investment rise in the long run?
+
+**Step 1: write the scaling rule.** Every steady-state quantity is multiplied by $(1+\Delta A)^{1/(1-\alpha)}$.
+
+**Step 2: find the exponent.** $1/(1-\alpha) = 1/0.64 = 1.5625$.
+
+**Step 3: compute.** $1.05^{1.5625}$. Using logs: $\ln 1.05 = 0.0488$, times 1.5625 is 0.0762, and $e^{0.0762} = 1.079$.
+
+**Answer.** All four rise by about **7.9%**.
+
+**Sanity check.** The answer should be more than 5%, because capital deepening adds to the direct effect. ✓ A quick approximation for small shocks is $\Delta A/(1-\alpha) = 5\%/0.64 = 7.8\%$, close to the exact figure. ✓ The simulator's label reads "new steady state: +7.9%". ✓
+:::
+
+::: {.im-worked}
+#### Worked example 2: who jumps most at the moment of the shock?
+
+**The question.** Use the simulator's defaults: $\Delta A = 5\%$, $\alpha = 0.36$, $\beta = 0.96$, $\delta = 0.08$. On the saddle path, consumption responds to capital with elasticity $\eta = 0.595$ (the readout under the chart shows it). Find the percentage change in output, consumption and investment in the shock period.
+
+**Step 1: output.** Capital hasn't changed, so $Y = AK^{\alpha}$ rises by exactly the rise in $A$: **+5.0%**.
+
+**Step 2: consumption.** From worked example 1, the new steady state is 7.9% above the old one for both capital and consumption. If consumption jumped all the way, it would rise 7.9%. But capital is still 7.9% short of its new target, and on the saddle path that holds consumption back by $\eta \times 7.9\%$. What is left is roughly $(1-\eta) \times 7.9\% = 0.405 \times 7.9\% = 3.2\%$. The exact version is $1.079^{0.405} = 1.031$, so **+3.1%**.
+
+**Step 3: investment's share of output.** In the steady state $I/Y = \alpha\delta/(1/\beta - 1 + \delta) = 0.36 \times 0.08 / 0.1217 = 0.237$. Consumption is the other 0.763.
+
+**Step 4: investment is what's left.** Output rose by 5.0 per 100 of old output. Consumption took $0.763 \times 3.1 = 2.4$ of that. Investment got $5.0 - 2.4 = 2.6$, which is $2.6/23.7 =$ **+11.0%** of old investment.
+
+**Answer.** Output +5.0%, consumption +3.1%, investment +11.0%.
+
+**Sanity check.** The share-weighted changes must add up to output's change: $0.763 \times 3.1 + 0.237 \times 11.0 = 2.4 + 2.6 = 5.0$. ✓ The readout under the chart shows the same three numbers. ✓ The ranking, investment more than output more than consumption, is the one in the data. ✓
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: the facts the model was built to match
+
+Economists who study business cycles work from a short list of facts about how the main series move around their trends. In US data, investment is about three times as volatile as output. Consumption of non-durable goods is less volatile than output. Total hours worked are about as volatile as output. Nearly everything rises and falls together, and the swings persist from one quarter to the next.
+
+Kydland and Prescott's 1982 result was that simulated data from their model showed the same patterns of volatility, persistence and co-movement. This surprised people, because the model has no monetary policy in it, and many economists thought money was central to the cycle. In this chapter's simulator the same ranking appears at the moment of the shock: investment moves about twice as much as output (+11.0% against +5.0%), and consumption moves less (+3.1%).
+
+Matching these facts is not proof. A model can reproduce the pattern for the wrong reasons, which is what the objections above argue.
+
+*Source: Sergio Rebelo, "Real Business Cycle Models: Past, Present and Future," Scandinavian Journal of Economics, 2005.*
+:::
+
+::: {.im-real-world}
+#### In the real world: 1973 and 2020, real shocks that weren't technology
+
+Two episodes show what RBC thinking gets right and where it runs out.
+
+**Oil, 1973.** Between October 1973 and January 1974 an embargo by Arab oil producers nearly quadrupled the price of oil, from \$2.90 to \$11.65 a barrel. This was a real shock: it had nothing to do with money, and it made production more costly. That fits the RBC view that cycles can start on the supply side. But economists who put energy prices into RBC models found that they help a little and are not a major cause of output swings, because energy is too small a share of total costs.
+
+**COVID, 2020.** In the second quarter of 2020 US real GDP fell 7.9% in a single quarter, which is 28% at an annual rate. The unemployment rate went from 4.4% in March to 14.8% in April. Again the cause was real: for a while the economy could not safely produce what it had produced before. An RBC economist would say much of the fall in output was a sensible response to that, and that no policy could or should have kept restaurants full.
+
+The limits show up in the same episode. No knowledge was lost, so "technology shock" is a stretch. It is hard to describe 14.8% unemployment as people choosing time off. And the large government transfers and Fed actions of 2020 are things the basic RBC model says have no useful role.
+
+*Sources: Federal Reserve History, "Oil Shock of 1973–74"; Rebelo (2005) on energy shocks in RBC models; FRED series GDPC1 (real GDP) and UNRATE (unemployment rate), as revised by December 2026. The first estimates published in 2020 were a 31.4% annual rate and 14.7%.*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"Output jumps 5% and that's the whole effect."** The 5% is only the impact. The shock also raises the optimal capital stock, and the investment boom it triggers keeps raising output for years — to +7.9% eventually. Most of the long-run effect arrives through induced capital accumulation, not the direct TFP term.
+**"Output jumps 5% and that's the whole effect."** The 5% is only what happens on the day. The shock also raises the amount of capital worth having, and the investment that follows keeps lifting output for years, to +7.9% in the end. More than a third of the long-run gain comes from the extra capital.
 :::
 
 ::: {.im-confusion}
-**"Consumption barely responds, so households barely benefit."** Consumption's *impact* is small precisely because households are doing well: they spread a permanent windfall over all future periods rather than consuming it now, financing the investment boom in the meantime. By the new steady state, consumption is up the full 7.9% — the most of any series in level terms.
+**"Consumption rises only 3%, so households get less than the 5% gain."** Consumption rises less than output at first because households are using part of the windfall to build capital, which pays them back later. By the new steady state consumption is up the full 7.9%, and it stays there.
+:::
+
+::: {.im-confusion}
+**"RBC theory says recessions are good."** It says something narrower. A bad shock makes people worse off, and nobody is glad of it. The claim is that, given the shock, the economy's response is the best available one, so policy cannot improve on it. You can accept that real shocks matter and still reject that claim.
+:::
+
+::: {.im-confusion}
+**"A technology shock means an invention."** In these models "technology" is anything that changes how much output comes from given capital and labor. Bad weather, a new regulation and an oil-price jump all count. That breadth makes the theory flexible, and critics say it makes the theory hard to test.
+:::
+
+::: {.im-confusion}
+**"Real means adjusted for inflation."** Usually it does. In "real business cycle" it means the *cause* of the cycle is real (technology, resources, tastes) as opposed to monetary. The name is a claim about where cycles come from.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+
+- **How it's asked (compute).** "TFP rises permanently by $x\%$. Find the long-run change in output." Use $(1+\Delta A)^{1/(1-\alpha)}$. For a quick check, the answer is roughly $\Delta A/(1-\alpha)$.
+- **How it's asked (trace).** "Describe the response of $Y$, $C$ and $I$ to a positive technology shock." Give the order: output jumps, investment jumps by more, consumption by less, and then all three converge on the new steady state. Say why for each.
+- **How it's asked (evaluate).** "Assess the claim that business cycles are efficient responses to technology shocks." Give the claims, then at least two objections (technological regress, labor supply, the role of money), then what survived.
+- **How it's asked (compare).** "How does RBC differ from the Lucas and Keynesian accounts?" RBC: real shocks, flexible prices, no mistakes, and policy is unnecessary. Lucas: monetary surprises and missing information, and only surprise policy matters. Keynesian: demand shocks and sticky prices, and policy can help.
+- **Trap.** Stopping at the impact effect. The 5% jump is the start, and the long-run answer is larger.
+- **Trap.** Writing "consumption falls because investment rises". In the standard story both rise. Consumption just rises by less than output at first.
+- **Remember three things.** (1) Long-run effect $= (1+\Delta A)^{1/(1-\alpha)}$, which is bigger than the shock. (2) Volatility ranking: investment, then output, then consumption. (3) RBC's policy message is "don't stabilize", and the main doubts are about negative technology shocks and voluntary unemployment.
 :::
 
 ## Self-check
@@ -144,23 +354,65 @@ At the defaults, the shock at t = 5 produces three very different responses from
 In the RBC model, why is investment so much more volatile than consumption?
 
 <details><summary>a\) Firms are irrationally exuberant while households are cautious</summary>
-No — everyone here is fully rational. The asymmetry comes from optimization itself, not from behavioral differences.
+No. Everyone here plans sensibly. The difference comes from the planning itself.
 </details>
 <details><summary>b\) Households smooth consumption over time, so investment absorbs the shock as the economy builds toward its new optimal capital stock</summary>
-**Correct**. A permanent shock changes lifetime resources a little each period — so consumption moves a little. But it changes the *target capital stock* a lot at once — and closing that gap runs entirely through investment, which is a small share of output to begin with.
+**Correct.** A permanent shock raises the capital stock worth having by a lot, and closing that gap takes a burst of investment. Investment is a small share of output, so the burst is large in percentage terms. Households prefer a smooth path, so consumption rises gradually.
 </details>
 <details><summary>c\) Because prices are sticky, quantities like investment must do all the adjusting</summary>
-No — there are no sticky prices anywhere in this model. That is its defining feature.
+No. There are no sticky prices anywhere in this model. That is the point of it.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set the sliders to their defaults: **ΔA = 5%, α = 0.36, β = 0.96, δ = 0.08**. Read off the impact responses at t = 5 for output and investment, and the new steady state every series converges to.
+Set the sliders to their defaults: **$\Delta A = 5\%$, $\alpha = 0.36$, $\beta = 0.96$, $\delta = 0.08$**. Read off the impact responses at $t = 5$ for output, investment and consumption, and the new steady state every series converges to.
 
 <details><summary>Reveal answer</summary>
-Output jumps to **+5.0%** exactly (capital is predetermined at t = 5, so only the direct TFP effect operates). Investment spikes to **+19.8%** — replacement investment plus (λ/δ) × the 7.9% capital gap = (0.2/0.08) × 7.9% ≈ 19.8%. All series converge to **+7.9%** = 1.05^(1/(1−0.36)) − 1, the common scaling of the new steady state.
+Output jumps to **+5.0%** exactly, because capital can't change within the period and only technology has moved. Consumption jumps **+3.1%**: households are richer for good, but they hold consumption below its new long-run level while capital is still being built. Investment takes the rest of the extra output and jumps **+11.0%**, more than twice output's rise, because investment is only about 24% of output. All series converge to **+7.9%** $= 1.05^{1/(1-0.36)} - 1$. The readout under the chart shows all four numbers.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+In an economy with capital share $\alpha = 0.33$, technology improves permanently by 4%. By about how much does output rise in the long run?
+
+<details><summary>a\) 4%</summary>
+No. That is the jump on impact, with capital unchanged. Better technology also makes more capital worth having, and the extra capital raises output further.
+</details>
+<details><summary>b\) About 6%</summary>
+**Correct.** $1.04^{1/(1-0.33)} = 1.04^{1.49} \approx 1.060$. The quick check $4\%/0.67 \approx 6\%$ agrees.
+</details>
+<details><summary>c\) About 12%</summary>
+No. That would be dividing by $\alpha$ (4%/0.33). The exponent is $1/(1-\alpha)$, so divide by 0.67 instead.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+Which of these is a standard objection to RBC theory?
+
+<details><summary>a\) It cannot explain why investment is more volatile than consumption</summary>
+No. That is the model's best-known success. It gets the ranking from consumption smoothing and the need to build capital.
+</details>
+<details><summary>b\) To produce recessions it needs technology to get worse fairly often, which is hard to believe</summary>
+**Correct.** US output fell in about 15% of quarters between 1947 and 2005. If technology shocks drive the cycle, technology must have gone backwards about that often. Critics add that measured productivity falls in recessions partly because firms hold on to workers and machines they aren't fully using.
+</details>
+<details><summary>c\) It assumes people make systematic forecasting mistakes</summary>
+No. RBC models assume rational expectations and optimal choices throughout. The objections are about the shocks and the labor market.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+Keep $\Delta A = 5\%$, $\alpha = 0.36$ and $\beta = 0.96$, but raise depreciation to $\delta = 0.10$. The simulator now shows consumption jumping +3.2% at $t = 5$. Does the new steady state change? Use the resource constraint to find investment's percentage jump at $t = 5$. Work it out, then check with the slider.
+
+<details><summary>Reveal answer</summary>
+The steady-state rise depends only on $\Delta A$ and $\alpha$, so it is still **+7.9%**. Investment's share of output is now $\alpha\delta/(1/\beta - 1 + \delta)$ = 0.36 × 0.10 / 0.1417 = 0.254, so consumption's share is 0.746. Output rose 5.0 per 100. Consumption took 0.746 × 3.2 = 2.4, leaving 2.6 for investment, which is 2.6/25.4 ≈ **+10.2%**, down from +11.0%. With faster depreciation, normal replacement investment is larger, so the same extra building is a smaller percentage increase on top of it.
 </details>
 </div>
 

@@ -5,33 +5,65 @@ subtitle: "Worked problems on demand shocks, supply shocks, and the policy dilem
 
 {{< include ../_includes/generated/adas_model-prereqs.md >}}
 
+::: {.im-hook}
+At the end of 1974 US inflation was over 12% and unemployment was above 7%. In 2009 unemployment climbed to 10%, and by that summer consumer prices were about 2% lower than a year earlier. Both were bad years with weak output, yet the right policy was close to opposite in the two cases. How do you tell which kind of recession you are in? This chapter gives you the method and lets you practice it.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — This is a practice chapter, not a theory chapter. You get a compact AD-AS adjustment simulator and a set of worked problems: demand shocks, supply shocks, policy responses, and two historical case studies (2008 and post-COVID inflation). For each one, set up the simulator, commit to an answer, then reveal the worked solution. The theory lives in the dynamic AD-AS chapter — here you drill it.
+**The big idea.** This is a practice chapter. Every problem uses the same two-step method: find where output goes right away (prices haven't moved yet), then find where it settles (output is back at potential and prices have done the adjusting). The direction prices move tells you whether demand or supply was hit, and that tells you what policy can and can't do. The theory is in the [dynamic AD-AS chapter](adassim.qmd). Here you drill it.
 :::
 
 ## You'll be able to
 
-- Compute short-run impact effects and long-run equilibria (Y*, P*) for demand and supply shocks by hand, and confirm them in the simulator.
-- Diagnose a shock from the *co-movement* of output and prices — same direction means demand, opposite directions means supply — and pick the policy response that fits.
-- Map historical episodes (the Great Recession, post-COVID inflation) into AD-AS shifts and explain what the framework gets right about each.
+- Compute the impact effect and the long-run equilibrium $(\bar{Y}, P^*)$ for a demand or supply shock by hand, and confirm both in the simulator.
+- Diagnose a shock from how output and prices move together: same direction means demand, opposite directions means supply.
+- Explain what stimulus buys and what it costs in each case.
+- Map the Great Recession, the 1973 oil shock and the post-COVID inflation into AD-AS shifts, and say what the framework gets right about each.
 
 ## Work with the model
 
-The workhorse for every exercise below is the notebook's dynamic AD-AS economy: a linear AD curve $Y = a - bP$, a vertical long-run AS at potential output $\bar{Y}$, and gradual price adjustment — prices rise when output runs above potential and fall when it runs below. Shocks are just changes to $a$ (demand) or $\bar{Y}$ (supply); the simulator traces the economy's period-by-period path back to long-run equilibrium.
+Every exercise below uses one small economy with three parts.
+
+- **[Aggregate demand]{.im-glossary-term}:** $Y = a - b\,P$. Total spending $Y$ is lower when the price level $P$ is higher. The number $a$ collects everything else that drives spending (confidence, government spending, interest-rate policy), and $b$ is how sensitive spending is to prices.
+- **[Potential output]{.im-glossary-term}** $\bar{Y}$: what the economy produces when it is working at its normal capacity. In the long run output returns here, so long-run supply is a vertical line at $\bar{Y}$.
+- **Price adjustment:** prices rise when output is above potential and fall when it is below. The slider $c$ sets how sluggish they are.
+
+A [demand shock]{.im-glossary-term} is a change in $a$. A [supply shock]{.im-glossary-term} is a change in $\bar{Y}$. The simulator traces the economy period by period after either one.
+
+A word on the numbers. They are chosen so the arithmetic is easy. A price level that goes from 2.0 to 4.0 is not a claim that prices double in real life. Treat $P$ as an index and watch the direction and relative size of the moves.
+
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: keep everything else at its default and raise the **AD intercept $a$ (demand)** from 120 to 140, so households and firms want to spend more at every price level. Where does output end up by the end of the top chart?
+
+<details><summary>a\) About 120, twenty higher than before</summary>
+No. Output above potential $\bar{Y} = 100$ makes prices rise, and higher prices cut spending: the economy slides down the AD curve. Prices keep rising until output is back at 100. Raise $a$ to 140 below and compare the blue path with the gray dashed comparison run.
+</details>
+<details><summary>b\) Back at potential output $\bar{Y} = 100$, with a higher price level</summary>
+**Correct.** Extra demand can push output above potential only while prices are catching up. In the long run all of it goes into prices: the long-run price level rises from 2.0 to 4.0. Raise $a$ to 140 below: the top path ends at 100 just like the gray dashed comparison run, while the bottom chart's long-run label moves to $P^* = 4.00$.
+</details>
+<details><summary>c\) Below 100, because the higher prices keep choking off spending</summary>
+No. Prices stop rising exactly when output is back at $\bar{Y}$; if output fell below 100, prices would start falling and pull it back up. Raise $a$ to 140 below and check where the blue path settles compared with the gray dashed comparison run.
+</details>
+</div>
 
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Set the sliders for each exercise — the output path and the AD-AS diagram update live
+Set the sliders for each exercise. The output path and the AD-AS diagram update as you go.
 :::
 
 ```{ojs}
 //| echo: false
-viewof a_ax    = Inputs.range([80, 150], {value: 120, step: 5, label: "AD intercept a (demand)"})
-viewof b_ax    = Inputs.range([1, 30], {value: 10, step: 1, label: "AD slope b"})
-viewof ybar_ax = Inputs.range([80, 120], {value: 100, step: 1, label: "potential output Ȳ (supply)"})
-viewof c_ax    = Inputs.range([0.5, 20], {value: 8, step: 0.5, label: "price inertia c (λ = 1/c)"})
-viewof p0_ax   = Inputs.range([0.5, 3.0], {value: 1.0, step: 0.05, label: "initial price level P₀"})
-viewof T_ax    = Inputs.range([5, 50], {value: 20, step: 1, label: "periods T"})
+viewof a_ax    = Inputs.range([80, 150], {value: 120, step: 5, label: html`AD intercept ${math`a`} (demand)`})
+viewof b_ax    = Inputs.range([1, 30], {value: 10, step: 1, label: html`AD slope ${math`b`}`})
+viewof ybar_ax = Inputs.range([80, 120], {value: 100, step: 1, label: html`potential output ${math`\bar{Y}`} (supply)`})
+viewof c_ax    = Inputs.range([0.5, 20], {value: 8, step: 0.5, label: html`price inertia ${math`c`} (${math`\lambda = 1/c`})`})
+viewof p0_ax   = Inputs.range([0.5, 3.0], {value: 1.0, step: 0.05, label: html`initial price level ${math`P_0`}`})
+viewof T_ax    = Inputs.range([5, 50], {value: 20, step: 1, label: html`periods ${math`T`}`})
+viewof pinA    = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 // Y_t = a − b·P_t  (AD);  P_t = P_{t−1} + (1/c)·(Y_{t−1} − Ȳ)  (price adjustment),
@@ -67,67 +99,109 @@ adLine_ax = {
   return pts;
 }
 
-Plot.plot({
-  marginLeft: 50, height: 260,
-  x: {label: "time (periods) →"},
-  y: {grid: true, label: "output Y"},
-  marks: [
-    Plot.ruleY([ybar_ax], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
-    Plot.text([{t: T_ax - 1, Y: ybar_ax}], {x: "t", y: "Y", text: () => `Ȳ = ${ybar_ax}`, dy: -8, fill: "#9aa0a6", textAnchor: "end"}),
-    Plot.line(adasSim_ax, {x: "t", y: "Y", stroke: "var(--im-accent)", strokeWidth: 2}),
-    Plot.dot(adasSim_ax, {x: "t", y: "Y", r: 2.5, fill: "var(--im-accent)"})
-  ]
-})
+{
+  const base = pinned("adas_model-1", {adasSim_ax}, pinA);
+  return mathSvg(Plot.plot({
+    marginLeft: 50, height: 260,
+    x: {label: "time (periods) →"},
+    y: {grid: true, label: "output $Y$"},
+    marks: [
+      Plot.ruleY([ybar_ax], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
+      Plot.text([{t: T_ax - 1, Y: ybar_ax}], {x: "t", y: "Y", text: () => `$\\bar{Y}$ = ${ybar_ax}`, dy: -8, fill: "#9aa0a6", textAnchor: "end"}),
+      Plot.line(base.adasSim_ax, {x: "t", y: "Y", ...ghost}),
+      Plot.line(adasSim_ax, {x: "t", y: "Y", stroke: "var(--im-accent)", strokeWidth: 2}),
+      Plot.dot(adasSim_ax, {x: "t", y: "Y", r: 2.5, fill: "var(--im-accent)"})
+    ]
+  }));
+}
 
-Plot.plot({
+{
+  const base = pinned("adas_model-2", {adLine_ax, ybar_ax, pstar_ax}, pinA);
+  return mathSvg(Plot.plot({
   marginLeft: 50, height: 320,
-  x: {label: "output Y →"},
-  y: {grid: true, label: "price level P"},
+  x: {label: "output $Y$ →"},
+  y: {grid: true, label: "price level $P$"},
   marks: [
     Plot.ruleX([ybar_ax], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
     Plot.ruleY([pstar_ax], {stroke: "var(--im-sim)", strokeDasharray: "4 4"}),
+    Plot.line(base.adLine_ax, {x: "Y", y: "P", ...ghost}),
+    Plot.dot([{Y: base.ybar_ax, P: base.pstar_ax}], {x: "Y", y: "P", r: 5, stroke: "var(--im-fg-muted)", fill: "none"}),
     Plot.line(adLine_ax, {x: "Y", y: "P", stroke: "var(--im-accent)", strokeWidth: 1.5}),
     Plot.line(adasSim_ax, {x: "Y", y: "P", stroke: "#c77d2e", strokeWidth: 1.5}),
     Plot.dot(adasSim_ax, {x: "Y", y: "P", r: 2.5, fill: "#c77d2e"}),
     Plot.dot([adasSim_ax[0]], {x: "Y", y: "P", r: 5, fill: "var(--im-fg-primary)"}),
-    Plot.text([{Y: ybar_ax, P: pstar_ax}], {x: "Y", y: "P", text: () => `long run (Ȳ, P*) = (${ybar_ax}, ${pstar_ax.toFixed(2)})`, dy: -10, dx: 4, fill: "var(--im-sim)", textAnchor: "start"})
+    Plot.text([{Y: ybar_ax, P: pstar_ax}], {x: "Y", y: "P", text: () => `long run ($\\bar{Y}$, $P^*$) = (${ybar_ax}, ${pstar_ax.toFixed(2)})`, dy: -10, dx: 4, fill: "var(--im-sim)", textAnchor: "start"})
   ]
-})
+  }));
+}
 ```
 
-Top panel: output over time, with potential output Ȳ dashed in gray. Bottom panel: the same path in (Y, P) space — the blue line is the AD curve, the vertical gray dashes are the LRAS, and the orange dots trace the economy period by period from the black starting dot toward the long-run point (Ȳ, P*).
+How to read it. The top chart shows output over time, with potential output $\bar{Y}$ as the gray dashed horizontal line. The bottom chart shows the same path with output on the horizontal axis and the price level on the vertical axis. There the blue line is the AD curve, the vertical gray dashes are long-run supply at $\bar{Y}$, and the orange dots trace the economy period by period from the large starting dot toward the long-run point $(\bar{Y}, P^*)$.
+
+The gray dashed output path (top) and the gray dashed AD line with its hollow gray dot (bottom) are a **comparison run**. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (model, long-run equilibrium, stability)</summary>
 
-**The two equations**, simulated period by period:
+**Step 1: the two equations.** The simulator applies these every period.
 
 Aggregate demand:
 $$Y_t = a - b\,P_t$$
 
-Price adjustment (a Phillips-type rule, with speed $\lambda = 1/c$):
+Price adjustment, with speed $\lambda = 1/c$:
 $$P_t = P_{t-1} + \lambda\,(Y_{t-1} - \bar{Y})$$
 
-**Long-run equilibrium.** Prices stop moving when $Y = \bar{Y}$, so the long-run price level solves $\bar{Y} = a - b\,P^*$:
+*In words:* output this period is whatever demand is at this period's prices. Prices move by a fraction $\lambda$ of last period's [output gap]{.im-glossary-term} $Y_{t-1} - \bar Y$: up if the economy was running hot, down if it was slack. A bigger $c$ means slower prices.
+
+**Step 2: the long run.** Prices stop moving when $Y = \bar{Y}$. Put that into the demand curve, $\bar{Y} = a - b\,P^*$, and solve:
 $$P^* = \frac{a - \bar{Y}}{b}.$$
-Every exercise below uses this one formula for the long run; the short-run impact effect is just the AD curve evaluated at the *pre-shock* price level.
+*Why it matters:* this one formula gives the long-run price level in every exercise. Long-run output is always $\bar Y$.
 
-**Parity check** (defaults $a = 120$, $b = 10$, $\bar{Y} = 100$, $c = 8$, $P_0 = 1$):
+**Step 3: the impact.** In the period a shock hits, prices are still at their old level $P_0$. So impact output is the *new* demand curve at the *old* price: $Y_0 = a_{new} - b\,P_0$.
+
+**Step 4: check with the defaults** ($a = 120$, $b = 10$, $\bar{Y} = 100$, $c = 8$, $P_0 = 1$):
 $$Y_0 = 120 - 10(1) = 110, \quad P_1 = 1 + \tfrac{1}{8}(110 - 100) = 2.25, \quad Y_1 = 120 - 10(2.25) = 97.5,$$
-converging to $(\bar{Y}, P^*) = (100,\ 2.0)$.
+and the path settles at $(\bar{Y}, P^*) = (100,\ 2.0)$.
 
-**Stability.** Substituting AD into the price rule gives a first-order difference equation in $P$:
+**Step 5: does it settle?** Substitute demand into the price rule to get one equation in $P$:
 $$P_t = \left(1 - \tfrac{b}{c}\right) P_{t-1} + \tfrac{a - \bar{Y}}{c}.$$
-Convergence requires $\left|1 - b/c\right| < 1$, i.e. $c > b/2$. With $b = 10$: $c > 10$ gives monotone convergence, $5 < c < 10$ gives damped oscillations, $c = 5$ (the v1 notebook's default) oscillates forever, and $c < 5$ is unstable. This is why the simulator defaults to $c = 8$ — verified numerically before hardcoding.
+The gap between $P$ and $P^*$ is multiplied by $1 - b/c$ each period. It shrinks only if $\left|1 - b/c\right| < 1$, which means $c > b/2$. With $b = 10$:
+
+- $c > 10$: the multiplier is between 0 and 1, so prices approach $P^*$ smoothly from one side.
+- $5 < c < 10$: the multiplier is negative but smaller than 1 in size, so prices overshoot, come back, and settle (damped oscillation).
+- $c = 5$: the multiplier is exactly $-1$, so the economy bounces between the same two points forever.
+- $c < 5$: the swings grow.
+
+The simulator's default is $c = 8$, in the damped range. (The original notebook used $c = 5$, which never settles.)
 
 </details>
 :::
 
-## Exercises
+## The method, worked once
 
-Work each problem on paper first, set up the simulator to check, and only then reveal the answer. The default parameters are $a = 120$, $b = 10$, $\bar{Y} = 100$, $c = 8$ unless a problem says otherwise; "start in long-run equilibrium" means $P_0 = P^* = 2.0$.
+::: {.im-worked}
+#### Worked example: a demand shock from start to finish
+
+**The question.** The economy is in long-run equilibrium with $a = 120$, $b = 10$, $\bar{Y} = 100$. A tax cut raises $a$ to 130. Find (i) the starting price level, (ii) output in the impact period, (iii) the new long-run equilibrium, and (iv) prices and output one period after impact, with $c = 8$.
+
+**Step 1: find where you start.** In long-run equilibrium $Y = \bar{Y}$, so $P^* = (a - \bar{Y})/b = (120 - 100)/10 = 2.0$.
+
+**Step 2: impact. Use the new demand curve at the old price.** Prices haven't moved yet. $Y_0 = 130 - 10 \times 2.0 = 110$. Output is 10 above potential.
+
+**Step 3: long run. Output returns to $\bar{Y}$ and prices adjust.** $P^* = (130 - 100)/10 = 3.0$, and $Y = 100$.
+
+**Step 4: the first step of the adjustment.** Prices rise by one eighth of the gap: $P_1 = 2.0 + (110 - 100)/8 = 3.25$. Then output is demand at that price: $Y_1 = 130 - 10 \times 3.25 = 97.5$.
+
+**Answer.** Start at (100, 2.0). Impact: output 110, prices still 2.0. One period later: prices 3.25, output 97.5. Long run: (100, 3.0).
+
+**Sanity check.** A demand increase should give a temporary boom and permanently higher prices. Output goes 100 → 110 → back to 100, and prices go 2.0 → 3.0. ✓ In period 1 prices overshoot (3.25 is above 3.0) and output dips below 100. That is the damped oscillation you get with $c = 8$, and it dies out. ✓ Set $a = 130$ and $P_0 = 2.0$ in the simulator: the second orange dot sits at (97.5, 3.25). ✓
+:::
+
+## Self-check
+
+Work each problem on paper first, set up the simulator to check, and only then reveal the answer. The defaults are $a = 120$, $b = 10$, $\bar{Y} = 100$, $c = 8$ unless a problem says otherwise. "Start in long-run equilibrium" means $P_0 = P^* = 2.0$.
 
 <div class="im-mcq">
 <div class="im-q-label">Q1 · demand shock</div>
@@ -135,59 +209,109 @@ Work each problem on paper first, set up the simulator to check, and only then r
 The economy starts in long-run equilibrium ($a = 120$, $b = 10$, $\bar{Y} = 100$, so $P_0 = 2.0$ and $Y = 100$). Consumer confidence surges and autonomous spending jumps from $a = 120$ to $a = 140$. Compute: (i) output in the impact period, before prices move; (ii) the new long-run equilibrium $(Y, P^*)$; (iii) the price level one period after impact (with $c = 8$).
 
 <details><summary>Reveal answer</summary>
-(i) On impact prices are still at 2.0, so output jumps along the new AD curve: $Y_0 = 140 - 10(2.0) = \mathbf{120}$ — a boom of +20 above potential.
-(ii) In the long run output must return to $\bar{Y} = 100$; the entire shock ends up in prices: $P^* = (140 - 100)/10 = \mathbf{4.0}$, double the old level.
-(iii) $P_1 = 2.0 + \tfrac{1}{8}(120 - 100) = \mathbf{4.5}$ — the price level actually *overshoots* its new long-run value (output correspondingly undershoots: $Y_1 = 140 - 45 = 95$), then the damped oscillation settles onto $(100, 4.0)$. Check it in the simulator: set $P_0 = 2.0$ and $a = 140$. The lesson: a demand shock buys a temporary boom and a permanent price increase.
+(i) On impact prices are still at 2.0, so output jumps along the new AD curve: $Y_0 = 140 - 10(2.0) = \mathbf{120}$, a boom of 20 above potential.
+
+(ii) In the long run output must return to $\bar{Y} = 100$, and the whole shock ends up in prices: $P^* = (140 - 100)/10 = \mathbf{4.0}$, double the old level.
+
+(iii) $P_1 = 2.0 + \tfrac{1}{8}(120 - 100) = \mathbf{4.5}$. The price level overshoots its new long-run value, and output undershoots: $Y_1 = 140 - 45 = 95$. Then the swings shrink and the economy settles at $(100, 4.0)$. Check it in the simulator with $P_0 = 2.0$ and $a = 140$.
+
+The lesson: a demand shock buys a temporary boom and a permanent price increase.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · supply shock</div>
 
-Back to long-run equilibrium at $(100, 2.0)$. An oil-price spike permanently cuts potential output from $\bar{Y} = 100$ to $\bar{Y} = 90$ ($a$ stays at 120). Compute: (i) output in the impact period; (ii) the new long run $(Y, P^*)$; (iii) output one period after impact. What is the striking difference from Q1 in *when* the pain arrives?
+Back to long-run equilibrium at $(100, 2.0)$. An oil-price spike permanently cuts potential output from $\bar{Y} = 100$ to $\bar{Y} = 90$ ($a$ stays at 120). Compute: (i) output in the impact period; (ii) the new long run $(Y, P^*)$; (iii) output one period after impact. How does the timing of the pain differ from Q1?
 
 <details><summary>Reveal answer</summary>
-(i) The AD curve hasn't moved and prices haven't adjusted yet, so impact-period output is *unchanged*: $Y_0 = 120 - 10(2.0) = \mathbf{100}$ — but that is now 10 units *above* the new potential.
-(ii) Long run: $P^* = (120 - 90)/10 = \mathbf{3.0}$ and $Y = \bar{Y} = \mathbf{90}$. Prices up 50%, output down 10 — stagflation.
-(iii) $P_1 = 2.0 + \tfrac{1}{8}(100 - 90) = 3.25$, so $Y_1 = 120 - 32.5 = \mathbf{87.5}$, briefly *below* the new potential before settling at 90.
-Unlike the demand shock, nothing visible happens on impact — the damage arrives through the price-adjustment channel over the following periods, as the overheated economy bids up prices and slides down the fixed AD curve. Verify with $\bar{Y} = 90$, $P_0 = 2.0$.
+(i) The AD curve hasn't moved and prices haven't adjusted yet, so impact output is unchanged: $Y_0 = 120 - 10(2.0) = \mathbf{100}$. But 100 is now 10 units *above* the new potential.
+
+(ii) Long run: $P^* = (120 - 90)/10 = \mathbf{3.0}$ and $Y = \bar{Y} = \mathbf{90}$. Prices are up 50% and output is down 10. Falling output with rising prices is [stagflation]{.im-glossary-term}.
+
+(iii) $P_1 = 2.0 + \tfrac{1}{8}(100 - 90) = 3.25$, so $Y_1 = 120 - 32.5 = \mathbf{87.5}$, briefly below the new potential before settling at 90.
+
+In this model nothing visible happens on impact. The damage arrives over the following periods, as an economy running above its reduced capacity bids prices up and slides down the unchanged AD curve. Verify with $\bar{Y} = 90$, $P_0 = 2.0$.
+
+One caution for exams: in the standard textbook diagram, an adverse supply shock shifts the short-run supply curve up at once, so prices rise and output falls in the same period. The destination is the same as here. Only the first step differs.
 </details>
 </div>
+
+::: {.im-real-world}
+#### In the real world: the 1973 oil shock
+
+Q2 is a stylized version of a real event. Between October 1973 and January 1974 an embargo by Arab oil producers nearly quadrupled the price of oil, from \$2.90 to \$11.65 a barrel. By the end of 1974 US inflation was over 12% and unemployment was above 7%. Prices up and jobs down at the same time is the opposite-direction pattern that marks a supply shock.
+
+It also shows why supply shocks are so hard for policy. Stimulus would have raised output and pushed prices up further. Tightening would have fought inflation and deepened the slump. As Ben Bernanke later put it, monetary policy cannot offset the recessionary and the inflationary effects of higher oil prices at the same time. Q9 below asks you to show that with numbers.
+
+*Source: Federal Reserve History, "Oil Shock of 1973–74" and "The Great Inflation" (federalreservehistory.org).*
+:::
 
 <div class="im-mcq">
 <div class="im-q-label">Q3 · policy response</div>
 
-The economy is in a recession: $a = 120$, $b = 10$, $\bar{Y} = 100$, but the price level is stuck at $P_0 = 2.5$, so $Y_0 = 120 - 25 = 95$ — a negative [output gap]{.im-glossary-term} of 5. A stimulus package raises $a$. (i) How large must the new $a$ be to close the gap *immediately*, in the impact period? (ii) What is the long-run cost of doing so, compared with waiting for prices to adjust on their own?
+The economy is in a recession: $a = 120$, $b = 10$, $\bar{Y} = 100$, but the price level is stuck at $P_0 = 2.5$, so $Y_0 = 120 - 25 = 95$, a negative [output gap]{.im-glossary-term} of 5. A stimulus package raises $a$. (i) How large must the new $a$ be to close the gap *immediately*, in the impact period? (ii) What is the long-run cost of doing so, compared with waiting for prices to adjust on their own?
 
 <details><summary>Reveal answer</summary>
-(i) You need $Y = 100$ at the current price level: $a' - 10(2.5) = 100 \Rightarrow a' = \mathbf{125}$, i.e. a stimulus of $\Delta a = +5$ — exactly the size of the gap, because the gap is what's left of demand at the stuck price level.
-(ii) With $a' = 125$ the long-run price level becomes $P^* = (125 - 100)/10 = \mathbf{2.5}$ — the stimulus *validates* the too-high price level and makes it permanent. Without policy, the same model heals itself: the negative gap pulls prices down from 2.5 toward the old $P^* = 2.0$ and output climbs back to 100 — but only after several periods of recession. That is the classic trade-off: stimulus buys speed at the cost of a permanently higher price level; patience buys price stability at the cost of a longer slump.
+(i) You need $Y = 100$ at the current price level: $a' - 10(2.5) = 100$, so $a' = \mathbf{125}$. The stimulus is $\Delta a = +5$, exactly the size of the gap.
+
+(ii) With $a' = 125$ the long-run price level is $P^* = (125 - 100)/10 = \mathbf{2.5}$. The stimulus makes the too-high price level permanent. Without policy the economy heals itself: the negative gap pulls prices down from 2.5 toward the old $P^* = 2.0$, and output climbs back to 100.
+
+How long the waiting takes depends on how sluggish prices are. At the default $c = 8$ the simulator's prices fall fast and output is back above 100 after one period (it overshoots to 101.25). Set $c = 20$ and the gap only halves each period: output runs 95, 97.5, 98.75, and so on. Real price levels are slower still, which is why waiting can mean years of lost output.
+
+That is the trade-off. Stimulus buys speed and costs a permanently higher price level. Patience keeps prices lower and costs a longer slump.
 </details>
 </div>
 
 <div class="im-mcq">
-<div class="im-q-label">Q4 · case study — the Great Recession (2008–09)</div>
+<div class="im-q-label">Q4 · case study: the Great Recession (2008–09)</div>
 
-Model the 2008 financial crisis as a pure demand shock: from long-run equilibrium at $(100, 2.0)$, collapsing confidence and credit cut $a$ from 120 to 110. (i) Compute the impact on output and the no-policy long-run outcome. (ii) The model says the economy self-corrects — through what mechanism, and why did policymakers in 2008–09 refuse to wait for it? (iii) Why was monetary policy alone not enough?
+Model the 2008 financial crisis as a pure demand shock: from long-run equilibrium at $(100, 2.0)$, collapsing confidence and credit cut $a$ from 120 to 110. (i) Compute the impact on output and the no-policy long-run outcome. (ii) The model says the economy corrects itself. Through what mechanism, and why did policymakers in 2008–09 refuse to wait for it? (iii) Why was monetary policy alone not enough?
 
 <details><summary>Reveal answer</summary>
-(i) Impact: $Y_0 = 110 - 10(2.0) = \mathbf{90}$ — output drops 10 below potential while prices barely move, matching the actual pattern of 2008–09 (a collapse in real activity with only mild disinflation at first). No-policy long run: $P^* = (110 - 100)/10 = \mathbf{1.0}$ — the model restores $Y = 100$ only after the price level *halves*.
-(ii) The self-correction mechanism is **deflation**: the negative gap grinds prices down until the existing demand buys the full potential output. Real-world policymakers would not wait because deflation is slow (years of high unemployment) and dangerous — falling prices raise real debt burdens and can feed a spiral the simple model omits. The alternative is to restore $a$ directly: rate cuts, then fiscal stimulus (the 2009 Recovery Act), pushing AD back so output recovers *without* deflation.
-(iii) The Fed cut its policy rate to essentially zero by December 2008 and could cut no further — the **zero lower bound**. In this chapter's model that is a cap on how much monetary policy can raise $a$; the remaining gap had to be closed by fiscal stimulus and unconventional tools. Note the co-movement signature: output and prices moved (weakly) *together* — the fingerprint of a demand shock, which is what makes aggressive stimulus the textbook response.
+(i) Impact: $Y_0 = 110 - 10(2.0) = \mathbf{90}$. Output drops 10 below potential while prices have not yet moved. No-policy long run: $P^* = (110 - 100)/10 = \mathbf{1.0}$. The model restores $Y = 100$ only after the price level *halves*.
+
+(ii) The self-correction mechanism is **deflation**. The negative gap pushes prices down until the reduced demand buys the whole of potential output. In the simulator this happens within a few periods (try $c = 20$ to slow it: output runs 90, 95, 97.5, …). Real policymakers would not wait, for two reasons. Real prices and wages fall slowly, which means years of high unemployment. And falling prices raise the real burden of debts, which can cut spending further, an effect this simple model leaves out. The alternative is to push $a$ back up directly with interest-rate cuts and fiscal stimulus, so output recovers without deflation.
+
+(iii) The Fed cut its policy rate to a range of 0–0.25% by December 2008 and could not cut further. This is the [zero lower bound]{.im-glossary-term}. In this chapter's model it is a cap on how much ordinary monetary policy can raise $a$. The rest of the gap had to be closed by fiscal stimulus and by unconventional tools such as large-scale asset purchases.
+
+Notice the fingerprint: output and inflation both fell. Same direction means a demand shock, and for a demand shock stimulus fixes both problems at once.
 </details>
 </div>
+
+::: {.im-real-world}
+#### In the real world: the Great Recession in numbers
+
+US real GDP fell 4.3% from its peak in the fourth quarter of 2007 to its trough in the second quarter of 2009. Unemployment rose from 5% in December 2007 to a peak of 10% in October 2009. The Fed cut the federal funds rate from 5.25% in September 2007 to a range of 0–0.25% in December 2008, and then bought about \$1.75 trillion of longer-term assets in its first round of purchases. Congress passed the Economic Stimulus Act of 2008 and the American Recovery and Reinvestment Act of 2009.
+
+Compare that with Q4. The model's shock cut output by 10%, more than twice the real fall, and its no-policy cure needs prices to halve. Use the model for the direction of each effect and the logic of the policy choice. Don't read its magnitudes as estimates.
+
+*Source: Federal Reserve History, "The Great Recession" (federalreservehistory.org). The 2009 price fall in the chapter opening is from FRED series CPIAUCSL (12-month change to July 2009).*
+:::
 
 <div class="im-mcq">
-<div class="im-q-label">Q5 · case study — post-COVID inflation (2021–23)</div>
+<div class="im-q-label">Q5 · case study: post-COVID inflation (2021–23)</div>
 
-Model the post-pandemic episode as *two simultaneous shocks* hitting the long-run equilibrium $(100, 2.0)$: large fiscal transfers raise demand from $a = 120$ to $a = 130$, while supply-chain disruptions cut potential from $\bar{Y} = 100$ to $\bar{Y} = 95$. (i) Compute impact output and the new long run. (ii) Use the result to explain why this inflation was so much larger and more persistent than forecasters expected. (iii) What made the policy problem harder than 2008?
+Model the post-pandemic episode as *two shocks at once* hitting the long-run equilibrium $(100, 2.0)$: large fiscal transfers raise demand from $a = 120$ to $a = 130$, while supply-chain disruptions cut potential from $\bar{Y} = 100$ to $\bar{Y} = 95$. (i) Compute impact output and the new long run. (ii) Use the result to explain why this inflation could be larger and longer-lasting than a forecast based on one shock alone. (iii) What made the policy problem harder than 2008?
 
 <details><summary>Reveal answer</summary>
-(i) Impact: $Y_0 = 130 - 10(2.0) = \mathbf{110}$ — a boom 15 above the new potential of 95. Long run: $P^* = (130 - 95)/10 = \mathbf{3.5}$ with $Y = 95$. Check it: set $a = 130$, $\bar{Y} = 95$, $P_0 = 2.0$.
-(ii) Each shock alone is moderate — $a = 130$ by itself gives $P^* = 3.0$; $\bar{Y} = 95$ by itself gives $P^* = 2.5$. But both push the price level the *same* direction, and together they compound: $P^*$ rises 75% (2.0 → 3.5). Forecasters who modeled only one shock — "transitory" supply disruptions *or* stimulus — systematically underpredicted; and because a large chunk of the price rise is the new *long-run equilibrium*, it could not simply fade on its own.
-(iii) In 2008 output and inflation both fell — one problem, one direction, so stimulus fixed both. In 2021–23 output boomed while inflation surged, and the supply component posed the classic dilemma: tightening (cutting $a$ back) fights inflation but deepens the eventual output loss, while accommodating cements the higher $P^*$. This demand-vs-supply decomposition is exactly the diagnostic the dynamic AD-AS chapter's [Taylor rule]{.im-glossary-term} experiments drill: the co-movement of output and inflation tells you which shock you face and how sharp the trade-off is.
+(i) Impact: $Y_0 = 130 - 10(2.0) = \mathbf{110}$, which is 15 above the new potential of 95. Long run: $P^* = (130 - 95)/10 = \mathbf{3.5}$ with $Y = 95$. Check it: set $a = 130$, $\bar{Y} = 95$, $P_0 = 2.0$.
+
+(ii) Each shock alone is moderate. $a = 130$ by itself gives $P^* = 3.0$, and $\bar{Y} = 95$ by itself gives $P^* = 2.5$. But both push prices the same way, and together they raise $P^*$ by 75% (2.0 to 3.5). Anyone who looked at only one of the two would have predicted too little inflation. And because much of the price rise is the new *long-run* level, it would not fade by itself while both shocks lasted.
+
+(iii) In 2008 output and inflation both fell, so stimulus helped with both. Here inflation surged while demand was strong, and part of the cause was reduced supply. Tightening (cutting $a$ back) fights inflation but lowers output. Accommodating keeps output up for a while and locks in the higher $P^*$. This is the demand-versus-supply diagnosis that the dynamic AD-AS chapter's [Taylor rule]{.im-glossary-term} experiments practice.
 </details>
 </div>
+
+::: {.im-real-world}
+#### In the real world: the 2021–23 inflation in numbers
+
+US consumer prices rose 9.1% over the 12 months to June 2022, the largest 12-month increase since the period ending November 1981. The Federal Reserve began raising its policy rate in March 2022, to a range of 0.25–0.50%, and kept going until July 2023, when the range reached 5.25–5.50%. In the model's terms the Fed was cutting $a$ to bring demand back in line with supply.
+
+How much of the inflation came from demand and how much from supply is still argued over. The two-shock setup in Q5 shows why both matter. It doesn't settle the shares.
+
+*Sources: Bureau of Labor Statistics, The Economics Daily, "Consumer prices up 9.1 percent over the year ended June 2022"; Federal Reserve Board, "Open Market Operations" table of federal funds target changes.*
+:::
 
 <div class="im-mcq">
 <div class="im-q-label">Q6 · adjustment dynamics</div>
@@ -195,25 +319,93 @@ Model the post-pandemic episode as *two simultaneous shocks* hitting the long-ru
 Fix $a = 120$, $b = 10$, $\bar{Y} = 100$, $P_0 = 1.0$ and vary only the price-inertia parameter $c$. Predict the shape of the adjustment path for $c = 12$, $c = 8$, $c = 5$, and $c = 4$, then verify in the simulator. (Hint: the dynamics reduce to $P_t = (1 - b/c)\,P_{t-1} + \text{const}$.)
 
 <details><summary>Reveal answer</summary>
-The coefficient $1 - b/c$ controls everything, exactly like the $\lambda\alpha\varphi_\pi$ condition in the dynamic AD-AS chapter:
+The multiplier $1 - b/c$ controls everything. It is the same kind of stability condition you met in the dynamic AD-AS chapter.
 
-- $c = 12$: coefficient $= +0.17$ — **smooth monotone convergence** to $(100, 2.0)$; the gap shrinks ~83% per period.
-- $c = 8$: coefficient $= -0.25$ — **damped oscillation**; $P$ overshoots to 2.25 in period 1, then converges. (Verified: $|P - P^*|$ runs 1 → 0.25 → 0.06 → 0.02 → …)
-- $c = 5$: coefficient $= -1$ exactly — the **stability boundary**: the economy oscillates between the same two points forever, never converging. This is the v1 notebook's default, which is why this page ships with $c = 8$.
-- $c = 4$: coefficient $= -1.5$ — **unstable**: deviations grow each period until the price level slams into its zero floor, after which the economy cycles permanently between a boom and a slump.
+- $c = 12$: multiplier $= +0.17$. **Smooth convergence** to $(100, 2.0)$. The gap shrinks by about 83% each period.
+- $c = 8$: multiplier $= -0.25$. **Damped oscillation.** $P$ overshoots to 2.25 in period 1 and then settles. The distance from $P^*$ runs 1, 0.25, 0.06, 0.02, …
+- $c = 5$: multiplier $= -1$ exactly. This is the **edge of stability**: the economy bounces between (110, 1.0) and (90, 3.0) forever.
+- $c = 4$: multiplier $= -1.5$. **Unstable.** The swings grow until the price level hits its floor at zero, and after that the economy flips between a boom at $Y = 120$ and a slump at $Y = 70$.
 
-Counter-intuitive punchline: *faster* price adjustment (smaller $c$) is not always better. Prices that respond too violently to the output gap overshoot so hard they destabilize the economy — flexibility helps only up to the point $c > b/2$.
+The surprise here is that faster price adjustment (smaller $c$) is not always better. Prices that react too strongly to the output gap overshoot so far that they destabilize the economy. Flexibility helps only while $c > b/2$.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q7 · concept</div>
+
+Over a year, a country's output falls and its inflation rate rises. Which diagnosis fits, and what would a stimulus package do?
+
+<details><summary>a\) A fall in demand. Stimulus would raise output and bring inflation back to normal.</summary>
+No. A fall in demand lowers output and prices together. Here they moved in opposite directions, which demand alone cannot do.
+</details>
+<details><summary>b\) An adverse supply shock. Stimulus would support output for a while and push prices up further.</summary>
+**Correct.** Output down with prices up is the mark of a supply shock (Q2). Stimulus shifts AD right, which raises output in the short run but adds to the price rise, and in the long run output still returns to the lower $\bar{Y}$.
+</details>
+<details><summary>c\) A rise in demand. The right response is more stimulus to keep the boom going.</summary>
+No. A rise in demand would raise output, not lower it. And stimulating an economy with rising inflation adds to the inflation.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q8 · numeric</div>
+
+A different economy has $Y = 150 - 20P$ and $\bar{Y} = 110$, and starts in long-run equilibrium. Demand then rises so that $a = 160$. What are output in the impact period and the new long-run price level?
+
+<details><summary>a\) Impact output 120, long-run $P^* = 2.5$</summary>
+**Correct.** Start: $P^* = (150 - 110)/20 = 2.0$. Impact: new demand at the old price, $160 - 20(2.0) = 120$. Long run: $P^* = (160 - 110)/20 = 2.5$, with output back at 110.
+</details>
+<details><summary>b\) Impact output 110, long-run $P^* = 2.5$</summary>
+No. 110 is where output ends up in the long run. On impact prices are still 2.0, so output is $160 - 20(2.0) = 120$.
+</details>
+<details><summary>c\) Impact output 120, long-run $P^* = 8.0$</summary>
+No. 8.0 is $160/20$, which leaves out potential output. The formula is $P^* = (a - \bar{Y})/b = (160 - 110)/20 = 2.5$.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q9 · numeric: the supply-shock dilemma</div>
+
+Return to Q2: potential falls from 100 to 90 with $a = 120$, $b = 10$, $P_0 = 2.0$. The central bank can move $a$. (i) What value of $a$ keeps the long-run price level at 2.0, and what happens to output on impact? (ii) Suppose it instead raises $a$ to 130 to protect output. What are impact output and the long-run outcome? Work it out before you check.
+
+<details><summary>Reveal answer</summary>
+(i) Set $P^* = (a - 90)/10 = 2.0$, so $a = \mathbf{110}$. Impact output is $110 - 10(2.0) = \mathbf{90}$. Prices never move, but output drops to the new potential at once. The central bank has prevented the inflation by delivering the whole output loss immediately.
+
+(ii) With $a = 130$: impact output is $130 - 10(2.0) = \mathbf{110}$, far above the new potential of 90. Long run: $P^* = (130 - 90)/10 = \mathbf{4.0}$ and $Y = 90$. Output still ends at 90, and the price level has doubled.
+
+Neither choice avoids the output loss, because policy moves demand and the shock was to supply. Policy can choose only how much inflation comes with it. That is Bernanke's point in the 1973 note above. Try both settings in the simulator with $\bar{Y} = 90$ and $P_0 = 2.0$.
 </details>
 </div>
 
 ## Common mistakes
 
 ::: {.im-confusion}
-**Confusing movements *along* AD with *shifts of* AD.** During the adjustment after any shock, output changes every period — but the economy is sliding *along a fixed AD curve* as prices adjust ($Y_t = a - bP_t$ with $a$ constant). Only a change in $a$ (confidence, fiscal policy, monetary policy) *shifts* the curve. In Q2, output falls for several periods with no demand shift at all — students who see falling output and reflexively draw AD shifting left get the diagnosis, and the policy call, wrong.
+**Mixing up a movement *along* AD with a *shift of* AD.** After any shock, output changes every period while prices adjust. During that time the economy is sliding along a fixed AD curve ($Y = a - b\,P$ with $a$ unchanged). Only a change in $a$ shifts the curve. In Q2 output falls for several periods with no demand shift at all. If you see falling output and draw AD moving left by reflex, you get the diagnosis wrong, and then the policy.
 :::
 
 ::: {.im-confusion}
-**Treating a supply shock as a demand shock because "output fell either way."** Output falls in both cases, so output alone cannot identify the shock — the price co-movement can. Demand shock: output and prices move in the *same* direction (Q4: both fell in 2008). Supply shock: *opposite* directions (Q2/Q5: output down, prices up). Misdiagnosing matters because the remedies conflict — stimulus is the right answer to 2008 but would have poured fuel on 2021–23's inflation.
+**Calling a supply shock a demand shock because "output fell either way."** Output falls in both cases, so output alone can't identify the shock. Prices can. After a demand shock, output and prices move in the same direction (Q4: both fell in 2008–09). After a supply shock they move in opposite directions (Q2: output down, prices up). The remedies conflict, so the diagnosis matters: stimulus was the right answer in 2008 and would have added to the inflation of 2021–23.
+:::
+
+::: {.im-confusion}
+**Using the new price level to compute the impact.** A lot of people plug the new long-run price into the new demand curve and get $Y = \bar{Y}$, then wonder where the boom went. On impact prices are still at their *old* level. The impact is the new curve at the old price, and the long run is the new curve at the new price.
+:::
+
+::: {.im-confusion}
+**Thinking stimulus raises output for good.** In this model long-run output is $\bar{Y}$ whatever $a$ is. Stimulus can speed up a recovery (Q3) or create a temporary boom (Q1). It cannot hold output above potential, and every lasting increase in $a$ shows up as a higher $P^*$.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+
+- **How it's asked (compute).** "The economy starts in long-run equilibrium. X changes. Find the short-run and long-run effects." Three lines: starting $P^* = (a - \bar{Y})/b$; impact $Y_0 = a_{new} - b \times P_{old}$; long run $Y = \bar{Y}_{new}$, $P^* = (a_{new} - \bar{Y}_{new})/b$. <!-- math-ok -->
+- **How it's asked (graph).** Draw AD, short-run supply and the vertical long-run supply line. Label three points: the start, the short run, the long run. Use arrows for the adjustment. For a demand shock AD shifts and the economy then moves along it back to $\bar{Y}$. For a supply shock the vertical line shifts.
+- **How it's asked (diagnose).** "Output fell and inflation rose/fell. What happened?" Same direction: demand. Opposite directions: supply.
+- **How it's asked (policy).** "Should the central bank respond?" For a demand shock, offsetting it stabilizes both output and prices. For a supply shock there is a trade-off (Q9), and you should say so.
+- **Trap.** Reading this chapter's numbers as realistic magnitudes, or assuming "one period" is one year. Give directions and mechanisms unless the question hands you numbers.
+- **Trap.** Forgetting that textbooks show an adverse supply shock raising prices immediately through a shift in short-run supply. This simulator delays it by one period.
+- **Remember three things.** (1) Impact: new curve, old price. (2) Long run: output equals $\bar{Y}$ and $P^* = (a - \bar{Y})/b$. (3) Prices tell you the shock: with output, demand; against output, supply.
 :::
 
 {{< include ../_includes/generated/adas_model-related.md >}}

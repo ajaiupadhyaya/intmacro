@@ -1,34 +1,58 @@
 ---
 title: "The Solow-Romer Hybrid Model"
-subtitle: "One model, both lessons: savings moves the level, research moves the slope"
+subtitle: "Saving decides how high the path sits. Research decides how fast it climbs."
 ---
 
 {{< include ../_includes/generated/hybrid_model-prereqs.md >}}
 
+::: {.im-hook}
+In 1950, output per person in Japan was about 20% of the US level. By 1990 it was about 81%. Along the way Japan grew more than 7% a year through the 1960s, and then, after 1990, less than 1% a year. The United States grew at about 2% the whole time. The Solow model can explain catching up but can't explain why the leader keeps growing. The Romer model explains the leader's growth but has no catching up in it. You need both.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — Combine Solow's capital accumulation with Romer's idea production and you get an economy that does both things real economies do: it *converges* (transition dynamics toward a balanced growth path) and it *keeps growing* (the path itself rises forever at g = z̄ℓL̄). The payoff is a clean policy taxonomy — changing the [savings rate]{.im-glossary-term} s shifts the path's **level**, while changing the research share ℓ tilts its **slope**.
+**The big idea.** Put Solow's capital accumulation and Romer's idea production in one model. Ideas make the long-run path rise forever at $g = \bar z\,\ell\,\bar L$ (researcher productivity $\bar z$ × the research share $\ell$ × population $\bar L$). Capital makes the economy converge toward that path, growing faster than $g$ while it is below it. A higher [savings rate]{.im-glossary-term} $s$ shifts the path up (a [level effect]{.im-glossary-term}). A higher research share $\ell$ makes it steeper (a [growth effect]{.im-glossary-term}).
 :::
 
 ## You'll be able to
 
-- Explain why the hybrid has no steady state in *levels* but does have a balanced growth path where everything grows at g = z̄ℓL̄.
-- Classify a policy as a **level effect** (s, δ) or a **growth effect** (ℓ, z̄) and predict what each does to the log output path.
-- Trace how a capital-poor economy grows *faster than g* during its transition, then settles onto the rising path.
+- Compute the long-run growth rate $g = \bar z\ell\bar L$ and the height of the balanced growth path from given parameters.
+- Classify a change in $s$, $\delta$, $\ell$ or $\bar z$ as a level effect or a growth effect, and sketch it on a ratio scale.
+- Explain why an economy below its balanced growth path grows faster than $g$, and why that extra growth fades.
+- Explain why there is no steady state in levels but there is one in capital per effective worker.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: the **research share** $\ell$ (the fraction of workers who do research instead of making goods) doubles, from 0.10 to 0.20, and stays there. What happens to the dashed balanced growth path, the line the economy ends up riding?
+
+<details><summary>a\) It shifts up but keeps the same slope</summary>
+No. That is what a higher savings rate does. $\ell$ is different because it appears in the growth rate itself, $g = \bar z\ell\bar L$, so it changes how fast the path climbs as well as how high it sits. Raise $\ell$ to 0.20 below and compare the dashed path's slope with the gray comparison run.
+</details>
+<details><summary>b\) It gets steeper for a while, then returns to its old slope</summary>
+No. That temporary burst is what happens when the economy catches up after a *savings* increase. Nothing in the model wears ideas out, so a bigger research share raises the growth rate for good. Raise $\ell$ to 0.20 below and watch the label: $g$ stays at 2.00%/yr.
+</details>
+<details><summary>c\) It becomes permanently steeper: growth doubles from 1% to 2% a year</summary>
+**Correct.** $g = \bar z\ell\bar L = 0.001 \times 0.20 \times 100 = 2\%$. The path starts a little *lower*, because fewer people make goods, but it overtakes the old path within about 20 years and pulls further ahead every year after. Raise $\ell$ to 0.20 below and compare with the gray comparison run.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — the economy starts capital-poor and climbs toward the dashed balanced growth path
+Drag a slider. The economy starts with too little capital and climbs toward the dashed balanced growth path.
 :::
 
 ```{ojs}
 //| echo: false
-viewof s_hy     = Inputs.range([0.05, 0.50], {value: 0.20, step: 0.01, label: "savings rate s"})
-viewof ell_hy   = Inputs.range([0.01, 0.50], {value: 0.10, step: 0.01, label: "research share ℓ"})
-viewof zbar_hy  = Inputs.range([0.0002, 0.002], {value: 0.001, step: 0.0001, label: "idea productivity z̄"})
-viewof delta_hy = Inputs.range([0.02, 0.15], {value: 0.05, step: 0.01, label: "depreciation δ"})
-viewof alpha_hy = Inputs.range([0.20, 0.50], {value: 0.33, step: 0.01, label: "capital share α"})
+viewof s_hy     = Inputs.range([0.05, 0.50], {value: 0.20, step: 0.01, label: html`savings rate ${math`s`}`})
+viewof ell_hy   = Inputs.range([0.01, 0.50], {value: 0.10, step: 0.01, label: html`research share ${math`\ell`}`})
+viewof zbar_hy  = Inputs.range([0.0002, 0.002], {value: 0.001, step: 0.0001, label: html`idea productivity ${math`\bar z`}`})
+viewof delta_hy = Inputs.range([0.02, 0.15], {value: 0.05, step: 0.01, label: html`depreciation ${math`\delta`}`})
+viewof alpha_hy = Inputs.range([0.20, 0.50], {value: 0.33, step: 0.01, label: html`capital share ${math`\alpha`}`})
+viewof pinA = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 // ideas:   A_{t+1} = A_t (1 + z̄·ℓ·L̄)            (ΔA/A = z̄·L_A, L_A = ℓ·L̄)
@@ -55,68 +79,193 @@ sim_hy = {
   return pts;
 }
 
-Plot.plot({
-  marginLeft: 55,
-  x: {label: "time (years) →"},
-  y: {label: "output per person y (log scale)", type: "log", grid: true},
-  marks: [
-    Plot.line(sim_hy.filter(d => d.series === "bgp"), {x: "t", y: "y", stroke: "var(--im-sim)", strokeDasharray: "4 4", strokeWidth: 1.5}),
-    Plot.text([sim_hy.filter(d => d.series === "bgp").at(-1)], {x: "t", y: "y", text: () => `balanced growth path, g = ${(g_hy * 100).toFixed(2)}%/yr`, dx: -8, dy: -10, textAnchor: "end", fill: "var(--im-sim)"}),
-    Plot.line(sim_hy.filter(d => d.series === "economy"), {x: "t", y: "y", stroke: "var(--im-accent)", strokeWidth: 2}),
-    Plot.text([sim_hy.filter(d => d.series === "economy").at(0)], {x: "t", y: "y", text: () => "economy starts capital-poor", dx: 8, dy: 10, textAnchor: "start", fill: "var(--im-accent)"})
-  ]
-})
+{
+  const base = pinned("hybrid_model-1", {sim: sim_hy}, pinA);
+  return mathSvg(Plot.plot({
+    marginLeft: 55,
+    x: {label: "time (years) →"},
+    y: {label: "output per person $y$ (log scale)", type: "log", grid: true},
+    marks: [
+      Plot.line(base.sim, {x: "t", y: "y", z: "series", ...ghost}),
+      Plot.text([base.sim.filter(d => d.series === "bgp").at(-1)], {x: "t", y: "y", text: () => "comparison", dx: -8, dy: 12, textAnchor: "end", fill: "var(--im-fg-muted)"}),
+      Plot.line(sim_hy.filter(d => d.series === "bgp"), {x: "t", y: "y", stroke: "var(--im-sim)", strokeDasharray: "4 4", strokeWidth: 1.5}),
+      Plot.text([sim_hy.filter(d => d.series === "bgp").at(-1)], {x: "t", y: "y", text: () => `balanced growth path, $g$ = ${(g_hy * 100).toFixed(2)}%/yr`, dx: -8, dy: -10, textAnchor: "end", fill: "var(--im-sim)"}),
+      Plot.line(sim_hy.filter(d => d.series === "economy"), {x: "t", y: "y", stroke: "var(--im-accent)", strokeWidth: 2}),
+      Plot.text([sim_hy.filter(d => d.series === "economy").at(0)], {x: "t", y: "y", text: () => "economy starts capital-poor", dx: 8, dy: 10, textAnchor: "start", fill: "var(--im-accent)"})
+    ]
+  }));
+}
 ```
 
-The solid blue line is the economy, started with far less capital than its balanced growth path requires. The dashed red line is that path — rising forever at g = z̄ℓL̄. On a log scale, the transition shows up as extra *curvature*: the blue line is steeper than the dashed line while catching up, then locks onto its slope.
+The solid blue line is the economy. It starts with far less capital than its long-run path calls for. The dashed red line is that long-run path, the [balanced growth path]{.im-glossary-term}, which rises forever at $g = \bar z\ell\bar L$. The vertical axis is a log scale, so slope means growth rate. While the economy is catching up, the blue line is steeper than the dashed line. Once it has caught up, the two run together.
+
+The two gray dashed lines are a **comparison run** (the economy and its path). They start at the default settings, and *Pin this run* replaces them with whatever is on screen. Use them to tell a parallel shift from a change in slope. The population is fixed at $\bar L = 100$.
 :::
 
 ## Core intuition
 
-The Solow model gets the medium run right and the long run wrong. Capital accumulation with [diminishing returns]{.im-glossary-term} produces exactly the convergence we see in the data — capital-poor economies grow fast, then slow down as they approach their [steady state]{.im-glossary-term}. But once there, growth stops unless technology improves for reasons the model never explains: [total factor productivity]{.im-glossary-term} falls from the sky. The Romer model has the opposite problem. Nonrival ideas produced by researchers deliver sustained, chosen growth at g = z̄ℓL̄ — but because output is linear in labor with no capital, every parameter change takes effect instantly. There are no transitions, no catch-up, no economies growing faster than others because they started behind.
+**Two models, each missing a piece.** The Solow model is good at the medium run. Capital has [diminishing returns]{.im-glossary-term}, so a country with little capital grows fast and then slows as it nears its [steady state]{.im-glossary-term}. But once it gets there, growth in output per person stops unless technology improves, and Solow doesn't say why technology would improve.
 
-The hybrid simply lets each model do its job. Ideas grow Romer-style, A_{t+1} = A_t(1 + z̄ℓL̄), so productivity growth is endogenous and never stalls. Capital accumulates Solow-style out of savings, K_{t+1} = K_t + sY_t − δK_t, so the economy has a stock to build up and diminishing returns to fight against. The trick for taming this two-engine machine is to measure capital *per effective worker*: [capital per effective worker]{.im-glossary-term} k̃ = K/(AL_Y) is capital divided by the ever-growing idea stock, and *that* ratio behaves exactly like Solow's k̃ — it converges to a constant k̃* = (s/(g+δ))^{1/(1−α)}. There is no steady state in levels; there is a steady state in ratios, and the economy rides it upward forever.
+The Romer model is good at the long run. Researchers produce nonrival ideas, and growth continues at $g = \bar z\ell\bar L$. But it has no capital, so any change takes full effect at once. No country in it ever catches up to another.
 
-That structure yields the chapter's punchline: a taxonomy of policy. Raise the savings rate s and you raise k̃* — the whole balanced growth path shifts *up*, but its slope is untouched, because s appears nowhere in g = z̄ℓL̄. That is a **level effect**: temporarily faster growth during the transition, then back to the same g at a permanently higher altitude. Raise the research share ℓ (or z̄) and you change g itself — the path *tilts*. That is a **growth effect**, and on a log-scale chart the two are impossible to confuse: level effects are parallel shifts, growth effects are slope changes. Where δ eats capital and drags the level down, nothing in the model ever eats ideas — which is why the slope, once chosen, is forever.
+**The hybrid lets each do its job.** Start with the simulator's default economy: 100 people, 10 in research and 90 making goods. Ideas grow as in Romer. Each researcher adds 0.1% a year to the idea stock ($\bar z = 0.001$), so ideas grow 10 × 0.1% = 1% a year. Capital grows as in Solow. Each year the economy saves 20% of its output and adds it to the capital stock, and 5% of the existing capital wears out.
+
+**The trick: divide by the moving target.** Capital, output and ideas all grow forever here, so nothing settles down in levels. Measure capital relative to ideas and goods workers instead. That ratio is [capital per effective worker]{.im-glossary-term}, $\tilde k = K/(A \times L_Y)$, and it does settle down. It behaves just like Solow's $\tilde k$: when it is low, investment exceeds what's needed to keep up and it rises, and when it is high it falls. It comes to rest at
+
+$$\tilde k^{*} = \left(\frac{s}{g+\delta}\right)^{\frac{1}{1-\alpha}}.$$
+
+Here $s$ is the savings rate, $\delta$ is the depreciation rate, $\alpha$ is capital's share of income and $g$ is the growth rate of ideas. With the default numbers ($\alpha = 0.33$), that is $(0.20/0.06)^{1/0.67} \approx 6.0$.
+
+So the economy has a resting point in the *ratio* and none in levels. When $\tilde k$ is constant, capital and output grow exactly as fast as ideas. That situation is the balanced growth path: everything grows at the same steady rate $g$.
+
+**Level effects and growth effects.** This is the part to hold on to for exams.
+
+- Raise the **savings rate** $s$. $\tilde k^*$ goes up, so the whole balanced growth path shifts up. Its slope doesn't change, because $s$ isn't in $g = \bar z\ell\bar L$. The economy grows faster than $g$ for a while as it climbs to the higher path, then goes back to growing at $g$. That is a level effect.
+- Raise the **research share** $\ell$ (or researcher productivity $\bar z$). Now $g$ itself changes, and the path becomes steeper for good. That is a growth effect. Raising $\ell$ also lowers the starting height a little, because fewer people make goods.
+- Raise **depreciation** $\delta$. Capital wears out faster, $\tilde k^*$ falls and the path shifts down. Another level effect.
+
+On a ratio-scale chart you can tell them apart at a glance: a level effect is a parallel shift and a growth effect is a change in slope.
+
+**Catching up.** An economy that starts below its balanced growth path has a high return to investment, because capital is scarce relative to ideas. So it grows faster than $g$, and the farther below it starts, the faster it grows. As it closes the gap, growth slows toward $g$. Economists call this [transition dynamics]{.im-glossary-term}.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
 
-**Setup** (the notebook's equations, with population fixed at L̄, i.e. n = 0, and labor split by the research share $\ell$):
-$$Y_t = K_t^{\alpha}\,(A_t L_{Y})^{1-\alpha}, \qquad L_{Y} = (1-\ell)\bar L, \qquad L_{A} = \ell \bar L$$
+**Step 1: write down the model.** *Why: three equations, one each for output, capital and ideas.* Population is fixed at $\bar L$. A share $\ell$ does research, so $L_A = \ell \bar L$ and $L_Y = (1-\ell)\bar L$.
+$$Y_t = K_t^{\alpha}\,(A_t L_{Y})^{1-\alpha} \qquad \text{(output)}$$
 $$K_{t+1} = K_t + s\,Y_t - \delta\,K_t \qquad \text{(capital: Solow)}$$
 $$A_{t+1} = A_t\,(1 + \bar z\,L_A) = A_t\,(1 + \bar z\,\ell\,\bar L) \qquad \text{(ideas: Romer)}$$
+$Y$ is output, $K$ capital, $A$ the stock of ideas, $\alpha$ capital's share of income, $s$ the savings rate, $\delta$ the depreciation rate and $\bar z$ researcher productivity.
 
-**Ideas grow at a constant rate.** Immediately, $g \equiv \Delta A_{t+1}/A_t = \bar z\,\ell\,\bar L$ — endogenous, chosen by ℓ, never diminishing.
+**Step 2: the growth rate of ideas.** *Why: it comes straight from the third equation.*
+$$g \equiv \frac{A_{t+1}-A_t}{A_t} = \bar z\,\ell\,\bar L.$$
+It is constant, and it is chosen inside the model through $\ell$.
 
-**Detrend by effective workers.** Define $\tilde k_t = K_t/(A_t L_Y)$ and $\tilde y_t = Y_t/(A_t L_Y) = \tilde k_t^{\alpha}$. Dividing the capital equation by $A_{t+1}L_Y = (1+g)A_t L_Y$:
+**Step 3: measure everything per effective worker.** *Why: levels grow forever, but these ratios can settle down.* Define $\tilde k_t = K_t/(A_t L_Y)$ and $\tilde y_t = Y_t/(A_t L_Y)$. Dividing the production function by $A_t L_Y$ gives $\tilde y_t = \tilde k_t^{\alpha}$.
+
+**Step 4: the law of motion for $\tilde k$.** *Why: to see whether the ratio converges.* Divide the capital equation by $A_{t+1}L_Y = (1+g)A_t L_Y$:
 $$\tilde k_{t+1} = \frac{(1-\delta)\,\tilde k_t + s\,\tilde k_t^{\alpha}}{1+g}.$$
-This is Solow's transition equation with $g$ playing the role exogenous tech growth played there — except here $g$ is produced inside the model.
+This is the Solow transition equation with technology growth $g$. The only difference is that $g$ now comes from the model.
 
-**Balanced growth path.** Setting $\tilde k_{t+1} = \tilde k_t = \tilde k^*$ gives $s\,\tilde k^{*\alpha} = (g+\delta)\,\tilde k^*$, so
+**Step 5: the balanced growth path.** *Why: set the ratio constant and solve.* Put $\tilde k_{t+1} = \tilde k_t = \tilde k^*$. Multiplying through by $(1+g)$ and cancelling gives $s\,\tilde k^{*\alpha} = (g+\delta)\,\tilde k^*$: saving per effective worker equals what is needed to replace worn-out capital and keep up with growing ideas. So
 $$\tilde k^* = \left(\frac{s}{g+\delta}\right)^{\frac{1}{1-\alpha}}, \qquad \tilde y^* = (\tilde k^*)^{\alpha} = \left(\frac{s}{g+\delta}\right)^{\frac{\alpha}{1-\alpha}}.$$
 
-**Output per person.** $y_t = Y_t/\bar L = A_t (1-\ell)\,\tilde k_t^{\alpha}$. On the BGP, $\tilde k_t$ is constant, so $y_t$ grows exactly as fast as $A_t$:
-$$g_y = g = \bar z\,\ell\,\bar L, \qquad y_t^* = \left(\frac{s}{g+\delta}\right)^{\frac{\alpha}{1-\alpha}}(1-\ell)\,A_0\,(1+g)^t.$$
+**Step 6: output per person.** *Why: this is what the chart plots.* $y_t = Y_t/\bar L = A_t (1-\ell)\,\tilde k_t^{\alpha}$. On the balanced growth path $\tilde k_t$ is constant, so $y_t$ grows exactly as fast as $A_t$:
+$$g_y = g = \bar z\,\ell\,\bar L, \qquad y_t^* = \underbrace{\left(\frac{s}{g+\delta}\right)^{\frac{\alpha}{1-\alpha}}(1-\ell)\,A_0}_{\text{level}}\;\underbrace{(1+g)^t}_{\text{growth}}.$$
 
-**Why s moves the level and ℓ moves the slope.** In $y_t^*$, the savings rate appears only inside the level term $(s/(g+\delta))^{\alpha/(1-\alpha)}$ — raising s shifts the whole path up by a constant factor without touching the exponent's growth factor $(1+g)^t$. The research share ℓ appears in the slope, $g = \bar z \ell \bar L$, as well as twice in the level (the goods-labor term $1-\ell$ and, mildly, through $g$ in the denominator $g+\delta$) — so raising ℓ tilts the path steeper while nudging its starting height down. Off the BGP, $\tilde k_t \to \tilde k^*$ with Solow-style convergence, which is why a capital-poor economy temporarily grows faster than $g$.
+**Step 7: read off level and growth effects.** The savings rate $s$ and depreciation $\delta$ appear only in the level term, so changing them shifts the path by a constant factor and leaves the growth factor $(1+g)^t$ alone. The research share $\ell$ appears in the growth term through $g = \bar z \ell \bar L$. It also appears in the level term twice, through $(1-\ell)$ and, mildly, through $g$ in $g+\delta$, and both of those lower the level. So raising $\ell$ tilts the path up and nudges its starting height down.
+
+**Step 8: off the path.** If $\tilde k_t < \tilde k^*$, Step 4 gives $\tilde k_{t+1} > \tilde k_t$. Output per person is $A_t(1-\ell)\tilde k_t^\alpha$, so it grows at about $g$ plus $\alpha$ times the growth rate of $\tilde k$. That second piece is positive while the economy is below its path and shrinks to zero as it arrives.
+
+**A note on notation.** This chapter attaches $A$ to labor: $Y = K^{\alpha}(AL_Y)^{1-\alpha}$. Some textbooks (Jones's *Macroeconomics* is one, where the research share also carries a bar, $\bar\ell$) write the combined model as $Y = A K^{1/3} L_Y^{2/3}$, with $A$ multiplying the whole function. Then output per person grows at $g_A/(1-\alpha) = \tfrac{3}{2}\,\bar z \ell \bar L$ in the long run, because faster idea growth also induces more capital accumulation. The economics is identical. The two $A$'s are measured in different units, related by $A_{\text{Jones}} = A^{1-\alpha}$. Use whichever form your course uses, and check which one a problem gives you before computing a growth rate.
 
 </details>
 :::
 
 ## What the simulator showed
 
-At the defaults (s = 0.20, ℓ = 0.10, z̄ = 0.001, δ = 0.05, α = 0.33), the BGP grows at g = 0.001 × 0.10 × 100 = **1.00%/yr** and starts at y* ≈ 1.63, while the economy starts at only y ≈ 0.44 — about 27% of its path. So the blue line is initially much steeper than 1%: pure Solow transition dynamics. By t ≈ 30 it has closed most of the gap (≈ 85% of the path), by t ≈ 100 it is within 1%, and by t = 150 it grows at almost exactly 1.00%/yr — Romer's engine has taken over. Now push **s** to 0.30: the dashed path jumps up ≈ 22% (to y*₀ ≈ 1.99) but keeps the *same* slope — a level effect, and the economy chases the higher path with a temporary growth burst. Push **ℓ** to 0.20 instead: the dashed path *tilts* to 2.00%/yr while starting slightly lower — a growth effect. One chart, two visually distinct kinds of policy.
+**At the defaults** ($s = 0.20$, $\ell = 0.10$, $\bar z = 0.001$, $\delta = 0.05$, $\alpha = 0.33$), the balanced growth path grows at $g = 0.001 \times 0.10 \times 100 = 1.00\%$ a year and starts at a height of about 1.63. The economy starts at about 0.44, only 27% of the way up to its path.
+
+**The catch-up.** The blue line is much steeper than 1% at first: output per person grows more than 20% in the first year and about 4% a year by year 10. That is Solow-style transition growth. By year 30 the economy is at about 85% of its path, by year 100 it is within 1%, and by year 150 it is growing at almost exactly 1.00% a year. From then on, ideas are the only thing driving growth.
+
+**Raising $s$ to 0.30.** The dashed path jumps up by about 22%, to a starting height of about 1.99, and keeps the same slope. Level effect. The blue line chases the higher path with a temporary burst of growth.
+
+**Raising $\ell$ to 0.20 instead.** The dashed path tilts to 2.00% a year and starts a bit lower, at about 1.34. Growth effect. It overtakes the old path after about 20 years.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example 1: find the balanced growth path
+
+**The question.** An economy has $\bar L = 100$, $\ell = 0.10$, $\bar z = 0.001$, $s = 0.20$, $\delta = 0.05$, $\alpha = 0.33$ and $A_0 = 1$. Production is $Y = K^{\alpha}(A L_Y)^{1-\alpha}$. (a) What is the long-run growth rate of output per person? (b) What is capital per effective worker on the balanced growth path? (c) How high is the balanced growth path in year 0, and in year 50?
+
+**Step 1: growth rate.** $g = \bar z \times \ell \times \bar L = 0.001 \times 0.10 \times 100 = 0.01$, so 1% a year. Notice that $s$, $\delta$ and $\alpha$ play no part.
+
+**Step 2: write down the condition for the ratio.** On the balanced growth path, saving per effective worker equals the investment needed to stand still: $s\,\tilde k^{\alpha} = (g+\delta)\,\tilde k$.
+
+**Step 3: solve for $\tilde k^*$.** $\tilde k^* = \left(\dfrac{s}{g+\delta}\right)^{1/(1-\alpha)} = (0.20/0.06)^{1/0.67} = 3.333^{1.4925} \approx 6.03$.
+
+**Step 4: output per effective worker.** $\tilde y^* = (\tilde k^*)^{\alpha} = 6.03^{0.33} \approx 1.81$.
+
+**Step 5: convert to output per person.** Only 90% of people make goods, so $y_0^* = A_0 \times (1-\ell) \times \tilde y^* = 1 \times 0.90 \times 1.81 \approx 1.63$.
+
+**Step 6: grow it forward.** $y_{50}^* = 1.63 \times 1.01^{50} = 1.63 \times 1.645 \approx 2.68$.
+
+**Answer.** $g = 1\%$ a year; $\tilde k^* \approx 6.03$; the balanced growth path is at about 1.63 in year 0 and about 2.68 in year 50.
+
+**Sanity check.** These are the simulator's default settings. The dashed line's label reads $g = 1.00\%$/yr, and the line starts a little above 1.6 and passes about 2.7 at year 50 ✓.
+:::
+
+::: {.im-worked}
+#### Worked example 2: level effect or growth effect?
+
+**The question.** Start from the economy in example 1. Consider two separate policies. Policy A raises the savings rate from 0.20 to 0.30. Policy B raises the research share from 0.10 to 0.20. For each, find the new long-run growth rate and the new height of the balanced growth path in year 0, and say what kind of effect it is.
+
+**Step 1: policy A, growth.** $g = \bar z\ell\bar L$ has no $s$ in it. Growth stays at 1%.
+
+**Step 2: policy A, level.** The level term is $\left(\dfrac{s}{g+\delta}\right)^{\alpha/(1-\alpha)}$. Only $s$ changes, so the path is multiplied by $(0.30/0.20)^{0.33/0.67} = 1.5^{0.4925} \approx 1.22$. New height: 1.63 × 1.22 ≈ 1.99.
+
+**Step 3: policy B, growth.** $g = 0.001 \times 0.20 \times 100 = 0.02$. Growth doubles to 2%.
+
+**Step 4: policy B, level.** Two things change. The goods-worker term falls from 0.90 to 0.80. And $g + \delta$ rises from 0.06 to 0.07, so $\tilde y^* = (0.20/0.07)^{0.4925} \approx 1.68$. New height: 0.80 × 1.68 ≈ 1.34, down from 1.63.
+
+**Step 5: when does policy B's path overtake the original?** Solve $1.34 \times 1.02^t = 1.63 \times 1.01^t$: $t = \ln(1.63/1.34) \div \ln(1.02/1.01) \approx 20$ years.
+
+**Answer.** Policy A is a level effect: the path is 22% higher at every date and still grows at 1%. Policy B is a growth effect: the path starts about 18% lower, grows at 2%, and is ahead after about 20 years.
+
+**Sanity check.** After 100 years, policy A's path is at $1.99 \times 1.01^{100} \approx 5.4$ and policy B's is at $1.34 \times 1.02^{100} \approx 9.7$. Given enough time, a growth effect beats a level effect ✓. In the simulator, try each change against the gray comparison run: A is a parallel shift, B is a tilt ✓.
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: Japan and South Korea catch up, then slow down
+In 1950 Japan's output per person was about 20% of the US level and South Korea's about 7%. Japan reached about 81% by 1990. South Korea reached about 38% by 1990 and about 71% by 2022. During the climb they grew far faster than the United States: Japan's output per person rose about 7.6% a year from 1961 to 1973, and South Korea's about 8.2% a year from 1970 to 1990.
+
+Then growth slowed as each came closer to the frontier. Japan averaged about 0.9% a year from 1991 to 2019. South Korea averaged about 3.0% a year in the 2010s.
+
+That is the blue line in the simulator. An economy far below its balanced growth path grows much faster than $g$, and the gap in growth rates shrinks as the gap in levels closes. (Japan's ratio to the US has slipped since its early-1990s peak, to about 65% in 2022, which the simple model doesn't predict. Convergence in the real world is toward each country's own path, and those paths can move.)
+
+*Sources: Maddison Project Database 2023 for income relative to the US; World Bank World Development Indicators (series NY.GDP.PCAP.KD.ZG, averages of annual growth rates of real GDP per capita).*
+:::
+
+::: {.im-real-world}
+#### In the real world: high saving buys a level
+South Korea saves about a third of its GDP (34% in 2024). The United States saves less than a fifth (18.5% in 2024). In the hybrid model that difference raises South Korea's balanced growth path relative to what it would otherwise be. It doesn't give South Korea a permanently higher growth rate. In the long run both countries draw on the same growing world stock of ideas, which is why growth in the rich countries tends toward similar rates.
+
+*Source: World Bank World Development Indicators, gross domestic savings as a share of GDP (2024).*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"The hybrid economy converges to a steady state, so growth eventually stops."** Only the *ratio* k̃ = K/(AL_Y) converges. Because A grows forever at z̄ℓL̄, the levels of K, Y, and y all keep rising — the economy converges *to a moving target*. That's the whole point of the hybrid: Solow-style convergence toward a path, Romer-style growth of the path itself.
+**"The economy converges to a steady state, so growth eventually stops."** Only the *ratio* $\tilde k = K/(A L_Y)$ stops changing. Ideas keep growing at $\bar z\ell\bar L$, so capital, output and output per person keep growing too. The economy converges to a moving target. Convergence comes from the Solow half of the model and the rising target comes from the Romer half.
 :::
 
 ::: {.im-confusion}
-**"Raising the savings rate raises growth — I can see the line get steeper."** Look again at *when* it's steeper. Raising s steepens the blue line only during the transition to the new, higher balanced growth path; the dashed path it converges to has exactly the same slope as before, because s does not appear in g = z̄ℓL̄. In this model only the idea parameters (ℓ, z̄, L̄) change long-run growth. Savings buys altitude, research buys climb rate.
+**"Raising the savings rate raises growth. I can see the line get steeper."** Look at when it is steeper. After $s$ rises, the blue line is steeper only while the economy climbs to its new, higher path. The dashed path it is heading for has the same slope as before, because $s$ doesn't appear in $g = \bar z\ell\bar L$. In this model only $\ell$, $\bar z$ and $\bar L$ change long-run growth.
+:::
+
+::: {.im-confusion}
+**"The research share only affects the slope."** It also moves the level, downward. Raising $\ell$ takes workers out of goods production, and the faster growth of ideas means more investment is needed just to keep $\tilde k$ steady. In worked example 2 the path's starting height fell from 1.63 to 1.34. On an exam, a full answer for a rise in $\ell$ mentions both: a lower level at first and a permanently higher growth rate.
+:::
+
+::: {.im-confusion}
+**"My textbook says output per person grows at 1.5 times the growth rate of ideas, and this chapter says they're equal."** Both are right for their own way of writing the production function. If $A$ multiplies labor, as here, output per person grows at $g_A$. If $A$ multiplies the whole function, $Y = A K^{1/3} L_Y^{2/3}$, it grows at $\tfrac{3}{2}\,g_A$. The note at the end of the math section shows the connection. Check which form a problem uses.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked, version 1: classify and sketch.** "The savings rate (or depreciation rate, or research share) changes permanently. Sketch output per person over time on a ratio scale." For $s$ or $\delta$: draw the old path, a new parallel path above or below it, and a curve that leaves the old path at the date of the change and bends smoothly onto the new one. Output never jumps, because capital takes time to build. For $\ell$: output drops at once (fewer goods workers), then the economy heads for a steeper path.
+- **How it's asked, version 2: compute.** Find $g = \bar z\ell\bar L$ first. Then $\tilde k^* = \left(\dfrac{s}{g+\delta}\right)^{1/(1-\alpha)}$, then output per person on the path, $A \times (1-\ell) \times (\tilde k^*)^{\alpha}$. Worked example 1 is this question.
+- **How it's asked, version 3: explain catch-up.** "Why did country X grow faster than the US for decades and then slow down?" It started below its balanced growth path, so it grew faster than $g$, and the extra growth faded as it closed the gap.
+- **Trap.** Saying a higher savings rate raises long-run growth. It raises the level and gives temporarily faster growth.
+- **Trap.** Using Solow's $n + g + \delta$ when the problem has a fixed population. Here $n = 0$, so the break-even term is $g + \delta$.
+- **Trap.** Forgetting that $g$ in $\tilde k^*$ is itself $\bar z\ell\bar L$. Change $\ell$ and you have to recompute $\tilde k^*$ too.
+- **If you only remember three things:** (1) Long-run growth is $g = \bar z\ell\bar L$ and saving has nothing to do with it. (2) $s$ and $\delta$ shift the path (level effects), while $\ell$ and $\bar z$ tilt it (growth effects). (3) Below the path, growth is faster than $g$, and the farther below, the faster.
 :::
 
 ## Self-check
@@ -124,26 +273,74 @@ At the defaults (s = 0.20, ℓ = 0.10, z̄ = 0.001, δ = 0.05, α = 0.33), the B
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-In the Solow-Romer hybrid, a country permanently raises its savings rate s. What happens to output per person in the long run?
+In the Solow-Romer hybrid, a country permanently raises its savings rate $s$. What happens to output per person in the long run?
 
 <details><summary>a\) Its long-run growth rate rises, because more savings funds more R&D</summary>
-No — in this model savings funds only *capital*, and g = z̄ℓL̄ contains no s. Growth rises only temporarily, during the transition.
+No. In this model savings pays for capital only, and $g = \bar z\ell\bar L$ has no $s$ in it. Growth is higher only for a while, during the transition.
 </details>
 <details><summary>b\) The balanced growth path shifts up, but its long-run slope is unchanged</summary>
-**Correct**. Higher s raises k̃* = (s/(g+δ))^{1/(1−α)}, lifting the level term of y*ₜ — a parallel upward shift on the log chart — while the growth rate stays g = z̄ℓL̄.
+**Correct.** Higher $s$ raises $\tilde k^* = \left(\dfrac{s}{g+\delta}\right)^{1/(1-\alpha)}$, which lifts the level of the path. On the log chart that is a parallel upward shift. The growth rate stays $g = \bar z\ell\bar L$.
 </details>
 <details><summary>c\) Nothing happens, because ideas are the only source of anything in this model</summary>
-No — ideas are the only source of long-run *growth*, but capital still determines the *level* of the path. Higher s makes the country permanently richer at every date.
+No. Ideas are the only source of long-run *growth*, but capital still sets the *level* of the path. Higher $s$ makes the country permanently richer at every date.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set **s = 0.30, ℓ = 0.20, z̄ = 0.001, δ = 0.05, α = 0.33**. What growth rate does the dashed balanced-growth-path label report? Then slide s back down to 0.20 — does the label change?
+Set $s = 0.30$, $\ell = 0.20$, $\bar z = 0.001$, $\delta = 0.05$, $\alpha = 0.33$. What growth rate does the dashed balanced-growth-path label report? Then slide $s$ back down to 0.20. Does the label change?
 
 <details><summary>Reveal answer</summary>
-`g = z̄·ℓ·L̄ = 0.001 × 0.20 × 100 = 0.02`, so the label reads **g = 2.00%/yr**. Sliding s back to 0.20 does **not** change the label — the dashed path drops to a lower level (its starting height falls from about 1.64 toward 1.34) but keeps the same 2.00%/yr slope. Savings is a level effect; only ℓ, z̄, and L̄ move the slope.
+$g = \bar z\,\ell\,\bar L = 0.001 \times 0.20 \times 100 = 0.02$, so the label reads **$g$ = 2.00%/yr**. Sliding $s$ back to 0.20 does **not** change the label. The dashed path drops to a lower level (its starting height falls from about 1.64 to about 1.34) and keeps the same 2.00%/yr slope. Savings is a level effect. Only $\ell$, $\bar z$ and $\bar L$ move the slope.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+With $\alpha = 0.33$, a country doubles its savings rate from 0.20 to 0.40 and nothing else changes. By about how much does the level of its balanced growth path rise?
+
+<details><summary>a\) It doubles (a 100% rise)</summary>
+No. Capital has diminishing returns, so output rises by less than saving does. The level is proportional to $s^{\alpha/(1-\alpha)}$, and that exponent is about 0.49.
+</details>
+<details><summary>b\) By about 41%</summary>
+**Correct.** The level term is $\left(\dfrac{s}{g+\delta}\right)^{\alpha/(1-\alpha)}$. Doubling $s$ multiplies it by $2^{0.33/0.67} = 2^{0.49} \approx 1.41$. The growth rate doesn't change at all.
+</details>
+<details><summary>c\) It doesn't rise; only research changes the path</summary>
+No. Research is the only thing that changes the *slope*. Saving changes the height.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+An earthquake destroys a third of a country's capital stock. Its people, its ideas and all its parameters are unchanged. What does the hybrid model predict for growth in output per person afterwards?
+
+<details><summary>a\) Slower than $g$ for a while, because the country is poorer</summary>
+No. Being below the balanced growth path makes capital scarce and investment very productive, so the economy grows *faster* than $g$ while it rebuilds.
+</details>
+<details><summary>b\) Faster than $g$ for a while, then back to $g$</summary>
+**Correct.** Output falls on impact, which puts the economy below its unchanged balanced growth path. It then grows faster than $g$, with the extra growth fading as $\tilde k$ returns to $\tilde k^*$. In the long run it is back on the same path, growing at $g$.
+</details>
+<details><summary>c\) Exactly $g$ throughout, because ideas weren't destroyed</summary>
+No. That would be true in the pure Romer model, which has no capital. Here the capital stock has to be rebuilt, and that produces transition dynamics.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+An economy has $\bar L = 100$, $\ell = 0.15$, $\bar z = 0.001$, $s = 0.26$, $\delta = 0.05$, $A_0 = 1$ and capital share $\alpha = 0.5$ (so the square roots are easy). Find (a) the long-run growth rate, (b) capital per effective worker on the balanced growth path, and (c) the height of the balanced growth path in year 0. Work it out on paper before you check.
+
+<details><summary>Reveal answer</summary>
+(a) $g = \bar z \ell \bar L = 0.001 \times 0.15 \times 100 = 0.015$, so **1.5% a year**.
+
+(b) $\tilde k^* = \left(\dfrac{s}{g+\delta}\right)^{1/(1-\alpha)} = \left(\dfrac{0.26}{0.065}\right)^{2} = 4^2 = \mathbf{16}$.
+
+(c) $\tilde y^* = \sqrt{16} = 4$, and $y_0^* = A_0(1-\ell)\,\tilde y^* = 1 \times 0.85 \times 4 = \mathbf{3.4}$.
+
+To check in the simulator, set $s = 0.26$, $\ell = 0.15$, $\bar z = 0.001$, $\delta = 0.05$ and $\alpha = 0.50$. The label reads $g = 1.50\%$/yr and the dashed path starts at about 3.4.
 </details>
 </div>
 

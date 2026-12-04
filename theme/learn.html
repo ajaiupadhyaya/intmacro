@@ -1,0 +1,385 @@
+<script>
+// Active-learning layer. Progressive enhancement over the authored markup, so a
+// chapter still reads fine if this script never runs.
+//
+//  1. Multiple-choice (.im-mcq with several <details>, one whose body starts
+//     with "Correct") becomes commit-to-an-answer buttons with feedback. A wrong
+//     pick explains why and leaves the other options open for another try; the
+//     score counts first attempts only.
+//  2. Single-answer challenges ("Reveal answer") ask for the student's own
+//     answer first, then a self-grade ("I got it" / "Not yet").
+//  3. Prediction questions (.im-mcq.im-predict) use the same buttons but are
+//     not scored — a wrong prediction is the point.
+//  4. "What the simulator showed" stays folded until the student has played
+//     with the sliders and asks for it.
+//  5. Progress: a score panel in Self-check, and a ✓ beside finished chapters
+//     in the sidebar and on the home page. Stored in localStorage only.
+//  6. Orientation: which track a chapter belongs to ("Growth, chapter 3 of 14"
+//     above the title, track colours in the sidebar), progress meters and a
+//     "continue" button on the home and track pages, and step/answer classes
+//     inside worked examples. Presentation only; none of it changes 1–5.
+(() => {
+  const NS = "im:v1:";
+  const slugOf = (href) => {
+    const m = String(href).split(/[?#]/)[0].match(/([^/]+?)(\.html)?$/);
+    return m ? decodeURIComponent(m[1]) : "";
+  };
+  const pageSlug = slugOf(location.pathname) || "index";
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(NS + k)) ?? d; } catch { return d; } };
+  const save = (k, v) => { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch { /* private mode */ } };
+
+  const state = load("page:" + pageSlug, {});
+  const graded = [];            // {id, kind} for every scored question on the page
+  const persist = () => { save("page:" + pageSlug, state); refreshScore(); };
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const bodyOf = (details) => {
+    // Everything in <details> except its <summary>, as a detached fragment.
+    const box = el("div", "im-explain");
+    [...details.childNodes].forEach((c) => { if (c.nodeName !== "SUMMARY") box.appendChild(c.cloneNode(true)); });
+    return box;
+  };
+  // Math in quiz options and answers. MathJax typesets the page once, at load;
+  // this script moves answers out of the page before that happens, so anything
+  // it puts back on screen has to be typeset again.
+  const typeset = (node, tries = 0) => {
+    const MJ = window.MathJax;
+    if (MJ && MJ.typesetPromise) {
+      (MJ.startup && MJ.startup.promise ? MJ.startup.promise : Promise.resolve())
+        .then(() => MJ.typesetPromise([node])).catch(() => {});
+    } else if (tries < 50) setTimeout(() => typeset(node, tries + 1), 200);
+  };
+  const isCorrect = (details) => {
+    const b = bodyOf(details);
+    return /^\s*correct\b/i.test(b.textContent);
+  };
+
+  // ---------- 1 & 3: multiple choice / prediction ----------
+  function upgradeChoice(mcq, id, predict) {
+    const opts = [...mcq.querySelectorAll(":scope > details")];
+    const list = el("div", "im-opts");
+    list.setAttribute("role", "group");
+    const fb = el("div", "im-feedback");
+    fb.setAttribute("aria-live", "polite");
+    const rec = state[id] || (state[id] = {});
+
+    const buttons = opts.map((d, i) => {
+      const btn = el("button", "im-opt");
+      btn.type = "button";
+      // Copy the option's markup, not just its text, so math and emphasis survive.
+      d.querySelector("summary").childNodes.forEach((c) => btn.appendChild(c.cloneNode(true)));
+      if (btn.firstChild && btn.firstChild.nodeType === 3) btn.firstChild.textContent = btn.firstChild.textContent.replace(/^\s+/, "");
+      btn.dataset.correct = isCorrect(d) ? "1" : "0";
+      btn.addEventListener("click", () => choose(i, true));
+      list.appendChild(btn);
+      typeset(btn);
+      return btn;
+    });
+
+    function choose(i, fresh) {
+      const btn = buttons[i];
+      const right = btn.dataset.correct === "1";
+      if (fresh) {
+        if (rec.first == null) rec.first = right;
+        rec.tried = [...new Set([...(rec.tried || []), i])];
+        if (right) rec.done = true;
+        persist();
+      }
+      btn.classList.add(right ? "is-correct" : "is-wrong");
+      // .is-fresh marks an answer given just now, so the theme can celebrate it
+      // without replaying the animation every time the page is reopened.
+      buttons.forEach((b) => b.classList.remove("is-fresh"));
+      if (fresh) btn.classList.add("is-fresh");
+      btn.disabled = true;
+      fb.replaceChildren();
+      const head = el("div", "im-feedback-head " + (right ? "ok" : "no"),
+        predict ? (right ? "Good prediction." : "Not what the model says — that's useful to know.")
+                : (right ? "Correct." : "Not quite."));
+      const body = bodyOf(opts[i]);
+      // The heading already says "Correct.", so drop the authored lead-in that repeats it.
+      const lead = body.querySelector("strong");
+      const before = lead ? [...lead.parentElement.childNodes].slice(0, [...lead.parentElement.childNodes].indexOf(lead)) : [];
+      if (right && lead && before.every((n) => n.nodeType === 3 && !n.textContent.trim()) && /^correct\W*$/i.test(lead.textContent.trim())) {
+        const next = lead.nextSibling;
+        lead.remove();
+        if (next && next.nodeType === 3) next.textContent = next.textContent.replace(/^[\s.:—–-]+/, "");
+      }
+      fb.append(head, body);
+      typeset(body);
+      if (right) {
+        buttons.forEach((b) => (b.disabled = true));
+        if (predict) fb.appendChild(el("p", "im-feedback-next", "Now test it: use the simulator below and watch it happen."));
+      } else {
+        fb.appendChild(el("p", "im-feedback-next", predict ? "Pick again, or go test it in the simulator." : "Try another option."));
+      }
+    }
+
+    opts.forEach((d) => d.remove());
+    mcq.append(list, fb);
+    if (!predict) graded.push({ id });
+    // Restore a previous visit.
+    (rec.tried || []).forEach((i) => buttons[i] && choose(i, false));
+  }
+
+  // ---------- 2: open challenge with self-grade ----------
+  function upgradeOpen(mcq, id) {
+    const d = mcq.querySelector(":scope > details");
+    const rec = state[id] || (state[id] = {});
+    const wrap = el("div", "im-open");
+    const label = el("label", "im-open-label", "Your answer (write it before you check):");
+    const input = el("textarea", "im-open-input");
+    input.rows = 2;
+    input.value = rec.answer || "";
+    label.appendChild(input);
+    const check = el("button", "im-btn-check", "Check my answer");
+    check.type = "button";
+    const peek = el("button", "im-btn-peek", "I'm stuck — show me");
+    peek.type = "button";
+    const out = el("div", "im-feedback");
+    out.setAttribute("aria-live", "polite");
+    const sync = () => { check.disabled = input.value.trim() === ""; };
+    input.addEventListener("input", () => { rec.answer = input.value; save("page:" + pageSlug, state); sync(); });
+    sync();
+
+    function reveal(fresh) {
+      check.remove(); peek.remove();
+      input.readOnly = true;
+      const worked = bodyOf(d);
+      out.replaceChildren(el("div", "im-feedback-head", "Worked answer"), worked);
+      typeset(worked);
+      const grade = el("div", "im-selfgrade");
+      const q = el("span", "im-selfgrade-q", "Did you get it?");
+      const yes = el("button", "im-opt", "✓ I got it");
+      const no = el("button", "im-opt", "✗ Not yet");
+      yes.type = no.type = "button";
+      const mark = (v, fresh2) => {
+        rec.grade = v;
+        if (rec.first == null) rec.first = v;
+        rec.done = true;
+        yes.classList.toggle("is-correct", v); no.classList.toggle("is-wrong", !v);
+        if (fresh2) (v ? yes : no).classList.add("is-fresh");
+        yes.disabled = no.disabled = true;
+        if (!v) grade.appendChild(el("p", "im-feedback-next",
+          "Set the simulator to the values in the question and compare what you see with the worked answer. It sticks better the second time."));
+        if (fresh2) persist();
+      };
+      yes.addEventListener("click", () => mark(true, true));
+      no.addEventListener("click", () => mark(false, true));
+      grade.append(q, yes, no);
+      out.appendChild(grade);
+      if (rec.grade != null) mark(rec.grade, false);
+      if (fresh) { rec.revealed = true; persist(); }
+    }
+    check.addEventListener("click", () => reveal(true));
+    peek.addEventListener("click", () => reveal(true));
+
+    d.remove();
+    const row = el("div", "im-open-actions");
+    row.append(check, peek);
+    wrap.append(label, row, out);
+    mcq.appendChild(wrap);
+    graded.push({ id });
+    if (rec.revealed) reveal(false);
+  }
+
+  // Separate counters so adding a prediction never renumbers stored answers.
+  let nP = 0, nQ = 0;
+  document.querySelectorAll(".im-mcq").forEach((mcq) => {
+    const opts = mcq.querySelectorAll(":scope > details");
+    const predict = mcq.classList.contains("im-predict");
+    const id = predict ? "p" + nP++ : "q" + nQ++;
+    if (opts.length >= 2 && [...opts].filter(isCorrect).length === 1) upgradeChoice(mcq, id, predict);
+    else if (opts.length === 1 && !predict) upgradeOpen(mcq, id);
+  });
+
+  // ---------- 4: fold "What the simulator showed" ----------
+  const showed = document.querySelector("section#what-the-simulator-showed");
+  if (showed) {
+    const kids = [...showed.children].filter((c) => !/^H[1-6]$/.test(c.tagName));
+    const inner = el("div", "im-observe-body");
+    kids.forEach((k) => inner.appendChild(k));
+    const gate = el("div", "im-observe-gate");
+    gate.append(
+      el("p", null, "Spend a minute with the sliders first. What did you notice? Move one thing at a time and watch what changes and what doesn't."),
+    );
+    const btn = el("button", "im-btn-check", "I've experimented — show me what to notice");
+    btn.type = "button";
+    gate.appendChild(btn);
+    const open = (fresh) => {
+      gate.remove(); inner.hidden = false;
+      if (fresh) { state.observed = true; save("page:" + pageSlug, state); }
+    };
+    btn.addEventListener("click", () => open(true));
+    inner.hidden = true;
+    showed.append(gate, inner);
+    if (state.observed) open(false);
+  }
+
+  // ---------- 5: score + chapter completion ----------
+  let scoreBox = null;
+  const selfCheck = document.querySelector("section#self-check");
+  if (selfCheck && graded.length) {
+    scoreBox = el("div", "im-score");
+    const h = selfCheck.querySelector("h2");
+    (h ? h : selfCheck.firstChild).after(scoreBox);
+  }
+  function refreshScore() {
+    if (!graded.length) return;
+    const answered = graded.filter((g) => state[g.id] && state[g.id].done).length;
+    const firstTry = graded.filter((g) => state[g.id] && state[g.id].first === true).length;
+    const complete = answered === graded.length;
+    const doneMap = load("done", {});
+    if (complete && !doneMap[pageSlug]) { doneMap[pageSlug] = true; save("done", doneMap); markLinks(); }
+    if (!scoreBox) return;
+    scoreBox.replaceChildren();
+    const txt = el("span", "im-score-text",
+      answered === 0 ? `${graded.length} questions — answer them to check your understanding.`
+      : `${answered}/${graded.length} answered · ${firstTry} right on the first try` + (complete ? " · chapter complete ✓" : ""));
+    const bar = el("span", "im-score-bar");
+    const fill = el("span", "im-score-fill");
+    fill.style.width = `${(100 * answered) / graded.length}%`;
+    bar.appendChild(fill);
+    const reset = el("button", "im-score-reset", "Start over");
+    reset.type = "button";
+    reset.addEventListener("click", () => {
+      localStorage.removeItem(NS + "page:" + pageSlug);
+      const dm = load("done", {}); delete dm[pageSlug]; save("done", dm);
+      location.reload();
+    });
+    scoreBox.append(txt, bar);
+    if (answered) scoreBox.appendChild(reset);
+  }
+  function markLinks() {
+    const doneMap = load("done", {});
+    document.querySelectorAll(".sidebar-link, .im-chapter-list a, .im-related-card, .im-path-step, .im-prereq-chip").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (href && doneMap[slugOf(href)]) a.classList.add("im-done");
+    });
+    meters(doneMap);
+  }
+
+  // ---------- 6: orientation ----------
+  // Header height, so sticky things (the simulator chart on a phone) sit under it.
+  const header = document.querySelector("#quarto-header");
+  const setHeaderH = () => {
+    if (!header) return;
+    // Bottom edge of whatever part of the header is on screen (Quarto slides
+    // the top bar away on phones when you scroll down).
+    const h = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
+    document.documentElement.style.setProperty("--im-header-h", h + "px");
+  };
+  setHeaderH();
+  addEventListener("resize", setHeaderH);
+  if (header) {
+    header.addEventListener("transitionend", setHeaderH);
+    if (window.MutationObserver) new MutationObserver(() => { setHeaderH(); setTimeout(setHeaderH, 260); })
+      .observe(header, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // On a phone the theme pins a simulator's chart under the header so it stays
+  // in view while you drag the sliders. If the chart block is too tall for that
+  // (several charts stacked in one output), leave it in the normal flow.
+  if (window.ResizeObserver) {
+    const fit = new ResizeObserver((entries) => {
+      entries.forEach((e) => e.target.classList.toggle("im-no-pin", e.target.offsetHeight > 0.52 * innerHeight));
+    });
+    document.querySelectorAll(".im-sim-hero .cell > .cell-output-display").forEach((o) => fit.observe(o));
+  }
+
+  // Long inline formulas cannot wrap, and one of them can make a whole phone
+  // page scroll sideways. Let just that formula scroll instead.
+  const fitMath = () => document.querySelectorAll("#quarto-document-content .math.inline:not(.im-math-wide)").forEach((m) => {
+    const box = m.closest("p, li, td, th, dd, div");
+    if (box && m.getBoundingClientRect().width > box.clientWidth + 1) m.classList.add("im-math-wide");
+  });
+  addEventListener("load", () => { fitMath(); setTimeout(fitMath, 1500); setTimeout(fitMath, 4000); });
+  addEventListener("resize", fitMath);
+
+  // Track of each sidebar section, and of this page.
+  const TRACKS = [
+    [/foundation/i, "basics", "Foundations", "measurement"],
+    [/measure/i, "measure", "Measurement", "measurement"],
+    [/growth/i, "growth", "Growth", "growth"],
+    [/intertemporal/i, "time", "Intertemporal choice", "intertemporal"],
+    [/cycle/i, "cycles", "Business cycles", "business_cycles"],
+  ];
+  document.querySelectorAll(".sidebar-navigation .sidebar-item-section").forEach((sec) => {
+    const t = sec.querySelector(":scope > .sidebar-item-container .menu-text");
+    const hit = t && TRACKS.find((x) => x[0].test(t.textContent));
+    if (hit) sec.dataset.track = hit[1];
+  });
+  const activeLink = document.querySelector(".sidebar-navigation .sidebar-item-section[data-track] > ul .sidebar-link.active");
+  const titleBox = document.querySelector("#title-block-header .quarto-title");
+  if (activeLink && titleBox && !document.querySelector(".im-crumb")) {
+    const sec = activeLink.closest(".sidebar-item-section[data-track]");
+    const hit = TRACKS.find((x) => x[1] === sec.dataset.track);
+    const links = [...sec.querySelectorAll(":scope > ul .sidebar-link")];
+    document.body.dataset.track = hit[1];
+    const crumb = el("a", "im-crumb", hit[2]);
+    crumb.href = new URL("../tracks/" + hit[3] + ".html", location.href).pathname;
+    if (links.length > 1) crumb.appendChild(el("span", null, `chapter ${links.indexOf(activeLink) + 1} of ${links.length}`));
+    crumb.title = "See every chapter in this track";
+    titleBox.prepend(crumb);
+  }
+
+  // Worked examples: turn the bold lead-ins into numbered steps and a boxed answer.
+  document.querySelectorAll(".im-worked p > strong:first-child").forEach((s) => {
+    const p = s.parentElement;
+    if (p.firstChild !== s) return;
+    const t = s.textContent.trim();
+    if (/^step\b/i.test(t)) p.classList.add("im-step");
+    else if (/^(final\s+)?answers?\b/i.test(t)) p.classList.add("im-answer");
+    else if (/^(sanity\s+)?check\b/i.test(t)) p.classList.add("im-sanity");
+  });
+
+  // Progress meters ([data-im-progress="all" | "<track>"]) and the continue
+  // button ([data-im-continue]) on the home and track pages. They count the
+  // chapter links on the page itself, so there is no second list to maintain.
+  function meters(doneMap) {
+    const all = [...document.querySelectorAll(".im-chapter-list a[href]")];
+    if (!all.length) return;
+    const uniq = (as) => [...new Map(as.map((a) => [slugOf(a.getAttribute("href")), a])).values()];
+    const isDone = (a) => !!doneMap[slugOf(a.getAttribute("href"))];
+    document.querySelectorAll("[data-im-progress]").forEach((box) => {
+      const key = box.dataset.imProgress;
+      const links = uniq(key === "all" ? all : all.filter((a) => {
+        const list = a.closest(".im-chapter-list");
+        return (list.dataset.track || "").split(/\s+/).includes(key);
+      }));
+      if (!links.length) return;
+      const n = links.filter(isDone).length;
+      const label = el("strong", null,
+        key === "all" ? `${n} of ${links.length} chapters finished`
+        : n === 0 ? `${links.length} chapter${links.length === 1 ? "" : "s"}`
+        : n === links.length ? `All ${links.length} finished` : `${n} of ${links.length} finished`);
+      const bar = el("span", "im-meter-bar");
+      bar.setAttribute("role", "progressbar");
+      bar.setAttribute("aria-valuemin", "0");
+      bar.setAttribute("aria-valuemax", String(links.length));
+      bar.setAttribute("aria-valuenow", String(n));
+      bar.setAttribute("aria-label", "Chapters finished");
+      const fill = el("span", "im-meter-fill");
+      fill.style.width = `${(100 * n) / links.length}%`;
+      bar.appendChild(fill);
+      const keep = [...box.querySelectorAll("[data-im-keep]")];
+      box.replaceChildren(label, bar, ...keep);
+    });
+    const order = uniq(all);
+    const next = order.find((a) => !isDone(a));
+    const started = order.some(isDone);
+    document.querySelectorAll("[data-im-continue]").forEach((btn) => {
+      if (!started || !next) return;
+      btn.href = next.getAttribute("href");
+      btn.textContent = "Continue: " + next.textContent.trim();
+    });
+  }
+
+  refreshScore();
+  markLinks();
+})();
+</script>

@@ -5,31 +5,55 @@ subtitle: "How a one-period monetary surprise becomes a years-long cycle"
 
 {{< include ../_includes/generated/equilibrium_model-prereqs.md >}}
 
+::: {.im-hook}
+US output stopped falling in the middle of 2009. Unemployment, which had been 5% in December 2007, kept climbing to 10% in October 2009 and was still above 7% in 2013. Recessions outlast whatever started them. Yet in the Lucas island model a monetary surprise moves output only until people find out about it, which is one period. So what keeps a cycle going after the surprise is over?
+:::
+
 ::: {.im-tldr}
-**TL;DR** — In a Lucas-style economy, money only moves output while it is a *surprise* — one period, here. But that one burst of output builds capital, and capital decays slowly. The shock is the **impulse**; capital accumulation is the **propagation mechanism** that stretches it into a drawn-out cycle.
+**The big idea.** A business cycle needs two things: something that hits the economy (the impulse) and something that makes the effect last (the propagation mechanism). Here the impulse is a one-time monetary surprise, and it moves output for exactly one period. But part of that extra output was invested, and the extra capital wears out slowly. Output stays a little above normal for years because of capital, long after the surprise is gone.
 :::
 
 ## You'll be able to
 
-- Distinguish the *impulse* (a shock) from the *propagation mechanism* (what carries its effects forward in time).
-- Explain why, under rational expectations, only *unanticipated* money moves output — and why the effect lasts exactly one period.
-- Compute the impact response of output, `γ/(1+γ)·εₘ`, and the half-life of the cycle it leaves behind.
+- Tell the **impulse** (the shock) apart from the **propagation mechanism** (what carries its effects forward).
+- Explain why only unexpected money moves output here, and why that effect lasts exactly one period.
+- Compute the impact on output, $\gamma/(1+\gamma) \times \epsilon_m$, the size of the echo one period later, and the half-life of the cycle.
+- Evaluate how well a capital-based echo explains the persistence we see in real recessions.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: raise the **monetary persistence $\rho$** from 0.80 to 0.99, so the extra money from the surprise at $t = 5$ stays in the economy far longer instead of fading away. What happens to the output line after $t = 5$?
+
+<details><summary>a\) Output stays high for much longer, because the extra money is still around</summary>
+No. From $t = 6$ on, everyone knows about the extra money, so prices rise to match it and there is no surprise left to fool anyone. Money that people expect moves prices, not output. Raise **$\rho$** to 0.99 below and compare the output line with the gray dashed comparison run.
+</details>
+<details><summary>b\) Nothing: the output line stays exactly where it was</summary>
+**Correct.** Output reacts only to the surprise at $t = 5$, and that surprise is the same size whatever $\rho$ is. After that, the expected money only moves prices, and output just follows the slowly shrinking capital stock. Raise **$\rho$** to 0.99 below: the money and price lines linger, but the output and capital lines cover their gray dashed comparison runs exactly.
+</details>
+<details><summary>c\) The output spike at $t = 5$ gets bigger</summary>
+No. At $t = 5$ the surprise is $\epsilon_m = 0.05$ whatever $\rho$ is; $\rho$ only matters for later periods, when the money is no longer a surprise. Raise **$\rho$** to 0.99 below and check the peak label: it still reads 0.030 at $t = 5$.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — a single monetary surprise hits at t = 5; watch how long its footprint lasts
+Drag a slider. One monetary surprise hits at $t = 5$. Watch how long each line takes to come back to zero.
 :::
 
 ```{ojs}
 //| echo: false
-viewof gamma  = Inputs.range([0.1, 5.0], {value: 1.5, step: 0.1, label: "supply sensitivity γ"})
-viewof phi    = Inputs.range([0.01, 0.99], {value: 0.33, step: 0.01, label: "output elasticity of capital ϕ"})
-viewof deltap = Inputs.range([0.01, 0.20], {value: 0.08, step: 0.01, label: "depreciation δ"})
-viewof sy     = Inputs.range([0.0, 0.5], {value: 0.10, step: 0.01, label: "investment sensitivity s_y"})
-viewof rho    = Inputs.range([0.0, 0.99], {value: 0.80, step: 0.01, label: "monetary persistence ρ"})
-viewof epsm   = Inputs.range([-0.10, 0.10], {value: 0.05, step: 0.01, label: "shock size εₘ"})
+viewof gamma  = Inputs.range([0.1, 5.0], {value: 1.5, step: 0.1, label: html`supply sensitivity ${math`\gamma`}`})
+viewof phi    = Inputs.range([0.01, 0.99], {value: 0.33, step: 0.01, label: html`output elasticity of capital ${math`\phi`}`})
+viewof deltap = Inputs.range([0.01, 0.20], {value: 0.08, step: 0.01, label: html`depreciation ${math`\delta`}`})
+viewof sy     = Inputs.range([0.0, 0.3], {value: 0.10, step: 0.01, label: html`investment sensitivity ${math`s_y`}`})
+viewof rho    = Inputs.range([0.0, 0.99], {value: 0.80, step: 0.01, label: html`monetary persistence ${math`\rho`}`})
+viewof epsm   = Inputs.range([-0.10, 0.10], {value: 0.05, step: 0.01, label: html`shock size ${math`\epsilon_m`}`})
+viewof pinA   = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 // Deterministic: one unanticipated shock ε_m at t = 5, horizon T = 50.
@@ -51,91 +75,254 @@ sim = {
   const pts = [];
   for (let t = 0; t < T; t++) {
     pts.push({t, series: "money m (impulse)", v: m[t]});
+    pts.push({t, series: "price level p", v: p[t]});
     pts.push({t, series: "output y", v: y[t]});
     pts.push({t, series: "capital k (propagation)", v: k[t]});
   }
   let iy = 0;
   for (let t = 1; t < T; t++) if (Math.abs(y[t]) > Math.abs(y[iy])) iy = t;
-  return {pts, peakT: iy, peakY: y[iy], shock_time};
+  return {pts, peakT: iy, peakY: y[iy], shock_time, impactY: y[shock_time], echoY: y[shock_time + 1]};
 }
 
-Plot.plot({
-  marginLeft: 55,
-  x: {label: "time t →"},
-  y: {label: "log deviation from steady state", grid: true},
-  color: {
-    domain: ["money m (impulse)", "output y", "capital k (propagation)"],
-    range: ["#9aa0a6", "var(--im-accent)", "var(--im-sim)"],
-    legend: true
-  },
-  marks: [
-    Plot.ruleY([0], {stroke: "#ccc"}),
-    Plot.ruleX([sim.shock_time], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
-    Plot.line(sim.pts, {x: "t", y: "v", stroke: "series", strokeWidth: 2,
-      strokeDasharray: d => d.series === "output y" ? null : "4 3"}),
-    Plot.dot([{t: sim.peakT, v: sim.peakY}], {x: "t", y: "v", fill: "var(--im-accent)"}),
-    Plot.text([{t: sim.peakT, v: sim.peakY}], {
-      x: "t", y: "v",
-      text: d => `peak y = ${sim.peakY.toFixed(3)} at t = ${sim.peakT}`,
-      dy: -10, dx: 4, textAnchor: "start", fill: "var(--im-accent)"
-    })
-  ]
-})
+// λ: the factor by which the echo in output and capital shrinks each period
+lam_eq = 1 - deltap + sy * phi
+
+// The echo fades only when λ < 1 (s_y·ϕ < δ). At λ ≥ 1 it grows instead: the
+// chart and the readout below say so, and the chart keeps its scale.
+eq_fades = lam_eq < 1 - 1e-9
+
+{
+  // comparison run for the real responses (output and capital); money and
+  // prices are left out to keep the gray lines readable
+  const real = sim.pts.filter(d => d.series === "output y" || d.series === "capital k (propagation)");
+  const base = pinned("equilibrium_model-1", {real}, pinA);
+  // When the echo grows without limit, hold the y-axis at the scale of the
+  // impulse and let the runaway lines leave the frame. Otherwise Plot would
+  // stretch the axis until the shock itself is too small to see.
+  const lim = 1.3 * Math.max(Math.abs(epsm), 0.01);
+  const live = eq_fades ? sim.pts : sim.pts.filter(d => Math.abs(d.v) <= 4 * lim);
+  const ghostPts = base.real.filter(d => Math.abs(d.v) <= 0.15);   // a pinned runaway run must not stretch the axis
+  const series = name => live.filter(d => d.series === name);
+  const mark = eq_fades ? {t: sim.peakT, v: sim.peakY} : {t: sim.shock_time, v: sim.impactY};
+  return mathSvg(Plot.plot({
+    marginLeft: 55,
+    x: {label: "time $t$ →"},
+    y: {label: "log deviation from steady state", grid: true, ...(eq_fades ? {} : {domain: [-lim, lim]})},
+    color: {
+      domain: ["money m (impulse)", "price level p", "output y", "capital k (propagation)"],
+      range: ["#9aa0a6", "#c77d2e", "var(--im-accent)", "var(--im-sim)"],
+      legend: true
+    },
+    marks: [
+      Plot.ruleY([0], {stroke: "#ccc"}),
+      Plot.ruleX([sim.shock_time], {stroke: "#9aa0a6", strokeDasharray: "4 4"}),
+      Plot.line(ghostPts, {x: "t", y: "v", z: "series", clip: true, ...ghost}),
+      Plot.line(series("money m (impulse)"), {x: "t", y: "v", stroke: "series", strokeWidth: 2, clip: true}),
+      Plot.line(series("price level p"), {x: "t", y: "v", stroke: "series", strokeWidth: 1.5, clip: true}),
+      Plot.line(series("output y"), {x: "t", y: "v", stroke: "series", strokeWidth: 2, clip: true}),
+      Plot.line(series("capital k (propagation)"), {x: "t", y: "v", stroke: "series", strokeWidth: 2, strokeDasharray: "4 3", clip: true}),
+      Plot.dot([mark], {x: "t", y: "v", fill: "var(--im-accent)"}),
+      Plot.text([mark], {
+        x: "t", y: "v",
+        text: d => `${eq_fades ? "peak" : "impact"} $y$ = ${d.v.toFixed(3)} at $t$ = ${d.t}`,
+        dy: -10, dx: 4, textAnchor: "start", fill: "var(--im-accent)"
+      }),
+      ...(eq_fades ? [] : [
+        Plot.text([`$\\lambda$ = ${lam_eq.toFixed(3)} is not below 1: the echo does not fade`], {
+          frameAnchor: "top-right", dx: -6, dy: 6, fontWeight: 600, fill: "#c77d2e"
+        })
+      ])
+    ]
+  }));
+}
+
+// readout text: one version while the echo fades, another when it does not
+eq_readout = {
+  if (sy === 0) return md`**Readout.** Output peaks at **${sim.peakY.toFixed(3)}** in period ${sim.peakT}. With ${math`s_y = 0`} none of the boom is invested, so no extra capital is built and there is no echo: output is back to normal one period later.`;
+  if (eq_fades) return md`**Readout.** Output peaks at **${sim.peakY.toFixed(3)}** in period ${sim.peakT}. One period after the shock it is **${sim.echoY.toFixed(5)}**: that is the echo left by capital. From then on the echo is multiplied each period by ${math`\lambda = 1 - \delta + s_y\phi`} = **${lam_eq.toFixed(3)}**, so it halves about every **${(Math.log(2) / -Math.log(lam_eq)).toFixed(1)} periods**.`;
+  return md`**Readout.** Output is **${sim.impactY.toFixed(3)}** in period ${sim.shock_time} and **${sim.echoY.toFixed(5)}** one period later. With these settings ${math`\lambda = 1 - \delta + s_y\phi`} = **${lam_eq.toFixed(3)}**, which is not below 1, so **the echo does not fade**. Each unit of extra capital adds ${math`s_y\phi`} = ${(sy * phi).toFixed(3)} of new capital a period, and only ${math`\delta`} = ${deltap.toFixed(3)} of it wears out${lam_eq > 1 + 1e-9 ? `, so the echo grows by ${((lam_eq - 1) * 100).toFixed(1)}% a period` : `, so the echo stays the same size`}. The economy never returns to its steady state, which is the one thing this model assumes it does. Lower ${math`s_y`} or ${math`\phi`}, or raise ${math`\delta`}, until ${math`s_y\phi`} is below ${math`\delta`}.`;
+}
+
+eq_readout
 ```
 
-The gray dashed line is the monetary impulse `m`; the solid line is output `y`; the red dashed line is the capital stock `k` it leaves behind. The vertical rule marks the one-time surprise at t = 5.
+How to read it. Every line is a gap from normal, in logs, so 0.03 means 3% above normal. The solid gray line is money $m$, the orange line is the price level $p$, the blue line is output $y$, and the red dashed line is the capital stock $k$. The dotted vertical line marks the one-time surprise at $t = 5$.
+
+The gray dashed lines are a **comparison run** of output and capital. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
 
 ## Core intuition
 
-Business-cycle theory separates two questions that are easy to conflate. What *hits* the economy? That is the **impulse** — here, a single unanticipated monetary shock `εₘ`. And what makes the effects *last*? That is the **propagation mechanism** — the internal structure that carries a one-off disturbance forward in time.
+When economists study business cycles they ask two separate questions. What hit the economy? That is the [impulse]{.im-glossary-term}. And why did the effects last? That is the [propagation mechanism]{.im-glossary-term}. Students often blur the two, and exam questions are written to check that you don't.
 
-The impulse works through imperfect information. When the surprise arrives, agents' price expectations were formed last period, so the price level overshoots what they expected. Suppliers read the price surprise partly as a real opportunity and expand, so output rises above its capital-determined potential — a positive [output gap]{.im-glossary-term}. But under rational expectations this trick works exactly once: from the next period on, agents fold the (now known) shock into their forecasts, prices match expectations, and the surprise channel shuts off. Even a monetary deviation that *persists* (ρ > 0) has no further real effect — anticipated money is absorbed one-for-one by prices.
+Here is an everyday version. You get a surprise bonus in March and spend part of it on a better laptop. By April the bonus is gone. The laptop is still on your desk, helping you work a bit faster, until it wears out years later. The bonus is the impulse. The laptop is the propagation.
 
-So why doesn't output snap straight back? Because during the surprise period, higher output meant higher investment, and the extra capital doesn't vanish when the information catches up. Capital raises potential output and erodes only slowly through [depreciation]{.im-glossary-term}. The economy glides back to its [steady state]{.im-glossary-term} along a slow capital-decay path — a drawn-out, serially correlated cycle produced by a single impulse. This supply curve, where output responds to price *surprises* rather than prices, is a close cousin of the [expectations-augmented Phillips curve]{.im-glossary-term}.
+Now the economy, with the simulator's default numbers.
+
+**Period 5: the surprise.** The central bank raises the money supply 5% more than anyone expected. As in the [Lucas island model](lucas_island_model.qmd), producers see their own prices rise, can't tell how much of it is inflation, and produce more. With $\gamma = 1.5$, three fifths of the surprise goes into output and two fifths into prices: output is 3% above normal and prices are 2% above what people expected. Output is above its normal level, a positive [output gap]{.im-glossary-term}.
+
+**Period 6: the surprise is over.** Everyone now knows about the extra money. Under [rational expectations]{.im-glossary-term} people build it into the prices they expect, so actual prices match expected prices and nobody is fooled. This holds even if the extra money is still in circulation ($\rho > 0$). Money that people know about raises prices and leaves output alone.
+
+**Period 6 onward: the echo.** Output does not go all the way back to normal, though. In period 5 the economy produced 3% more than usual, and part of that was invested. With $s_y = 0.10$, the capital stock ends up 0.3% above normal. Extra capital raises what the economy can produce: with $\phi = 0.33$, normal output is about 0.1% higher. Then [depreciation]{.im-glossary-term} slowly wears the extra capital away and the economy drifts back to its [steady state]{.im-glossary-term}.
+
+Look at the sizes. The impulse moved output by 3%. The echo starts at 0.1%, about one thirtieth as large, and fades with a half-life of about 14 periods. The echo is long but faint. Keep that in mind for the "In the real world" section, where it becomes the model's main weakness.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
 
-All variables are log-deviations from steady state. The model is four equations:
+Every variable is a log-deviation from its steady state, so $y_t = 0.03$ means output is 3% above normal.
 
-$$\text{AD:}\quad y_t = m_t - p_t$$
-$$\text{AS:}\quad y_t = \phi k_t + \gamma\,(p_t - p_t^e)$$
+**Step 1: the four equations.**
+
+$$\text{Demand:}\quad y_t = m_t - p_t$$
+$$\text{Supply:}\quad y_t = \phi k_t + \gamma\,(p_t - p_t^e)$$
 $$\text{Capital:}\quad k_{t+1} = (1-\delta)\,k_t + s_y\,y_t$$
 $$\text{Money:}\quad m_t = \rho\, m_{t-1} + \epsilon_{m,t}$$
 
-**Expectations.** Agents know the model and the state $(k_t, m_{t-1})$, but not $\epsilon_{m,t}$. Taking $E_{t-1}$ of AD and AS and using $E_{t-1}[p_t - p_t^e] = 0$:
+*In words:* spending equals money ($m_t$), split between output ($y_t$) and prices ($p_t$). Output equals what capital $k_t$ can normally produce ($\phi k_t$, where $\phi$ is the percentage rise in output from 1% more capital) plus a response $\gamma$ to price surprises ($p_t$ minus the expected price $p_t^e$). A fraction $\delta$ of extra capital wears out each period, and extra output adds to it at rate $s_y$. A share $\rho$ of last period's extra money is still there this period, plus any new surprise $\epsilon_{m,t}$.
+
+**Step 2: what people expect.** At the start of period $t$ people know $k_t$ and $m_{t-1}$ but not the surprise $\epsilon_{m,t}$. Take expectations of demand and supply. The expected price surprise is zero, so expected output is $\phi k_t$, and expected money is $\rho m_{t-1}$. Demand then gives
 $$p_t^e = \rho\, m_{t-1} - \phi k_t.$$
+*Why:* expected prices equal expected money minus expected output.
 
-**Equilibrium each period.** Setting AD = AS and solving for the price level:
+**Step 3: solve each period.** Set demand equal to supply and solve for the price level:
 $$p_t = \frac{m_t - \phi k_t + \gamma\, p_t^e}{1+\gamma}, \qquad y_t = m_t - p_t.$$
+Substituting $m_t = \rho m_{t-1} + \epsilon_{m,t}$ and the formula for $p_t^e$ makes this much simpler:
+$$p_t = p_t^e + \frac{\epsilon_{m,t}}{1+\gamma}, \qquad y_t = \phi k_t + \frac{\gamma}{1+\gamma}\,\epsilon_{m,t}.$$
+*Why it matters:* prices and output differ from what was expected only by a share of the surprise. $\rho$ does not appear in the output equation at all.
 
-**Impact response.** At the shock date, $m_t = \rho m_{t-1} + \epsilon_m$ while $p_t^e$ was formed without $\epsilon_m$. Substituting gives a price surprise $p_t - p_t^e = \epsilon_m/(1+\gamma)$ and hence
-$$y_t - \phi k_t = \frac{\gamma}{1+\gamma}\,\epsilon_m.$$
-A flatter supply curve (larger $\gamma$) sends more of the shock into output, less into prices.
+**Step 4: the impact.** In the shock period capital is still at its steady state ($k_t = 0$), so
+$$y_t = \frac{\gamma}{1+\gamma}\,\epsilon_m, \qquad p_t - p_t^e = \frac{\epsilon_m}{1+\gamma}.$$
+At the defaults: $y_5 = (1.5/2.5)(0.05) = 0.030$ and $p_5 = 0.05/2.5 = 0.020$. A larger $\gamma$ (a flatter supply curve) sends more of the surprise into output.
 
-**Propagation.** After the shock date there are no further surprises, so $p_t = p_t^e$ and AS collapses to $y_t = \phi k_t$: output rides entirely on capital. Substituting into the accumulation equation:
-$$k_{t+1} = \left(1 - \delta + s_y \phi\right) k_t \equiv \lambda\, k_t, \qquad y_{t+1} = \lambda\, y_t.$$
-Output inherits a first-order autoregression with coefficient $\lambda = 1 - \delta + s_y\phi < 1$. The **half-life** of the cycle is
+**Step 5: the echo begins.** The capital equation turns the boom into capital, $k_{6} = s_y\, y_5$, and with no new surprise output is just what capital produces:
+$$y_{6} = \phi\, k_{6} = \phi\, s_y\, y_5.$$
+At the defaults: $k_6 = 0.10 \times 0.030 = 0.003$ and $y_6 = 0.33 \times 0.003 = 0.00099$. The echo is the fraction $\phi s_y = 0.033$ of the peak.
+
+**Step 6: the echo fades.** With no more surprises, $y_t = \phi k_t$ every period. Put that into the capital equation:
+$$k_{t+1} = (1 - \delta + s_y \phi)\, k_t \equiv \lambda\, k_t, \qquad y_{t+1} = \lambda\, y_t \quad (t \ge 6).$$
+*In words:* each period the extra capital loses the share $\delta$ to wear and gains back the share $s_y\phi$, because extra capital means extra output and some of that is invested. The echo fades only if $\lambda < 1$, that is, if $s_y \phi < \delta$.
+
+*Why the model needs that condition:* if $s_y\phi > \delta$, each unit of extra capital creates more new capital than it loses to wear, so the gap from the steady state grows every period. Every variable here is a gap from a steady state the economy is assumed to return to, so the equations only make sense when $s_y\phi < \delta$. A benchmark helps. If investment is a constant share of output, as in the Solow model, then $s_y = \delta$ and $\lambda = 1 - \delta(1-\phi)$, which is below 1 whenever $\phi < 1$. To break the condition at the defaults you need $s_y > \delta/\phi = 0.08/0.33 \approx 0.24$, three times that benchmark.
+
+**Step 7: half-life.** The echo halves when $\lambda^{t} = \tfrac12$:
 $$t_{1/2} = \frac{\ln 2}{-\ln \lambda}.$$
-At the defaults ($\delta = 0.08$, $s_y = 0.1$, $\phi = 0.33$), $\lambda = 0.953$ and $t_{1/2} \approx 14$ periods — one period of surprise, a decade and a half of echo.
+At the defaults, $\lambda = 1 - 0.08 + 0.10 \times 0.33 = 0.953$ and $t_{1/2} = 0.693/0.0481 \approx 14.4$ periods.
+
+**Step 8: prices after the shock.** From Step 3 with no surprise, $p_t = p_t^e = \rho m_{t-1} - \phi k_t$. At the defaults $p_6 = 0.8 \times 0.05 - 0.00099 \approx 0.039$, higher than $p_5 = 0.020$. Prices finish adjusting to the extra money in period 6, once everyone knows about it, and then drift down as the money itself fades at rate $\rho$.
 
 </details>
 :::
 
 ## What the simulator showed
 
-At the defaults, output spikes to `γ/(1+γ)·εₘ = 0.6 × 0.05 = 0.030` exactly at t = 5, then drops sharply — but not to zero. It lands on `ϕk` and decays at rate `λ = 1 − δ + s_yϕ ≈ 0.953` per period. Now try the sliders. Raising **ρ** makes the gray money line linger, yet the output path after t = 5 barely changes: persistent-but-anticipated money moves prices, not output. What *does* stretch the cycle is the propagation block — raise **s_y** or **ϕ**, or lower **δ**, and `λ` climbs toward 1, so the tail of the output line flattens out. Raising **γ** changes the impulse's split: a bigger output spike and a smaller price move from the same shock.
+**At the defaults.** Output spikes to 0.030 at $t = 5$, which is $\gamma/(1+\gamma) \times \epsilon_m = 0.6 \times 0.05$. One period later it is down to about 0.001. It then shrinks by the factor $\lambda = 0.953$ each period, so slowly that the tail looks flat. The price line does something different: it rises to 0.020 at $t = 5$ and then *keeps rising* to 0.039 at $t = 6$, when people have fully caught on to the extra money.
+
+**Raise $\rho$.** The money and price lines stay high for much longer. The output and capital lines don't move at all; they sit exactly on their gray dashed comparison runs. Lasting money changes prices. It does nothing for output, because after $t = 5$ it is no surprise.
+
+**Raise $\gamma$.** The spike at $t = 5$ gets taller (at $\gamma = 4$ it is 0.040) and prices move less on impact. The echo starts higher in proportion. Its rate of fading does not change, since $\gamma$ is not in $\lambda$.
+
+**Change the propagation sliders.** Raise **$s_y$** or **$\phi$**, or lower **$\delta$**, and $\lambda$ moves toward 1: the echo is larger and lasts longer. At $s_y = 0.20$ the readout shows $\lambda = 0.986$ and a half-life of about 49 periods.
+
+**Push $s_y$ past the edge.** The echo fades only while $s_y \times \phi < \delta$, which at the default $\phi$ and $\delta$ means $s_y$ below about 0.24. Set $s_y = 0.30$ and $\lambda = 1.019$. After the spike, output and capital no longer drift back to zero. They rise a little every period for as long as the chart runs, and the readout says the echo does not fade. Raise $\phi$ as well and the lines run off the top of the chart. Nothing has gone wrong with the arithmetic. The settings describe an economy where extra capital creates more new capital than wears out, so it never returns to its steady state, and a model built on gaps from a steady state has nothing useful to say about it. Treat $s_y \times \phi < \delta$ as part of the model.
+
+**Set $s_y = 0$.** Now there is no propagation. Output is a one-period blip and nothing else, even with $\rho = 0.99$. That is the plain Lucas model.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example 1: the impact and the period after
+
+**The question.** Use $\gamma = 1.5$, $\phi = 0.33$, $\delta = 0.08$, $s_y = 0.10$, $\rho = 0.80$. The economy is at its steady state when a monetary surprise of $\epsilon_m = 0.05$ hits in period 5. Find output and the price level in period 5, then capital, output and the price level in period 6.
+
+**Step 1: split the surprise (period 5).** Output takes the share $\gamma/(1+\gamma) = 1.5/2.5 = 0.6$ and prices take the rest. $y_5 = 0.6 \times 0.05 = 0.030$. $p_5 = 0.4 \times 0.05 = 0.020$.
+
+**Step 2: turn the boom into capital.** $k_6 = (1 - \delta)k_5 + s_y \times y_5 = 0 + 0.10 \times 0.030 = 0.003$.
+
+**Step 3: output in period 6.** There is no new surprise, so output is what capital produces. $y_6 = \phi \times k_6 = 0.33 \times 0.003 = 0.00099$, about 0.001.
+
+**Step 4: prices in period 6.** People now expect the money that is left, $\rho \times m_5 = 0.8 \times 0.05 = 0.040$. Prices equal money minus output: $p_6 = 0.040 - 0.00099 \approx 0.039$.
+
+**Answer.** Period 5: output +3.0%, prices +2.0%. Period 6: capital +0.3%, output +0.1%, prices +3.9%.
+
+**Sanity check.** Demand must hold each period. Period 5: $y + p = 0.030 + 0.020 = 0.050 = m_5$. ✓ Period 6: $0.00099 + 0.03901 = 0.040 = m_6$. ✓ At the default sliders the peak label reads 0.030 at $t = 5$ and the readout shows 0.00099 one period later. ✓
+:::
+
+::: {.im-worked}
+#### Worked example 2: how long does the echo last?
+
+**The question.** With the same parameters, by what factor does the echo shrink each period? What is its half-life? If households invested twice as much out of extra output ($s_y = 0.20$), what would the half-life be?
+
+**Step 1: find $\lambda$.** $\lambda = 1 - \delta + s_y \times \phi = 1 - 0.08 + 0.10 \times 0.33 = 0.953$. Each period the echo keeps 95.3% of its size.
+
+**Step 2: half-life.** $t_{1/2} = \ln 2 / (-\ln \lambda) = 0.693 / 0.0481 \approx 14.4$ periods.
+
+**Step 3: repeat with $s_y = 0.20$.** $\lambda = 1 - 0.08 + 0.20 \times 0.33 = 0.986$. $t_{1/2} = 0.693 / 0.0141 \approx 49$ periods.
+
+**Answer.** The echo shrinks by the factor 0.953 a period and halves about every 14 periods. Doubling $s_y$ stretches the half-life to about 49 periods.
+
+**Sanity check.** After 14 periods the echo should be about half: $0.953^{14} \approx 0.51$. ✓ And more reinvestment should make the echo last longer, which it does. ✓ Set $s_y = 0.20$ and the readout shows $\lambda = 0.986$. ✓
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: recessions outlast their causes
+
+Persistence is one of the basic facts about business cycles. When output is above its trend in one quarter, it is likely to be above trend in the next quarter too. Any theory of cycles has to explain that.
+
+The Great Recession shows the scale. US real GDP fell about 4% from the fourth quarter of 2007 to its low point in the second quarter of 2009. Unemployment went from 5% in December 2007 to a peak of 10% in October 2009, and was still 7.3% in mid-2013, four years after output stopped falling. A model in which the effects of a shock vanish after one period cannot describe an episode like that.
+
+*Sources: Sergio Rebelo, "Real Business Cycle Models: Past, Present and Future," Scandinavian Journal of Economics, 2005 (the persistence fact); Federal Reserve History, "The Great Recession" (the unemployment figures, and a GDP fall of 4.3% in the data available in 2013); FRED series GDPC1 as revised by December 2026 shows a fall of 3.8%.*
+:::
+
+::: {.im-real-world}
+#### In the real world: is the capital echo enough?
+
+Be honest about what this model delivers. At the default settings the echo is about one thirtieth the size of the initial boom. It lasts a long time, but it is small. To get a large echo you have to push $s_y$ and $\phi$ toward the edge where $\lambda$ reaches 1. Capital is a big, slow-moving stock, and one good year adds little to it.
+
+That weakness shaped what came next. Lucas showed in the 1970s that a model with rational expectations and market clearing could produce a cycle at all. But monetary surprises last only as long as people stay uninformed, and capital alone carries too little forward. In 1982 Finn Kydland and Edward Prescott kept the equilibrium approach and replaced the impulse. Their model has no monetary policy in it. The shocks are to technology, which can themselves be long-lasting, and investment projects take time to build. That is the [real business cycle model](rbc_simulation.qmd), the next chapter. Other economists kept money as the impulse and got persistence from prices and wages that adjust slowly.
+
+For an "evaluate" answer: this model's lasting contribution is the split between impulse and propagation. Its account of *why* cycles persist is too weak on its own.
+
+*Source: Sergio Rebelo, "Real Business Cycle Models: Past, Present and Future," 2005, on Kydland and Prescott (1982); the echo sizes are computed from this chapter's simulator.*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"Output stays high because the shock keeps hitting."** No — there is exactly one shock, at t = 5, and the surprise channel closes the very next period. Everything after that is propagation: the capital built during the boom decays slowly. Persistence in the *data* does not require persistence in the *shocks*.
+**"Output stays high because the shock keeps hitting."** There is exactly one shock, at $t = 5$, and by the next period everyone knows about it. Everything after that is propagation: the capital built during the boom is wearing out slowly. Persistent output does not need persistent shocks.
 :::
 
 ::: {.im-confusion}
-**"If money is persistent (ρ high), it keeps stimulating output."** Once agents observe the shock, they expect `ρm_{t−1}` and prices adjust one-for-one — the persistent part of money is fully anticipated and has no real effect. Slide ρ from 0 to 0.99 and watch the output path after t = 5 stay almost unchanged while prices do all the work.
+**"If money stays high ($\rho$ near 1), it keeps stimulating output."** Once people have seen the shock, they expect $\rho \times m$ to remain and prices rise to match. The lasting part of the money is fully expected, so it has no effect on output. Slide $\rho$ from 0 to 0.99: the output line after $t = 5$ does not change at all, and the price line does all the moving.
+:::
+
+::: {.im-confusion}
+**"A bigger $\gamma$ makes the cycle last longer."** $\gamma$ decides how *big* the first-period boom is, because it sets output's share of the surprise. How *long* the echo lasts depends only on $\lambda = 1 - \delta + s_y \times \phi$. Keep the two jobs separate: $\gamma$ belongs to the impulse, and $\delta$, $s_y$ and $\phi$ belong to the propagation.
+:::
+
+::: {.im-confusion}
+**"After two half-lives the echo is gone."** After one half-life half is left, and after two a quarter is left. With a half-life of 14 periods, a quarter of the echo is still there after about 29 periods. It never hits zero exactly; it just becomes too small to matter.
+:::
+
+::: {.im-confusion}
+**"With enough reinvestment, one surprise could set off a boom that feeds itself."** In the simulator it looks that way: push $s_y$ high enough that $s_y \times \phi > \delta$ and the echo grows. But that is the model breaking, and you should not read it as a prediction. The equations describe small gaps around a steady state, and they stop making sense once the economy no longer returns to it. On an exam, state the condition $s_y \times \phi < \delta$ and work inside it.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+
+- **How it's asked (define).** "Distinguish impulse from propagation, with an example." Impulse: the monetary surprise. Propagation: capital built in the boom that depreciates slowly. Say which parameters belong to each.
+- **How it's asked (compute).** Impact: $y = \gamma/(1+\gamma) \times \epsilon_m$ and $p = \epsilon_m/(1+\gamma)$. Next period: $k = s_y \times y$, then $y = \phi \times k$. Persistence: $\lambda = 1 - \delta + s_y \times \phi$ and $t_{1/2} = \ln 2 / (-\ln \lambda)$. The echo fades only if $s_y \times \phi < \delta$.
+- **How it's asked (explain).** "The money supply stays high for many periods after a surprise increase. Does output stay high?" No. Only the unexpected part moves output, and it is unexpected for one period only.
+- **How it's asked (evaluate).** "Can this model explain why recessions last years?" It shows how a one-time shock can leave a long tail, but the tail is small unless reinvestment is implausibly strong.
+- **Trap.** Using $\rho$ to compute how long output stays high. $\rho$ governs money and prices. Output's persistence is $\lambda$.
+- **Trap.** Applying $y_{t+1} = \lambda \times y_t$ to the shock period itself. The drop from period 5 to period 6 is much bigger than $\lambda$, because the surprise term disappears. $\lambda$ applies from period 6 on.
+- **Remember three things.** (1) Surprise money moves output for one period; expected money moves only prices. (2) The echo starts at $\phi \times s_y$ times the peak. (3) It fades by the factor $\lambda$ each period.
 :::
 
 ## Self-check
@@ -146,23 +333,75 @@ At the defaults, output spikes to `γ/(1+γ)·εₘ = 0.6 × 0.05 = 0.030` exact
 In this model, what makes the effect of a one-time monetary surprise last for many periods?
 
 <details><summary>a\) Agents keep being fooled by the same shock</summary>
-No — rational expectations means agents fold the shock into their forecasts one period later. The surprise channel operates exactly once.
+No. With rational expectations people build the shock into their forecasts one period later. The surprise works exactly once.
 </details>
 <details><summary>b\) The capital built during the boom depreciates only slowly</summary>
-**Correct**. The one-period output burst raises investment; the resulting capital raises potential output and erodes at rate δ, so output follows `y_{t+1} = (1 − δ + s_yϕ)·y_t` long after the shock is understood.
+**Correct.** The one-period burst of output raises investment. The extra capital raises what the economy can produce and wears out slowly, so output follows $y_{t+1} = (1 - \delta + s_y \times \phi) \times y_t$ long after everyone understands the shock.
 </details>
-<details><summary>c\) The money supply itself stays high because ρ is close to 1</summary>
-No — the persistent part of money is anticipated, so prices absorb it one-for-one with no output effect. Set s_y = 0 and even ρ = 0.99 gives a one-period blip in output.
+<details><summary>c\) The money supply itself stays high because $\rho$ is close to 1</summary>
+No. The lasting part of money is expected, so prices absorb it one for one and output is unaffected. Set $s_y = 0$ and even $\rho = 0.99$ gives a one-period blip in output.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set the sliders to their defaults: **γ = 1.5, ϕ = 0.33, δ = 0.08, s_y = 0.10, ρ = 0.80, εₘ = 0.05**. What is the peak output deviation, and in which period does it occur?
+Set the sliders to their defaults: **$\gamma = 1.5$, $\phi = 0.33$, $\delta = 0.08$, $s_y = 0.10$, $\rho = 0.80$, $\epsilon_m = 0.05$**. What is the peak output deviation, and in which period does it occur?
 
 <details><summary>Reveal answer</summary>
-The peak is on impact: `y = γ/(1+γ)·εₘ = (1.5/2.5) × 0.05 = 0.030` at **t = 5** (the shock period, when capital is still at zero and the whole response is the surprise term). The chart's marker should read **peak y = 0.030 at t = 5**.
+The peak is on impact: $y = \gamma/(1+\gamma) \times \epsilon_m = (1.5/2.5) \times 0.05 = 0.030$ at **$t = 5$**. That is the shock period, when capital is still at zero and the whole response comes from the surprise. The chart's marker should read **peak $y = 0.030$ at $t = 5$**.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+An economy has $\delta = 0.10$, $s_y = 0.10$ and $\phi = 0.50$. Once the surprise is over, roughly how long does it take for the output echo to fall by half?
+
+<details><summary>a\) About 7 periods</summary>
+No. That is what you get from $\delta$ alone ($\lambda = 0.90$). Reinvestment slows the fade: extra capital produces extra output, and part of that is invested again, so $\lambda = 1 - \delta + s_y \times \phi$.
+</details>
+<details><summary>b\) About 14 periods</summary>
+**Correct.** $\lambda = 1 - 0.10 + 0.10 \times 0.50 = 0.95$, and $t_{1/2} = \ln 2 / (-\ln 0.95) = 0.693 / 0.0513 \approx 13.5$ periods.
+</details>
+<details><summary>c\) About 20 periods</summary>
+No. That would need $\lambda \approx 0.966$. Here $\lambda = 1 - 0.10 + 0.10 \times 0.50 = 0.95$, which gives about 13.5 periods.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+Which change makes the output echo last *longer* (a longer half-life)?
+
+<details><summary>a\) A higher $\gamma$</summary>
+No. $\gamma$ makes the first-period boom bigger, and the echo starts higher in proportion, but it fades at the same rate. $\gamma$ does not appear in $\lambda$.
+</details>
+<details><summary>b\) A higher $\rho$</summary>
+No. $\rho$ makes money and prices stay high for longer. Output is unaffected because lasting money is expected money.
+</details>
+<details><summary>c\) A lower depreciation rate $\delta$</summary>
+**Correct.** $\lambda = 1 - \delta + s_y \times \phi$. With a lower $\delta$ the extra capital wears out more slowly, $\lambda$ is closer to 1, and the half-life $\ln 2 / (-\ln \lambda)$ is longer.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+The central bank unexpectedly *cuts* money by 5% ($\epsilon_m = -0.05$). Take $\gamma = 4$, $\phi = 0.33$, $s_y = 0.10$ and start from the steady state. Find output and prices in the shock period, and output one period later. Work it out before you check.
+
+<details><summary>Reveal answer</summary>
+Shock period: output takes the share $\gamma/(1+\gamma) = 4/5$, so $y = 0.8 \times (-0.05) = -0.040$ and $p = 0.2 \times (-0.05) = -0.010$. Output is 4% below normal and prices 1% below what was expected. One period later: $k = s_y \times y = 0.10 \times (-0.040) = -0.004$, so $y = \phi \times k = 0.33 \times (-0.004) = -0.00132$. **A 4% slump, then a faint echo of about −0.13%.** A negative surprise works in reverse: less was invested during the slump, so the economy has slightly less capital for a long time. Check it with $\gamma = 4$ and $\epsilon_m = -0.05$ in the simulator.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q6 · numeric</div>
+
+Take $\delta = 0.08$ and $\phi = 0.33$. What is the largest investment sensitivity $s_y$ for which the echo still fades? What does the simulator show at $s_y = 0.30$? Work it out, then check.
+
+<details><summary>Reveal answer</summary>
+The echo fades when $\lambda = 1 - \delta + s_y \times \phi < 1$, which means $s_y \times \phi < \delta$, so $s_y < \delta/\phi = 0.08/0.33 \approx 0.24$. At $s_y = 0.30$, $\lambda = 1 - 0.08 + 0.30 \times 0.33 = 1.019$. **The echo fades only for $s_y$ below about 0.24.** Above that, each unit of extra capital creates more new capital (0.099) than wears out (0.08), so the echo grows by 1.9% a period and the readout says it does not fade. The model is not meant to be used there.
 </details>
 </div>
 

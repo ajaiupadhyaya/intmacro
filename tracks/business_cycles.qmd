@@ -1,11 +1,32 @@
 ---
-title: "Business Cycles & Policy Dynamics — Track Map"
+title: "Business cycles"
+subtitle: "Booms, recessions and inflation in the short run, and how a central bank's interest-rate rule pushes back."
+body-classes: im-trackpage im-t-cycles
+toc: false
 ---
 
-Short-run fluctuations and the policy rules that shape them. The IS curve is
-the entry point; the equilibrium-cycle chapters form a second, parallel branch.
-Click a node to jump there.
+::: {.im-progress data-im-progress="cycles"}
+6 chapters
+:::
 
+## The path
+
+There are two branches. Chapters 1 to 3 are the demand-side story most courses test: the IS curve, then AD–AS with a policy rule. Chapters 4 to 6 are the equilibrium view of cycles, and they can be read on their own.
+
+::: {.im-chapter-list data-track="cycles"}
+1. [The IS Curve](../content/is_curve_model.qmd) [How the interest rate moves spending and output.]{.im-desc}
+2. [Dynamic AD–AS with a Taylor Rule](../content/adassim.qmd) [Inflation and output after a demand or supply shock, when the central bank follows a rule.]{.im-desc}
+3. [AD–AS: Exercises & Case Studies](../content/adas_model.qmd) [Practice problems using the AD–AS model.]{.im-desc}
+4. [The Lucas Island Model](../content/lucas_island_model.qmd) [How confusion about prices can cause real booms and slumps.]{.im-desc}
+5. [Equilibrium Business Cycles with Persistence](../content/equilibrium_model.qmd) [Why one shock can be felt for years.]{.im-desc}
+6. [The Real Business Cycle Model](../content/rbc_simulation.qmd) [Cycles as the economy's best response to productivity shocks.]{.im-desc}
+:::
+
+## How the chapters connect
+
+An arrow means "read this first". Click a box to open that chapter.
+
+::: {.im-map}
 ```{mermaid}
 graph LR
   IS[IS Curve] --> AD[Dynamic AD-AS + Taylor Rule]
@@ -19,12 +40,4 @@ graph LR
   click EQ "../content/equilibrium_model.html"
   click RBC "../content/rbc_simulation.html"
 ```
-
-## Suggested path
-
-1. [The IS Curve](../content/is_curve_model.qmd) — interest rates, demand, and goods-market equilibrium.
-2. [Dynamic AD–AS with a Taylor Rule](../content/adassim.qmd) — inflation and output dynamics under a policy rule, including how the economy absorbs demand and supply shocks.
-3. [AD–AS: Exercises & Case Studies](../content/adas_model.qmd) — applied problems using the AD–AS framework.
-4. [The Lucas Island Model](../content/lucas_island_model.qmd) — imperfect information as a source of real fluctuations.
-5. [Equilibrium Business Cycles with Persistence](../content/equilibrium_model.qmd) — propagation that stretches shocks over time.
-6. [The Real Business Cycle Model](../content/rbc_simulation.qmd) — fluctuations as the efficient response to productivity shocks.
+:::

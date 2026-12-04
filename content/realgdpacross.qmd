@@ -1,25 +1,46 @@
 ---
 title: "Comparing GDP Across Countries"
-subtitle: "Why market exchange rates understate poor countries' output — and how PPP fixes it"
+subtitle: "Why market exchange rates understate poor countries' output, and how PPP fixes it"
 ---
 
 {{< include ../_includes/generated/realgdpacross-prereqs.md >}}
 
+::: {.im-hook}
+In 2024 the World Bank put India's GDP per person at about \$2,600 and the United States' at about \$86,200. That makes the average American look 33 times richer. But \$2,600 a year would not cover rent in Chicago, and in India it is the *average* income. Something about the conversion is off. This chapter shows you what it is and how to fix it.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — A dollar buys more in a poor country than in a rich one, because nontraded goods and services are cheaper there. Converting GDP at market exchange rates therefore *understates* poor countries' real output. Dividing by the country's price level — the PPP adjustment — prices everyone's quantities at common prices, and typically shrinks measured income gaps a lot.
+**The big idea.** A dollar buys more in a poor country than in a rich one, mostly because local services (haircuts, rent, restaurant meals) are cheaper there. Converting GDP at the market exchange rate ignores this, so it makes poor countries look poorer than they are. Dividing by the country's price level, the PPP adjustment, values everyone's output at the same prices.
 :::
 
 ## You'll be able to
 
-- Convert a country's market-rate GDP per capita into PPP-adjusted GDP per capita by dividing by its relative price level.
-- Explain *why* price levels are systematically lower in poorer countries (cheap nontradables), and what that does to cross-country income gaps.
-- Choose the right conversion for the question: PPP for living standards and output volumes, market rates for trade and financial flows.
+- Convert GDP per person from market exchange rates to PPP by dividing by the country's relative price level.
+- Work backwards: find a country's price level from its market-rate and PPP figures, or from a PPP exchange rate.
+- Explain why prices are lower in poorer countries, and what that does to measured income gaps.
+- Pick the right conversion for a question: PPP for living standards, market rates for money that crosses borders.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: Country 2 earns \$8,000 per person at market exchange rates. Its prices are only 0.3 times Country 1's, so its blue "PPP-adjusted" bar (what that income can buy, priced like Country 1) shows \$26,667. Leave its income alone and raise **Country 2 price level (Country 1 = 1)** from 0.3 to 0.6, so everything there now costs twice as much. What happens to Country 2's blue bar?
+
+<details><summary>a\) It doubles, because higher prices make the country look richer</summary>
+No. With the same income and higher prices, each dollar buys *less*, so the real value of that income goes down. Set **Country 2 price level** to 0.6 below and compare with the dashed outlines.
+</details>
+<details><summary>b\) It halves, to about \$13,333</summary>
+**Correct.** The PPP figure is market income divided by the price level: 8,000 / 0.6 ≈ 13,333. Prices doubled, so purchasing power halved, and the income gap with Country 1 widens from 2.3× to 4.5× on the readout. Set **Country 2 price level** to 0.6 below and compare with the dashed outlines.
+</details>
+<details><summary>c\) It stays at \$26,667, because the country still earns \$8,000</summary>
+No. The orange market-rate bar stays at \$8,000, but the blue bar measures what that money *buys*, and that depends on local prices. Set **Country 2 price level** to 0.6 below and compare with the dashed outlines.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — the PPP-adjusted bars and the income-gap readout update live
+Drag a slider. The PPP-adjusted bars and the income-gap readout update as you go.
 :::
 
 ```{ojs}
@@ -27,6 +48,9 @@ Drag a slider — the PPP-adjusted bars and the income-gap readout update live
 viewof gdp1_ppp  = Inputs.range([10000, 120000], {value: 60000, step: 1000, label: "Country 1 GDP/cap (market $)"})
 viewof gdp2_ppp  = Inputs.range([500, 50000], {value: 8000, step: 500, label: "Country 2 GDP/cap (market $)"})
 viewof plvl2_ppp = Inputs.range([0.1, 1.5], {value: 0.3, step: 0.01, label: "Country 2 price level (Country 1 = 1)"})
+viewof pinA      = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 // Country 1 is the base: its price level is fixed at 1 (the v1 slider was disabled).
@@ -47,7 +71,9 @@ calc_ppp = {
   return {bars, ppp2, ratioNom, ratioPPP};
 }
 
-Plot.plot({
+{
+  const base = pinned("realgdpacross-1", {bars: calc_ppp.bars}, pinA);
+  return Plot.plot({
   marginLeft: 70,
   marginTop: 30,
   x: {axis: null},
@@ -60,6 +86,8 @@ Plot.plot({
   },
   marks: [
     Plot.barY(calc_ppp.bars, {fx: "country", x: "measure", y: "value", fill: "measure"}),
+    // comparison run: dashed outlines drawn over the live bars so they stay visible
+    Plot.barY(base.bars, {fx: "country", x: "measure", y: "value", fill: "none", ...ghost}),
     Plot.text(calc_ppp.bars, {
       fx: "country", x: "measure", y: "value",
       text: d => `$${Math.round(d.value).toLocaleString("en-US")}`,
@@ -67,53 +95,133 @@ Plot.plot({
     }),
     Plot.ruleY([0], {stroke: "#9aa0a6"})
   ]
-})
+  });
+}
 ```
 
 ```{ojs}
 //| echo: false
-md`Income gap, Country 1 ÷ Country 2 — at **market exchange rates**: **${calc_ppp.ratioNom.toFixed(1)}×** · after **PPP adjustment**: **${calc_ppp.ratioPPP.toFixed(1)}×**`
+md`Income gap (Country 1 ÷ Country 2) at **market exchange rates**: **${calc_ppp.ratioNom.toFixed(1)}×**. After **PPP adjustment**: **${calc_ppp.ratioPPP.toFixed(1)}×**.`
 ```
 
-Orange bars are GDP per capita converted at market exchange rates; blue bars divide by each country's price level. When Country 2's price level is below 1, its blue bar rises above its orange bar — the same money buys more there.
+Orange bars are GDP per person converted at the market exchange rate. Blue bars divide that by the country's price level. Country 1 is the base (price level 1), so its two bars are always equal. The gray dashed outlines are a **comparison run**: they start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can see how far each bar moved.
 :::
 
 ## Core intuition
 
-Why are price levels lower in poor countries at all? Traded goods — cars, phones, wheat — cost roughly the same everywhere once shipped, but *nontradables* — haircuts, restaurant meals, childcare, rent — must be produced on the spot by local workers, and local wages in poor countries are low. That is the Balassa–Samuelson logic in one sentence: low productivity means low wages, low wages mean cheap services, and cheap services drag the whole price level down. So a dollar converted at the market exchange rate stretches much further in Delhi than in New York.
+Start with a made-up example. Suppose a burger costs \$4 in the United States and the same burger costs \$1 in India once you convert rupees to dollars at the bank. Then one dollar taken to India buys four times as much burger. If Indian incomes are counted in those bank-converted dollars, every dollar of income is being counted as "one dollar of stuff" when it really buys four dollars' worth at US prices.
 
-This is exactly why market-rate comparisons mislead. GDP is supposed to measure the *volume* of goods and services an economy produces, but converting [nominal GDP]{.im-glossary-term} at the market exchange rate prices each country's output at its *own* prices. [Purchasing power parity]{.im-glossary-term} conversion instead asks what every country's quantities would cost at one *common* set of prices: divide market-rate GDP per capita by the country's price level relative to the base. A country whose prices are 30% of US prices gets its measured income scaled up by 1/0.3 ≈ 3.3 — not because it produced more, but because we were undercounting what its output could actually buy. That makes PPP-adjusted GDP the right yardstick for comparing [real GDP]{.im-glossary-term} and living standards across countries.
+That is the problem with converting at the [market exchange rate]{.im-glossary-term}. GDP is meant to measure how much an economy produces. Converting [nominal GDP]{.im-glossary-term} at the market rate values each country's output at its *own* prices, and those prices differ a lot.
 
-None of this means market exchange rates are "wrong" — they answer a different question. If you want to know how many dollars India's exports earn, how much a US firm must pay to build a factory abroad, or the burden of dollar-denominated debt, actual currency conversion at market rates is exactly right, because those transactions happen at market rates. Use PPP for *how well people live and how much economies produce*; use market rates for *cross-border flows of money*.
+**Why are prices lower in poorer countries?** Goods that can be shipped (phones, cars, wheat) cost roughly the same everywhere, because traders move them to wherever they sell for more. Services that can't be shipped are different. A haircut, a restaurant meal, childcare and rent are [nontradables]{.im-glossary-term}: they are produced on the spot by local workers, and wages in poor countries are low. Cheap labor makes cheap services, and cheap services pull down the overall [price level]{.im-glossary-term}. Economists call this the Balassa–Samuelson effect.
+
+**The fix.** [Purchasing power parity]{.im-glossary-term} (PPP) conversion asks what each country's output would cost at one common set of prices. In practice you divide market-rate GDP per person by the country's price level relative to the base country. A country whose prices are 30% of US prices has its income scaled up by 1/0.3 ≈ 3.3. It didn't produce more. We were undercounting what it produced.
+
+This is the same move as going from nominal to [real GDP]{.im-glossary-term}, which holds prices fixed across *years*. PPP holds prices fixed across *countries*.
+
+**Market rates still have their uses.** If you want to know how many dollars a country's exports earn, what a US firm pays to build a factory abroad, or how heavy a dollar debt is, use the market rate, because those payments really are made at that rate. Use PPP when the question is how well people live or how much an economy produces.
 
 ::: {.im-math-toggle}
 <details>
-<summary>Show the math (formula + worked example)</summary>
+<summary>Show the math (the formula, step by step)</summary>
 
-Let $P_i$ be country $i$'s price level relative to the base country ($P_{\text{base}} = 1$). Then
+**Step 1: define the price level.** Let $P_i$ be country $i$'s price level relative to the base country, so $P_{\text{base}} = 1$. $P_i = 0.3$ means a basket that costs \$100 in the base country costs \$30 in country $i$ after converting at the market exchange rate.
+
+**Step 2: divide by it.** *Why: dividing by a price turns money into quantities.*
 $$\text{PPP-adjusted GDP per capita}_i \;=\; \frac{\text{GDP per capita}_i \text{ (at market rates)}}{P_i}.$$
 
-**Worked example (the simulator's defaults).** Country 1 (base): GDP per capita \$60{,}000, $P_1 = 1$, so PPP-adjusted GDP is unchanged at \$60{,}000. Country 2: GDP per capita \$8{,}000 at market rates, $P_2 = 0.3$, so
+**Step 3: apply it to the simulator's defaults.** Country 1 is the base with GDP per capita \$60{,}000 and $P_1 = 1$, so its PPP figure is still \$60{,}000. Country 2 has \$8{,}000 at market rates and $P_2 = 0.3$, so
 $$\text{PPP GDP}_2 = \frac{8{,}000}{0.3} \approx \$26{,}667.$$
-The income gap falls from $60{,}000/8{,}000 = 7.5\times$ at market rates to $60{,}000/26{,}667 \approx 2.25\times$ at PPP. If instead $P_2 > 1$ (prices *above* the base, as in Switzerland or Norway), the adjustment works in reverse and PPP GDP is *below* market-rate GDP.
 
-**In the real world**, this is implemented by the International Comparison Program and published as the **Penn World Table**: statisticians price a common basket of thousands of goods and services in every country, build each country's price level index from it, and deflate. Virtually every cross-country income figure you have seen — in growth textbooks, convergence plots, and the World Bank's tables — is a Penn-World-Table-style PPP number.
+**Step 4: compare the gaps.** At market rates the gap is $60{,}000/8{,}000 = 7.5\times$. At PPP it is $60{,}000/26{,}667 = 2.25\times$. Notice that the PPP gap is the market gap times the price level: $7.5 \times 0.3 = 2.25$.
+
+**Step 5: the other direction.** If $P_i > 1$ (prices *above* the base, as in Switzerland), dividing makes the number smaller: PPP GDP is *below* market-rate GDP.
+
+**Where the price level comes from.** Statisticians price the same basket in both countries. The **PPP exchange rate** is the cost of the basket in local currency divided by its cost in dollars. The price level is that PPP exchange rate divided by the market exchange rate:
+$$P_i = \frac{\text{PPP exchange rate (local currency per \$)}}{\text{market exchange rate (local currency per \$)}}.$$
+
+**Who does this in practice.** The International Comparison Program, run through the World Bank, collects prices for a long common list of goods and services in nearly every country and publishes PPP rates. The Penn World Table builds on those prices to produce the PPP income series used in most growth research. Almost every cross-country income chart in your textbook uses numbers of this kind.
 
 </details>
 :::
 
 ## What the simulator showed
 
-At the defaults — Country 1 at \$60,000 with price level 1, Country 2 at \$8,000 with price level 0.3 — Country 2's blue bar jumps to **\$26,667**, while Country 1's bars coincide at \$60,000. The readout shows the gap collapsing from **7.5×** at market rates to **2.2×** at PPP: over two-thirds of the apparent income gap was just cheaper prices, not lower output. Slide Country 2's price level up to 1.0 and the two bars merge — with equal prices, market-rate and PPP comparisons agree. Push it above 1.0 and the adjustment flips sign: the blue bar drops *below* the orange one, the high-price-country pattern.
+At the defaults, Country 1 has \$60,000 and price level 1, and Country 2 has \$8,000 and price level 0.3. Country 2's blue bar stands at **\$26,667**, more than three times its orange bar. The readout shows the gap shrinking from **7.5×** at market rates to **2.3×** at PPP. Most of the apparent gap came from cheaper prices, not from lower output.
+
+Slide Country 2's price level up to 1.0 and its two bars become equal. When prices are the same in both places, the two conversions agree. Push it above 1.0 and the blue bar drops *below* the orange one, which is what happens for an expensive country.
+
+Moving either country's market income changes both gaps by the same proportion. Only the price-level slider changes how the two gaps compare, because the PPP gap is the market gap times Country 2's price level (7.5 × 0.3 = 2.25, which the readout rounds to 2.3).
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example 1: an India-sized adjustment
+**The question.** Country 1 (the base) has GDP per person of \$86,000. Country 2 has \$2,500 at market exchange rates, and its price level is 0.24 of Country 1's. Find Country 2's PPP-adjusted GDP per person and the income gap both ways.
+
+**Step 1: the market-rate gap.** 86,000 / 2,500 = **34.4×**.
+
+**Step 2: divide Country 2's income by its price level.** 2,500 / 0.24 ≈ **\$10,417**. *Why: each market dollar buys 1/0.24 ≈ 4.2 dollars' worth of goods at Country 1's prices.*
+
+**Step 3: the PPP gap.** 86,000 / 10,417 ≈ **8.3×**.
+
+**Answer.** PPP GDP per person ≈ \$10,417. The gap falls from 34.4× to 8.3×.
+
+**Sanity check.** The PPP gap should equal the market gap times the price level: 34.4 × 0.24 = 8.3 ✓. Set the three sliders to 86,000, 2,500 and 0.24 and the simulator shows the same numbers.
+:::
+
+::: {.im-worked}
+#### Worked example 2: starting from local currency
+**The question.** A country's GDP per person is 200,000 rupees. The market exchange rate is 80 rupees per dollar. A basket of goods that costs \$100 in the US costs 2,000 rupees there. Find (a) GDP per person at the market rate, (b) the PPP exchange rate, (c) the price level relative to the US, and (d) PPP-adjusted GDP per person.
+
+**Step 1: convert at the market rate.** 200,000 / 80 = **\$2,500**.
+
+**Step 2: find the PPP exchange rate.** The basket costs 2,000 rupees or \$100, so 2,000 / 100 = **20 rupees per dollar**. *Why: at 20 rupees to the dollar, the basket would cost the same in both countries.*
+
+**Step 3: find the price level.** PPP rate ÷ market rate = 20 / 80 = **0.25**. Prices there are a quarter of US prices.
+
+**Step 4: adjust.** 2,500 / 0.25 = **\$10,000**.
+
+**Answer.** \$2,500 at market rates, \$10,000 at PPP.
+
+**Sanity check.** You can skip the price level and convert rupees straight at the PPP rate: 200,000 / 20 = \$10,000 ✓. Both routes must agree.
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: India, China and Switzerland in 2024
+In 2024, India's GDP per person was about \$2,600 at market exchange rates and about \$10,700 at PPP. Dividing one by the other gives a price level of roughly 0.24: things in India cost about a quarter of what they cost in the US. The US figure was about \$86,200 on both measures, because the US is the base. So the US-to-India gap was about 33× at market rates and about 8× at PPP. That is still a large gap, but it is a very different picture.
+
+China's numbers were about \$13,300 at market rates and \$27,100 at PPP, a price level near 0.5. Switzerland goes the other way: about \$107,700 at market rates but \$97,500 at PPP, a price level near 1.1. Switzerland is rich, and it is also expensive, so its market-rate figure overstates what Swiss incomes buy.
+
+One caution: PPP numbers rest on price surveys, and they get revised when new surveys come in. Treat them as good estimates, not exact measurements.
+
+*Source: World Bank, World Development Indicators, GDP per capita in current US\$ and in current international \$ (PPP), 2024 values, retrieved December 2026.*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"PPP proves market exchange rates are wrong."** No — the two answer different questions. Market rates are the actual terms on which currencies trade, and they are the right tool for trade flows, foreign investment, and debt. PPP rates are a *statistical construct* for comparing output volumes and living standards. A rate isn't wrong for failing to answer a question it was never asked.
+**"PPP shows that market exchange rates are wrong."** A lot of people read it this way. The two rates answer different questions. The market rate is the price at which currencies actually trade, so it is the right tool for trade, foreign investment and debt. The PPP rate is a statistical estimate built for comparing output and living standards.
 :::
 
 ::: {.im-confusion}
-**"PPP adjustment is a fudge that inflates poor countries' numbers."** It's the opposite of a fudge: it removes a distortion. Market-rate GDP prices each country's output at its own prices, so a haircut in Mumbai counts for a fraction of an identical haircut in Boston. PPP prices everyone's *quantities* at one common set of prices — the same discipline as using real rather than nominal GDP over time, applied across countries instead of across years.
+**"PPP is a fudge that inflates poor countries' numbers."** It removes a distortion. At market rates, a haircut in Mumbai counts for a fraction of an identical haircut in Boston. PPP counts the two haircuts the same, which is what you want when you are measuring quantities.
+:::
+
+::: {.im-confusion}
+**"A lower price level means I should multiply."** This is the most common arithmetic slip. You *divide* market-rate GDP by the price level. Dividing by a number below 1 makes the result bigger, which is the right direction: cheap prices mean the income buys more.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked.** You are usually given GDP in local currency, an exchange rate and a relative price level (or the cost of a basket in each country), and asked for GDP "in dollars" and "at US prices". Some questions give both published figures and ask you to back out the price level. Short-answer versions ask which measure to use for a stated purpose.
+- **Trap: the direction.** Poor country, price level below 1, PPP figure *larger* than the market figure. If your PPP number for a poor country came out smaller, you multiplied when you should have divided.
+- **Trap: which way the exchange rate is quoted.** "80 rupees per dollar" means divide rupees by 80. "0.0125 dollars per rupee" means multiply. Write the units next to every number.
+- **Remember:** (1) PPP GDP = market-rate GDP ÷ price level. (2) Price level = PPP exchange rate ÷ market exchange rate. (3) PPP for living standards, market rates for cross-border payments.
 :::
 
 ## Self-check
@@ -121,16 +229,16 @@ At the defaults — Country 1 at \$60,000 with price level 1, Country 2 at \$8,0
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-A country's price level index is 0.5 relative to the US. Compared with converting its GDP at the market exchange rate, its PPP-adjusted GDP per capita will be —
+A country's price level is 0.5 relative to the US. Compared with its GDP converted at the market exchange rate, its PPP-adjusted GDP per capita will be:
 
 <details><summary>a\) Half as large, since prices are half the US level</summary>
-No — that's the wrong direction. Low prices mean each market dollar *buys more*, so the adjustment scales measured income up, not down.
+No. That is the wrong direction. Low prices mean each market dollar *buys more*, so the adjustment scales measured income up.
 </details>
 <details><summary>b\) Twice as large, because each dollar of local spending buys twice the goods</summary>
-**Correct**. PPP GDP = market-rate GDP ÷ 0.5 = 2× the market-rate figure. Cheap nontradables mean the market-rate conversion was understating the real volume of goods and services.
+**Correct.** PPP GDP = market-rate GDP ÷ 0.5 = 2 times the market-rate figure. The market-rate conversion was understating the volume of goods and services.
 </details>
-<details><summary>c\) Unchanged — PPP only matters for countries with floating exchange rates</summary>
-No — the exchange-rate regime is irrelevant. Any country whose price level differs from the base country's gets a nonzero adjustment.
+<details><summary>c\) Unchanged, because PPP only matters for countries with floating exchange rates</summary>
+No. The exchange-rate regime doesn't matter. Any country whose price level differs from the base country's gets an adjustment.
 </details>
 </div>
 
@@ -140,7 +248,49 @@ No — the exchange-rate regime is irrelevant. Any country whose price level dif
 In the simulator, keep Country 1 at **\$60,000** and set Country 2's GDP per capita to **\$10,000** with a price level of **0.25**. What is Country 2's PPP-adjusted GDP per capita, and what happens to the income gap?
 
 <details><summary>Reveal answer</summary>
-PPP GDP₂ = 10,000 / 0.25 = **\$40,000**. The gap falls from 60,000/10,000 = **6.0×** at market rates to 60,000/40,000 = **1.5×** at PPP — the readout shows **6.0× → 1.5×**. A country that looks six times poorer at market rates is only 50% poorer once you price its output at common prices.
+$\text{PPP GDP}_2 = 10{,}000 / 0.25$ = **\$40,000**. The gap falls from 60,000/10,000 = **6.0×** at market rates to 60,000/40,000 = **1.5×** at PPP, and the readout shows the same two numbers. A country that looks six times poorer at market rates produces two-thirds as much per person once its output is valued at common prices.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+A rich country has GDP per person of \$90,000 at market exchange rates and a price level of 1.2 relative to the US. What is its PPP-adjusted GDP per person?
+
+<details><summary>a\) \$108,000</summary>
+No. That is 90,000 × 1.2. You divide by the price level. An expensive country's income buys *less* than the market-rate figure suggests.
+</details>
+<details><summary>b\) \$75,000</summary>
+**Correct.** 90,000 / 1.2 = 75,000. Prices there are 20% above US prices, so the PPP figure is below the market-rate figure.
+</details>
+<details><summary>c\) \$90,000</summary>
+No. The two figures only match when the price level is exactly 1.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+A government owes \$10 billion to foreign lenders, to be repaid in dollars. You want to judge how heavy that debt is relative to the size of its economy. Which GDP figure fits the question?
+
+<details><summary>a\) GDP at PPP, because PPP is always the better measure</summary>
+No. PPP is better for living standards. The debt has to be repaid in dollars bought at the market exchange rate, and cheap local haircuts don't help with that.
+</details>
+<details><summary>b\) GDP converted at the market exchange rate</summary>
+**Correct.** The repayment is a cross-border payment made at the market rate, so the market-rate figure tells you how many dollars the economy's output is worth to the lenders.
+</details>
+<details><summary>c\) Either one, since they give the same ranking of countries</summary>
+No. For a poor country the two figures can differ by a factor of three or four, which changes the debt-to-GDP ratio by the same factor.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+A country reports GDP per person of \$5,000 at market exchange rates and \$12,500 at PPP. What is its price level relative to the US, and what does that number mean?
+
+<details><summary>Reveal answer</summary>
+Price level = market-rate figure ÷ PPP figure = 5,000 / 12,500 = **0.4**. A basket that costs \$100 in the US costs about \$40 there at the market exchange rate. Check: 5,000 / 0.4 = 12,500 ✓.
 </details>
 </div>
 

@@ -5,29 +5,53 @@ subtitle: "Decomposing output growth into capital, labor, and the residual we ca
 
 {{< include ../_includes/generated/growth_acc-prereqs.md >}}
 
+::: {.im-hook}
+From 1948 to 1973 the US business sector grew about 4% a year. From 1974 to 1995 it grew about 3%. Factories kept getting built and people kept working more hours, so what went missing? Growth accounting is the tool that answers that kind of question, and the answer here is a little unsettling: the part that went missing is the part nobody can measure directly.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — Take output growth and subtract what capital and labor growth can explain (weighted by their income shares). Whatever is left over is [total factor productivity]{.im-glossary-term} growth — the *Solow residual*. It isn't measured; it's inferred. Yet this residual, "a measure of our ignorance," turns out to carry most of the story of long-run growth and of famous episodes like the post-1973 productivity slowdown.
+**The big idea.** Output grows because we use more capital, more labor, or because we get more out of the same inputs. [Growth accounting]{.im-glossary-term} takes output growth, subtracts the part that capital and labor can explain (each weighted by its share of income), and calls the leftover [total factor productivity]{.im-glossary-term} (TFP) growth. That leftover is the [Solow residual]{.im-glossary-term}. Nobody measures it. We back it out.
 :::
 
 ## You'll be able to
 
-- Apply the growth accounting equation $g_Y = g_A + \alpha g_K + (1-\alpha) g_L$ and explain where the income-share weights come from.
-- Compute the Solow residual from data on output, capital, and labor growth.
-- Diagnose growth episodes: distinguish input-driven growth (accumulation) from TFP-driven growth (efficiency) and say why the difference matters for the future.
+- Use the growth accounting equation $g_Y = g_A + \alpha g_K + (1-\alpha) g_L$ to split output growth into three contributions. (Each $g$ is a growth rate: $g_Y$ of output, $g_A$ of TFP, $g_K$ of capital, $g_L$ of labor. $\alpha$ is capital's share of income.)
+- Compute the Solow residual from data on output, capital and labor growth, in total and per worker.
+- Explain why the weights are income shares, and why capital growing 4% does not add 4 points to growth.
+- Read a growth decomposition of real US data and say what changed after 1973, after 1995 and after 2004.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: the economy starts with TFP growth of 2%, capital growth of 4%, labor growth of 1% and a capital share $\alpha = 0.33$, so total output growth is about 4%. Now **capital growth** $g_K$ doubles, from 4% to 8%, and nothing else changes. What happens to total output growth?
+
+<details><summary>a\) It rises by the full 4 points, to about 8%</summary>
+No. Capital's growth counts only in proportion to its share of income, $\alpha$. An extra 4% of capital adds 0.33 × 4% ≈ 1.3 points, not 4. Raise $g_K$ to 0.08 below and read the dashed total.
+</details>
+<details><summary>b\) It rises by about 1.3 points, to about 5.3%</summary>
+**Correct.** Capital's contribution is $\alpha \times g_K$, so it goes from 0.33 × 4% = 1.32 points to 0.33 × 8% = 2.64 points. Total growth goes from 3.99% to 5.31%. Raise $g_K$ to 0.08 below and compare the capital bar with its gray dashed outline.
+</details>
+<details><summary>c\) It doesn't change, because only TFP drives growth</summary>
+No. TFP is only one of the three pieces. More capital still adds to output growth, scaled down by its share $\alpha$. Raise $g_K$ to 0.08 below and watch the capital bar grow past its gray dashed outline.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — each bar is one component's contribution; they stack to total output growth
+Drag a slider. Each bar is one input's contribution, and the three bars add up to total output growth.
 :::
 
 ```{ojs}
 //| echo: false
-viewof alpha_ga = Inputs.range([0.10, 0.90], {value: 0.33, step: 0.01, label: "capital share α"})
-viewof gA_ga = Inputs.range([-0.02, 0.05], {value: 0.02, step: 0.001, label: "TFP growth g_A"})
-viewof gK_ga = Inputs.range([-0.02, 0.10], {value: 0.04, step: 0.001, label: "capital growth g_K"})
-viewof gL_ga = Inputs.range([-0.02, 0.05], {value: 0.01, step: 0.001, label: "labor growth g_L"})
+viewof alpha_ga = Inputs.range([0.10, 0.90], {value: 0.33, step: 0.01, label: html`capital share ${math`\alpha`}`})
+viewof gA_ga = Inputs.range([-0.02, 0.05], {value: 0.02, step: 0.001, label: html`TFP growth ${math`g_A`}`})
+viewof gK_ga = Inputs.range([-0.02, 0.10], {value: 0.04, step: 0.001, label: html`capital growth ${math`g_K`}`})
+viewof gL_ga = Inputs.range([-0.02, 0.05], {value: 0.01, step: 0.001, label: html`labor growth ${math`g_L`}`})
+viewof pinA = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 // g_Y = g_A + α·g_K + (1−α)·g_L ;  contributions are the three addends
@@ -37,109 +61,255 @@ acct = {
   const cL = (1 - alpha_ga) * gL_ga;
   const gY = cA + cK + cL;
   const bars = [
-    {component: "TFP  (g_A)", v: cA},
-    {component: "Capital  (α·g_K)", v: cK},
-    {component: "Labor  ((1−α)·g_L)", v: cL}
+    {component: "TFP  ($g_A$)", v: cA},
+    {component: "Capital  ($\\alpha g_K$)", v: cK},
+    {component: "Labor  ($(1-\\alpha) g_L$)", v: cL}
   ];
   return {bars, gY, cA, cK, cL};
 }
 
-Plot.plot({
-  marginLeft: 120,
-  x: {label: "contribution to output growth", tickFormat: d => (d * 100).toFixed(1) + "%", grid: true},
-  y: {label: null},
-  marks: [
-    Plot.ruleX([0], {stroke: "#ccc"}),
-    Plot.barX(acct.bars, {y: "component", x: "v",
-      fill: d => d.component.startsWith("TFP") ? "var(--im-accent)" : "var(--im-sim)"}),
-    Plot.ruleX([acct.gY], {stroke: "var(--im-accent)", strokeDasharray: "4 4"}),
-    Plot.text([{v: acct.gY}], {x: "v", frameAnchor: "top",
-      text: () => `total g_Y = ${(acct.gY * 100).toFixed(2)}%`,
-      dy: 8, dx: -6, textAnchor: "end", fill: "var(--im-accent)"}),
-    Plot.text(acct.bars.filter(d => d.v >= 0), {y: "component", x: "v",
-      text: d => (d.v * 100).toFixed(2) + "%",
-      dx: 6, textAnchor: "start", fill: "currentColor"}),
-    Plot.text(acct.bars.filter(d => d.v < 0), {y: "component", x: 0,
-      text: d => (d.v * 100).toFixed(2) + "%",
-      dx: 6, textAnchor: "start", fill: "currentColor"})
-  ],
-  height: 220
-})
+{
+  const base = pinned("growth_acc-1", {bars: acct.bars, gY: acct.gY}, pinA);
+  return mathSvg(Plot.plot({
+    marginLeft: 120,
+    x: {label: "contribution to output growth", tickFormat: d => (d * 100).toFixed(1) + "%", grid: true},
+    y: {label: null},
+    marks: [
+      Plot.ruleX([base.gY], {...ghost}),
+      Plot.ruleX([0], {stroke: "#ccc"}),
+      Plot.barX(acct.bars, {y: "component", x: "v",
+        fill: d => d.component.startsWith("TFP") ? "var(--im-accent)" : "var(--im-sim)"}),
+      // comparison bars as dashed outlines, drawn over the filled bars so a
+      // shorter comparison bar stays visible inside a longer live one
+      Plot.barX(base.bars, {y: "component", x: "v", fill: "none", ...ghost}),
+      Plot.ruleX([acct.gY], {stroke: "var(--im-accent)", strokeDasharray: "4 4"}),
+      Plot.text([{v: acct.gY}], {x: "v", frameAnchor: "top",
+        text: () => `total $g_Y$ = ${(acct.gY * 100).toFixed(2)}%`,
+        dy: 8, dx: -6, textAnchor: "end", fill: "var(--im-accent)"}),
+      Plot.text(acct.bars.filter(d => d.v >= 0), {y: "component", x: "v",
+        text: d => (d.v * 100).toFixed(2) + "%",
+        dx: 6, textAnchor: "start", fill: "currentColor"}),
+      Plot.text(acct.bars.filter(d => d.v < 0), {y: "component", x: 0,
+        text: d => (d.v * 100).toFixed(2) + "%",
+        dx: 6, textAnchor: "start", fill: "currentColor"})
+    ],
+    height: 220
+  }));
+}
 ```
 
-The dashed rule is total output growth $g_Y$ — always exactly the sum of the three bars. TFP's bar (accent color) enters with weight 1; capital and labor enter scaled by their income shares.
+The blue dashed vertical line is total output growth $g_Y$. It is always the sum of the three bars. The blue TFP bar counts one-for-one. The red capital and labor bars are each input's growth rate multiplied by its share of income. The gray dashed outlines and the gray dashed line are a **comparison run**: they start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can see how far each bar and the total moved.
 :::
 
 ## Core intuition
 
-Suppose you learn that a country's output grew 4% last year. Was that *earned* — more machines built, more people working — or was it *efficiency*: the same inputs producing more? Growth accounting is the tool that splits the difference, and the split matters enormously, because input-driven growth runs into [diminishing returns]{.im-glossary-term} while efficiency-driven growth need not.
+Start with a number. Suppose a country's output grew 4% last year. You'd like to know where that came from, because the answer tells you whether it can last.
 
-The equation does the split with weights, and the weights are the clever part. Under competition, a factor is paid its marginal product, so capital's share of income α measures exactly how much an extra percent of capital raises output. If capital grew 4% and its share is one third, capital *contributed* 0.33 × 4% ≈ 1.3 points of growth — no more, however impressive the investment boom looked. Same for labor with weight (1 − α).
+There are only three places it can come from. The country used more capital (machines, buildings, software). It used more labor (more workers, or more hours). Or it got more output from the same capital and labor, which is what economists call a rise in total factor productivity.
 
-The catch: TFP growth appears in the equation but in no statistical agency's data. Nobody surveys the economy's "technology level." So we compute it backwards — output growth *minus* the input contributions — which is why $g_A$ is called the **Solow residual** and, in Moses Abramovitz's phrase, "a measure of our ignorance." Everything that isn't measured input growth lands there: real innovation, but also better management, reallocation from farms to factories, mismeasured input quality, even output mismeasurement. Applied to US data this method delivers the field's classic findings: roughly *half* of long-run US growth is TFP, the celebrated post-1973 **productivity slowdown** was a TFP event (inputs kept growing; the residual collapsed), and the 1995–2004 revival was a TFP revival. Applied to the East Asian miracles it delivered a famous surprise — much of that growth was accumulation, not efficiency, prompting Krugman's warning that input-driven growth must eventually slow.
+The first two are easy to see in the data, but you can't just add them up. If capital grew 4%, output did not grow 4% because of it. Capital is only one of the inputs, so a 4% rise in capital raises output by less than 4%. How much less? In the standard model, by capital's share of income, which we call $\alpha$ (alpha) and which is roughly one third in US data. So 4% capital growth adds about 0.33 × 4% ≈ 1.3 percentage points to output growth. Labor gets the remaining weight, $1 - \alpha$, about two thirds.
+
+Why income shares? Think about what a firm pays for. In a competitive market, a firm pays each input what its last unit adds to output. So if capital owners collect a third of all income, a 1% rise in capital raises output by about a third of 1% (the math section shows why). The [capital share]{.im-glossary-term} of income is the weight in the formula. That is convenient, because income shares are published in the national accounts.
+
+Now the catch. TFP growth appears in the equation, but no statistical agency measures "the level of technology". So we run the equation backwards: take output growth, subtract capital's contribution, subtract labor's contribution, and whatever is left is TFP growth. That is why it's called a residual. The economist Moses Abramovitz called it a "measure of our ignorance", and he had a point. Real innovation ends up in the residual, and so does better management, workers moving from farms to factories, and every error in measuring the inputs or the output.
+
+The split matters for the future. Growth that comes from piling up capital runs into [diminishing returns]{.im-glossary-term}: each extra machine adds less than the one before. Growth that comes from TFP has no such built-in brake. Two countries can both grow 4% this year and have very different decades ahead of them.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
 
-Start from a Cobb-Douglas production function with constant returns:
+**Step 1: write down the production function.** Output $Y$ is produced from capital $K$ and labor $L$, with $A$ standing for total factor productivity (how much you get from given inputs) and $\alpha$ for capital's share:
 $$Y_t = A_t K_t^{\alpha} L_t^{1-\alpha}.$$
+*Why:* this is the Cobb-Douglas function with constant returns to scale, the same one the Solow model uses.
 
-Take logs:
-$$\ln Y_t = \ln A_t + \alpha \ln K_t + (1-\alpha) \ln L_t,$$
-and differentiate with respect to time (a growth rate is the time-derivative of a log):
+**Step 2: take logs.** Logs turn products into sums and powers into multipliers:
+$$\ln Y_t = \ln A_t + \alpha \ln K_t + (1-\alpha) \ln L_t.$$
+*Why:* growth rates are much easier to read off a sum than off a product.
+
+**Step 3: differentiate with respect to time.** The time derivative of the log of a variable is its growth rate, so $g_Y$ is the growth rate of output, $g_A$ of TFP, $g_K$ of capital and $g_L$ of labor:
 $$g_Y = g_A + \alpha\, g_K + (1-\alpha)\, g_L.$$
+*In words:* output growth is TFP growth, plus capital growth times capital's share, plus labor growth times labor's share. This is the growth accounting equation.
 
-**Why income shares are the right weights.** Competitive factor markets pay capital its marginal product: $R = \partial Y/\partial K = \alpha Y/K$, so capital's income share is $RK/Y = \alpha$ — the same α that measures capital's output elasticity. The weight we need (elasticity) is directly observable as a share in the national accounts. Ditto labor: $wL/Y = 1 - \alpha$. This is what makes growth accounting *operational* — every term except $g_A$ is measurable.
+**Step 4: see why income shares are the right weights.** In a competitive market capital earns its marginal product, $R = \partial Y/\partial K = \alpha Y/K$. Capital's share of income is then $RK/Y = \alpha$. The same logic gives labor's share, $wL/Y = 1 - \alpha$, where $w$ is the wage.
+*Why it matters:* the weight we need (how much a 1% rise in capital raises output) equals something we can look up (the share of income paid to capital). Every term except $g_A$ is now measurable.
 
-**The residual, rearranged.** In practice the equation is run backwards:
+**Step 5: solve for the residual.** Rearranging,
 $$g_A = g_Y - \alpha\, g_K - (1-\alpha)\, g_L.$$
-With annual data on real GDP, the capital stock, employment, and the labor share (the v1 notebook pulled GDPC1, RKNANPUSA666NRUG, PAYEMS, and LABSHPUSA156NRUG from FRED), this yields a TFP growth series. The v1 notebook's live-FRED section required an API key and a running Python kernel, so it can't run on this static site; the calculator below does the same arithmetic for any numbers you bring.
+*In words:* TFP growth is what's left of output growth after you take out the contributions of capital and labor. With yearly data on real GDP, the capital stock, hours worked and the labor share, this gives a TFP growth series.
 
-**Refinements to know exist**: human capital as a third input (quality-adjusting L), capacity utilization corrections (raw TFP is procyclical partly because idle machines aren't idle in the data), and letting α vary over time as the labor share moves.
+**Step 6: the per-worker version.** Subtract $g_L$ from both sides of Step 3 and collect terms. Writing $y = Y/L$ for output per worker and $k = K/L$ for capital per worker:
+$$g_y = g_A + \alpha\, g_k, \qquad\text{where } g_y = g_Y - g_L \text{ and } g_k = g_K - g_L.$$
+*In words:* output per worker grows because each worker has more capital to work with (capital deepening, weighted by $\alpha$) or because TFP rises. Problem sets often ask for this version, since output per worker is what living standards depend on.
+
+**Refinements you should know exist.** Statisticians often adjust labor for education and experience, so "labor growth" becomes hours growth plus growth in labor quality. They sometimes correct for how hard machines and workers are being used, because measured TFP falls in recessions partly when factories sit idle. And they let $\alpha$ change over time as the labor share moves.
 
 </details>
 :::
 
-```{ojs}
-//| echo: false
-md`**The residual calculator** — growth accounting as actually used: enter measured growth rates and back out the TFP residual.`
-```
+## What the simulator showed
+
+At the default settings ($\alpha = 0.33$, $g_A = 2\%$, $g_K = 4\%$, $g_L = 1\%$), total growth is $g_Y$ = **3.99%**. TFP contributes 2.00 points, capital 1.32 and labor 0.67. Capital is growing four times as fast as labor, yet its bar is only twice as long, because capital carries a weight of one third and labor carries two thirds.
+
+When you doubled $g_K$ to 8%, the capital bar doubled to 2.64 points and the total moved to 5.31%. The total rose by 1.32 points, not 4.
+
+Now try the $\alpha$ slider. Move it from 0.33 to 0.60 and leave the growth rates alone. Capital's contribution rises from 1.32 to 2.40 points, labor's falls from 0.67 to 0.40, and the total rises to 4.80%. No input grew any faster. You changed how much each input's growth counts. This is why the choice of $\alpha$ matters in real growth accounting, and why exam questions always tell you what it is.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: backing out the Solow residual
+**The question.** Over a long period an economy's output grew 3.3% a year, its capital stock grew 3.6% a year and its labor input grew 1.3% a year. Capital's share of income is $\alpha = 0.34$. Find TFP growth, and say what fraction of output growth it accounts for.
+
+**Step 1: write down the residual formula.** We want $g_A$, so use the rearranged equation: $g_A = g_Y - \alpha g_K - (1-\alpha) g_L$.
+
+**Step 2: compute capital's contribution.** $\alpha \times g_K$ = 0.34 × 3.6% = 1.22 points. Capital grew 3.6%, but only about a third of that shows up in output.
+
+**Step 3: compute labor's contribution.** $(1 - \alpha) \times g_L$ = 0.66 × 1.3% = 0.86 points.
+
+**Step 4: subtract.** $g_A$ = 3.3 − 1.22 − 0.86 = 1.22% a year.
+
+**Step 5: find TFP's share of growth.** 1.22 / 3.3 ≈ 0.37, so about 37% of output growth is the residual.
+
+**Answer.** TFP grew about 1.2% a year and accounts for a bit more than a third of output growth.
+
+**Sanity check.** The three contributions should add back up to output growth: 1.22 + 0.86 + 1.22 = 3.30 ✓. These numbers are close to the actual US business-sector averages for 1948–2025, which you'll see below. The calculator underneath starts at exactly these values and should read $g_A = 1.22\%$.
+:::
+
+### The residual calculator
+
+This is growth accounting the way it's used in practice. Enter measured growth rates for output, capital and labor, and the calculator backs out TFP growth.
 
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Enter data — the calculator backs out the Solow residual g_A = g_Y − α·g_K − (1−α)·g_L
+Enter data. The calculator computes $g_A = g_Y - \alpha\, g_K - (1-\alpha)\, g_L$.
 :::
 
 ```{ojs}
 //| echo: false
-viewof gY_in = Inputs.range([-0.05, 0.12], {value: 0.031, step: 0.001, label: "measured output growth g_Y"})
-viewof gK_in = Inputs.range([-0.02, 0.12], {value: 0.032, step: 0.001, label: "measured capital growth g_K"})
-viewof gL_in = Inputs.range([-0.02, 0.06], {value: 0.014, step: 0.001, label: "measured labor growth g_L"})
-viewof alpha_in = Inputs.range([0.10, 0.60], {value: 0.33, step: 0.01, label: "capital share α"})
+viewof gY_in = Inputs.range([-0.05, 0.12], {value: 0.033, step: 0.001, label: html`measured output growth ${math`g_Y`}`})
+viewof gK_in = Inputs.range([-0.02, 0.12], {value: 0.036, step: 0.001, label: html`measured capital growth ${math`g_K`}`})
+viewof gL_in = Inputs.range([-0.02, 0.06], {value: 0.013, step: 0.001, label: html`measured labor growth ${math`g_L`}`})
+viewof alpha_in = Inputs.range([0.10, 0.60], {value: 0.34, step: 0.01, label: html`capital share ${math`\alpha`}`})
 
 residual = {
-  const gA = gY_in - alpha_in * gK_in - (1 - alpha_in) * gL_in;
+  const cK = alpha_in * gK_in;
+  const cL = (1 - alpha_in) * gL_in;
+  const gA = gY_in - cK - cL;
   const share = Math.abs(gY_in) > 1e-9 ? gA / gY_in : NaN;
-  return {gA, share};
+  return {gA, share, cK, cL};
 }
 
-md`Implied TFP growth: **g_A = ${(residual.gA * 100).toFixed(2)}%** — ${Number.isNaN(residual.share) ? "" : `**${(residual.share * 100).toFixed(0)}%** of measured output growth is residual`}${residual.gA < 0 ? " (negative: inputs grew faster than output — efficiency *fell*)" : ""}.`
+md`Capital contributes **${(residual.cK * 100).toFixed(2)}** points and labor **${(residual.cL * 100).toFixed(2)}** points. Implied TFP growth: ${math`g_A`} = **${(residual.gA * 100).toFixed(2)}%**${Number.isNaN(residual.share) ? "" : `, which is **${(residual.share * 100).toFixed(0)}%** of measured output growth`}${residual.gA < 0 ? ". A negative residual means inputs grew faster than output: the economy got less out of each unit of input" : ""}.`
 ```
 :::
 
-## What the simulator showed
+::: {.im-worked}
+#### Worked example: a per-worker question
+**The question.** In a fast-growing economy, output grows 8% a year, capital grows 12% a year and the labor force grows 4% a year. Capital's share is $\alpha = 0.4$. (These numbers are made up for practice.) How fast is output per worker growing, and how much of that is capital deepening versus TFP?
 
-At the defaults (α = 0.33, g_A = 2%, g_K = 4%, g_L = 1%), total growth is **g_Y = 3.99%**, of which TFP contributes 2.00 points — just over half — capital 1.32 and labor 0.67. Notice the leverage of α: slide it from 0.33 to 0.6 with everything else fixed and capital's contribution nearly doubles while labor's shrinks, moving total growth even though no input changed. In the residual calculator, the preset (g_Y = 3.1%, g_K = 3.2%, g_L = 1.4%, α = 0.33) implies g_A ≈ 1.1% — around a third of growth left unexplained by inputs, a typical postwar-US-flavored magnitude.
+**Step 1: convert to per-worker growth rates.** Output per worker grows at $g_y = g_Y - g_L$ = 8 − 4 = 4%. Capital per worker grows at $g_k = g_K - g_L$ = 12 − 4 = 8%.
+
+**Step 2: use the per-worker equation.** $g_y = g_A + \alpha g_k$, so $g_A = g_y - \alpha g_k$.
+
+**Step 3: compute capital deepening's contribution.** $\alpha \times g_k$ = 0.4 × 8% = 3.2 points.
+
+**Step 4: back out TFP.** $g_A$ = 4 − 3.2 = 0.8% a year.
+
+**Answer.** Output per worker grows 4% a year. Capital deepening explains 3.2 points of that (80%) and TFP explains 0.8 points (20%).
+
+**Sanity check.** Do it the long way with the total equation: $g_A$ = 8 − 0.4 × 12 − 0.6 × 4 = 8 − 4.8 − 2.4 = 0.8 ✓. Same answer, as it must be. Set the calculator to $g_Y = 0.08$, $g_K = 0.12$, $g_L = 0.04$, $\alpha = 0.40$ and it reads 0.80%.
+
+**What it tells you.** This economy is growing fast mostly by accumulating capital. That kind of growth tends to slow down, because each round of investment adds less than the last. The economist Alwyn Young ran this exercise on Hong Kong, Singapore, South Korea and Taiwan in a well-known 1995 paper. He found a pattern like this one: very fast output growth that came mostly from adding capital and labor, with TFP growth no faster than in other countries. *(Source: Young, "The Tyranny of Numbers", Quarterly Journal of Economics, 1995.)*
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: where US growth came from, 1948–2025
+
+The chart below is a real growth-accounting decomposition for the US business sector. Each bar is average yearly output growth in one period, split into the contributions of capital, labor and TFP. Labor here means hours worked plus an adjustment for workers' education and experience.
+
+```{ojs}
+//| echo: false
+usga = FileAttachment("data/growth_acc_us_periods.csv").csv({typed: true})
+
+usga_long = usga.flatMap(d => [
+  {period: d.period, part: "Capital", v: d.capital},
+  {period: d.period, part: "Labor", v: d.labor},
+  {period: d.period, part: "TFP (residual)", v: d.tfp}
+])
+
+Plot.plot({
+  marginLeft: 90,
+  marginRight: 50,
+  height: 260,
+  x: {label: "average output growth, % per year", grid: true},
+  y: {label: null, domain: usga.map(d => d.period)},
+  color: {
+    domain: ["Capital", "Labor", "TFP (residual)"],
+    range: ["var(--im-sim)", "#9aa0a6", "var(--im-accent)"],
+    legend: true
+  },
+  marks: [
+    Plot.barX(usga_long, {y: "period", x: "v", fill: "part", insetLeft: 1}),
+    Plot.text(usga_long, Plot.stackX({y: "period", x: "v", z: "part",
+      text: d => d.v.toFixed(1), fill: "white", fontWeight: 600})),
+    Plot.text(usga, {y: "period", x: d => d.capital + d.labor + d.tfp,
+      text: d => `${d.gY.toFixed(1)}%`, dx: 6, textAnchor: "start", fill: "currentColor"}),
+    Plot.ruleX([0], {stroke: "#ccc"})
+  ]
+})
+```
+
+Read it from the top.
+
+**1948–1973.** Output grew about 4.0% a year, and TFP supplied 2.1 points of that. This was the postwar boom.
+
+**1974–1995.** Output growth fell to about 3.0%. Look at which bar shrank. Capital's contribution was the same 1.2 points. Labor's contribution went *up*, from about 0.8 to 1.3 points, because hours worked grew almost twice as fast (1.5% a year, against 0.8% before). TFP growth fell from 2.1% to 0.5%. The famous post-1973 productivity slowdown shows up entirely in the residual.
+
+**1996–2004.** TFP growth jumped back to about 1.8% and capital's contribution rose to 1.5 points. These are the years of the information-technology boom, and both pieces fit that story: firms bought computers (capital) and found better ways to use them (TFP).
+
+**2005–2019.** TFP growth dropped back to about 0.5% and output growth to 2.2%, the slowest of the five periods.
+
+**2020–2025.** TFP growth averaged about 1.1%. Six years that include a pandemic are too few to call a trend.
+
+Over the whole 1948–2025 stretch, output grew 3.3% a year and TFP 1.2%, so the residual accounts for a bit more than a third of output growth. It accounts for about half of the growth in output *per hour* (1.2 of 2.3 points), which is the number that matters for living standards.
+
+Notice what the method can and can't do. It tells you that the slowdowns happened in TFP. It does not tell you why TFP slowed. That question is the subject of the next chapter.
+
+*Source: John Fernald's total factor productivity dataset, Federal Reserve Bank of San Francisco, annual tab, vintage of November 6, 2026 (business sector; growth rates are average yearly log changes). Period averages computed for this page.*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"TFP growth is measured technology improvement."** It's not measured at all — it's what's *left over* after subtracting measured input contributions. Real innovation raises it, but so do better institutions, reallocation, utilization swings, and any mismeasurement of inputs or output. Treat a TFP number as a diagnosis to investigate, not an answer.
+**"TFP growth is a measurement of how fast technology improved."** A lot of people read it that way. TFP growth is never measured directly. It is output growth minus the measured contributions of capital and labor. New technology raises it, and so do better management, workers moving to more productive industries, and mistakes in measuring inputs or output. Treat a TFP number as a clue to investigate.
 :::
 
 ::: {.im-confusion}
-**"Capital grew 4%, so it added 4 points to growth."** It added α × 4% ≈ 1.3 points. An input's contribution is its growth *times its income share* — the share is the elasticity. Forgetting the weights is the single most common growth-accounting error, and it flatters accumulation-heavy growth stories exactly where they deserve skepticism.
+**"Capital grew 4%, so it added 4 points to growth."** It added $\alpha \times 4\%$, about 1.3 points when $\alpha = 0.33$. An input's contribution is its growth rate times its income share. Forgetting the weights is the most common mistake on growth accounting problems.
+:::
+
+::: {.im-confusion}
+**"The residual is small, a rounding error after the real inputs."** "Residual" describes how the number is computed, not how big it is. In the US data above it is more than a third of output growth over 1948–2025, and it was more than half in 1948–1973.
+:::
+
+::: {.im-confusion}
+**"Growth accounting explains what causes growth."** It's bookkeeping. It splits growth into pieces that add up, but it can't tell you why capital grew or why TFP rose. There's a deeper catch too: in the Solow model, faster TFP growth makes firms want more capital, so some of the growth that the accounting credits to capital happened because of TFP in the first place.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked.** Most often you're given a table of growth rates for $Y$, $K$ and $L$ plus a value of $\alpha$, and asked for TFP growth. A common follow-up: "what share of growth is due to capital?" That's $\alpha\, g_K$ divided by $g_Y$.
+- **The per-worker twist.** If the question gives output per worker and capital per worker, use $g_y = g_A + \alpha g_k$. Don't add a labor term again; it's already been netted out.
+- **The comparison question.** Two periods or two countries, and you're asked which had "better" growth or why growth slowed. Compute the residual for each and compare.
+- **Trap: forgetting the weights.** Multiply $g_K$ by $\alpha$ and $g_L$ by $1 - \alpha$ before you subtract.
+- **Trap: mixing up which share is $\alpha$.** $\alpha$ is capital's share. If the question says "labor's share is 0.7", then $\alpha = 0.3$.
+- **Trap: percent versus decimals.** Work in percent (0.33 × 4 = 1.32 points) or in decimals (0.33 × 0.04 = 0.0132), and don't switch halfway.
+- **If you only remember three things:** (1) $g_Y = g_A + \alpha g_K + (1-\alpha) g_L$. (2) TFP growth is whatever is left over. (3) Check that your three contributions add back up to $g_Y$.
 :::
 
 ## Self-check
@@ -147,26 +317,71 @@ At the defaults (α = 0.33, g_A = 2%, g_K = 4%, g_L = 1%), total growth is **g_Y
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-Why is TFP growth called a "residual," and why is that a warning label?
+Why is TFP growth called a "residual", and why should that make you careful with it?
 
-<details><summary>a\) Because it is small — a leftover after the important terms</summary>
-No — empirically it is often the *largest* contribution to long-run growth. "Residual" describes how it's computed, not its size.
+<details><summary>a\) Because it is small, a leftover after the important terms</summary>
+No. It is often one of the largest contributions to long-run growth. "Residual" describes how it's computed, not its size.
 </details>
-<details><summary>b\) Because it is computed as what remains of output growth after subtracting input contributions, so it absorbs everything unmeasured — including errors</summary>
-**Correct**. $g_A = g_Y - \alpha g_K - (1-\alpha)g_L$ is inference, not measurement. Genuine innovation lands there, but so does anything else the input data missed — which is why Abramovitz called it "a measure of our ignorance."
+<details><summary>b\) Because it is what remains of output growth after subtracting the input contributions, so it absorbs everything unmeasured, errors included</summary>
+**Correct.** $g_A = g_Y - \alpha g_K - (1-\alpha)g_L$ is an inference. Real innovation lands there, and so does anything the input data missed. That's why Abramovitz called it a "measure of our ignorance".
 </details>
 <details><summary>c\) Because statistical agencies publish it with a long lag</summary>
-No — the issue is conceptual, not timeliness: no agency observes an economy's technology level directly at any lag.
+No. The issue isn't timing. No agency can observe an economy's level of technology directly, however long it waits.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set the decomposition sliders to their defaults: **α = 0.33, g_A = 2%, g_K = 4%, g_L = 1%**. What is total output growth, and what fraction of it is TFP? Then set g_A = 0 — what happens to the total?
+Set the decomposition sliders to their defaults: $\alpha = 0.33$, $g_A = 2\%$, $g_K = 4\%$, $g_L = 1\%$. What is total output growth, and what fraction of it is TFP? Then set $g_A = 0$. What happens to the total?
 
 <details><summary>Reveal answer</summary>
-Total growth is `g_Y = 0.02 + 0.33×0.04 + 0.67×0.01 = 3.99%` (the dashed rule reads **3.99%**), and TFP's 2.00 points are **≈ 50%** of it. With g_A = 0, growth falls to 1.99% — all accumulation. Diminishing returns imply that without a residual, g_K itself would eventually fade toward g_L: efficiency growth is what keeps the whole thing going.
+Total growth is $g_Y = 0.02 + 0.33 \times 0.04 + 0.67 \times 0.01 = 3.99\%$ (the dashed line reads **3.99%**), and TFP's 2.00 points are **about 50%** of it. With $g_A = 0$, growth falls to 1.99%, all of it from adding inputs. Diminishing returns mean that without TFP growth, capital growth itself would eventually fade toward the growth rate of labor. TFP growth is what keeps growth per person going.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+Output grows 3.0% a year, capital 3.8% and labor 1.9%. Capital's share is $\alpha = 0.32$. What is TFP growth? (Round to one decimal place.)
+
+<details><summary>a\) About 0.5% a year</summary>
+**Correct.** Capital contributes 0.32 × 3.8 = 1.22 points and labor 0.68 × 1.9 = 1.29 points. The residual is 3.0 − 1.22 − 1.29 = 0.49, about 0.5%. These are close to the real US numbers for 1974–1995.
+</details>
+<details><summary>b\) About −2.7% a year</summary>
+No. That's 3.0 − 3.8 − 1.9, which forgets the weights. Multiply capital growth by $\alpha$ and labor growth by $1 - \alpha$ first.
+</details>
+<details><summary>c\) About −0.2% a year</summary>
+No. That's 3.0 − 0.68 × 3.8 − 0.32 × 1.9, with the weights swapped. $\alpha = 0.32$ is capital's share, so it multiplies capital growth.
+</details>
+<details><summary>d\) About 1.8% a year</summary>
+No. That's 3.0 − 1.22: you subtracted capital's contribution but not labor's.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+Country A and Country B both grew 6% a year for a decade. In A, almost all of it came from capital growth. In B, about half came from TFP. Based on growth accounting and diminishing returns, which country's growth is more likely to slow down?
+
+<details><summary>a\) Country A, because growth from accumulating capital runs into diminishing returns</summary>
+**Correct.** Each extra unit of capital adds less output than the last, so keeping capital's contribution up takes ever more investment. TFP growth has no such built-in brake.
+</details>
+<details><summary>b\) Country B, because TFP is only a residual and can't be relied on</summary>
+No. The residual is hard to interpret, but that doesn't make it fragile. Growth driven by getting more from the same inputs doesn't face diminishing returns the way capital accumulation does.
+</details>
+<details><summary>c\) Neither. Equal growth rates today mean equal growth rates tomorrow</summary>
+No. That's the mistake growth accounting is designed to catch. The same headline growth rate can hide very different sources.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+Output per worker grows 2.4% a year and capital per worker grows 3.0% a year. Labor's share of income is 0.65. How fast is TFP growing? Work it out before you check.
+
+<details><summary>Reveal answer</summary>
+Labor's share is 0.65, so capital's share is $\alpha = 0.35$. Use the per-worker equation: $g_A = g_y - \alpha\, g_k$ = 2.4 − 0.35 × 3.0 = 2.4 − 1.05 = **1.35% a year**. Capital deepening explains 1.05 points of the growth in output per worker (about 44%) and TFP the other 1.35 points (about 56%). If you got 0.45, you used 0.65 as capital's share.
 </details>
 </div>
 

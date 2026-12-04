@@ -1,76 +1,536 @@
 - term: steady state
-  short: "The level where a variable stops changing over time. In Solow, where investment exactly offsets depreciation + dilution, so k̇ = 0."
+  short: 'The level where a variable stops changing over time. In Solow, where investment exactly offsets depreciation + dilution, so $\dot k = 0$.'
   first_mention: solow_intro
-  aka: ["k*", "balanced growth path"]
+  aka:
+  - k*
 - term: depreciation
-  short: "The fraction of the capital stock that wears out each period, denoted δ."
+  short: 'The fraction of the capital stock that wears out each period, denoted $\delta$.'
   first_mention: solow_intro
   aka: []
 - term: savings rate
-  short: "The constant fraction s of output that households save and firms invest each period."
+  short: 'The constant fraction $s$ of output that households save and firms invest each period.'
   first_mention: solow_intro
-  aka: ["s"]
+  aka:
+  - s
 - term: capital per effective worker
-  short: "Capital divided by labor measured in efficiency units, k̃ = K/(AL). The variable that converges in Solow."
+  short: 'Capital divided by labor measured in efficiency units, $\tilde k = K/(AL)$. The variable that converges in Solow.'
   first_mention: solow_intro
-  aka: ["k-tilde"]
+  aka:
+  - k-tilde
 - term: diminishing returns
-  short: "Each additional unit of capital adds less output than the last — the force that pulls the economy to a steady state."
+  short: Each additional unit of capital adds less output than the last. This is the force that pulls the economy to a steady state.
   first_mention: cobb_d_prod
   aka: []
 - term: total factor productivity
-  short: "The efficiency term A multiplying the production function; its growth rate g sets long-run per-capita growth."
+  short: 'The overall efficiency with which an economy turns capital and labor into output. In $Y = A K^{\alpha} L^{1-\alpha}$ it is $A$ itself. The Solow chapters write technology as labor-augmenting, $Y = K^{\alpha}(AL)^{1-\alpha}$, so there TFP equals $A^{1-\alpha}$ and grows at $(1-\alpha)g$. Either way, technology growth is what keeps income per person rising in the long run.'
   first_mention: solow_intro
-  aka: ["TFP", "A"]
+  aka:
+  - TFP
+  - A
 - term: intertemporal budget constraint
-  short: "All (c₁,c₂) bundles whose present value equals lifetime wealth: c₁ + c₂/(1+r) = W."
+  short: 'All $(c_1, c_2)$ bundles whose present value equals lifetime wealth: $c_1 + \frac{c_2}{1+r} = W$.'
   first_mention: two_period_consumption
-  aka: ["IBC"]
+  aka:
+  - IBC
 - term: Euler equation
-  short: "The optimality condition for consumption over time: marginal utility today equals (1+r)·β·marginal utility tomorrow. Here: c₂ = β(1+r)c₁."
+  short: 'The optimality condition for consumption over time: marginal utility today equals $(1+r)\beta$ × marginal utility tomorrow. Here: $c_2 = \beta(1+r)c_1$.'
   first_mention: two_period_consumption
   aka: []
 - term: consumption smoothing
-  short: "The tendency of forward-looking agents to even out consumption across periods rather than match it to income timing."
+  short: The tendency of forward-looking agents to even out consumption across periods rather than match it to income timing.
   first_mention: two_period_consumption
   aka: []
 - term: Taylor rule
-  short: "A monetary-policy rule: the central bank raises the real rate above neutral when inflation exceeds target — rₜ = r̄ + φπ(πₜ₋₁ − π*)."
+  short: 'A monetary-policy rule: the central bank raises the real rate above neutral when inflation exceeds target, $r_t = \bar r + \varphi_\pi(\pi_{t-1} - \pi^*)$.'
   first_mention: adassim
   aka: []
 - term: Taylor principle
-  short: "For stability the policy response must be more than one-for-one with inflation (φπ > 1); otherwise inflation gaps are self-reinforcing."
+  short: 'For stability the policy response must be more than one-for-one with inflation ($\varphi_\pi > 1$); otherwise inflation gaps are self-reinforcing.'
   first_mention: adassim
   aka: []
 - term: output gap
-  short: "The deviation of output from potential, Y − Ȳ. Positive gaps push inflation up via the Phillips curve."
+  short: 'The deviation of output from potential, $Y - \bar Y$. Positive gaps push inflation up via the Phillips curve.'
   first_mention: adassim
   aka: []
 - term: expectations-augmented Phillips curve
-  short: "Inflation equals expected inflation plus a term in the output gap: π = πᵉ + λ(Y − Ȳ)."
+  short: 'Inflation equals expected inflation plus a term in the output gap: $\pi = \pi^e + \lambda(Y - \bar Y)$.'
   first_mention: adassim
-  aka: ["AS curve"]
+  aka:
+  - AS curve
 - term: expenditure approach
-  short: "Measuring GDP as total final spending: Y = C + I + G + NX."
+  short: 'Measuring GDP as total final spending: $Y = C + I + G + NX$.'
   first_mention: measuring_gdp
   aka: []
 - term: nominal GDP
-  short: "Output valued at current prices — price and quantity changes mixed together."
+  short: Output valued at current prices, so price and quantity changes are mixed together.
   first_mention: realvsnom
   aka: []
 - term: real GDP
-  short: "Output valued at constant prices, so changes reflect quantities rather than prices."
+  short: Output valued at constant prices, so changes reflect quantities rather than prices.
   first_mention: realvsnom
   aka: []
 - term: GDP deflator
-  short: "The ratio of nominal to real GDP (×100) — the economy-wide price index implied by the accounts."
+  short: 'The ratio of nominal to real GDP (×100): the economy-wide price index implied by the accounts.'
   first_mention: realvsnom
   aka: []
 - term: chain-weighting
-  short: "Updating price weights every period and chaining the growth rates — the compromise between base-year choices used in official statistics."
+  short: Updating price weights every period and chaining the growth rates. It is the compromise between base-year choices used in official statistics.
   first_mention: two_goods_twoperiods
   aka: []
 - term: purchasing power parity
-  short: "Valuing every country's output at one common set of prices, so cross-country comparisons reflect quantities."
+  short: Valuing every country's output at one common set of prices, so cross-country comparisons reflect quantities.
   first_mention: realgdpacross
-  aka: ["PPP"]
+  aka:
+  - PPP
+- term: annualized growth rate
+  short: 'The constant yearly rate that would produce an observed change. Between two dates $T$ years apart: $(Y_T/Y_0)^{1/T} - 1$. From one quarter''s growth $g_q$: $(1+g_q)^4 - 1$.'
+  first_mention: Preliminaries
+  aka:
+  - average annual growth rate
+  - annual rate
+  - annualized rate
+- term: compounding
+  short: 'Growth on top of earlier growth. Each period''s growth applies to a base that already includes past growth, so $Y_T = Y_0(1+g)^T$.'
+  first_mention: Preliminaries
+  aka:
+  - compound growth
+- term: growth rate
+  short: 'The change in a variable divided by its starting value: $g = (\text{new} - \text{old})/\text{old}$. A growth rate of 0.02 means 2% per period.'
+  first_mention: Preliminaries
+  aka:
+  - g
+  - percent change
+- term: log scale
+  short: An axis where equal distances mean equal percentage changes. Constant growth plots as a straight line whose slope is the growth rate.
+  first_mention: Preliminaries
+  aka:
+  - ratio scale
+  - logarithmic scale
+- term: rule of 70
+  short: 'A quantity growing at $g$ percent a year doubles in about $70/g$ years. At 2% a year that is 35 years.'
+  first_mention: Preliminaries
+  aka:
+  - doubling time
+- term: government purchases
+  short: 'Government spending on goods and services ($G$), such as roads and teachers'' salaries. Excludes transfer payments.'
+  first_mention: measuring_gdp
+  aka:
+  - G
+- term: gross domestic product
+  short: The market value of all final goods and services produced inside a country in a given period.
+  first_mention: measuring_gdp
+  aka:
+  - GDP
+- term: intermediate good
+  short: A good used up in producing another good, like steel sold to a car maker. Left out of GDP because its value is already in the final good's price.
+  first_mention: measuring_gdp
+  aka:
+  - intermediate goods
+- term: inventory investment
+  short: 'The change in firms'' stocks of unsold goods. Counted in investment ($I$), so output is counted in the year it is produced even if it has not sold.'
+  first_mention: measuring_gdp
+  aka:
+  - change in inventories
+- term: net exports
+  short: 'Exports minus imports, $NX = X - M$. Negative when a country imports more than it exports (a trade deficit).'
+  first_mention: measuring_gdp
+  aka:
+  - NX
+  - trade balance
+- term: transfer payments
+  short: 'Payments made without any good or service received in return, such as Social Security or unemployment benefits. Not part of $G$ or of GDP.'
+  first_mention: measuring_gdp
+  aka:
+  - transfers
+- term: value added
+  short: A firm's sales minus what it paid other firms for inputs. Summing value added across all firms gives GDP.
+  first_mention: measuring_gdp
+  aka: []
+- term: base year
+  short: The year whose prices are held fixed to compute real GDP. In the base year, real GDP equals nominal GDP and the deflator is 100.
+  first_mention: realvsnom
+  aka:
+  - reference year
+- term: inflation rate
+  short: 'The percent change in the price level from one period to the next, written $\pi$. Measured here by the percent change in the GDP deflator.'
+  first_mention: realvsnom
+  aka:
+  - inflation
+  - π
+- term: seasonal adjustment
+  short: Removing regular calendar patterns (such as holiday shopping) from quarterly or monthly data, so that changes reflect the economy and not the season.
+  first_mention: realvsnom
+  aka:
+  - seasonally adjusted
+- term: relative price
+  short: The price of one good measured in units of another, such as how many apples one computer costs. Real GDP measures disagree only when relative prices change.
+  first_mention: two_goods_twoperiods
+  aka: []
+- term: substitution bias
+  short: 'The overstatement of real growth from using old prices: goods that got relatively cheaper are bought in greater quantity, and old prices give them too much weight.'
+  first_mention: two_goods_twoperiods
+  aka: []
+- term: market exchange rate
+  short: The price at which one currency actually trades for another. The right conversion for trade, investment and debt payments, but a poor guide to living standards.
+  first_mention: realgdpacross
+  aka:
+  - nominal exchange rate
+- term: nontradables
+  short: Goods and services that can't be shipped across borders, such as haircuts, rent and restaurant meals. They are cheaper where wages are lower, which is why poor countries have low price levels.
+  first_mention: realgdpacross
+  aka:
+  - nontraded goods
+  - nontradable goods
+- term: price level
+  short: 'How expensive a country is relative to a base country (base = 1). A price level of 0.3 means a basket costing \$100 in the base country costs \$30 there at the market exchange rate.'
+  first_mention: realgdpacross
+  aka:
+  - price level index
+  - relative price level
+- term: convergence
+  short: Poorer economies growing faster than richer ones, so the income gap between them closes over time.
+  first_mention: foundations_growth
+  aka:
+  - catch-up growth
+- term: capital share
+  short: 'The fraction of total income paid to owners of capital. In Cobb-Douglas with competitive firms it equals the exponent $\alpha$; labor gets $1 - \alpha$.'
+  first_mention: cobb_d_prod
+  aka:
+  - α
+  - capital's share of income
+- term: constant returns to scale
+  short: 'Scaling every input by the same factor scales output by exactly that factor: double $K$ and $L$, and $Y$ doubles.'
+  first_mention: cobb_d_prod
+  aka:
+  - CRS
+- term: marginal product of capital
+  short: 'The extra output from one more unit of capital, holding labor and technology fixed. For Cobb-Douglas, $\text{MPK} = \alpha Y/K$.'
+  first_mention: cobb_d_prod
+  aka:
+  - MPK
+- term: break-even investment
+  short: 'The investment needed to keep capital per effective worker constant: $(n+g+\delta)\tilde k$. It covers depreciation, new workers and better technology.'
+  first_mention: solow_intro
+  aka:
+  - required investment
+- term: level effect
+  short: A permanent change in the level of a variable's path without a change in its long-run growth rate. In Solow, what a higher savings rate does to income per person.
+  first_mention: solow_intro
+  aka: []
+- term: Solow diagram
+  short: 'The graph of investment $s\,f(\tilde k)$ and break-even investment $(n+g+\delta)\tilde k$ against capital per effective worker. The two cross at the steady state.'
+  first_mention: solow_intro
+  aka: []
+- term: transition dynamics
+  short: How an economy moves toward its steady state. In Solow, the further below the steady state it is, the faster it grows.
+  first_mention: solow_intro
+  aka: []
+- term: balanced growth path
+  short: 'A situation where every variable grows at a constant rate. In Solow with technology growth: output per worker grows at $g$, total output at $n + g$, and capital per effective worker is constant.'
+  first_mention: solow_pop&_tech_growth
+  aka:
+  - BGP
+- term: capital dilution
+  short: 'The fall in capital per worker that happens when the workforce grows and the capital stock doesn''t keep up: the same machines are shared by more workers.'
+  first_mention: solow_pop&_tech_growth
+  aka: []
+- term: augmented Solow model
+  short: 'The Solow model with human capital added as a second kind of capital, $y = k^{\alpha} h^{\beta}$. Due to Mankiw, Romer and Weil (1992).'
+  first_mention: humancapital
+  aka:
+  - Mankiw-Romer-Weil model
+  - MRW
+- term: human capital
+  short: The stock of skills, education and know-how that workers carry. Like machines, it is built by investing and it raises output.
+  first_mention: humancapital
+  aka:
+  - h
+- term: absolute convergence
+  short: The idea that poor countries grow faster than rich ones no matter what, so all incomes end up equal. Solow predicts it only for countries that share a steady state.
+  first_mention: convergence_hypo
+  aka:
+  - unconditional convergence
+- term: conditional convergence
+  short: A country grows faster the further it is below its own steady state. Countries with different saving or population growth converge to different income levels.
+  first_mention: convergence_hypo
+  aka: []
+- term: speed of convergence
+  short: 'The fraction $\lambda$ of the gap to the steady state that closes each year. Near the steady state $\lambda = (1-\alpha)(n+g+\delta)$; the half-life of the gap is about $0.69/\lambda$ years.'
+  first_mention: convergence_hypo
+  aka:
+  - λ
+  - half-life
+- term: capital deepening
+  short: A rise in capital per worker. It drives growth during the transition to the steady state and stops once the steady state is reached.
+  first_mention: solow_model
+  aka: []
+- term: dynamic inefficiency
+  short: Saving more than the golden rule. The economy could cut its savings rate and consume more today and at every future date.
+  first_mention: solow_model
+  aka:
+  - dynamically inefficient
+- term: golden rule
+  short: 'The steady state with the highest consumption. It is reached when the marginal product of capital equals $n + g + \delta$; with Cobb–Douglas production that means $s = \alpha$.'
+  first_mention: solow_model
+  aka:
+  - golden-rule
+- term: endogenous growth
+  short: Long-run growth whose rate is determined inside the model by choices such as how many people do research, instead of being assumed.
+  first_mention: romer_model
+  aka: []
+- term: excludable
+  short: A good is excludable if its owner can stop others from using it. Patents and copyrights make ideas partly excludable, which is how research gets paid for.
+  first_mention: romer_model
+  aka:
+  - excludability
+- term: idea production function
+  short: 'The equation for how new ideas are made from researchers and existing ideas. In the simple Romer model, $\Delta A = \bar z A L_a$.'
+  first_mention: romer_model
+  aka: []
+- term: increasing returns to scale
+  short: Doubling all inputs more than doubles output. It holds once nonrival ideas are counted as an input, because an idea doesn't have to be reinvented for each new factory.
+  first_mention: romer_model
+  aka:
+  - increasing returns
+- term: nonrival
+  short: A good is nonrival if one person's use leaves just as much for everyone else. Ideas are nonrival; machines and workers' skills are not.
+  first_mention: romer_model
+  aka:
+  - non-rival
+  - nonrivalry
+- term: research share
+  short: 'The fraction $\ell$ of the population that works on producing new ideas; the rest, $1 - \ell$, produces goods.'
+  first_mention: romer_model
+  aka:
+  - ℓ
+- term: scale effect
+  short: 'The simple Romer model''s prediction that a larger population grows permanently faster, because $g = \bar z \ell \bar L$ rises with $\bar L$.'
+  first_mention: scale_effects
+  aka:
+  - scale effects
+- term: semi-endogenous growth
+  short: 'The version of the ideas model in which new ideas get harder to find ($\phi < 1$). Long-run growth is $g = n/(1-\phi)$: it depends on population growth, and population size affects only the level of income.'
+  first_mention: scale_effects
+  aka: []
+- term: growth effect
+  short: A change that alters the long-run growth rate itself, so the path of output becomes permanently steeper or flatter. A higher research share is the standard example.
+  first_mention: hybrid_model
+  aka: []
+- term: growth accounting
+  short: 'Splitting output growth into the parts due to capital growth, labor growth and a leftover (TFP growth): $g_Y = g_A + \alpha g_K + (1-\alpha) g_L$.'
+  first_mention: growth_acc
+  aka:
+  - growth decomposition
+- term: Solow residual
+  short: 'TFP growth measured as what is left of output growth after subtracting the contributions of capital and labor: $g_A = g_Y - \alpha g_K - (1-\alpha) g_L$. Inferred, never observed directly.'
+  first_mention: growth_acc
+  aka:
+  - residual
+  - TFP growth
+- term: CES production function
+  short: 'Constant-elasticity-of-substitution production function, $Y = A[\beta R^{\rho} + (1-\beta)L^{\rho}]^{1/\rho}$. One parameter, $\rho$, sets how easily the two inputs can replace each other. Cobb-Douglas is the special case $\rho \to 0$.'
+  first_mention: robots
+  aka:
+  - CES
+  - constant elasticity of substitution
+- term: elasticity of substitution
+  short: '$\sigma$: the percent change in the ratio of two inputs when their relative price changes by 1%. $\sigma > 1$ means substitutes, $\sigma < 1$ complements, $\sigma = 1$ Cobb-Douglas. In the CES function $\sigma = 1/(1-\rho)$.'
+  first_mention: robots
+  aka:
+  - σ
+  - sigma
+- term: borrowing constraint
+  short: 'A limit on how much a person can borrow against future income (in the simplest case, $c_1 \le y_1$). A constrained person spends extra income as it arrives and cannot smooth.'
+  first_mention: two_period_consumption
+  aka:
+  - liquidity constraint
+  - credit constraint
+- term: discount factor
+  short: '$\beta$, between 0 and 1: the weight a person puts on next period''s utility relative to today''s. Lower $\beta$ means more impatience.'
+  first_mention: two_period_consumption
+  aka:
+  - β
+  - beta
+- term: lifetime wealth
+  short: 'The present value of all income: $W = y_1 + \frac{y_2}{1+r}$ in the two-period model. It is what a forward-looking consumer spreads across periods.'
+  first_mention: two_period_consumption
+  aka:
+  - W
+  - present value of lifetime income
+- term: marginal propensity to consume
+  short: The fraction of an extra dollar of income that is spent on consumption now. Small for temporary income if people smooth, close to 1 for permanent income or for people who cannot borrow.
+  first_mention: two_period_consumption
+  aka:
+  - MPC
+- term: present value
+  short: 'What a future payment is worth today: divide by $(1+r)$ for each period you have to wait. 120 next year at $r = 10\%$ is worth 120/1.10 ≈ 109 today.'
+  first_mention: two_period_consumption
+  aka:
+  - discounted value
+  - PV
+- term: budget constraint
+  short: 'Every combination a household can afford. In the labor-leisure model, $c = w(T - \ell) + \pi$: a line with slope $-w$.'
+  first_mention: labor_leisure_model
+  aka:
+  - budget line
+- term: income effect
+  short: The part of a response to a price change that comes from being richer or poorer. A higher wage makes workers richer, so they want more leisure.
+  first_mention: labor_leisure_model
+  aka: []
+- term: marginal rate of substitution
+  short: 'How much of one good you would willingly give up for one more unit of another. At the best choice it equals the price ratio (here, $\text{MRS} = w$).'
+  first_mention: labor_leisure_model
+  aka:
+  - MRS
+- term: non-labor income
+  short: 'Income that does not depend on hours worked (transfers, dividends, family support), denoted $\pi$. It shifts the budget line up without changing its slope.'
+  first_mention: labor_leisure_model
+  aka:
+  - π
+  - unearned income
+- term: opportunity cost
+  short: What you give up by choosing something. An hour of leisure costs one hour's wage in lost consumption.
+  first_mention: labor_leisure_model
+  aka: []
+- term: reservation wage
+  short: The lowest wage at which a person chooses to work at all. Below it, the best choice is zero hours.
+  first_mention: labor_leisure_model
+  aka: []
+- term: substitution effect
+  short: The part of a response to a price change that comes from the good being relatively dearer or cheaper. A higher wage makes leisure dearer, so people take less of it.
+  first_mention: labor_leisure_model
+  aka: []
+- term: Tobin's q
+  short: 'The value of capital divided by its cost. Marginal $q$ (here $\text{MPK}/(r+\delta)$) is for one more unit; average $q$ is a firm''s market value over the replacement cost of its capital. Firms invest when $q$ is above 1.'
+  first_mention: tobin_q_model
+  aka:
+  - q
+  - marginal q
+  - average q
+- term: user cost of capital
+  short: 'What one unit of capital costs to own for one period: the interest given up plus depreciation, $r + \delta$.'
+  first_mention: tobin_q_model
+  aka:
+  - r + δ
+  - rental cost of capital
+- term: autonomous expenditure
+  short: 'Spending that does not depend on income or the interest rate, $A_0 = c_0 - c_1 T + i_0 + G$. A change in it shifts the IS curve.'
+  first_mention: is_curve_model
+  aka:
+  - A₀
+- term: demand shock
+  short: 'A change in spending at a given interest rate (confidence, fiscal policy, a housing bust). It shifts the IS curve; in the textbook short-run model it is the term $\bar a$.'
+  first_mention: is_curve_model
+  aka:
+  - ā
+  - aggregate demand shock
+- term: IS curve
+  short: For each real interest rate, the level of output at which planned spending equals production. It slopes down because a higher real rate lowers investment.
+  first_mention: is_curve_model
+  aka:
+  - investment-saving curve
+- term: multiplier
+  short: 'How much total output changes per dollar of new autonomous spending, once the rounds of re-spending are added up: $1/(1 - \text{MPC})$.'
+  first_mention: is_curve_model
+  aka:
+  - Keynesian multiplier
+  - spending multiplier
+- term: real interest rate
+  short: 'The interest rate after subtracting inflation: what borrowing costs in purchasing power. It is the rate that spending decisions respond to.'
+  first_mention: is_curve_model
+  aka:
+  - r
+  - R
+- term: adaptive expectations
+  short: The assumption that people expect inflation to be whatever it was last period.
+  first_mention: adassim
+  aka: []
+- term: impulse response
+  short: The path a variable follows over time after a one-time shock.
+  first_mention: adassim
+  aka: []
+- term: nominal interest rate
+  short: The interest rate as quoted, before subtracting inflation. The central bank sets this one.
+  first_mention: adassim
+  aka:
+  - i
+- term: stagflation
+  short: High inflation together with weak output. The typical result of an adverse supply shock.
+  first_mention: adassim
+  aka: []
+- term: supply shock
+  short: A change in firms' costs at a given level of output, such as an oil-price spike. It moves inflation directly and pushes output and inflation in opposite directions.
+  first_mention: adassim
+  aka:
+  - cost shock
+  - aggregate supply shock
+- term: aggregate demand
+  short: 'Total spending on an economy''s output at each price level. Drawn as a downward-sloping curve; here $Y = a - bP$.'
+  first_mention: adas_model
+  aka:
+  - AD
+  - AD curve
+- term: potential output
+  short: 'What the economy produces when it runs at normal capacity, written $\bar Y$. Output returns to it in the long run.'
+  first_mention: adas_model
+  aka:
+  - Ȳ
+  - Y-bar
+  - full-employment output
+  - natural level of output
+- term: zero lower bound
+  short: The limit on ordinary monetary policy once the policy interest rate is about zero and can't be cut further, as in the US from December 2008.
+  first_mention: adas_model
+  aka:
+  - ZLB
+  - effective lower bound
+- term: Lucas supply curve
+  short: 'Output is above normal only when prices are higher than people expected: $y = \gamma(p - p^e)$. Expected price changes leave output alone.'
+  first_mention: lucas_island_model
+  aka:
+  - surprise supply curve
+  - Lucas aggregate supply
+- term: policy ineffectiveness proposition
+  short: The claim (Sargent and Wallace, 1975) that predictable monetary policy can't change output, because people expect it and it only moves prices. Only surprises have real effects.
+  first_mention: lucas_island_model
+  aka:
+  - policy irrelevance
+- term: rational expectations
+  short: The assumption that people use all the information they have, including how policy usually behaves, so their forecasts are right on average and they don't repeat the same mistake.
+  first_mention: lucas_island_model
+  aka:
+  - RE
+- term: signal extraction
+  short: 'Working out how much of a noisy observation is the part you care about. A Lucas producer treats the share $\theta = \sigma_{\text{local}}^2 / (\sigma_{\text{local}}^2 + \sigma_{\text{agg}}^2)$ of a price change as real demand for her own good.'
+  first_mention: lucas_island_model
+  aka:
+  - signal-extraction problem
+- term: impulse
+  short: The shock that starts a business cycle, such as a monetary surprise or a change in technology. Contrast with the propagation mechanism.
+  first_mention: equilibrium_model
+  aka:
+  - shock
+- term: propagation mechanism
+  short: Whatever carries the effects of a shock forward in time after the shock itself is over, such as capital that was built in a boom and wears out slowly.
+  first_mention: equilibrium_model
+  aka:
+  - propagation
+- term: calibration
+  short: Choosing a model's parameter values from outside evidence (such as capital's share of income), then simulating the model and comparing its statistics with the data.
+  first_mention: rbc_simulation
+  aka: []
+- term: intertemporal substitution of labor
+  short: Working more when wages are temporarily high and less when they are temporarily low. The way real business cycle models explain swings in employment.
+  first_mention: rbc_simulation
+  aka:
+  - intertemporal labor substitution
+- term: technology shock
+  short: 'A change in total factor productivity $A$: the economy gets more or less output from the same capital and labor. The impulse in real business cycle models.'
+  first_mention: rbc_simulation
+  aka:
+  - TFP shock
+  - productivity shock
+- term: saddle path
+  short: The one path of consumption and capital that leads the economy smoothly to its steady state. Start consuming more or less than this and the economy wanders off.
+  first_mention: rbc_simulation
+  aka: []

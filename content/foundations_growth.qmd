@@ -5,30 +5,55 @@ subtitle: "How rich you are and how fast you're getting richer are two different
 
 {{< include ../_includes/generated/foundations_growth-prereqs.md >}}
 
+::: {.im-hook}
+In 1960 the average American earned about 18 times what the average South Korean earned. By 2024 the gap was less than 2 to 1. The United States kept growing over those 64 years, so how did Korea close most of that distance? The answer is the difference between a level and a growth rate, and you need it for every growth model that follows.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — The *level* of GDP per capita (how rich a country is now) and its *growth rate* (how fast it's getting richer) are distinct, and often move in opposite directions across countries. A poor country can grow fast; a rich country can crawl.
+**The big idea.** The *level* of GDP per person tells you how rich a country is today. The *growth rate* tells you how fast that level is changing. They are separate facts: a poor country can grow fast, a rich country can grow slowly, and given enough decades a faster growth rate beats a head start.
 :::
 
 ## You'll be able to
 
-- Separate the *level* of a variable from its *growth rate* — and explain why a high level doesn't imply fast growth.
-- Read a time path and identify which of two economies is richer vs. which is catching up.
-- Connect this distinction to the convergence pattern you'll see in later chapters.
+- Tell a level from a growth rate, and explain why a high level says nothing about fast growth.
+- Compute a future level, an average annual growth rate, a doubling time, and the year one economy overtakes another.
+- Read a graph on a ratio (log) scale, where the slope is the growth rate.
+- Explain what "catching up" means before you meet it again as convergence.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: at the defaults economy A starts poor (level 2) but grows 20% a year, while economy B starts rich (level 6) and doesn't grow at all, so A overtakes B around year 6. Now raise **B: growth rate** from 0.00 to 0.20, the same as A. What happens?
+
+<details><summary>a\) A still overtakes B around year 6, since A's growth hasn't changed</summary>
+No. Overtaking depends on the *difference* in growth rates. Once B grows just as fast, A gains nothing on it. Set **B: growth rate** to 0.20 below and compare with the dashed comparison run.
+</details>
+<details><summary>b\) A still overtakes B, just a few years later</summary>
+No. A only catches up if it grows *faster* than B. With equal rates, both multiply by the same 1.2 every year, so B stays three times A's level forever. Set **B: growth rate** to 0.20 below and watch whether the lines ever cross.
+</details>
+<details><summary>c\) A never catches up; the lines never cross</summary>
+**Correct.** Equal growth rates keep the *ratio* fixed: B is always 3 times A. The gap in levels even gets bigger every year (4 at the start, about 36 by year 12). Set **B: growth rate** to 0.20 below and compare with the dashed comparison run.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag the sliders — the two paths update live
+Drag the sliders: the two paths update live
 :::
 
 ```{ojs}
 //| echo: false
-viewof levelA = Inputs.range([1, 10], {value: 2.0, step: 0.5, label: "start level — A"})
-viewof gA     = Inputs.range([-0.05, 0.5], {value: 0.20, step: 0.01, label: "growth rate — A"})
-viewof levelB = Inputs.range([1, 10], {value: 6.0, step: 0.5, label: "start level — B"})
-viewof gB     = Inputs.range([-0.05, 0.5], {value: 0.00, step: 0.01, label: "growth rate — B"})
+viewof levelA = Inputs.range([1, 10], {value: 2.0, step: 0.5, label: "A: start level"})
+viewof gA     = Inputs.range([-0.05, 0.5], {value: 0.20, step: 0.01, label: "A: growth rate"})
+viewof levelB = Inputs.range([1, 10], {value: 6.0, step: 0.5, label: "B: start level"})
+viewof gB     = Inputs.range([-0.05, 0.5], {value: 0.00, step: 0.01, label: "B: growth rate"})
 viewof Tyears = Inputs.range([1, 30], {value: 12, step: 1, label: "years"})
+viewof logY   = Inputs.toggle({label: "ratio (log) scale", value: false})
+viewof pinA   = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost} from "../theme/im-sim.js"
 
 series = {
   const rows = [];
@@ -39,53 +64,147 @@ series = {
   return rows;
 }
 
-Plot.plot({
+{
+  const base = pinned("foundations_growth-1", {series}, pinA);
+  return Plot.plot({
   marginLeft: 50, marginRight: 60,
   x: {label: "year →"},
-  y: {label: "level of the variable", grid: true},
+  y: {label: logY ? "level (ratio scale)" : "level of the variable", grid: true, type: logY ? "log" : "linear"},
   marks: [
+    Plot.line(base.series, {x: "t", y: "value", z: "who", ...ghost}),
     Plot.line(series.filter(d => d.who === "A"), {x: "t", y: "value", stroke: "var(--im-accent)", strokeWidth: 2.5}),
     Plot.line(series.filter(d => d.who === "B"), {x: "t", y: "value", stroke: "var(--im-sim)", strokeWidth: 2.5, strokeDasharray: "5 4"}),
     Plot.text([{t: Tyears, value: levelA * Math.pow(1 + gA, Tyears)}], {x: "t", y: "value", text: d => `A: ${d.value.toFixed(1)}`, dx: 8, textAnchor: "start", fill: "var(--im-accent)"}),
     Plot.text([{t: Tyears, value: levelB * Math.pow(1 + gB, Tyears)}], {x: "t", y: "value", text: d => `B: ${d.value.toFixed(1)}`, dx: 8, textAnchor: "start", fill: "var(--im-sim)"})
   ]
-})
+  });
+}
 ```
 
-The solid blue line is economy **A**; the dashed red line is economy **B**. Set A to a low level with a high growth rate and B to a high level with zero growth — then watch A overtake B.
+The solid blue line is economy **A** and the dashed red line is economy **B**. The numbers at the right edge are each economy's level in the final year. Switch on **ratio (log) scale** and every constant-growth path becomes a straight line whose steepness is its growth rate. The two thin gray dashed lines are a **comparison run**: they start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
 
 ## Core intuition
 
-Think of a child and an adult. The child is *short* (low level) but *growing fast* (high growth rate). The adult is *tall* (high level) but no longer growing (zero growth rate). Snap a photo today and the adult is taller; wait fifteen years and the child may tower over them.
+Think of a child and an adult. The child is short (a low level) but growing fast (a high growth rate). The adult is tall (a high level) and has stopped growing (a growth rate of zero). Take a photo today and the adult is taller. Take one in fifteen years and the child may be the taller of the two.
 
-Countries work the same way. The level tells you how rich a place is *right now*; the growth rate tells you how the gap is *changing*. A rich country growing at 1.8% a year and a poor country growing at 8% are on a collision course — even though the rich one is far ahead today. That gap-closing is exactly the [convergence]{.im-glossary-term} story growth models try to explain.
+Countries work the same way. Say a rich country has income of \$40,000 per person and grows 1% a year, and a poor one has \$5,000 and grows 7% a year. Today the rich country is eight times richer. But the poor country's income doubles about every 10 years, and the rich country's takes about 70 years to double. Run that forward and the poor country passes the rich one in about 36 years.
+
+So you need two numbers to describe an economy. The **level** is where it is now. The [growth rate]{.im-glossary-term} is the percent change in the level each year. Growth theory asks two separate questions to match: why are some countries so much richer than others (levels), and why do some grow so much faster (growth rates)?
+
+When a poorer country grows faster than a richer one and closes the gap, economists call it [convergence]{.im-glossary-term}. Whether it happens, and why, is a question the Solow model takes up in the next chapters.
+
+**Why growth rates win in the long run.** Growth compounds: each year's increase is a percentage of a level that has already grown. A handy shortcut is the [rule of 70]{.im-glossary-term}: a variable growing at $g$ percent a year doubles about every $70/g$ years. At 2% a year income doubles in 35 years. At 7% it doubles in 10.
 
 ::: {.im-math-toggle}
 <details>
-<summary>Show the math</summary>
+<summary>Show the math (growth formulas, step by step)</summary>
 
-A variable growing at a constant rate $g$ from a starting level $x_0$ follows
+**Step 1: define the growth rate.** If $x_t$ is the level in year $t$, the growth rate between year $t$ and $t+1$ is
+$$g = \frac{x_{t+1} - x_t}{x_t}.$$
+*In words: the change, as a fraction of where you started.* A level of 100 that rises to 103 grew at $g = 0.03$, or 3%.
+
+**Step 2: constant growth.** Rearranging Step 1 gives $x_{t+1} = x_t(1+g)$. Apply that $t$ times from a starting level $x_0$:
 $$x_t = x_0\,(1+g)^t.$$
-Two economies $A$ and $B$ cross when $x_{A,0}(1+g_A)^t = x_{B,0}(1+g_B)^t$. Solving for the crossover year,
+*Why: each year multiplies the level by $(1+g)$.*
+
+**Step 3: average growth from two levels.** If you know the starting level $x_0$ and the level $T$ years later, solve Step 2 for $g$:
+$$g = \left(\frac{x_T}{x_0}\right)^{1/T} - 1.$$
+
+**Step 4: doubling time.** Set $x_t = 2x_0$ in Step 2 and take logs:
+$$t_{\text{double}} = \frac{\ln 2}{\ln(1+g)} \approx \frac{0.70}{g}.$$
+*Why the approximation works: for small $g$, $\ln(1+g) \approx g$, and $\ln 2 \approx 0.70$.* That is the rule of 70.
+
+**Step 5: when does A overtake B?** The two cross when $x_{A,0}(1+g_A)^t = x_{B,0}(1+g_B)^t$. Take logs of both sides and solve for $t$:
 $$t^{*} = \frac{\ln(x_{B,0}/x_{A,0})}{\ln\!\big((1+g_A)/(1+g_B)\big)}.$$
-As long as $g_A > g_B$, the lower-level economy *always* catches up eventually — the only question is when.
+The top is the size of B's head start (positive when B starts ahead). The bottom is how much faster A grows. If B starts ahead and $g_A > g_B$, both are positive, so a crossover year exists. If $g_A = g_B$ the bottom is zero and the lines never cross.
+
+**Step 6: why a ratio (log) scale gives straight lines.** Take logs of Step 2:
+$$\ln x_t = \ln x_0 + t\,\ln(1+g).$$
+*In words: the log of the level is a straight line in time, with slope $\ln(1+g) \approx g$.* On a ratio scale, a steeper line means faster growth, parallel lines mean equal growth rates, and a higher line means a higher level.
 
 </details>
 :::
 
 ## What the simulator showed
 
-With A starting low but growing fast and B starting high but flat, the two lines crossed: A's growth rate beat B's head start. Raising B's growth rate to match A's pushes the crossover off to infinity — they stay parallel and the initial gap never closes. **Levels set where you start; growth rates decide who wins the race.**
+At the defaults, A starts at 2 and grows 20% a year while B sits at 6. The lines cross just after year 6: A's growth rate beat B's head start.
+
+When you raised **B: growth rate** to 0.20 to match A's, the lines never crossed. B stayed three times A's level every year, and the distance between the lines grew from 4 to about 36 by year 12. Equal growth rates hold the *ratio* fixed. They do not hold the *gap* fixed.
+
+Now switch on **ratio (log) scale** with both growth rates at 0.20. The two curves turn into parallel straight lines. Same slope means same growth rate, and the vertical distance between them is the difference in level. You will see this picture again in the Solow model.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example 1: when does the fast grower catch up?
+**The question.** Economy A starts at a level of 2 and grows 10% a year. Economy B starts at 6 and grows 2% a year. In what year does A overtake B?
+
+**Step 1: write each path.** A: $2(1.10)^t$. B: $6(1.02)^t$.
+
+**Step 2: set them equal and collect terms.** $2(1.10)^t = 6(1.02)^t$ gives $(1.10/1.02)^t = 3$. *Why: divide both sides by 2 and by $(1.02)^t$.*
+
+**Step 3: take logs.** $t = \ln 3 / \ln(1.10/1.02) = 1.0986 / 0.0755 \approx 14.5$.
+
+**Answer.** A passes B about **14.5 years** in, so A is ahead for the first time in year 15.
+
+**Sanity check.** In year 14, A = $2(1.10)^{14} \approx 7.6$ and B = $6(1.02)^{14} \approx 7.9$, so B is still ahead. In year 15, A ≈ 8.4 and B ≈ 8.1, so A is ahead ✓. Set the sliders to these values with years = 15 and the labels read A: 8.4, B: 8.1. <!-- math-ok -->
+:::
+
+::: {.im-worked}
+#### Worked example 2: an average growth rate from two data points
+**The question.** South Korea's real GDP per person was about \$1,040 in 1960 and about \$37,000 in 2024 (both in 2015 US dollars). What was its average annual growth rate, and about how often did income double?
+
+**Step 1: find the ratio.** 37,000 / 1,040 ≈ 35.6. Income per person rose about 36-fold.
+
+**Step 2: count the years.** 2024 − 1960 = 64.
+
+**Step 3: apply the formula.** $g = 35.6^{1/64} - 1$. On a calculator, $\ln 35.6 = 3.57$, then $3.57/64 = 0.0558$, then $e^{0.0558} - 1 \approx 0.057$.
+
+**Answer.** About **5.7% a year**. By the rule of 70, income doubled roughly every 70/5.7 ≈ 12 years.
+
+**Sanity check.** 64 years is a little over five doublings, and $2^5 = 32$, close to the 36-fold rise ✓. A common mistake is to divide the total percent change by the number of years: 3,460% / 64 = 54% a year, which is far too high because it ignores compounding.
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: Korea, the United States and Nigeria since 1960
+Measured in constant 2015 US dollars, GDP per person in the United States went from about \$19,000 in 1960 to about \$66,900 in 2024. That is 3.5 times higher, an average of about 2% a year. South Korea went from about \$1,040 to about \$37,000, which is 36 times higher, or about 5.7% a year. The US had the higher level the whole time. Korea had the higher growth rate, and the US-to-Korea ratio fell from about 18 to about 1.8.
+
+Low levels do not guarantee fast growth, though. Nigeria started 1960 at about \$1,460 per person, a bit *above* Korea, and reached only about \$2,300 by 2024. That is 1.6 times higher in 64 years, an average of about 0.7% a year. Starting poor made fast growth possible for Korea. It did not make it automatic.
+
+The steady 2% in the United States is one of the most stable facts in macroeconomics. Quarterly data from the Bureau of Economic Analysis give almost the same average, about 2% a year, for real GDP per person from 1947 to 2026.
+
+*Sources: World Bank, World Development Indicators, GDP per capita in constant 2015 US\$, 1960 and 2024, retrieved December 2026. US Bureau of Economic Analysis, real GDP per capita, 1947–2026, via FRED series A939RX0Q048SBEA.*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"A richer country must be growing faster."** No — level and growth rate are independent. The richest economies usually grow *slowly*; the fastest growers are often catching up from a low base.
+**"A richer country must be growing faster."** Many people assume this. Level and growth rate are separate facts. The richest economies usually grow slowly, around 2% a year, and the fastest growers are often countries catching up from a low level.
 :::
 
 ::: {.im-confusion}
-**"A negative growth rate means a low level."** No — an economy can be at a high level and still shrink (negative growth), or sit at a low level and boom. The two axes are separate.
+**"If two countries grow at the same rate, the gap between them stays the same."** The *ratio* stays the same. The gap in dollars gets wider, because the same percentage of a bigger number is a bigger amount. At 2% growth, a \$60,000 economy adds \$1,200 in a year and a \$6,000 economy adds \$120.
+:::
+
+::: {.im-confusion}
+**"A negative growth rate means a low level."** An economy can be rich and shrinking, or poor and booming. Negative growth tells you the direction of travel. It tells you nothing about the starting point.
+:::
+
+::: {.im-confusion}
+**"Growing 5% a year for 10 years means 50% growth in total."** Growth compounds, so the total is $1.05^{10} - 1 \approx 63\%$. Over a few years the shortcut is close. Over decades it is badly off.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked.** Compute a level after $t$ years of growth. Back out an average growth rate from two levels. Use the rule of 70 for a doubling time. Find the year a fast grower overtakes a slow one. Read a ratio-scale graph and say which country is richer and which is growing faster.
+- **Trap: the scale of the graph.** On a ratio (log) scale, slope is the growth rate and height is the level. A straight line means constant growth. On an ordinary scale, constant growth curves upward.
+- **Trap: percent versus decimal.** In $x_0(1+g)^t$, 2% goes in as 0.02. In the rule of 70 it goes in as 2.
+- **Remember:** (1) $x_t = x_0(1+g)^t$. (2) Doubling time ≈ 70 ÷ growth rate in percent. (3) Level and growth rate are different questions, so answer whichever one was asked.
 :::
 
 ## Self-check
@@ -93,26 +212,68 @@ With A starting low but growing fast and B starting high but flat, the two lines
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-Country X has GDP per capita of \$40,000 growing at 1%. Country Y has \$5,000 growing at 7%. Which is true?
+Country X has GDP per capita of \$40,000 growing at 1% a year. Country Y has \$5,000 growing at 7% a year. If those rates continue, which is true?
 
-<details><summary>a\) X will always be richer — it has the higher level</summary>
-No — Y's far higher growth rate means it closes the gap and eventually overtakes X.
+<details><summary>a\) X will always be richer, because it has the higher level</summary> <!-- math-ok -->
+No. A head start is a fixed multiple (8 here), and Y gains on it every year. Y closes the gap in about 36 years. <!-- math-ok -->
 </details>
-<details><summary>b\) Y is catching up and will overtake X given enough time</summary>
-**Correct**. A higher growth rate compounds; the level head-start is finite, so Y eventually passes X.
+<details><summary>b\) Y is catching up and will overtake X given enough time</summary> <!-- math-ok -->
+**Correct.** Y grows faster, so the ratio X/Y shrinks every year. Using the crossover formula, $t^* = \ln 8 / \ln(1.07/1.01) \approx 36$ years. <!-- math-ok -->
 </details>
-<details><summary>c\) They grow at the same speed since growth is just level times rate</summary>
-No — growth *rate* is independent of the level. Y's 7% beats X's 1% regardless of who is richer now.
+<details><summary>c\) They get richer at the same speed, since X's small rate applies to a big level</summary>
+No. In dollars X's first-year gain (\$400) does beat Y's (\$350), but Y's gain grows 7% a year while X's grows 1%, so that doesn't last.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set **A: level = 2, g = 0.20** and **B: level = 6, g = 0.00**. Roughly what year does A overtake B?
+Set **A: start level = 2, growth rate = 0.20** and **B: start level = 6, growth rate = 0.00**. Roughly what year does A overtake B?
 
 <details><summary>Reveal answer</summary>
-Solve $2(1.2)^t = 6 \Rightarrow t = \ln(3)/\ln(1.2) \approx 6.0$. A passes B around **year 6** — confirm it on the chart.
+Solve $2(1.2)^t = 6$, so $t = \ln 3/\ln 1.2 \approx 6.0$. A passes B around **year 6**. On the chart, A is at 5.97 in year 6 (just short) and 7.2 in year 7.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+An economy's income per person grows at a steady 3.5% a year. About how much higher is it after 40 years?
+
+<details><summary>a\) About 140% higher (3.5% × 40)</summary>
+No. That adds the yearly rates and ignores compounding. Each year's 3.5% applies to a level that has already grown.
+</details>
+<details><summary>b\) About twice as high</summary>
+No. By the rule of 70, income doubles in 70/3.5 = 20 years. Forty years is two doublings.
+</details>
+<details><summary>c\) About four times as high</summary>
+**Correct.** Doubling time is 70/3.5 = 20 years, so 40 years gives two doublings: 2 × 2 = 4. The exact figure is $1.035^{40} \approx 3.96$.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+On a ratio (log) scale, the paths of two countries are parallel straight lines, with country P's line above country Q's. What does that tell you?
+
+<details><summary>a\) P is richer and is growing faster</summary> <!-- math-ok -->
+No. Faster growth would show up as a steeper line. Parallel lines have the same slope.
+</details>
+<details><summary>b\) P is richer, and the two are growing at the same rate</summary> <!-- math-ok -->
+**Correct.** Height is the level, so P is richer. Slope is the growth rate, so equal slopes mean equal growth. Q is not catching up. <!-- math-ok -->
+</details>
+<details><summary>c\) The two countries have the same income</summary>
+No. The same income would put the lines on top of each other. A constant vertical distance on a ratio scale means a constant ratio of incomes.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+A country's GDP per person rises from \$10,000 to \$20,000 in 14 years. What was its average annual growth rate? Do it two ways: with the rule of 70, and with the exact formula.
+
+<details><summary>Reveal answer</summary>
+Rule of 70: income doubled in 14 years, so $g \approx 70/14$, which is **5% a year**. Exact: $g = (20{,}000/10{,}000)^{1/14} - 1 = 2^{1/14} - 1 \approx 0.0508$, or **5.1%**. The two agree to a tenth of a point, which is why the shortcut is worth knowing.
 </details>
 </div>
 

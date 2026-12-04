@@ -5,21 +5,42 @@ subtitle: "Laspeyres, Paasche, and why statistical agencies chain-weight"
 
 {{< include ../_includes/generated/two_goods_twoperiods-prereqs.md >}}
 
+::: {.im-hook}
+In 1994 a new personal computer cost about \$2,500 and a new car almost \$19,700. Seven years earlier, a computer that powerful would have cost about as much as a car. Until January 1996, official US statistics still valued each new computer at its 1987 price when they added up real GDP. That one choice of price tags made the economy of the early 1990s look as if it was growing faster than it was.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — To measure [real GDP]{.im-glossary-term} growth you must value quantities at *some* set of prices, and the answer depends on which set you pick. Old prices (Laspeyres) overstate growth; new prices (Paasche) understate it. Neither is "the truth," so statistical agencies split the difference with [chain-weighting]{.im-glossary-term} — and in this simulator you can watch the three answers genuinely diverge.
+**The big idea.** [Real GDP]{.im-glossary-term} holds prices fixed, but once there is more than one good you have to choose *which* prices, and the growth rate you get depends on the choice. Old prices usually give a higher number and new prices a lower one. Statistical agencies average the two each year and link the years together, which is called [chain-weighting]{.im-glossary-term}.
 :::
 
 ## You'll be able to
 
-- Compute real GDP growth three ways — base-period prices (Laspeyres), current-period prices (Paasche), and the chained Fisher index — from the same price and quantity data.
-- Explain *substitution bias*: why fixed base-year prices overstate growth when fast-growing goods have falling relative prices.
-- Say why the BEA abandoned fixed-base real GDP for chain-weighting, and what the chained measure does and doesn't fix.
+- Compute real GDP growth three ways from a table of prices and quantities: at period-1 prices (Laspeyres), at period-2 prices (Paasche), and chained (Fisher).
+- Compute the GDP deflator and the inflation rate that go with each measure.
+- Explain substitution bias: why old prices tend to overstate growth when the fastest-growing goods are getting cheaper.
+- Say what "chained 2017 dollars" means, and why the US switched to chain-weighting in 1996.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: the chart measures how much more stuff the economy made in period 2 using three sets of price tags. The blue bar (51.0%) values everything at period-1 prices, the red bar (36.6%) at period-2 prices, and the orange bar sits between. In period 1 a computer cost 10 times as much as an apple. Now raise **computer price, period 2 (\$)** from \$6 to \$11, so a computer again costs 10 times the \$1.10 apple. What happens to the bars?
+
+<details><summary>a\) Nothing: real GDP strips out prices, so changing a price can't move any bar</summary>
+No. Real GDP holds prices fixed, but *which* fixed prices you pick matters, because prices decide how much each good counts. The red and orange bars use period-2 prices, so they move. Set **computer price, period 2 (\$)** to \$11 below and compare with the dashed outlines.
+</details>
+<details><summary>b\) All three bars rise by the same amount, and the gap between them stays</summary>
+No. The blue bar uses only period-1 prices, so a period-2 price can't move it at all. Only the red and orange bars change. Set **computer price, period 2 (\$)** to \$11 below and compare with the dashed outlines.
+</details>
+<details><summary>c\) The three bars become equal, all at 51%</summary>
+**Correct.** When both periods have the same *relative* prices (a computer = 10 apples), every set of price tags weighs the goods the same way, so all three measures agree. The blue bar stays at 51%, and the red and orange bars rise to meet it. Set **computer price, period 2 (\$)** to \$11 below and compare with the dashed outlines.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — the same economy's growth rate is recomputed under three different price weights
+Drag a slider. The same economy's growth rate is recomputed with three different sets of price tags.
 :::
 
 ```{ojs}
@@ -28,6 +49,9 @@ viewof pa2_cw = Inputs.range([0.50, 3.00], {value: 1.10, step: 0.05, label: "app
 viewof qa2_cw = Inputs.range([50, 200], {value: 102, step: 1, label: "apple quantity, period 2"})
 viewof pc2_cw = Inputs.range([2, 20], {value: 6.0, step: 0.5, label: "computer price, period 2 ($)"})
 viewof qc2_cw = Inputs.range([5, 60], {value: 20, step: 1, label: "computer quantity, period 2"})
+viewof pinA   = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 // Period 1 is fixed: apples $1.00 × 100, computers $10.00 × 10 (nominal GDP = $200).
@@ -52,7 +76,9 @@ gdp_cw = {
   return {bars, L, P, F, gN, nom1, nom2};
 }
 
-Plot.plot({
+{
+  const base = pinned("two_goods_twoperiods-1", {bars: gdp_cw.bars}, pinA);
+  return Plot.plot({
   marginLeft: 55,
   marginTop: 30,
   height: 300,
@@ -64,6 +90,8 @@ Plot.plot({
       fill: d => d.measure.startsWith("Laspeyres") ? "var(--im-accent)"
                : d.measure.startsWith("Paasche") ? "var(--im-sim)"
                : "#c77d2e"}),
+    // comparison run: dashed outlines drawn over the live bars so they stay visible
+    Plot.barY(base.bars, {x: "measure", y: "g", fill: "none", ...ghost}),
     Plot.text(gdp_cw.bars.filter(d => d.g >= 0), {x: "measure", y: "g",
       text: d => d.g.toFixed(1) + "%",
       dy: -10, fill: "var(--im-fg-primary)", fontWeight: "bold"}),
@@ -71,42 +99,122 @@ Plot.plot({
       text: d => d.g.toFixed(1) + "%",
       dy: 14, fill: "var(--im-fg-primary)", fontWeight: "bold"})
   ]
-})
+  });
+}
 ```
 
 ```{ojs}
 //| echo: false
-md`Nominal GDP: **$${gdp_cw.nom1.toFixed(0)} → $${gdp_cw.nom2.toFixed(1)}** (nominal growth ${gdp_cw.gN.toFixed(1)}%). Real growth: Laspeyres **${((gdp_cw.L - 1) * 100).toFixed(2)}%**, Paasche **${((gdp_cw.P - 1) * 100).toFixed(2)}%**, chained Fisher **${((gdp_cw.F - 1) * 100).toFixed(2)}%**${gdp_cw.L > gdp_cw.P ? " — the chained measure lands between the other two." : gdp_cw.L < gdp_cw.P ? " — with relative prices moving *with* quantities, Paasche now exceeds Laspeyres; Fisher still lands between." : "."}`
+md`Nominal GDP: **$${gdp_cw.nom1.toFixed(0)} → $${gdp_cw.nom2.toFixed(1)}** (nominal growth ${gdp_cw.gN.toFixed(1)}%). Real growth: Laspeyres **${((gdp_cw.L - 1) * 100).toFixed(2)}%**, Paasche **${((gdp_cw.P - 1) * 100).toFixed(2)}%**, chained Fisher **${((gdp_cw.F - 1) * 100).toFixed(2)}%**. ${Math.abs(gdp_cw.L - gdp_cw.P) < 1e-9 ? "All three agree, because relative prices are the same in both periods." : gdp_cw.L > gdp_cw.P ? "The chained measure lands between the other two." : "Here the good that became relatively more expensive also grew faster, so Paasche is above Laspeyres. Fisher still lands between."}`
 ```
 
-Period 1 is held fixed (apples $1.00 × 100, computers $10.00 × 10). At the defaults computers get cheaper *and* more numerous — exactly the pattern that pulls the three measures apart. The blue and red bars are the same economy measured with different price tags; the orange bar is the compromise the official statistics actually use.
+```{ojs}
+//| echo: false
+// Exam-style table: real GDP in each period, its growth, and the implied
+// price change (nominal growth divided by real growth), for each choice of prices.
+{
+  const {L, P, F, nom1, nom2} = gdp_cw;
+  const rows = [
+    {m: "Period-1 prices (Laspeyres)", r1: nom1, r2: nom1 * L, q: L},
+    {m: "Period-2 prices (Paasche)", r1: nom2 / P, r2: nom2, q: P},
+    {m: "Chained (Fisher), in period-1 dollars", r1: nom1, r2: nom1 * F, q: F}
+  ];
+  const pct = (x) => (x * 100).toFixed(1) + "%";
+  const t = document.createElement("table");
+  t.className = "table table-sm";
+  t.innerHTML = `<thead><tr><th>Prices used</th><th>Real GDP, period 1</th><th>Real GDP, period 2</th><th>Real growth</th><th>Implied price change</th></tr></thead>
+<tbody>${rows.map(r => `<tr><td>${r.m}</td><td>$${r.r1.toFixed(1)}</td><td>$${r.r2.toFixed(1)}</td><td>${pct(r.q - 1)}</td><td>${pct(nom2 / nom1 / r.q - 1)}</td></tr>`).join("")}</tbody>`;
+  return t;
+}
+```
+
+Period 1 never changes: 100 apples at \$1.00 and 10 computers at \$10.00. The sliders set period 2. At the defaults computers get cheaper and more numerous, which is the pattern that pulls the three measures apart. The blue and red bars are the same economy measured with different price tags, and the orange bar is the compromise that official statistics use.
+
+The table under the chart shows the same results the way an exam would ask for them: real GDP in each period, its growth, and the price change that goes with it. The gray dashed outlines on the chart are a **comparison run**. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can see which bars moved and which stayed put.
 :::
 
 ## Core intuition
 
-Adding up an economy that makes apples *and* computers requires a common unit, and prices are that unit: [nominal GDP]{.im-glossary-term} values each good at its own current price. But when prices themselves change, nominal growth mixes "more stuff" with "higher price tags." To isolate the stuff — [real GDP]{.im-glossary-term} — you freeze prices and let only quantities move. The catch is that *which* prices you freeze matters, because prices are weights. At period-1 prices a computer counts for 10 apples; at period-2 prices, fewer than 6. So the same quantity changes can add up to a 51% expansion or a 37% one, with no arithmetic error anywhere.
+### Prices are the weights
 
-The gap isn't random — it has a systematic direction called **substitution bias**. Goods whose relative price falls (computers, historically and in this sim) are typically the goods whose quantities boom, both because buyers substitute toward them and because falling prices signal fast productivity growth. A Laspeyres index values that boom at the *old, high* price, so it overstates growth; a Paasche index values it at the *new, low* price and understates it — or, said the other way, wipes out most of the boom's measured value. The further apart the periods, and the faster relative prices shift, the worse a fixed base year performs. This is why "rebasing" real GDP used to *rewrite history*: switching the base year mechanically changed past growth rates.
+Take a small economy that makes two things. In period 1 it makes 100 apples that sell for \$1 each and 10 computers that sell for \$10 each. (The prices are toy numbers to keep the arithmetic light.) [Nominal GDP]{.im-glossary-term} is 100 × \$1 + 10 × \$10 = \$200.
 
-The fix statistical agencies adopted is [chain-weighting]{.im-glossary-term}. Instead of picking one base year forever, compute growth between *adjacent* periods using both periods' prices — the Fisher index, the geometric mean of Laspeyres and Paasche — then multiply (chain) those year-over-year links into a continuous series. Adjacent-year prices are never far apart, so the bias in each link is tiny, and no arbitrary base-year choice drives the answer. The US BEA switched real GDP to chained-Fisher in 1996 largely because computer prices were collapsing so fast that fixed-base measures had become unusable. The cost of chaining is a small one: chained components no longer add up exactly to chained GDP. Related bookkeeping also survives the switch — the ratio of nominal GDP to real GDP still defines the [GDP deflator]{.im-glossary-term}, so a deflator built from chained real GDP inherits the same superior weighting.
+In period 2 it makes 102 apples at \$1.10 and 20 computers at \$6. Nominal GDP is 102 × \$1.10 + 20 × \$6 = \$232.20, which is 16.1% higher.
+
+How much of that is more stuff? Apples went up 2% and computers went up 100%. To turn those into one number for the whole economy, you need to decide how much a computer counts compared with an apple. Prices do that job.
+
+At period-1 prices one computer counts as 10 apples. At period-2 prices it counts as about 5.5 apples (\$6 ÷ \$1.10). The computer boom is the same in both cases, but it gets a bigger weight with the old prices.
+
+### The base-year method, done twice
+
+The recipe from the last chapter is: pick one period's prices, value both periods' quantities at those prices, and compare.
+
+**Using period-1 prices.** Period 1 is worth \$200. Period 2's quantities at period-1 prices are 102 × \$1 + 20 × \$10 = \$302. Growth is 302/200 − 1 = **51.0%**. This is the Laspeyres measure.
+
+**Using period-2 prices.** Period 1's quantities at period-2 prices are 100 × \$1.10 + 10 × \$6 = \$170. Period 2 is worth \$232.20. Growth is 232.2/170 − 1 = **36.6%**. This is the Paasche measure.
+
+There is no arithmetic mistake in either line. The same quantities give 51% or 37% depending on which period's prices you hold fixed.
+
+### Why the gap goes one way: substitution bias
+
+The gap has a usual direction. Goods whose [relative price]{.im-glossary-term} falls are usually the goods people buy a lot more of. Computers are the classic case: they got cheaper year after year, and sales boomed.
+
+Old prices value that boom at the old, high computer price, so they tend to overstate growth. New prices value it at the new, low price, so they tend to understate it. This is called [substitution bias]{.im-glossary-term}, because it comes from buyers substituting toward whatever got cheaper. The further apart the two periods are, the more relative prices have moved, and the bigger the gap.
+
+| Method | Prices used | Usual bias when booming goods get cheaper | At the simulator defaults |
+|---|---|---|---|
+| Laspeyres | Period 1 (the base period) | Overstates growth | 51.0% |
+| Paasche | Period 2 (the current period) | Understates growth | 36.6% |
+| Chained (Fisher) | Both, averaged | Lands in between | 43.6% |
+
+This is also why changing the base year used to rewrite history. Under the old fixed-base method, moving to a newer base year changed the measured growth rate of every earlier year.
+
+### Chain-weighting
+
+The fix is to stop picking one base year. For each pair of neighboring years, compute growth both ways and take the geometric average of the two growth factors. That average is the Fisher index. Here it is $\sqrt{1.510 \times 1.366} = 1.436$, so chained growth is **43.6%**.
+
+Then link the years together: real GDP this year equals real GDP last year times this year's Fisher factor. Prices in neighboring years are never far apart, so the gap between the Laspeyres and Paasche numbers in each link is small, and no single base year drives the answer.
+
+Chained real GDP is reported in the dollars of a *reference year*, for example "chained 2017 dollars". In the reference year real GDP is set equal to nominal GDP. Every other year is reached by multiplying or dividing by the chain of growth factors. The reference year sets the level of the series and has no effect on its growth rates.
+
+Chaining has one cost. The chained components (real $C$, real $I$ and so on) no longer add up exactly to chained real GDP.
+
+### The deflator comes along for free
+
+The [GDP deflator]{.im-glossary-term} is still 100 × nominal GDP ÷ real GDP, whichever real GDP you use. At the defaults, chained real GDP in period 2 is \$200 × 1.436 = \$287.2, so the deflator is 100 × 232.2 / 287.2 = 80.8. Prices fell about 19%.
+
+The rule from the last chapter holds exactly: nominal growth factor = real growth factor × price factor, and 1.161 = 1.436 × 0.808.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
 
-Let $p_{it}$, $q_{it}$ be the price and quantity of good $i$ in period $t \in \{1,2\}$. Nominal GDP in each period is $\sum_i p_{it} q_{it}$. A *quantity index* holds prices fixed and asks how much the bundle grew.
+Let $p_{it}$ and $q_{it}$ be the price and quantity of good $i$ in period $t$, where $t$ is 1 or 2.
 
-**Laspeyres** (period-1 prices):
-$$L = \frac{\sum_i p_{i1} q_{i2}}{\sum_i p_{i1} q_{i1}}$$
+**Step 1: nominal GDP.** Value each period's quantities at that period's own prices:
+$$\text{Nominal GDP}_t = \sum_i p_{it}\, q_{it}.$$
 
-**Paasche** (period-2 prices):
-$$P = \frac{\sum_i p_{i2} q_{i2}}{\sum_i p_{i2} q_{i1}}$$
+**Step 2: the Laspeyres quantity index** holds prices at their period-1 values:
+$$L = \frac{\sum_i p_{i1}\, q_{i2}}{\sum_i p_{i1}\, q_{i1}}.$$
+*Why:* the numerator and denominator use the same prices, so the ratio changes only because quantities changed. Growth is $L - 1$.
 
-**Fisher** ("ideal", the chain link): the geometric mean,
-$$F = \sqrt{L \cdot P},$$
-so the chained growth rate is $F - 1$. Over many periods, chained real GDP multiplies the adjacent-period links: $\text{RGDP}_t = \text{RGDP}_{t-1} \cdot F_{t-1 \to t}$.
+**Step 3: the Paasche quantity index** holds prices at their period-2 values:
+$$P = \frac{\sum_i p_{i2}\, q_{i2}}{\sum_i p_{i2}\, q_{i1}}.$$
+*Why:* same idea, with the other period's price tags. Growth is $P - 1$.
 
-**Worked example at the sim defaults.** Period 1: apples \$1.00 × 100, computers \$10.00 × 10. Period 2: apples \$1.10 × 102, computers \$6.00 × 20.
+**Step 4: the Fisher index** is the geometric mean of the two:
+$$F = \sqrt{L \cdot P}.$$
+The chained growth rate is $F - 1$. *Why a geometric mean:* growth factors multiply, so the natural average of two of them is the square root of their product.
+
+**Step 5: chaining over many periods.** Chained real GDP multiplies the links between neighboring periods:
+$$\text{RGDP}_t = \text{RGDP}_{t-1} \times F_{t-1 \to t},$$
+starting from a reference year in which real GDP equals nominal GDP.
+
+**Step 6: the deflator and inflation.** For any real GDP measure,
+$$\text{Deflator}_t = 100 \times \frac{\text{Nominal GDP}_t}{\text{Real GDP}_t}, \qquad (1 + g_N) = (1 + g_R)(1 + \pi),$$
+where $g_N$ is nominal growth, $g_R$ is real growth and $\pi$ is the percent change in the deflator. So each choice of real growth implies its own inflation rate: $1 + \pi = (1 + g_N)/(1 + g_R)$.
+
+**Step 7: the numbers at the simulator defaults.** Period 1: apples \$1.00 × 100, computers \$10.00 × 10. Period 2: apples \$1.10 × 102, computers \$6.00 × 20.
 
 $$L = \frac{1.00(102) + 10.00(20)}{1.00(100) + 10.00(10)} = \frac{302}{200} = 1.5100 \;\Rightarrow\; 51.00\%$$
 
@@ -114,23 +222,116 @@ $$P = \frac{1.10(102) + 6.00(20)}{1.10(100) + 6.00(10)} = \frac{232.2}{170} = 1.
 
 $$F = \sqrt{1.5100 \times 1.3659} = 1.4361 \;\Rightarrow\; 43.61\%$$
 
-Laspeyres is 14 points above Paasche because the computer boom (q: 10 → 20) is valued at \$10 per unit in $L$ but only \$6 in $P$. One can show $L \ge F \ge P$ whenever price and quantity relatives are negatively correlated across goods — the empirically typical case.
+Laspeyres is 14 points above Paasche because the computer boom (10 → 20 units) is valued at \$10 per unit in $L$ and at \$6 per unit in $P$.
+
+**Step 8: when is $L$ above $P$?** $L \ge F \ge P$ whenever the goods whose relative prices fell are the ones whose quantities grew most, that is, when price changes and quantity changes are negatively correlated across goods. That is the typical case in the data. If the correlation is positive the order flips to $P \ge F \ge L$, and if relative prices do not change at all then $L = F = P$.
 
 </details>
 :::
 
 ## What the simulator showed
 
-At the defaults, the same economy's growth is **51.00%** at period-1 prices (Laspeyres, blue), **36.59%** at period-2 prices (Paasche, red), and **43.61%** chained (Fisher, orange) — a 14-point spread from nothing but the choice of price weights, with the chained measure landing between. The spread is driven entirely by the computer slider pair: push the period-2 computer price back up toward \$10 and the three bars converge (identical relative prices ⇒ no ambiguity); drop it further while raising computer quantity and the bars fan apart. Note also the readout line: nominal GDP grew only 16.1% — *less* than any real measure — because the price level here is falling.
+- **At the defaults** the same economy grew **51.00%** at period-1 prices (blue), **36.59%** at period-2 prices (red) and **43.61%** chained (orange). The 14-point spread comes from the choice of price tags and nothing else.
+- **Raising the period-2 computer price to \$11** made a computer worth 10 apples again, as in period 1. All three bars became 51%. When relative prices are the same in both periods, there is nothing to disagree about.
+- **The blue bar never responded to either price slider.** It uses only period-1 prices, so period-2 prices cannot move it. It moved only when you changed a quantity.
+- **Lowering the computer price while raising computer quantity** fanned the bars further apart. With computer quantity at 40, the gap between blue and red grows from 14 points to 44.
+- **The readout line** showed nominal GDP growing only 16.1%, less than any of the real measures. That happens because the overall price level fell. The table under the chart shows the implied price change for each measure: about −23%, −15% and −19%.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: the full table at the simulator defaults
+**The question.** An economy produces apples and computers.
+
+| | Period 1 price | Period 1 quantity | Period 2 price | Period 2 quantity |
+|---|---|---|---|---|
+| Apples | \$1.00 | 100 | \$1.10 | 102 |
+| Computers | \$10.00 | 10 | \$6.00 | 20 |
+
+Compute (a) nominal GDP in each period, (b) real GDP growth at period-1 prices, (c) real GDP growth at period-2 prices, (d) chain-weighted real GDP growth, and (e) the chained GDP deflator in period 2 and the inflation rate, using period 1 as the reference period.
+
+**Step 1: nominal GDP.** Period 1: 1.00 × 100 + 10.00 × 10 = \$200. Period 2: 1.10 × 102 + 6.00 × 20 = 112.2 + 120 = \$232.2. Nominal growth is 232.2/200 − 1 = 16.1%.
+
+**Step 2: growth at period-1 prices (Laspeyres).** Value period 2's quantities at period-1 prices: 1.00 × 102 + 10.00 × 20 = \$302. Growth: 302/200 − 1 = 51.0%.
+
+**Step 3: growth at period-2 prices (Paasche).** Value period 1's quantities at period-2 prices: 1.10 × 100 + 6.00 × 10 = \$170. Growth: 232.2/170 − 1 = 36.6%.
+
+**Step 4: chain-weighted growth (Fisher).** Take the geometric mean of the two growth factors: $\sqrt{1.510 \times 1.366} = 1.436$. Growth: 43.6%.
+
+**Step 5: chained real GDP and the deflator.** With period 1 as the reference, real GDP in period 1 is \$200 and in period 2 it is 200 × 1.436 = \$287.2. The deflator in period 2 is 100 × 232.2/287.2 = 80.8, against 100 in period 1. Inflation is −19.2%: the price level fell.
+
+**Answer.** (a) \$200 and \$232.2. (b) 51.0%. (c) 36.6%. (d) 43.6%. (e) Deflator 80.8, inflation −19.2%.
+
+**Sanity check.** The chained number should lie between the other two: 36.6% < 43.6% < 51.0%. ✓ The growth factors should multiply: 1.436 × 0.808 = 1.161, which is the nominal growth factor. ✓ All of these match the simulator at its default settings.
+
+**A common wrong answer.** Averaging the two growth rates the ordinary way: (51.0 + 36.6)/2 = 43.8%. The Fisher index averages the growth *factors* geometrically, which gives 43.6%. The two are close here and drift apart as the gap widens.
+:::
+
+::: {.im-worked}
+#### Worked example: growth and inflation together
+**The question.** Period 1 is the same as before (100 apples at \$1.00, 10 computers at \$10.00). In period 2 the economy makes 110 apples at \$1.50 and 15 computers at \$8.00. Find chain-weighted real GDP growth and the inflation rate measured by the chained deflator.
+
+**Step 1: nominal GDP.** Period 1: \$200. Period 2: 1.50 × 110 + 8.00 × 15 = 165 + 120 = \$285. Nominal growth: 42.5%.
+
+**Step 2: Laspeyres.** Period 2's quantities at period-1 prices: 1.00 × 110 + 10.00 × 15 = \$260. $L$ = 260/200 = 1.300.
+
+**Step 3: Paasche.** Period 1's quantities at period-2 prices: 1.50 × 100 + 8.00 × 10 = \$230. $P$ = 285/230 = 1.239.
+
+**Step 4: Fisher.** $F = \sqrt{1.300 \times 1.239} = 1.269$. Chain-weighted real growth is 26.9%.
+
+**Step 5: inflation.** Divide the nominal growth factor by the real growth factor: 1.425 / 1.269 = 1.123. Inflation is 12.3%.
+
+**Answer.** Real GDP grew 26.9% and the price level rose 12.3%.
+
+**Sanity check.** The shortcut says real growth plus inflation should be near nominal growth: 26.9 + 12.3 = 39.2%, against 42.5%. The gap is the cross term, 0.269 × 0.123 ≈ 3.3 points, which is large because both rates are large. ✓ Set the sliders to apple price 1.50, apple quantity 110, computer price 8 and computer quantity 15, and the simulator shows 30.00%, 23.91% and 26.92%, with a chained price change of 12.3% in the table.
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: why the US switched in 1996
+Until January 1996, US real GDP was computed with fixed prices from a single base year, most recently 1987. Computers broke that method. Between 1982 and 1994 computer prices fell by roughly 13% a year, while production of information-processing equipment (mostly computers) grew from 1.8% of GDP to 4.7%. Every new computer was still being counted at its high 1987 price.
+
+The result was the bias you saw in the simulator. For the years after 1992, the fixed-weight measure showed real GDP growing about 0.4 percentage points a year faster than the chain-weight measure. For years before 1987 the error went the other way, sometimes by nearly a full point a year. A measure whose answer depends that much on the base year is hard to trust, so the Commerce Department moved to chain-weighting.
+
+*Source: Kevin L. Kliesen, "Chained, Rested and Ready: The New and Improved GDP," Federal Reserve Bank of St. Louis, Regional Economist, January 1996. The computer and car prices in the opening are from the same article.* <!-- math-ok -->
+:::
+
+::: {.im-real-world}
+#### In the real world: reading "chained 2017 dollars"
+Look up US real GDP on FRED and the units read "Billions of Chained 2017 Dollars". That label tells you two things. The series is built by chaining yearly Fisher growth rates, and 2017 is the reference year, so the GDP deflator equals exactly 100 in 2017 and real GDP equals nominal GDP in that year. By 2025 the deflator had reached about 129, meaning the overall price of US output was about 29% higher than in 2017.
+
+*Source: US Bureau of Economic Analysis via FRED, series GDPCA (real GDP) and A191RD3A086NBEA (GDP implicit price deflator), annual data through 2025.*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"There is one true real GDP growth rate, and Laspeyres or Paasche measures it with error."** No — real growth is only defined *relative to a set of price weights*, and no weighting is privileged by economic theory. Laspeyres and Paasche are both internally correct answers to slightly different questions. Chaining is the profession's convention for a *reasonable* answer (it bounds the bias and passes index-number tests), not a discovery of the true one.
+**"There is one true real GDP growth rate, and Laspeyres and Paasche measure it with error."** It is natural to think so. But "how much more stuff" only has a single answer when there is one good, or when relative prices do not change. With many goods, real growth is defined relative to a set of price weights, and Laspeyres and Paasche are both correct answers to slightly different questions. Chaining is the agreed convention for a reasonable answer that does not depend on an arbitrary base year.
 :::
 
 ::: {.im-confusion}
-**"Chain-weighting averages the quantities."** It averages the *indexes*, not the data: Fisher is the geometric mean of the Laspeyres and Paasche index numbers, computed between adjacent periods and then multiplied into a chain. Quantities and prices enter exactly as measured. A side effect worth knowing: chained components don't sum exactly to chained GDP, which is why BEA tables carry a "residual" line.
+**"Chain-weighting averages the quantities."** It averages the two index numbers. Prices and quantities go into the Laspeyres and Paasche formulas exactly as measured. Fisher then takes the geometric mean of those two results for each pair of neighboring years and multiplies the yearly results into a chain. One side effect: chained components do not sum exactly to chained GDP, which is why official tables include a "residual" line.
+:::
+
+::: {.im-confusion}
+**"Laspeyres always gives the higher growth rate."** It usually does, because goods that get relatively cheaper usually grow faster. It is a tendency in the data, though, and the formulas do not guarantee it. In the simulator, leave the quantities at their defaults and raise the period-2 computer price to \$15. Now the fast-growing good is the one that got relatively more expensive, and Paasche (58.5%) is above Laspeyres (51.0%). Fisher (54.7%) is still in between.
+:::
+
+::: {.im-confusion}
+**"Chained 2017 dollars means every year is valued at 2017 prices."** That describes the old fixed-base method. In a chained series, each year's growth uses the prices of that year and the year before. The year 2017 is only the reference point where real GDP is set equal to nominal GDP. Changing the reference year shifts the whole series up or down and leaves every growth rate the same.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked.** You get a table of prices and quantities for two goods in two years. Then: "Compute nominal GDP in both years. Compute real GDP in year-1 prices and in year-2 prices. Compute the chain-weighted growth rate. Compute the GDP deflator and inflation." A short-answer follow-up often asks why the two fixed-price answers differ, or which one is larger and why.
+- **Set it up the same way every time.** Make four totals: $(p_1, q_1)$, $(p_1, q_2)$, $(p_2, q_1)$, $(p_2, q_2)$. The first and last are nominal GDP. Laspeyres is $(p_1, q_2)$ ÷ $(p_1, q_1)$. Paasche is $(p_2, q_2)$ ÷ $(p_2, q_1)$.
+- **Trap: changing prices and quantities at once.** In each index, the numerator and denominator use the *same* prices. Only the quantities differ.
+- **Trap: averaging growth rates arithmetically.** Fisher is the square root of the product of the two growth *factors* (1.51 and 1.366, not 51 and 36.6).
+- **Trap: calling nominal growth "real".** $(p_2, q_2)$ ÷ $(p_1, q_1)$ is nominal growth. It mixes price and quantity changes.
+- **If you only remember three things:** (1) Laspeyres uses old prices, Paasche uses new prices, and Fisher is $\sqrt{L \times P}$. (2) Old prices usually overstate growth because booming goods are usually the ones getting cheaper. (3) The deflator is always 100 × nominal ÷ real, so each real measure comes with its own inflation rate.
 :::
 
 ## Self-check
@@ -140,24 +341,66 @@ At the defaults, the same economy's growth is **51.00%** at period-1 prices (Las
 
 Computer prices fall sharply while computer purchases boom. Compared with the chained measure, real GDP growth computed at *old* (period-1) prices will be…
 
-<details><summary>a\) Lower — the old prices ignore the boom entirely</summary>
-No — old prices don't ignore the boom; they value it *generously*, at the old, high computer price. That pushes measured growth up, not down.
+<details><summary>a\) Lower, because the old prices ignore the boom entirely</summary>
+No. Old prices don't ignore the boom. They value it generously, at the old, high computer price. That pushes measured growth up.
 </details>
-<details><summary>b\) Higher — the boom in computers is valued at the old, high price</summary>
-**Correct**. This is substitution bias: Laspeyres weights fast-growing goods by their old (relatively high) prices, overstating growth. Paasche does the reverse, and the chained Fisher measure lands between.
+<details><summary>b\) Higher, because the boom in computers is valued at the old, high price</summary>
+**Correct.** This is substitution bias. Laspeyres weights the fast-growing good by its old, relatively high price and overstates growth. Paasche does the reverse, and the chained Fisher measure lands between the two.
 </details>
-<details><summary>c\) The same — price weights cancel out of any growth rate</summary>
-No — weights only cancel when relative prices are unchanged. The whole point of the two-good example is that changing *relative* prices make the weighting choice bite.
+<details><summary>c\) The same, because price weights cancel out of any growth rate</summary>
+No. The weights cancel only when relative prices are unchanged. In this case the relative price of computers fell, so the choice of weights matters.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Leave everything at the defaults but push **computer quantity (period 2) to 40** — a quadrupling of computer output. What do the three bars show, and is the ordering L > F > P preserved?
+Leave everything at the defaults but push **computer quantity (period 2) to 40**, four times the period-1 level. What do the three bars show, and is the ordering $L > F > P$ preserved?
 
 <details><summary>Reveal answer</summary>
-`L = (1.00×102 + 10×40)/200 = 502/200 = 2.51 ⇒` **151.00%**; `P = (1.10×102 + 6×40)/170 = 352.2/170 ⇒` **107.18%**; `F = √(2.5100 × 2.0718) ⇒` **128.04%**. The ordering holds — and the L−P spread *widens* from 14 to 44 points, because the good with the falling relative price now accounts for even more of the growth.
+Laspeyres: period-2 quantities at period-1 prices are 1.00 × 102 + 10 × 40 = \$502, and 502/200 = 2.510, so growth is **151.00%**. Paasche: period 2 at its own prices is 1.10 × 102 + 6 × 40 = \$352.2, and period 1 at period-2 prices is still \$170, so 352.2/170 = 2.0718 and growth is **107.18%**. Fisher: $\sqrt{2.510 \times 2.0718} = 2.2804$, so growth is **128.04%**. The ordering holds, and the gap between $L$ and $P$ widens from 14 points to 44, because the good with the falling relative price now accounts for even more of the growth.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+An economy makes pizzas and sodas. In year 1 it makes 10 pizzas at \$10 and 20 sodas at \$1. In year 2 it makes 12 pizzas at \$11 and 30 sodas at \$1. What is real GDP growth measured at year-1 prices?
+
+<details><summary>a\) 35%</summary>
+No. That is nominal growth: year-2 quantities at year-2 prices (\$162) over year-1 quantities at year-1 prices (\$120). It includes the rise in the price of pizza.
+</details>
+<details><summary>b\) 25%</summary>
+**Correct.** Year 1 is 10 × 10 + 20 × 1 = \$120. Year-2 quantities at year-1 prices are 12 × 10 + 30 × 1 = \$150. Growth is 150/120 − 1 = 25%.
+</details>
+<details><summary>c\) 20%</summary>
+No. That is the growth in pizzas alone (10 to 12). Sodas grew 50%, and real GDP weighs both goods by their year-1 prices.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · numeric</div>
+
+For the pizza-and-soda economy in Q3, compute the GDP deflator in year 2 (with year 1 as the base year) and the inflation rate. Then check your answer against nominal growth.
+
+<details><summary>Reveal answer</summary>
+Nominal GDP in year 2 is 12 × 11 + 30 × 1 = \$162. Real GDP in year 2 at year-1 prices is \$150. The deflator is 100 × 162/150 = **108**, so inflation is **8%**. Check: nominal growth is 162/120 − 1 = 35%, and 1.25 × 1.08 = 1.35. ✓ For comparison, growth at year-2 prices is 162/130 − 1 = 24.6%, and the chained Fisher figure is 24.8%. The three are close because relative prices moved only a little.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · concept</div>
+
+US real GDP is published in "chained 2017 dollars". Suppose the statistical agency switched the reference year to 2022. What would happen to the published series?
+
+<details><summary>a\) Past growth rates would change, as they did under the old fixed-base method</summary>
+No. That was the problem with fixed-base real GDP. In a chained series each year's growth uses that year's and the previous year's prices, whatever the reference year is.
+</details>
+<details><summary>b\) The levels would be restated in 2022 dollars, and every growth rate would stay the same</summary>
+**Correct.** The reference year only sets where real GDP equals nominal GDP. Moving it rescales every level by the same factor, so growth rates are unchanged.
+</details>
+<details><summary>c\) Nothing at all would change, since real GDP removes prices</summary>
+No. The dollar levels would change, because 2022 dollars are worth less than 2017 dollars. Only the growth rates would be unaffected.
 </details>
 </div>
 

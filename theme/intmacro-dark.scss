@@ -1,42 +1,59 @@
 /*-- scss:defaults --*/
 @import "_brand";
 
-$body-bg:    #101520;
-$body-color: #eae7de;
-$link-color: #7ca5e8;
-$navbar-bg:  #101520;
+$body-bg:    #121428;
+$body-color: #eef0fb;
+$link-color: #8ea2ff;
+$primary:    #8ea2ff;
+$navbar-bg:  #121428;
 
-// Night print: the same ink-and-paper system, inverted.
+// Night study: the same roles on a deep navy desk.
 :root {
-  --im-bg-page: #101520;
-  --im-bg-surface: #101520;
-  --im-bg-elevated: #171d2b;
-  --im-fg-primary: #eae7de;
-  --im-fg-secondary: #b4b2a8;
-  --im-fg-muted: #767c88;
-  --im-border: #28303f;
-  --im-border-strong: #3a4356;
-  --im-accent: #7ca5e8;
-  --im-accent-2: #a3c2f2;
-  --im-accent-contrast: #101520;
-  --im-accent-soft: #1a2436;
-  --im-sim: #d97c66;
-  --im-sim-soft: #2a1c1a;
-  --im-warn: #cfa758;
-  --im-warn-soft: #262013;
-  --im-danger: #d97c66;
-  --im-danger-soft: #2a1c1a;
+  --im-bg-page: #121428;
+  --im-bg-surface: #1a1d38;
+  --im-bg-elevated: #1f2344;
+  --im-fg-primary: #eef0fb;
+  --im-fg-secondary: #bcc1de;
+  --im-fg-muted: #9296b0;
+  --im-border: #2c3157;
+  --im-border-strong: #474e7d;
+  --im-border-control: #6f77a8;
 
-  --im-grid-line: rgba(234, 231, 222, 0.05);
-  --im-shadow-tooltip: 0 6px 24px -8px rgba(0, 0, 0, 0.6);
-  --im-ring: 0 0 0 2px var(--im-bg-page), 0 0 0 4px var(--im-sim);
+  --im-accent: #8ea2ff;
+  --im-accent-2: #b6c2ff;
+  --im-accent-contrast: #101226;
+  --im-accent-soft: #232a5c;
+  --im-sim: #ff7a85;
+  --im-sim-soft: #3d1b20;
+  --im-warn: #f2b84b;
+  --im-warn-soft: #33290f;
+  --im-danger: #ff8a73;
+  --im-danger-soft: #3c1d18;
+  --im-ok: #5fd39a;
+  --im-ok-soft: #133324;
+  --im-sun: #ffd84d;
+  --im-sun-soft: #37300f;
+  --im-on-sun: #171a36;
+  --im-world: #4fd1d9;
+  --im-world-soft: #10333a;
 
-  --im-radius-sm: 2px;
-  --im-radius-md: 3px;
-  --im-radius-lg: 4px;
-  --im-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --im-t-basics: #f2b84b;   --im-t-basics-soft: #33290f;
+  --im-t-measure: #4fd1d9;  --im-t-measure-soft: #10333a;
+  --im-t-growth: #6fd08a;   --im-t-growth-soft: #15321e;
+  --im-t-time: #b9a4ff;     --im-t-time-soft: #2a2157;
+  --im-t-cycles: #ffa05c;   --im-t-cycles-soft: #3b2412;
+
+  --im-grid-line: rgba(238, 240, 251, 0.10);
+  --im-shadow-tooltip: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  --im-ring: 0 0 0 2px var(--im-bg-page), 0 0 0 5px var(--im-accent);
+
+  --im-radius-sm: 8px;
+  --im-radius-md: 14px;
+  --im-radius-lg: 22px;
+  --im-radius-pill: 999px;
+  --im-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --im-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /*-- scss:rules --*/
 body { font-family: $font-ui; line-height: 1.65; }
-.math, mjx-container { font-family: $font-math; }

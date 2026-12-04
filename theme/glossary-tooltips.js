@@ -1,9 +1,9 @@
 <script type="module">
   // Tooltip data is emitted by scripts/build_nav.py to _includes/generated/.
   // Quarto copies site resources to the root; fetch relative to site root.
-  // Try GH Pages base path, then site root relative to this page's depth.
+  // Try the site root, then paths relative to this page's depth.
   const candidates = [
-    "/intmacro/glossary-tooltips.json",
+    "/glossary-tooltips.json",
     "glossary-tooltips.json",
     "../glossary-tooltips.json",
   ];
@@ -29,13 +29,31 @@
     tip.className = "im-glossary-tooltip";
     tip.id = "im-glossary-tip";
     tip.setAttribute("role", "tooltip");
-    tip.textContent = entry.short;
+    // Definitions may contain math between $...$: keep it as TeX for MathJax
+    // and everything else as plain text (never as HTML).
+    // An escaped \$ is money, not math.
+    entry.short.split(/((?<!\\)\$[^$]+?(?<!\\)\$)/).forEach((part) => {
+      if (!part) return;
+      if (part.length > 2 && part.startsWith("$") && part.endsWith("$")) {
+        const m = document.createElement("span");
+        m.textContent = "\\(" + part.slice(1, -1) + "\\)";
+        tip.appendChild(m);
+      } else tip.appendChild(document.createTextNode(part.replace(/\\\$/g, "$")));
+    });
     document.body.appendChild(tip);
     el.setAttribute("aria-describedby", tip.id);
     tipFor = el;
+    place(el, tip);
+    const MJ = window.MathJax;
+    if (MJ && MJ.typesetPromise && /\$/.test(entry.short)) {
+      const mine = tip;
+      MJ.typesetPromise([mine]).then(() => { if (tip === mine) place(el, mine); }).catch(() => {});
+    }
+  }
 
-    // Position below the term, clamped to the viewport so terms near the right
-    // edge (or low on the page) stay fully readable.
+  // Position below the term, clamped to the viewport so terms near the right
+  // edge (or low on the page) stay fully readable.
+  function place(el, tip) {
     const r = el.getBoundingClientRect();
     const w = tip.offsetWidth, h = tip.offsetHeight;
     const pad = 8;
@@ -50,23 +68,40 @@
     tip.style.top = top + "px";
   }
 
-  document.querySelectorAll(".im-glossary-term").forEach(el => {
+  // Event delegation, so terms that other scripts add or copy later (the quiz
+  // script in theme/learn.html moves answer text into feedback panels) work too.
+  const prep = (el) => {
     // Make the term reachable without a mouse: keyboard users get it via Tab,
     // screen readers get an explicit role/description, touch users get a tap.
     if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
     if (!el.hasAttribute("role")) el.setAttribute("role", "button");
+  };
+  document.querySelectorAll(".im-glossary-term").forEach(prep);
+  new MutationObserver((muts) => {
+    for (const m of muts) for (const n of m.addedNodes) {
+      if (n.nodeType !== 1) continue;
+      if (n.matches(".im-glossary-term")) prep(n);
+      n.querySelectorAll(".im-glossary-term").forEach(prep);
+    }
+  }).observe(document.body, { childList: true, subtree: true });
 
-    el.addEventListener("mouseenter", () => show(el));
-    el.addEventListener("mouseleave", hide);
-    el.addEventListener("focus", () => show(el));
-    el.addEventListener("blur", hide);
-    el.addEventListener("click", (e) => {         // tap on touch devices
-      e.preventDefault();
-      if (tipFor === el) hide(); else show(el);
-    });
-    el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tipFor === el ? hide() : show(el); }
-    });
+  const termOf = (e) => e.target.closest && e.target.closest(".im-glossary-term");
+  document.addEventListener("mouseover", (e) => { const el = termOf(e); if (el && tipFor !== el) show(el); });
+  document.addEventListener("mouseout", (e) => {
+    const el = termOf(e);
+    if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) hide();
+  });
+  document.addEventListener("focusin", (e) => { const el = termOf(e); if (el) show(el); });
+  document.addEventListener("focusout", (e) => { if (termOf(e)) hide(); });
+  document.addEventListener("click", (e) => {     // tap on touch devices
+    const el = termOf(e);
+    if (!el) return;
+    e.preventDefault();
+    if (tipFor === el) hide(); else show(el);
+  });
+  document.addEventListener("keydown", (e) => {
+    const el = termOf(e);
+    if (el && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tipFor === el ? hide() : show(el); }
   });
 
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });

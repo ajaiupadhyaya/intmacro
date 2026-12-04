@@ -2,172 +2,194 @@
 pagetitle: "Intermediate Macroeconomics"
 toc: false
 sidebar: false
+body-classes: im-home
 ---
 
 ```{=html}
-
-<div class="im-hero">
+<div class="im-home-hero">
   <div>
-    <span class="im-hero-eyebrow">An interactive course companion</span>
-    <h1 class="im-hero-title">Intermediate<br>Macroeconomics</h1>
-    <p class="im-hero-sub">Every chapter builds one model — its assumptions, its
-    equations, its intuition — and hands you the controls. Drag a parameter and
-    watch the economy answer. Built for studying on your own, at your own pace.</p>
-    <div class="im-hero-cta">
-      <a class="im-btn im-btn-primary" href="content/foundations_growth.html">Start with Foundations</a>
-      <a class="im-btn im-btn-ghost" href="_glossary.html">Browse the glossary</a>
+    <div class="im-home-title" role="heading" aria-level="1">Move a slider. Watch an economy respond.</div>
+    <p class="im-home-sub">28 short chapters for intermediate macro. Each one builds a single
+    model, shows every step of the math, and lets you test it with your own numbers.</p>
+    <div class="im-cta-row">
+      <a class="im-btn im-btn-primary" href="#start-here" data-im-continue>Start here</a>
+      <a class="im-btn im-btn-ghost" href="#all-chapters">See all chapters</a>
     </div>
-    <p class="im-hero-meta">28 chapters &nbsp;&middot;&nbsp; every model interactive &nbsp;&middot;&nbsp; 5 tracks</p>
   </div>
-  <div class="im-hero-art" role="img" aria-label="A Solow growth diagram: a concave saving curve crossing a straight break-even line, with the steady state k-star marked in red.">
-    <svg viewBox="0 0 520 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- axes -->
-      <path class="ink" d="M60 24 V340 H496" stroke-width="1.4"/>
-      <!-- break-even line (n+g+δ)k -->
-      <path class="curve-gray" d="M60 340 L430 76" stroke-width="1.6"/>
-      <!-- saving curve s·f(k) -->
-      <path class="curve-blue" d="M60 340 C 130 208, 240 158, 470 122" stroke-width="2"/>
-      <!-- drop line to k* -->
-      <path class="drop" d="M248 196 V340" stroke-width="1.2" stroke-dasharray="4 5"/>
-      <!-- equilibrium -->
-      <circle class="eq-dot" cx="248" cy="196" r="5.5"/>
-      <!-- labels -->
-      <text class="lbl" x="436" y="70">(n+g+&#948;)k</text>
-      <text class="lbl" x="452" y="146">s&#183;f(k)</text>
-      <text class="lbl lbl-eq" x="241" y="362">k*</text>
-      <text class="lbl" x="478" y="332">k</text>
+
+  <div class="im-demo" id="im-demo">
+    <svg viewBox="0 0 480 330" role="img" aria-labelledby="im-demo-title">
+      <title id="im-demo-title">The Solow model: a curved saving line crosses a straight break-even line at the steady state.</title>
+      <path class="d-axis" d="M50 24 V292 H456"/>
+      <path class="d-line" d="M50 292 L450 26"/>
+      <path class="d-ghost" id="im-demo-ghost" d=""/>
+      <path class="d-curve" id="im-demo-curve" d=""/>
+      <line class="d-drop" id="im-demo-drop" x1="0" x2="0" y1="0" y2="292"/>
+      <circle class="d-dot" id="im-demo-dot" r="8" cx="0" cy="0"/>
+      <text x="300" y="52" text-anchor="end">investment needed to stand still</text>
+      <text class="d-lbl-curve" id="im-demo-lbl" x="446" y="0" text-anchor="end">what the country saves</text>
+      <text class="d-lbl-eq" id="im-demo-k" x="0" y="314" text-anchor="middle">steady state</text>
+      <text x="456" y="314" text-anchor="end">capital per worker</text>
     </svg>
+    <div class="im-demo-ctl">
+      <label for="im-demo-s">Saving rate</label>
+      <output id="im-demo-out" for="im-demo-s">25%</output>
+      <input id="im-demo-s" type="range" min="10" max="50" step="1" value="25" aria-describedby="im-demo-say">
+    </div>
+    <p class="im-demo-say" id="im-demo-say" aria-live="polite">Try it: drag the saving rate. The red dot is where this economy settles in the long run.</p>
   </div>
 </div>
-```
 
-```{=html}
+<script>
+// Hero demo: the Solow diagram with one slider. Same model as the Solow
+// chapter (alpha = 1/3, break-even rate n + g + delta = 0.10).
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const slider = $("im-demo-s");
+  if (!slider) return;
+  const A = 1 / 3, D = 0.10, KMAX = 12, YMAX = 1.2;
+  const X = (k) => 50 + (k / KMAX) * 400, Y = (y) => 292 - (y / YMAX) * 266;
+  const curve = (s) => {
+    let d = "";
+    for (let i = 0; i <= 60; i++) {
+      const k = (i / 60) * KMAX;
+      d += (i ? "L" : "M") + X(k).toFixed(1) + " " + Y(s * Math.pow(k, A)).toFixed(1);
+    }
+    return d;
+  };
+  const kstar = (s) => Math.pow(s / D, 1 / (1 - A));
+  const S0 = 0.25, K0 = kstar(S0);
+  $("im-demo-ghost").setAttribute("d", curve(S0));
+  function draw() {
+    const s = slider.value / 100, k = kstar(s);
+    $("im-demo-curve").setAttribute("d", curve(s));
+    $("im-demo-dot").setAttribute("cx", X(k)); $("im-demo-dot").setAttribute("cy", Y(D * k));
+    $("im-demo-drop").setAttribute("x1", X(k)); $("im-demo-drop").setAttribute("x2", X(k));
+    $("im-demo-drop").setAttribute("y1", Y(D * k));
+    $("im-demo-k").setAttribute("x", Math.min(Math.max(X(k), 96), 300));
+    $("im-demo-lbl").setAttribute("y", Y(s * Math.pow(KMAX, A)) + 36);
+    $("im-demo-out").textContent = Math.round(s * 100) + "%";
+    const ratio = k / K0;
+    $("im-demo-say").innerHTML =
+      Math.abs(s - S0) < 0.005 ? "Try it: drag the saving rate. The red dot is where this economy settles in the long run."
+      : s > S0 ? `Saving ${Math.round(s * 100)}% instead of 25% moves the steady state right: <strong>${ratio.toFixed(1)}× the capital per worker</strong>. Richer, but once it gets there, growth is no faster than before.`
+      : `Saving ${Math.round(s * 100)}% instead of 25% moves the steady state left: <strong>${ratio.toFixed(2)}× the capital per worker</strong>. Poorer in the long run, with the same long-run growth rate.`;
+  }
+  slider.addEventListener("input", draw);
+  draw();
+})();
+</script>
 
-<p class="im-section-label">Five tracks</p>
+<section class="im-start" id="start-here">
+  <h2>New here, or lost? Start here.</h2>
+  <p>Four chapters, in this order. They cover the ideas every later chapter leans on, so if a model
+  further on stops making sense, this is the place to come back to.</p>
+  <ol class="im-path">
+    <li><a class="im-path-step" href="content/Preliminaries.html"><strong>The math you need</strong><span>Growth rates, compounding and logs, with nothing assumed.</span></a></li>
+    <li><a class="im-path-step" href="content/foundations_growth.html"><strong>Levels vs. growth rates</strong><span>How rich a country is, and how fast it is growing, are two different questions.</span></a></li>
+    <li><a class="im-path-step" href="content/cobb_d_prod.html"><strong>Cobb–Douglas production</strong><span>How capital and labor turn into output, and why extra machines help less and less.</span></a></li>
+    <li><a class="im-path-step" href="content/solow_intro.html"><strong>The Solow model</strong><span>Put it together: saving, depreciation, and where an economy settles.</span></a></li>
+  </ol>
+</section>
+
+<div class="im-progress im-progress-all" data-im-progress="all">
+  <strong>Your progress</strong>
+  <p class="im-progress-note" data-im-keep>Answer every self-check question in a chapter and it gets ticked off here. Progress is saved in this browser only.</p>
+</div>
+
+<h2 class="im-home-h" id="tracks">Four tracks</h2>
+<p class="im-home-lede">Each track is a run of chapters that build on each other. Start a track at the top.</p>
 <div class="im-track-grid">
-  <a class="im-track-card" href="content/Preliminaries.html">
-    <span class="im-track-num">I</span>
-    <span class="im-track-glyph"><svg viewBox="0 0 64 44" fill="none" aria-hidden="true">
-      <path class="g-blue" d="M4 40 C 24 38, 42 26, 60 6" stroke-width="1.75"/>
-      <path class="g-gray" d="M4 40 L 60 22" stroke-width="1.4" stroke-dasharray="3 4"/>
-      <circle class="g-dot" cx="60" cy="6" r="3.2"/>
-    </svg></span>
-    <h3>Foundations</h3>
-    <p>Growth rates, compounding, and the log approximation the whole course leans on.</p>
-    <span class="im-track-meta">1 chapter</span>
+  <a class="im-track-card im-t-measure" href="tracks/measurement.html">
+    <span class="im-icon-track" aria-hidden="true"></span>
+    <h3>Foundations and measurement</h3>
+    <p>The math toolkit, then how economists count GDP, strip out prices and compare countries.</p>
+    <div class="im-progress" data-im-progress="measure">5 chapters</div>
   </a>
-  <a class="im-track-card" href="tracks/measurement.html">
-    <span class="im-track-num">II</span>
-    <span class="im-track-glyph"><svg viewBox="0 0 64 44" fill="none" aria-hidden="true">
-      <path class="g-ink" d="M8 40 V28 H16 V40" stroke-width="1.5"/>
-      <path class="g-ink" d="M22 40 V20 H30 V40" stroke-width="1.5"/>
-      <path class="g-blue" d="M36 40 V14 H44 V40" stroke-width="1.5"/>
-      <path class="g-ink" d="M50 40 V8 H58 V40" stroke-width="1.5"/>
-      <circle class="g-dot" cx="54" cy="8" r="3"/>
-    </svg></span>
-    <h3>Measurement</h3>
-    <p>How raw activity becomes GDP, price indices, and honest cross-country comparisons.</p>
-    <span class="im-track-meta">4 chapters</span>
-  </a>
-  <a class="im-track-card" href="tracks/growth.html">
-    <span class="im-track-num">III</span>
-    <span class="im-track-glyph"><svg viewBox="0 0 64 44" fill="none" aria-hidden="true">
-      <path class="g-gray" d="M4 40 L 54 6" stroke-width="1.4"/>
-      <path class="g-blue" d="M4 40 C 14 16, 30 10, 60 6" stroke-width="1.75"/>
-      <circle class="g-dot" cx="26" cy="16" r="3.2"/>
-    </svg></span>
+  <a class="im-track-card im-t-growth" href="tracks/growth.html">
+    <span class="im-icon-track" aria-hidden="true"></span>
     <h3>Growth</h3>
-    <p>From Solow to Romer: what makes economies rich, and what keeps them growing.</p>
-    <span class="im-track-meta">14 chapters</span>
+    <p>Why some countries are rich, what keeps them growing, and where ideas come in. Solow to Romer.</p>
+    <div class="im-progress" data-im-progress="growth">14 chapters</div>
   </a>
-  <a class="im-track-card" href="tracks/intertemporal.html">
-    <span class="im-track-num">IV</span>
-    <span class="im-track-glyph"><svg viewBox="0 0 64 44" fill="none" aria-hidden="true">
-      <path class="g-gray" d="M8 6 L 58 38" stroke-width="1.4"/>
-      <path class="g-blue" d="M12 42 C 16 20, 30 12, 58 10" stroke-width="1.75"/>
-      <circle class="g-dot" cx="27" cy="17" r="3.2"/>
-    </svg></span>
-    <h3>Intertemporal</h3>
-    <p>Consumption, labor, and investment as forward-looking choices about time.</p>
-    <span class="im-track-meta">3 chapters</span>
+  <a class="im-track-card im-t-time" href="tracks/intertemporal.html">
+    <span class="im-icon-track" aria-hidden="true"></span>
+    <h3>Choices over time</h3>
+    <p>Spend now or later, work or rest, invest or wait: decisions that weigh today against tomorrow.</p>
+    <div class="im-progress" data-im-progress="time">3 chapters</div>
   </a>
-  <a class="im-track-card" href="tracks/business_cycles.html">
-    <span class="im-track-num">V</span>
-    <span class="im-track-glyph"><svg viewBox="0 0 64 44" fill="none" aria-hidden="true">
-      <path class="g-gray" d="M4 22 H60" stroke-width="1.2" stroke-dasharray="3 4"/>
-      <path class="g-blue" d="M4 22 C 8 6, 16 6, 22 22 S 32 40, 38 22 S 48 12, 54 22 S 58 24, 60 22" stroke-width="1.75"/>
-      <circle class="g-dot" cx="13" cy="10" r="3.2"/>
-    </svg></span>
-    <h3>Business Cycles</h3>
-    <p>Short-run fluctuations, monetary surprises, and the policy rules that answer them.</p>
-    <span class="im-track-meta">6 chapters</span>
+  <a class="im-track-card im-t-cycles" href="tracks/business_cycles.html">
+    <span class="im-icon-track" aria-hidden="true"></span>
+    <h3>Business cycles</h3>
+    <p>Booms, recessions and inflation, and how a central bank's interest-rate rule pushes back.</p>
+    <div class="im-progress" data-im-progress="cycles">6 chapters</div>
   </a>
 </div>
+
+<h2 class="im-home-h" id="all-chapters">All chapters</h2>
+<p class="im-home-lede">Dotted-underlined words anywhere on the site show a definition when you hover or tap. They are all collected in the <a href="_glossary.html">glossary</a>.</p>
 ```
 
-Key terms appear as hover definitions throughout and are collected in the
-[Glossary](_glossary.qmd). Chapters marked with earlier material list their
-prerequisites at the top — you can always trace a concept back.
+::: {.im-track-h .im-t-measure}
 
-## I &nbsp;Foundations
+## []{.im-icon-track} Foundations and measurement {#measure}
 
-*The mathematical toolkit the rest of the course assumes.*
-
-::: {.im-chapter-list}
-- [Mathematical Preliminaries](content/Preliminaries.qmd) — growth rates, compounding, and the log approximation used throughout.
+::: {.im-chapter-list data-track="measure"}
+1. [Mathematical Preliminaries](content/Preliminaries.qmd) [Growth rates, compounding, and the log trick the whole course uses.]{.im-desc}
+2. [Measuring GDP: The Expenditure Approach](content/measuring_gdp.qmd) [Output as consumption plus investment plus government plus net exports.]{.im-desc}
+3. [Real vs. Nominal GDP](content/realvsnom.qmd) [Telling real growth apart from rising prices, and the deflator that links them.]{.im-desc}
+4. [Real GDP with Changing Prices](content/two_goods_twoperiods.qmd) [Base-year and chain-weighted real GDP, worked with two goods.]{.im-desc}
+5. [Comparing GDP Across Countries](content/realgdpacross.qmd) [Why exchange rates mislead, and how purchasing power parity fixes it.]{.im-desc}
 :::
 
-## II &nbsp;Measurement & National Accounts
-
-*How raw economic activity becomes the numbers we analyze.*
-
-::: {.im-chapter-list}
-- [Measuring GDP: The Expenditure Approach](content/measuring_gdp.qmd) — output as the sum of consumption, investment, government, and net exports.
-- [Real vs. Nominal GDP](content/realvsnom.qmd) — separating genuine output changes from price changes, and the deflator that converts between them.
-- [Real GDP with Changing Prices](content/two_goods_twoperiods.qmd) — base-year versus chain-weighted measures of real output.
-- [Comparing GDP Across Countries](content/realgdpacross.qmd) — purchasing-power-parity adjustments for cross-country comparison.
 :::
 
-## III &nbsp;Growth & Long-Run Dynamics
+::: {.im-track-h .im-t-growth}
 
-*What makes economies rich over the long run, from Solow to endogenous growth.*
+## []{.im-icon-track} Growth {#growth}
 
-::: {.im-chapter-list}
-- [Levels vs. Growth Rates](content/foundations_growth.qmd) — why how rich a country is and how fast it grows are distinct.
-- [Cobb–Douglas Production](content/cobb_d_prod.qmd) — output from capital and labor, diminishing returns, and factor shares.
-- [The Solow Growth Model](content/solow_intro.qmd) — saving, depreciation, and the steady state.
-- [Solow Transition Dynamics](content/solow_transition.qmd) — the path an economy travels toward its steady state.
-- [Population & Technology Growth](content/solow_pop&_tech_growth.qmd) — Solow with a growing workforce and advancing technology.
-- [Human Capital](content/humancapital.qmd) — adding a second accumulable factor to the Solow framework.
-- [The Convergence Hypothesis](content/convergence_hypo.qmd) — when poorer economies do, and do not, catch up.
-- [Solow Model: Exercises & Case Studies](content/solow_model.qmd) — applied problems built on the Solow framework.
-- [The Romer Model of Endogenous Growth](content/romer_model.qmd) — ideas, nonrivalry, and growth driven from within.
-- [Scale Effects in the Romer Model](content/scale_effects.qmd) — how population size influences the rate of innovation.
-- [The Solow–Romer Hybrid Model](content/hybrid_model.qmd) — combining capital accumulation with endogenous ideas.
-- [Growth Accounting](content/growth_acc.qmd) — decomposing output growth into capital, labor, and total factor productivity.
-- [Slowing Growth and Declining TFP](content/slowinggrowth.qmd) — what a falling rate of technological advance implies.
-- [Robots vs. Labor](content/robots.qmd) — automation and substitution in a CES production model.
+::: {.im-chapter-list data-track="growth"}
+1. [Levels vs. Growth Rates](content/foundations_growth.qmd) [How rich a country is and how fast it grows are separate things.]{.im-desc}
+2. [Cobb–Douglas Production](content/cobb_d_prod.qmd) [Output from capital and labor, diminishing returns, and who gets paid what.]{.im-desc}
+3. [The Solow Growth Model](content/solow_intro.qmd) [Saving, depreciation, and the steady state.]{.im-desc}
+4. [Solow Transition Dynamics](content/solow_transition.qmd) [The path an economy takes on its way to the steady state.]{.im-desc}
+5. [Population & Technology Growth](content/solow_pop&_tech_growth.qmd) [Solow with a growing workforce and improving technology.]{.im-desc}
+6. [Human Capital](content/humancapital.qmd) [Adding skills and schooling as a second thing a country can build up.]{.im-desc}
+7. [The Convergence Hypothesis](content/convergence_hypo.qmd) [When poorer economies catch up, and when they don't.]{.im-desc}
+8. [The Romer Model of Endogenous Growth](content/romer_model.qmd) [Ideas can be used by everyone at once, and that drives growth from within.]{.im-desc}
+9. [Scale Effects in the Romer Model](content/scale_effects.qmd) [How population size changes the pace of new ideas.]{.im-desc}
+10. [The Solow–Romer Hybrid Model](content/hybrid_model.qmd) [Capital accumulation and idea creation in one model.]{.im-desc}
+11. [Growth Accounting](content/growth_acc.qmd) [Splitting growth into capital, labor and productivity.]{.im-desc}
+12. [Slowing Growth and Declining TFP](content/slowinggrowth.qmd) [What happens when technology improves more slowly.]{.im-desc}
+13. [Robots vs. Labor](content/robots.qmd) [Automation, and how easily machines can stand in for workers.]{.im-desc}
+14. [Solow Model: Exercises & Case Studies](content/solow_model.qmd) [Practice problems for the whole Solow block.]{.im-desc}
 :::
 
-## IV &nbsp;Intertemporal Choice & Labor
-
-*Forward-looking decisions about consumption, labor, and investment.*
-
-::: {.im-chapter-list}
-- [The Two-Period Consumption Model](content/two_period_consumption.qmd) — splitting lifetime resources between today and tomorrow.
-- [The Labor–Leisure Choice](content/labor_leisure_model.qmd) — trading consumption against time given the real wage.
-- [Investment and Tobin's q](content/tobin_q_model.qmd) — when the value of capital justifies new investment.
 :::
 
-## V &nbsp;Business Cycles & Policy Dynamics
+::: {.im-track-h .im-t-time}
 
-*Short-run fluctuations, monetary policy, and the models that explain them.*
+## []{.im-icon-track} Choices over time {#time}
 
-::: {.im-chapter-list}
-- [The IS Curve](content/is_curve_model.qmd) — interest rates, demand, and goods-market equilibrium.
-- [Dynamic AD–AS with a Taylor Rule](content/adassim.qmd) — inflation and output dynamics under a policy rule, and how the economy absorbs demand and supply shocks.
-- [AD–AS: Exercises & Case Studies](content/adas_model.qmd) — applied problems using the AD–AS framework.
-- [The Lucas Island Model](content/lucas_island_model.qmd) — imperfect information and the source of real fluctuations.
-- [Equilibrium Business Cycles with Persistence](content/equilibrium_model.qmd) — propagation that stretches shocks over time.
-- [The Real Business Cycle Model](content/rbc_simulation.qmd) — fluctuations as the efficient response to productivity shocks.
+::: {.im-chapter-list data-track="time"}
+1. [The Two-Period Consumption Model](content/two_period_consumption.qmd) [Splitting lifetime income between today and tomorrow.]{.im-desc}
+2. [The Labor–Leisure Choice](content/labor_leisure_model.qmd) [How much to work when every hour off costs you a wage.]{.im-desc}
+3. [Investment and Tobin's q](content/tobin_q_model.qmd) [When a firm's market value says it is worth building more capital.]{.im-desc}
+:::
+
+:::
+
+::: {.im-track-h .im-t-cycles}
+
+## []{.im-icon-track} Business cycles {#cycles}
+
+::: {.im-chapter-list data-track="cycles"}
+1. [The IS Curve](content/is_curve_model.qmd) [How the interest rate moves spending and output.]{.im-desc}
+2. [Dynamic AD–AS with a Taylor Rule](content/adassim.qmd) [Inflation and output after a shock, when the central bank follows a rule.]{.im-desc}
+3. [AD–AS: Exercises & Case Studies](content/adas_model.qmd) [Practice problems using the AD–AS model.]{.im-desc}
+4. [The Lucas Island Model](content/lucas_island_model.qmd) [How confusion about prices can cause real booms and slumps.]{.im-desc}
+5. [Equilibrium Business Cycles with Persistence](content/equilibrium_model.qmd) [Why one shock can be felt for years.]{.im-desc}
+6. [The Real Business Cycle Model](content/rbc_simulation.qmd) [Cycles as the economy's best response to productivity shocks.]{.im-desc}
+:::
+
 :::

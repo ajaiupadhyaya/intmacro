@@ -5,78 +5,430 @@ title: "Glossary"
 Key terms used across the book. Each links back to the chapter where it first appears.
 
 
+### absolute convergence _(also: unconditional convergence)_
+
+The idea that poor countries grow faster than rich ones no matter what, so all incomes end up equal. Solow predicts it only for countries that share a steady state. — [↪ first used in *The Convergence Hypothesis*](content/convergence_hypo.html)
+
+### adaptive expectations
+
+The assumption that people expect inflation to be whatever it was last period. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+
+### aggregate demand _(also: AD, AD curve)_
+
+Total spending on an economy's output at each price level. Drawn as a downward-sloping curve; here $Y = a - bP$. — [↪ first used in *AD-AS: Exercises & Case Studies*](content/adas_model.html)
+
+### annualized growth rate _(also: average annual growth rate, annual rate, annualized rate)_
+
+The constant yearly rate that would produce an observed change. Between two dates $T$ years apart: $(Y_T/Y_0)^{1/T} - 1$. From one quarter's growth $g_q$: $(1+g_q)^4 - 1$. — [↪ first used in *Mathematical Preliminaries*](content/Preliminaries.html)
+
+### augmented Solow model _(also: Mankiw-Romer-Weil model, MRW)_
+
+The Solow model with human capital added as a second kind of capital, $y = k^{\alpha} h^{\beta}$. Due to Mankiw, Romer and Weil (1992). — [↪ first used in *Human Capital*](content/humancapital.html)
+
+### autonomous expenditure _(also: $A_0$)_
+
+Spending that does not depend on income or the interest rate, $A_0 = c_0 - c_1 T + i_0 + G$. A change in it shifts the IS curve. — [↪ first used in *The IS Curve*](content/is_curve_model.html)
+
+### balanced growth path _(also: BGP)_
+
+A situation where every variable grows at a constant rate. In Solow with technology growth: output per worker grows at $g$, total output at $n + g$, and capital per effective worker is constant. — [↪ first used in *Population & Technology Growth*](content/solow_pop&_tech_growth.html)
+
+### base year _(also: reference year)_
+
+The year whose prices are held fixed to compute real GDP. In the base year, real GDP equals nominal GDP and the deflator is 100. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+
+### borrowing constraint _(also: liquidity constraint, credit constraint)_
+
+A limit on how much a person can borrow against future income (in the simplest case, $c_1 \le y_1$). A constrained person spends extra income as it arrives and cannot smooth. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+
+### break-even investment _(also: required investment)_
+
+The investment needed to keep capital per effective worker constant: $(n+g+\delta)\tilde k$. It covers depreciation, new workers and better technology. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+
+### budget constraint _(also: budget line)_
+
+Every combination a household can afford. In the labor-leisure model, $c = w(T - \ell) + \pi$: a line with slope $-w$. — [↪ first used in *The Labor-Leisure Choice*](content/labor_leisure_model.html)
+
+### calibration
+
+Choosing a model's parameter values from outside evidence (such as capital's share of income), then simulating the model and comparing its statistics with the data. — [↪ first used in *The Real Business Cycle Model*](content/rbc_simulation.html)
+
+### capital deepening
+
+A rise in capital per worker. It drives growth during the transition to the steady state and stops once the steady state is reached. — [↪ first used in *Solow Model: Exercises & Case Studies*](content/solow_model.html)
+
+### capital dilution
+
+The fall in capital per worker that happens when the workforce grows and the capital stock doesn't keep up: the same machines are shared by more workers. — [↪ first used in *Population & Technology Growth*](content/solow_pop&_tech_growth.html)
+
 ### capital per effective worker _(also: k-tilde)_
 
-Capital divided by labor measured in efficiency units, k̃ = K/(AL). The variable that converges in Solow. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+Capital divided by labor measured in efficiency units, $\tilde k = K/(AL)$. The variable that converges in Solow. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+
+### capital share _(also: $\alpha$, capital's share of income)_
+
+The fraction of total income paid to owners of capital. In Cobb-Douglas with competitive firms it equals the exponent $\alpha$; labor gets $1 - \alpha$. — [↪ first used in *Cobb-Douglas Production*](content/cobb_d_prod.html)
+
+### CES production function _(also: CES, constant elasticity of substitution)_
+
+Constant-elasticity-of-substitution production function, $Y = A[\beta R^{\rho} + (1-\beta)L^{\rho}]^{1/\rho}$. One parameter, $\rho$, sets how easily the two inputs can replace each other. Cobb-Douglas is the special case $\rho \to 0$. — [↪ first used in *Robots vs. Labor*](content/robots.html)
 
 ### chain-weighting
 
-Updating price weights every period and chaining the growth rates — the compromise between base-year choices used in official statistics. — [↪ first used in *Real GDP with Changing Prices*](content/two_goods_twoperiods.html)
+Updating price weights every period and chaining the growth rates. It is the compromise between base-year choices used in official statistics. — [↪ first used in *Real GDP with Changing Prices*](content/two_goods_twoperiods.html)
+
+### compounding _(also: compound growth)_
+
+Growth on top of earlier growth. Each period's growth applies to a base that already includes past growth, so $Y_T = Y_0(1+g)^T$. — [↪ first used in *Mathematical Preliminaries*](content/Preliminaries.html)
+
+### conditional convergence
+
+A country grows faster the further it is below its own steady state. Countries with different saving or population growth converge to different income levels. — [↪ first used in *The Convergence Hypothesis*](content/convergence_hypo.html)
+
+### constant returns to scale _(also: CRS)_
+
+Scaling every input by the same factor scales output by exactly that factor: double $K$ and $L$, and $Y$ doubles. — [↪ first used in *Cobb-Douglas Production*](content/cobb_d_prod.html)
 
 ### consumption smoothing
 
 The tendency of forward-looking agents to even out consumption across periods rather than match it to income timing. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
 
+### convergence _(also: catch-up growth)_
+
+Poorer economies growing faster than richer ones, so the income gap between them closes over time. — [↪ first used in *Levels vs. Growth Rates*](content/foundations_growth.html)
+
+### demand shock _(also: $\bar a$, aggregate demand shock)_
+
+A change in spending at a given interest rate (confidence, fiscal policy, a housing bust). It shifts the IS curve; in the textbook short-run model it is the term $\bar a$. — [↪ first used in *The IS Curve*](content/is_curve_model.html)
+
 ### depreciation
 
-The fraction of the capital stock that wears out each period, denoted δ. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+The fraction of the capital stock that wears out each period, denoted $\delta$. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
 
 ### diminishing returns
 
-Each additional unit of capital adds less output than the last — the force that pulls the economy to a steady state. — [↪ first used in *Cobb-Douglas Production*](content/cobb_d_prod.html)
+Each additional unit of capital adds less output than the last. This is the force that pulls the economy to a steady state. — [↪ first used in *Cobb-Douglas Production*](content/cobb_d_prod.html)
+
+### discount factor _(also: $\beta$, beta)_
+
+$\beta$, between 0 and 1: the weight a person puts on next period's utility relative to today's. Lower $\beta$ means more impatience. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+
+### dynamic inefficiency _(also: dynamically inefficient)_
+
+Saving more than the golden rule. The economy could cut its savings rate and consume more today and at every future date. — [↪ first used in *Solow Model: Exercises & Case Studies*](content/solow_model.html)
+
+### elasticity of substitution _(also: $\sigma$, sigma)_
+
+$\sigma$: the percent change in the ratio of two inputs when their relative price changes by 1%. $\sigma > 1$ means substitutes, $\sigma < 1$ complements, $\sigma = 1$ Cobb-Douglas. In the CES function $\sigma = 1/(1-\rho)$. — [↪ first used in *Robots vs. Labor*](content/robots.html)
+
+### endogenous growth
+
+Long-run growth whose rate is determined inside the model by choices such as how many people do research, instead of being assumed. — [↪ first used in *The Romer Model*](content/romer_model.html)
 
 ### Euler equation
 
-The optimality condition for consumption over time: marginal utility today equals (1+r)·β·marginal utility tomorrow. Here: c₂ = β(1+r)c₁. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+The optimality condition for consumption over time: marginal utility today equals $(1+r)\beta$ × marginal utility tomorrow. Here: $c_2 = \beta(1+r)c_1$. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+
+### excludable _(also: excludability)_
+
+A good is excludable if its owner can stop others from using it. Patents and copyrights make ideas partly excludable, which is how research gets paid for. — [↪ first used in *The Romer Model*](content/romer_model.html)
 
 ### expectations-augmented Phillips curve _(also: AS curve)_
 
-Inflation equals expected inflation plus a term in the output gap: π = πᵉ + λ(Y − Ȳ). — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+Inflation equals expected inflation plus a term in the output gap: $\pi = \pi^e + \lambda(Y - \bar Y)$. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
 
 ### expenditure approach
 
-Measuring GDP as total final spending: Y = C + I + G + NX. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
+Measuring GDP as total final spending: $Y = C + I + G + NX$. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
 
 ### GDP deflator
 
-The ratio of nominal to real GDP (×100) — the economy-wide price index implied by the accounts. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+The ratio of nominal to real GDP (×100): the economy-wide price index implied by the accounts. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+
+### golden rule _(also: golden-rule)_
+
+The steady state with the highest consumption. It is reached when the marginal product of capital equals $n + g + \delta$; with Cobb–Douglas production that means $s = \alpha$. — [↪ first used in *Solow Model: Exercises & Case Studies*](content/solow_model.html)
+
+### government purchases _(also: $G$)_
+
+Government spending on goods and services ($G$), such as roads and teachers' salaries. Excludes transfer payments. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
+
+### gross domestic product _(also: GDP)_
+
+The market value of all final goods and services produced inside a country in a given period. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
+
+### growth accounting _(also: growth decomposition)_
+
+Splitting output growth into the parts due to capital growth, labor growth and a leftover (TFP growth): $g_Y = g_A + \alpha g_K + (1-\alpha) g_L$. — [↪ first used in *Growth Accounting*](content/growth_acc.html)
+
+### growth effect
+
+A change that alters the long-run growth rate itself, so the path of output becomes permanently steeper or flatter. A higher research share is the standard example. — [↪ first used in *The Solow-Romer Hybrid Model*](content/hybrid_model.html)
+
+### growth rate _(also: $g$, percent change)_
+
+The change in a variable divided by its starting value: $g = (\text{new} - \text{old})/\text{old}$. A growth rate of 0.02 means 2% per period. — [↪ first used in *Mathematical Preliminaries*](content/Preliminaries.html)
+
+### human capital _(also: $h$)_
+
+The stock of skills, education and know-how that workers carry. Like machines, it is built by investing and it raises output. — [↪ first used in *Human Capital*](content/humancapital.html)
+
+### idea production function
+
+The equation for how new ideas are made from researchers and existing ideas. In the simple Romer model, $\Delta A = \bar z A L_a$. — [↪ first used in *The Romer Model*](content/romer_model.html)
+
+### impulse _(also: shock)_
+
+The shock that starts a business cycle, such as a monetary surprise or a change in technology. Contrast with the propagation mechanism. — [↪ first used in *Equilibrium Cycles with Persistence*](content/equilibrium_model.html)
+
+### impulse response
+
+The path a variable follows over time after a one-time shock. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+
+### income effect
+
+The part of a response to a price change that comes from being richer or poorer. A higher wage makes workers richer, so they want more leisure. — [↪ first used in *The Labor-Leisure Choice*](content/labor_leisure_model.html)
+
+### increasing returns to scale _(also: increasing returns)_
+
+Doubling all inputs more than doubles output. It holds once nonrival ideas are counted as an input, because an idea doesn't have to be reinvented for each new factory. — [↪ first used in *The Romer Model*](content/romer_model.html)
+
+### inflation rate _(also: inflation, $\pi$)_
+
+The percent change in the price level from one period to the next, written $\pi$. Measured here by the percent change in the GDP deflator. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+
+### intermediate good _(also: intermediate goods)_
+
+A good used up in producing another good, like steel sold to a car maker. Left out of GDP because its value is already in the final good's price. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
 
 ### intertemporal budget constraint _(also: IBC)_
 
-All (c₁,c₂) bundles whose present value equals lifetime wealth: c₁ + c₂/(1+r) = W. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+All $(c_1, c_2)$ bundles whose present value equals lifetime wealth: $c_1 + \frac{c_2}{1+r} = W$. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+
+### intertemporal substitution of labor _(also: intertemporal labor substitution)_
+
+Working more when wages are temporarily high and less when they are temporarily low. The way real business cycle models explain swings in employment. — [↪ first used in *The Real Business Cycle Model*](content/rbc_simulation.html)
+
+### inventory investment _(also: change in inventories)_
+
+The change in firms' stocks of unsold goods. Counted in investment ($I$), so output is counted in the year it is produced even if it has not sold. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
+
+### IS curve _(also: investment-saving curve)_
+
+For each real interest rate, the level of output at which planned spending equals production. It slopes down because a higher real rate lowers investment. — [↪ first used in *The IS Curve*](content/is_curve_model.html)
+
+### level effect
+
+A permanent change in the level of a variable's path without a change in its long-run growth rate. In Solow, what a higher savings rate does to income per person. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+
+### lifetime wealth _(also: $W$, present value of lifetime income)_
+
+The present value of all income: $W = y_1 + \frac{y_2}{1+r}$ in the two-period model. It is what a forward-looking consumer spreads across periods. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+
+### log scale _(also: ratio scale, logarithmic scale)_
+
+An axis where equal distances mean equal percentage changes. Constant growth plots as a straight line whose slope is the growth rate. — [↪ first used in *Mathematical Preliminaries*](content/Preliminaries.html)
+
+### Lucas supply curve _(also: surprise supply curve, Lucas aggregate supply)_
+
+Output is above normal only when prices are higher than people expected: $y = \gamma(p - p^e)$. Expected price changes leave output alone. — [↪ first used in *The Lucas Island Model*](content/lucas_island_model.html)
+
+### marginal product of capital _(also: MPK)_
+
+The extra output from one more unit of capital, holding labor and technology fixed. For Cobb-Douglas, $\text{MPK} = \alpha Y/K$. — [↪ first used in *Cobb-Douglas Production*](content/cobb_d_prod.html)
+
+### marginal propensity to consume _(also: MPC)_
+
+The fraction of an extra dollar of income that is spent on consumption now. Small for temporary income if people smooth, close to 1 for permanent income or for people who cannot borrow. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+
+### marginal rate of substitution _(also: MRS)_
+
+How much of one good you would willingly give up for one more unit of another. At the best choice it equals the price ratio (here, $\text{MRS} = w$). — [↪ first used in *The Labor-Leisure Choice*](content/labor_leisure_model.html)
+
+### market exchange rate _(also: nominal exchange rate)_
+
+The price at which one currency actually trades for another. The right conversion for trade, investment and debt payments, but a poor guide to living standards. — [↪ first used in *Comparing GDP Across Countries*](content/realgdpacross.html)
+
+### multiplier _(also: Keynesian multiplier, spending multiplier)_
+
+How much total output changes per dollar of new autonomous spending, once the rounds of re-spending are added up: $1/(1 - \text{MPC})$. — [↪ first used in *The IS Curve*](content/is_curve_model.html)
+
+### net exports _(also: NX, trade balance)_
+
+Exports minus imports, $NX = X - M$. Negative when a country imports more than it exports (a trade deficit). — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
 
 ### nominal GDP
 
-Output valued at current prices — price and quantity changes mixed together. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+Output valued at current prices, so price and quantity changes are mixed together. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+
+### nominal interest rate _(also: $i$)_
+
+The interest rate as quoted, before subtracting inflation. The central bank sets this one. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+
+### non-labor income _(also: $\pi$, unearned income)_
+
+Income that does not depend on hours worked (transfers, dividends, family support), denoted $\pi$. It shifts the budget line up without changing its slope. — [↪ first used in *The Labor-Leisure Choice*](content/labor_leisure_model.html)
+
+### nonrival _(also: non-rival, nonrivalry)_
+
+A good is nonrival if one person's use leaves just as much for everyone else. Ideas are nonrival; machines and workers' skills are not. — [↪ first used in *The Romer Model*](content/romer_model.html)
+
+### nontradables _(also: nontraded goods, nontradable goods)_
+
+Goods and services that can't be shipped across borders, such as haircuts, rent and restaurant meals. They are cheaper where wages are lower, which is why poor countries have low price levels. — [↪ first used in *Comparing GDP Across Countries*](content/realgdpacross.html)
+
+### opportunity cost
+
+What you give up by choosing something. An hour of leisure costs one hour's wage in lost consumption. — [↪ first used in *The Labor-Leisure Choice*](content/labor_leisure_model.html)
 
 ### output gap
 
-The deviation of output from potential, Y − Ȳ. Positive gaps push inflation up via the Phillips curve. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+The deviation of output from potential, $Y - \bar Y$. Positive gaps push inflation up via the Phillips curve. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+
+### policy ineffectiveness proposition _(also: policy irrelevance)_
+
+The claim (Sargent and Wallace, 1975) that predictable monetary policy can't change output, because people expect it and it only moves prices. Only surprises have real effects. — [↪ first used in *The Lucas Island Model*](content/lucas_island_model.html)
+
+### potential output _(also: $\bar Y$, Y-bar, full-employment output, natural level of output)_
+
+What the economy produces when it runs at normal capacity, written $\bar Y$. Output returns to it in the long run. — [↪ first used in *AD-AS: Exercises & Case Studies*](content/adas_model.html)
+
+### present value _(also: discounted value, PV)_
+
+What a future payment is worth today: divide by $(1+r)$ for each period you have to wait. 120 next year at $r = 10\%$ is worth 120/1.10 ≈ 109 today. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+
+### price level _(also: price level index, relative price level)_
+
+How expensive a country is relative to a base country (base = 1). A price level of 0.3 means a basket costing \$100 in the base country costs \$30 there at the market exchange rate. — [↪ first used in *Comparing GDP Across Countries*](content/realgdpacross.html)
+
+### propagation mechanism _(also: propagation)_
+
+Whatever carries the effects of a shock forward in time after the shock itself is over, such as capital that was built in a boom and wears out slowly. — [↪ first used in *Equilibrium Cycles with Persistence*](content/equilibrium_model.html)
 
 ### purchasing power parity _(also: PPP)_
 
 Valuing every country's output at one common set of prices, so cross-country comparisons reflect quantities. — [↪ first used in *Comparing GDP Across Countries*](content/realgdpacross.html)
 
+### rational expectations _(also: RE)_
+
+The assumption that people use all the information they have, including how policy usually behaves, so their forecasts are right on average and they don't repeat the same mistake. — [↪ first used in *The Lucas Island Model*](content/lucas_island_model.html)
+
 ### real GDP
 
 Output valued at constant prices, so changes reflect quantities rather than prices. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
 
-### savings rate _(also: s)_
+### real interest rate _(also: $r$, $R$)_
 
-The constant fraction s of output that households save and firms invest each period. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+The interest rate after subtracting inflation: what borrowing costs in purchasing power. It is the rate that spending decisions respond to. — [↪ first used in *The IS Curve*](content/is_curve_model.html)
 
-### steady state _(also: k*, balanced growth path)_
+### relative price
 
-The level where a variable stops changing over time. In Solow, where investment exactly offsets depreciation + dilution, so k̇ = 0. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+The price of one good measured in units of another, such as how many apples one computer costs. Real GDP measures disagree only when relative prices change. — [↪ first used in *Real GDP with Changing Prices*](content/two_goods_twoperiods.html)
+
+### research share _(also: $\ell$)_
+
+The fraction $\ell$ of the population that works on producing new ideas; the rest, $1 - \ell$, produces goods. — [↪ first used in *The Romer Model*](content/romer_model.html)
+
+### reservation wage
+
+The lowest wage at which a person chooses to work at all. Below it, the best choice is zero hours. — [↪ first used in *The Labor-Leisure Choice*](content/labor_leisure_model.html)
+
+### rule of 70 _(also: doubling time)_
+
+A quantity growing at $g$ percent a year doubles in about $70/g$ years. At 2% a year that is 35 years. — [↪ first used in *Mathematical Preliminaries*](content/Preliminaries.html)
+
+### saddle path
+
+The one path of consumption and capital that leads the economy smoothly to its steady state. Start consuming more or less than this and the economy wanders off. — [↪ first used in *The Real Business Cycle Model*](content/rbc_simulation.html)
+
+### savings rate _(also: $s$)_
+
+The constant fraction $s$ of output that households save and firms invest each period. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+
+### scale effect _(also: scale effects)_
+
+The simple Romer model's prediction that a larger population grows permanently faster, because $g = \bar z \ell \bar L$ rises with $\bar L$. — [↪ first used in *Scale Effects in the Romer Model*](content/scale_effects.html)
+
+### seasonal adjustment _(also: seasonally adjusted)_
+
+Removing regular calendar patterns (such as holiday shopping) from quarterly or monthly data, so that changes reflect the economy and not the season. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+
+### semi-endogenous growth
+
+The version of the ideas model in which new ideas get harder to find ($\phi < 1$). Long-run growth is $g = n/(1-\phi)$: it depends on population growth, and population size affects only the level of income. — [↪ first used in *Scale Effects in the Romer Model*](content/scale_effects.html)
+
+### signal extraction _(also: signal-extraction problem)_
+
+Working out how much of a noisy observation is the part you care about. A Lucas producer treats the share $\theta = \sigma_{\text{local}}^2 / (\sigma_{\text{local}}^2 + \sigma_{\text{agg}}^2)$ of a price change as real demand for her own good. — [↪ first used in *The Lucas Island Model*](content/lucas_island_model.html)
+
+### Solow diagram
+
+The graph of investment $s\,f(\tilde k)$ and break-even investment $(n+g+\delta)\tilde k$ against capital per effective worker. The two cross at the steady state. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+
+### Solow residual _(also: residual, TFP growth)_
+
+TFP growth measured as what is left of output growth after subtracting the contributions of capital and labor: $g_A = g_Y - \alpha g_K - (1-\alpha) g_L$. Inferred, never observed directly. — [↪ first used in *Growth Accounting*](content/growth_acc.html)
+
+### speed of convergence _(also: $\lambda$, half-life)_
+
+The fraction $\lambda$ of the gap to the steady state that closes each year. Near the steady state $\lambda = (1-\alpha)(n+g+\delta)$; the half-life of the gap is about $0.69/\lambda$ years. — [↪ first used in *The Convergence Hypothesis*](content/convergence_hypo.html)
+
+### stagflation
+
+High inflation together with weak output. The typical result of an adverse supply shock. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+
+### steady state _(also: $k^*$)_
+
+The level where a variable stops changing over time. In Solow, where investment exactly offsets depreciation + dilution, so $\dot k = 0$. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+
+### substitution bias
+
+The overstatement of real growth from using old prices: goods that got relatively cheaper are bought in greater quantity, and old prices give them too much weight. — [↪ first used in *Real GDP with Changing Prices*](content/two_goods_twoperiods.html)
+
+### substitution effect
+
+The part of a response to a price change that comes from the good being relatively dearer or cheaper. A higher wage makes leisure dearer, so people take less of it. — [↪ first used in *The Labor-Leisure Choice*](content/labor_leisure_model.html)
+
+### supply shock _(also: cost shock, aggregate supply shock)_
+
+A change in firms' costs at a given level of output, such as an oil-price spike. It moves inflation directly and pushes output and inflation in opposite directions. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
 
 ### Taylor principle
 
-For stability the policy response must be more than one-for-one with inflation (φπ > 1); otherwise inflation gaps are self-reinforcing. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+For stability the policy response must be more than one-for-one with inflation ($\varphi_\pi > 1$); otherwise inflation gaps are self-reinforcing. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
 
 ### Taylor rule
 
-A monetary-policy rule: the central bank raises the real rate above neutral when inflation exceeds target — rₜ = r̄ + φπ(πₜ₋₁ − π*). — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+A monetary-policy rule: the central bank raises the real rate above neutral when inflation exceeds target, $r_t = \bar r + \varphi_\pi(\pi_{t-1} - \pi^*)$. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
 
-### total factor productivity _(also: TFP, A)_
+### technology shock _(also: TFP shock, productivity shock)_
 
-The efficiency term A multiplying the production function; its growth rate g sets long-run per-capita growth. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+A change in total factor productivity $A$: the economy gets more or less output from the same capital and labor. The impulse in real business cycle models. — [↪ first used in *The Real Business Cycle Model*](content/rbc_simulation.html)
+
+### Tobin's q _(also: $q$, marginal q, average q)_
+
+The value of capital divided by its cost. Marginal $q$ (here $\text{MPK}/(r+\delta)$) is for one more unit; average $q$ is a firm's market value over the replacement cost of its capital. Firms invest when $q$ is above 1. — [↪ first used in *Investment and Tobin's q*](content/tobin_q_model.html)
+
+### total factor productivity _(also: TFP, $A$)_
+
+The overall efficiency with which an economy turns capital and labor into output. In $Y = A K^{\alpha} L^{1-\alpha}$ it is $A$ itself. The Solow chapters write technology as labor-augmenting, $Y = K^{\alpha}(AL)^{1-\alpha}$, so there TFP equals $A^{1-\alpha}$ and grows at $(1-\alpha)g$. Either way, technology growth is what keeps income per person rising in the long run. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+
+### transfer payments _(also: transfers)_
+
+Payments made without any good or service received in return, such as Social Security or unemployment benefits. Not part of $G$ or of GDP. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
+
+### transition dynamics
+
+How an economy moves toward its steady state. In Solow, the further below the steady state it is, the faster it grows. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+
+### user cost of capital _(also: $r + \delta$, rental cost of capital)_
+
+What one unit of capital costs to own for one period: the interest given up plus depreciation, $r + \delta$. — [↪ first used in *Investment and Tobin's q*](content/tobin_q_model.html)
+
+### value added
+
+A firm's sales minus what it paid other firms for inputs. Summing value added across all firms gives GDP. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
+
+### zero lower bound _(also: ZLB, effective lower bound)_
+
+The limit on ordinary monetary policy once the policy interest rate is about zero and can't be cut further, as in the US from December 2008. — [↪ first used in *AD-AS: Exercises & Case Studies*](content/adas_model.html)

@@ -2,30 +2,31 @@
 pagetitle: "Page not found"
 sidebar: false
 toc: false
+body-classes: im-home
 ---
 
 ```{=html}
-<div class="im-hero" style="border-bottom: none;">
+<div class="im-lost">
   <div>
-    <span class="im-hero-eyebrow">404 &middot; page not found</span>
-    <h1 class="im-hero-title">Out of<br>equilibrium</h1>
-    <p class="im-hero-sub">The page you were looking for has moved, been merged into
-    another chapter, or never existed. Like any good economy, this site converges —
-    head back to a steady state.</p>
-    <div class="im-hero-cta">
-      <a class="im-btn im-btn-primary" href="/intmacro/">Back to the course</a>
-      <a class="im-btn im-btn-ghost" href="/intmacro/_glossary.html">Browse the glossary</a>
+    <div class="im-home-title" role="heading" aria-level="1">This page drifted off its steady state.</div>
+    <p class="im-home-sub">The address doesn't match any chapter. It may have been renamed or
+    merged into another one. Your progress is safe, and every chapter is one click from the home page.</p>
+    <div class="im-cta-row">
+      <a class="im-btn im-btn-primary" href="/">Go to the home page</a>
+      <a class="im-btn im-btn-ghost" href="/content/Preliminaries.html">Start from chapter one</a>
     </div>
   </div>
-  <div class="im-hero-art" aria-hidden="true">
-    <svg viewBox="0 0 520 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path class="ink" d="M60 24 V340 H496" stroke-width="1.4"/>
-      <path class="curve-gray" d="M60 340 L430 76" stroke-width="1.6"/>
-      <path class="curve-blue" d="M60 340 C 130 208, 240 158, 470 122" stroke-width="2"/>
-      <path class="drop" d="M400 96 V340" stroke-width="1.2" stroke-dasharray="4 5"/>
-      <circle class="eq-dot" cx="400" cy="96" r="5.5"/>
-      <text class="lbl lbl-eq" x="386" y="362">404</text>
-      <text class="lbl" x="478" y="332">k</text>
+  <div class="im-demo" aria-hidden="true">
+    <svg viewBox="0 0 480 330">
+      <path class="d-axis" d="M50 24 V292 H456"/>
+      <path class="d-line" d="M50 292 L450 26"/>
+      <path class="d-curve" d="M50 292 C 110 190, 220 150, 450 118"/>
+      <line class="d-drop" x1="205" x2="205" y1="189" y2="292"/>
+      <circle class="d-dot" r="8" cx="205" cy="189"/>
+      <circle r="8" cx="392" cy="232" fill="none" stroke="var(--im-sim)" stroke-width="2.5" stroke-dasharray="3 5"/>
+      <path d="M380 228 C 330 222, 270 214, 224 196" fill="none" stroke="var(--im-sim)" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/>
+      <text class="d-lbl-eq" x="392" y="262" text-anchor="middle">you are here</text>
+      <text class="d-lbl-eq" x="205" y="314" text-anchor="middle">home</text>
     </svg>
   </div>
 </div>

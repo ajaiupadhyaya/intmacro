@@ -3,6 +3,8 @@
 > Phase 0 deliverable for the dashboard revamp (see [`docs/plans/intmacro-dashboard-revamp.md`](../docs/plans/intmacro-dashboard-revamp.md)).
 > One row per *model* (not per file). The "canonical" column points at the notebook that students will see in the sidebar; the "merge sources" column lists files whose best content should be folded in. The "status" column drives the Phase 2 merge queue.
 
+> **2026-12-02 (v3 content pass):** every `merge-required` archive notebook below has been folded into its canonical chapter (qGDP, real_gdp_growth, mgcwrgdp, gabd, cd_crsrevised, the two Romer variants, solow_romer_hybrid, solowmodel, solow_constantabar&l). Chapters were also rewritten to `docs/STYLE.md`.
+
 ## Legend
 
 - `canonical` — active page in the sidebar; merge target.
@@ -42,10 +44,10 @@ Renames are deferred to Phase 4 so that we don't break the Phase 1 TOC + early P
 | `real_gdp_ppp` | `content/realgdpacross.qmd` | Comparing GDP Across Countries | canonical | `_archive/mgcwrgdp.ipynb` (chain-weighting), `_archive/gabd.ipynb` only if PPP-relevant | ✅ 2026-07-03: converted to v2 OJS chapter (market-rate vs PPP two-country comparison); v1 archived. |
 | `chain_weighted_gdp` | `content/two_goods_twoperiods.qmd` | Real GDP with Changing Prices | canonical | `_archive/real_gdp_growth.ipynb` (same topic, simpler), `_archive/mgcwrgdp.ipynb` (chain index theory) | ✅ 2026-07-03: converted to v2 OJS chapter (Laspeyres/Paasche/Fisher grouped bars; chain framing from mgcwrgdp). v1 archived. |
 | — | `_archive/cash_money_v1.ipynb` | Nominal vs. Real GDP | superseded | — | ✅ 2026-07-03: merged into `realvsnom.qmd` (shopping-trip framing + deflate sim + 8%/5% exercise); `cash_money.qmd` is a redirect stub; archived with provenance. |
-| — | `_archive/qGDP.ipynb` | 🗓️ Quarterly GDP Data | merge-required | → `realvsnom` | Quarterly growth-rate annualization worth preserving. |
-| — | `_archive/real_gdp_growth.ipynb` | 🛒 Real GDP with Changing Prices | merge-required | → `two_goods_twoperiods` | — |
-| — | `_archive/mgcwrgdp.ipynb` | 🧺 Many Goods & Chain-Weighted Real GDP | merge-required | → `two_goods_twoperiods` or `realgdpacross` | Laspeyres/Paasche/chain table is gold; preserve it. |
-| — | `_archive/gabd.ipynb` | 📊 Growth Accounting (older variant) | merge-required | → `growth_acc` (Part 2) | Listed here for cross-reference only. |
+| — | `_archive/qGDP.ipynb` | 🗓️ Quarterly GDP Data | merged 2026-12-02 | → `realvsnom` | Quarterly growth-rate annualization worth preserving. |
+| — | `_archive/real_gdp_growth.ipynb` | 🛒 Real GDP with Changing Prices | merged 2026-12-02 | → `two_goods_twoperiods` | — |
+| — | `_archive/mgcwrgdp.ipynb` | 🧺 Many Goods & Chain-Weighted Real GDP | merged 2026-12-02 | → `two_goods_twoperiods` or `realgdpacross` | Laspeyres/Paasche/chain table is gold; preserve it. |
+| — | `_archive/gabd.ipynb` | 📊 Growth Accounting (older variant) | merged 2026-12-02 | → `growth_acc` (Part 2) | Listed here for cross-reference only. |
 
 ## Part 2 — Growth & Long-Run Dynamics
 
@@ -93,18 +95,18 @@ Renames are deferred to Phase 4 so that we don't break the Phase 1 TOC + early P
 | Archive file | Disposition |
 |---|---|
 | `_archive/intro.ipynb` | empty stub — keep-as-historical, do not merge |
-| `_archive/cd_crsrevised.ipynb` | merge-required → `cobb_d_prod` |
-| `_archive/gabd.ipynb` | merge-required → `growth_acc` |
+| `_archive/cd_crsrevised.ipynb` | merged 2026-12-02 → `cobb_d_prod` |
+| `_archive/gabd.ipynb` | merged 2026-12-02 → `growth_acc` |
 | `_archive/iscurve.ipynb` | ✅ merged into `is_curve_model.qmd` 2026-07-02 |
-| `_archive/mgcwrgdp.ipynb` | merge-required → `two_goods_twoperiods` (and cross-ref `realgdpacross`) |
+| `_archive/mgcwrgdp.ipynb` | merged 2026-12-02 → `two_goods_twoperiods` (and cross-ref `realgdpacross`) |
 | `_archive/mpk_tobin.ipynb` | ✅ merged into `tobin_q_model.qmd` 2026-07-02 |
-| `_archive/qGDP.ipynb` | merge-required → `realvsnom` |
-| `_archive/real_gdp_growth.ipynb` | merge-required → `two_goods_twoperiods` |
-| `_archive/romer_model_endogen.ipynb` | merge-required → `romer_model` |
-| `_archive/romerendogenous.ipynb` | merge-required → `romer_model` |
-| `_archive/solow_constantabar&l.ipynb` | merge-required → `solow_transition` (and `solow_intro`) |
-| `_archive/solow_romer_hybrid.ipynb` | merge-required → `hybrid_model` |
-| `_archive/solowmodel.ipynb` | merge-required → `solow_intro` |
+| `_archive/qGDP.ipynb` | merged 2026-12-02 → `realvsnom` |
+| `_archive/real_gdp_growth.ipynb` | merged 2026-12-02 → `two_goods_twoperiods` |
+| `_archive/romer_model_endogen.ipynb` | merged 2026-12-02 → `romer_model` |
+| `_archive/romerendogenous.ipynb` | merged 2026-12-02 → `romer_model` |
+| `_archive/solow_constantabar&l.ipynb` | merged 2026-12-02 → `solow_transition` (and `solow_intro`) |
+| `_archive/solow_romer_hybrid.ipynb` | merged 2026-12-02 → `hybrid_model` |
+| `_archive/solowmodel.ipynb` | merged 2026-12-02 → `solow_intro` |
 
 Per direction: **no archive file is deleted**. After merge, each `_archive/*` file gets a provenance admonition at the top noting which canonical page absorbed its material.
 

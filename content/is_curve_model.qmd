@@ -1,36 +1,60 @@
 ---
 title: "The IS Curve: Equilibrium in the Goods Market"
-subtitle: "Why higher interest rates mean lower output — and why a change in r moves you along the curve while a change in spending shifts it"
+subtitle: "Why higher interest rates mean lower output, and why a change in $r$ moves you along the curve while a change in spending shifts it"
 ---
 
 {{< include ../_includes/generated/is_curve_model-prereqs.md >}}
 
+::: {.im-hook}
+In January 2022 a typical 30-year mortgage in the US cost about 3.2% a year. By late October it cost about 7.1%. Between early 2022 and early 2023, spending on home building fell by about a sixth. Nobody passed a law against building houses. So how does a change in one number, the interest rate, shrink a whole slice of the economy?
+:::
+
 ::: {.im-tldr}
-**TL;DR** — The IS curve traces out every combination of the real interest rate $r$ and output $Y$ at which the goods market clears (planned spending = output). It slopes down because a higher $r$ chokes off investment, and the multiplier amplifies that drop. A change in $r$ *moves along* the curve; a change in autonomous spending ($G$, $T$, consumer or investor confidence) *shifts* the whole curve.
+**The big idea.** When the real interest rate rises, borrowing gets more expensive, firms and households invest less, and total output falls. The IS curve is the line that records this: for each real interest rate, the level of output at which everything produced gets bought. A change in the interest rate moves the economy *along* the curve. A change in anything else that affects spending (government purchases, taxes, confidence) *shifts* the whole curve.
 :::
 
 ## You'll be able to
 
-- Derive the IS curve $Y = \frac{1}{1-c_1}(A_0 - i_1 r)$ from the consumption and investment functions, and read off the multiplier.
-- Distinguish a *movement along* the IS curve (a change in $r$) from a *shift* of the curve (a change in $c_0$, $i_0$, $G$, or $T$).
-- Predict how the MPC and the interest sensitivity of investment change the curve's slope, and by how much a fiscal change moves equilibrium output.
+- Derive the IS curve $Y = \frac{1}{1-c_1}(A_0 - i_1 r)$ from a consumption function and an investment function, and compute output for given numbers.
+- Tell a *movement along* the IS curve (a change in $r$) from a *shift* of it (a change in $c_0$, $i_0$, $G$ or $T$), and compute how far a fiscal change shifts it.
+- Use the textbook short-run form $\tilde Y = \bar a - \bar b\,(R - \bar r)$ to find the output gap for a given real interest rate and demand shock.
+- Explain why a tax cut moves output less than an equal rise in government purchases.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: the government raises its purchases $G$ from 50 to 70 (an extra 20), and nothing else changes. People spend 70% of each extra dollar of income they get (that's the **MPC** $c_1 = 0.7$). What happens to the IS curve?
+
+<details><summary>a\) It slides right by 20, the size of the extra spending</summary>
+No. That leaves out the knock-on effect: the extra 20 becomes someone's income, they spend 70% of it, that spending becomes someone else's income, and so on. Output ends up rising by 20 × 1/(1 − 0.7) ≈ 67, not 20. Raise $G$ to 70 below and compare the blue curve with the gray dashed comparison run.
+</details>
+<details><summary>b\) It slides right by about 67 at every interest rate</summary>
+**Correct.** The extra 20 is spent, re-spent and re-spent again, and the multiplier 1/(1 − 0.7) ≈ 3.33 turns it into about 67 more output, whatever the interest rate is. Raise $G$ to 70 below: the labeled point at $r = 5\%$ moves from 238.3 to 305.0, and the whole blue curve sits to the right of the gray dashed comparison run.
+</details>
+<details><summary>c\) The curve stays put; the economy just moves to a different point on it</summary>
+No. Moving *along* the curve happens only when the interest rate $r$ changes. $G$ is not on either axis, so changing it moves the whole curve. Raise $G$ to 70 below and compare the blue curve with the gray dashed comparison run.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — the IS curve redraws live; pick an overlay to compare a shifted curve against the baseline
+Drag a slider: the IS curve redraws live. Pick an overlay to compare a shifted curve against the baseline
 :::
 
 ```{ojs}
 //| echo: false
-viewof c0 = Inputs.range([0, 50], {value: 20, step: 1, label: "autonomous consumption c₀"})
-viewof c1 = Inputs.range([0.1, 0.95], {value: 0.7, step: 0.05, label: "MPC c₁"})
-viewof i0 = Inputs.range([0, 50], {value: 25, step: 1, label: "autonomous investment i₀"})
-viewof i1 = Inputs.range([10, 200], {value: 50, step: 5, label: "interest sensitivity i₁"})
-viewof G = Inputs.range([0, 100], {value: 50, step: 5, label: "government purchases G"})
-viewof T = Inputs.range([0, 100], {value: 30, step: 5, label: "taxes T"})
+viewof c0 = Inputs.range([0, 50], {value: 20, step: 1, label: html`autonomous consumption ${math`c_0`}`})
+viewof c1 = Inputs.range([0.1, 0.95], {value: 0.7, step: 0.05, label: html`MPC ${math`c_1`}`})
+viewof i0 = Inputs.range([0, 50], {value: 25, step: 1, label: html`autonomous investment ${math`i_0`}`})
+viewof i1 = Inputs.range([10, 200], {value: 50, step: 5, label: html`interest sensitivity ${math`i_1`}`})
+viewof G = Inputs.range([0, 100], {value: 50, step: 5, label: html`government purchases ${math`G`}`})
+viewof T = Inputs.range([0, 100], {value: 30, step: 5, label: html`taxes ${math`T`}`})
 viewof overlay = Inputs.select(["None", "Higher G (+20)", "Lower T (-15)", "Investment shock (i0 -15)"], {value: "None", label: "overlay shift"})
+viewof pinA = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 mpc = Math.min(Math.max(c1, 0.01), 0.99)          // clip MPC to (0, 1)
@@ -64,80 +88,244 @@ shiftData = {
 Yex = multiplier * (A0 - i1 * 0.05)               // marked point at r = 5%
 YexShift = A0shift === null ? null : multiplier * (A0shift - i1 * 0.05)
 
-Plot.plot({
+{
+  const base = pinned("is_curve_model-1", {isData, Yex}, pinA);
+  return mathSvg(Plot.plot({
   marginLeft: 50,
-  x: {label: "output Y →"},
-  y: {label: "real interest rate r (%)", grid: true},
+  x: {label: "output $Y$ →"},
+  y: {label: "real interest rate $r$ (%)", grid: true},
   marks: [
     Plot.ruleY([5], {stroke: "var(--im-sim)", strokeDasharray: "2 4", strokeOpacity: 0.6}),
+    Plot.line(base.isData, {x: "Y", y: "r", ...ghost}),
+    Plot.dot([{Y: base.Yex, r: 5}], {x: "Y", y: "r", stroke: "var(--im-fg-muted)", fill: "none", r: 4}),
     ...(shiftData ? [Plot.line(shiftData, {x: "Y", y: "r", stroke: "var(--im-sim)", strokeWidth: 2, strokeDasharray: "6 4"})] : []),
     Plot.line(isData, {x: "Y", y: "r", stroke: "var(--im-accent)", strokeWidth: 2.5}),
     Plot.dot([{Y: Yex, r: 5}], {x: "Y", y: "r", fill: "var(--im-accent)"}),
-    Plot.text([{Y: Yex, r: 5}], {x: "Y", y: "r", text: () => `Y = ${Yex.toFixed(1)} at r = 5%`, dx: 8, dy: -10, textAnchor: "start", fill: "var(--im-accent)"}),
+    Plot.text([{Y: Yex, r: 5}], {x: "Y", y: "r", text: () => `$Y$ = ${Yex.toFixed(1)} at $r$ = 5%`, dx: 8, dy: -10, textAnchor: "start", fill: "var(--im-accent)"}),
     ...(YexShift !== null ? [
       Plot.dot([{Y: YexShift, r: 5}], {x: "Y", y: "r", fill: "var(--im-sim)"}),
-      Plot.text([{Y: YexShift, r: 5}], {x: "Y", y: "r", text: () => `Y' = ${YexShift.toFixed(1)}`, dx: 8, dy: 12, textAnchor: "start", fill: "var(--im-sim)"})
+      Plot.text([{Y: YexShift, r: 5}], {x: "Y", y: "r", text: () => `$Y'$ = ${YexShift.toFixed(1)}`, dx: 8, dy: 12, textAnchor: "start", fill: "var(--im-sim)"})
     ] : [])
   ]
-})
+  }));
+}
 
-md`Autonomous expenditure **A₀ = ${A0.toFixed(1)}**, multiplier **1/(1 − c₁) = ${multiplier.toFixed(2)}**, so the IS curve is Y = ${multiplier.toFixed(2)} × (${A0.toFixed(1)} − ${i1} r). At r = 5%: **Y = ${Yex.toFixed(1)}**${YexShift !== null ? ` (shifted curve: Y′ = ${YexShift.toFixed(1)})` : ""}.`
+md`Autonomous expenditure ${math`A_0`} = **${A0.toFixed(1)}**, multiplier ${math`1/(1 - c_1)`} = **${multiplier.toFixed(2)}**, so the IS curve is ${math`Y`} = ${multiplier.toFixed(2)} × (${A0.toFixed(1)} − ${i1} ${math`r`}). At ${math`r = 5\%`}: ${math`Y`} = **${Yex.toFixed(1)}**${YexShift !== null ? " " : ""}${YexShift !== null ? html`(shifted curve: ${math`Y'`} = ${YexShift.toFixed(1)})` : ""}.`
+
+// --- the same curve in short-run-model form: output gap vs. real rate ---
+// Potential output Ȳ is the comparison run's output at r̄ = 5%, so the
+// comparison run is "the economy in normal times" and passes through (0%, 5%).
+// Because Y is linear in r, Y(r) = Yex − multiplier·i₁·(r − 0.05), so
+//   (Y − Ȳ)/Ȳ = ā − b̄·(r − r̄)  with  ā = (Yex − Ȳ)/Ȳ,  b̄ = multiplier·i₁/Ȳ.
+gapForm = {
+  const base = pinned("is_curve_model-1", {isData, Yex}, pinA);
+  const Ybar = base.Yex;
+  if (!(Ybar > 0)) return null;
+  const toGap = pts => pts.map(d => ({gap: 100 * (d.Y - Ybar) / Ybar, r: d.r}));
+  return {
+    Ybar,
+    live: toGap(isData),
+    old: toGap(base.isData),
+    aBar: 100 * (Yex - Ybar) / Ybar,      // demand shock ā, in % of potential
+    bBar: multiplier * i1 / Ybar          // % of potential lost per point of r
+  };
+}
+
+gapForm === null
+  ? md`*The comparison run has no positive output at ${math`r = 5\%`}, so the output-gap view is switched off. Pin a run with positive output to bring it back.*`
+  : mathSvg(Plot.plot({
+      marginLeft: 50, height: 300,
+      x: {label: "output gap $\\tilde Y = (Y - \\bar Y)/\\bar Y$, in % →"},
+      y: {label: "real interest rate $R$ (%)", grid: true},
+      marks: [
+        Plot.ruleY([5], {stroke: "var(--im-sim)", strokeDasharray: "2 4", strokeOpacity: 0.6}),
+        Plot.ruleX([0], {stroke: "var(--im-fg-muted)", strokeOpacity: 0.6}),
+        Plot.line(gapForm.old, {x: "gap", y: "r", ...ghost}),
+        Plot.line(gapForm.live, {x: "gap", y: "r", stroke: "var(--im-accent)", strokeWidth: 2.5}),
+        Plot.dot([{gap: gapForm.aBar, r: 5}], {x: "gap", y: "r", fill: "var(--im-accent)"}),
+        Plot.text([{gap: gapForm.aBar, r: 5}], {x: "gap", y: "r", text: () => `$\\tilde Y$ = ${gapForm.aBar >= 0 ? "+" : "−"}${Math.abs(gapForm.aBar).toFixed(1)}% at $R = \\bar r$ = 5%`, dx: 8, dy: -10, textAnchor: "start", fill: "var(--im-accent)"})
+      ]
+    }))
+
+gapForm === null ? md`` : md`**The same curve as an output gap.** Call the comparison run "normal times": potential output is ${math`\bar Y`} = ${gapForm.Ybar.toFixed(1)} and the normal real rate is ${math`\bar r = 5\%`}. Then the blue curve is ${math`\tilde Y = \bar a - \bar b\,(R - \bar r)`} with ${math`\bar a`} = **${gapForm.aBar >= 0 ? "+" : "−"}${Math.abs(gapForm.aBar).toFixed(1)}%** and ${math`\bar b`} = **${gapForm.bBar.toFixed(2)}**: each percentage point of ${math`R`} above 5% lowers output by ${gapForm.bBar.toFixed(2)}% of potential.`
 ```
 
-The solid curve is the baseline IS curve; the dashed curve (when an overlay is selected) is the same economy after a fiscal change or an investment shock. The dotted horizontal line marks $r = 5\%$, where the labeled point reports equilibrium output.
+**Top chart.** The solid blue line is the IS curve for your slider settings, with total output across and the real interest rate up. The dotted horizontal line marks $r = 5\%$, and the labeled dot reports output there. If you pick an overlay, the red dashed line is the same economy after that one change.
+
+**Bottom chart.** The same blue curve, relabeled the way most intermediate textbooks draw it: the horizontal axis is now the *output gap*, the percent by which output is above or below its normal level. Nothing new is being computed. It is the top chart with a different ruler.
+
+In both charts the gray dashed curve is a **comparison run**. It starts at the default settings, and *Pin this run* replaces it with whatever is on screen. The bottom chart treats the comparison run as "normal times," so every change you make after pinning shows up as a gap from it.
 :::
 
 ## Core intuition
 
-The IS curve is not a behavioral relationship like a demand curve — it is a *set of equilibria*. Pick any real interest rate $r$; the goods market then finds the unique output level at which planned spending equals production. Trace out that output level for every $r$ and you have the IS curve.
+Think of a coffee shop owner deciding whether to borrow \$50,000 for a second espresso machine. At a 3% interest rate the extra sales easily cover the loan. At 9% they might not, and she skips it. Across millions of firms and home buyers, a higher [real interest rate]{.im-glossary-term} (the interest rate after subtracting inflation) means fewer projects go ahead. Investment spending falls.
 
-Why does it slope down? A higher real interest rate raises the cost of borrowing, so fewer investment projects clear the profitability hurdle and planned investment falls. (In richer models a higher $r$ also tilts households toward saving — the flip side of [consumption smoothing]{.im-glossary-term} — so consumption falls too; here we keep only the investment channel.) Lower planned spending means firms are producing more than is being bought, so output falls. And it falls by *more* than the initial drop in investment: each dollar of lost income cuts consumption by the MPC, which cuts income again, and so on — the multiplier $\frac{1}{1-c_1}$.
+That is only the first round. The machine she didn't buy is income someone else didn't earn: the manufacturer, the installer. They spend less too, and the people they would have paid spend less in turn. Each round is smaller than the last, because people spend only part of each extra dollar. That fraction is the [marginal propensity to consume]{.im-glossary-term}, or MPC. With an MPC of 0.7, a first-round drop of 1 becomes $1 + 0.7 + 0.49 + \dots = 1/(1 - 0.7) \approx 3.33$ in total. That number is the [multiplier]{.im-glossary-term}.
 
-Two features of the curve follow directly:
+Put the two together and you have the [IS curve]{.im-glossary-term}. Pick a real interest rate. That fixes investment. The multiplier then fixes the level of output at which total spending equals total production. Do this for every interest rate and plot the results: a downward-sloping line.
 
-- **Slope.** A larger interest sensitivity $i_1$ or a larger MPC $c_1$ makes the curve *flatter*: the same change in $r$ produces a bigger swing in output.
-- **Position.** Anything that raises autonomous expenditure $A_0 = c_0 - c_1 T + i_0 + G$ — more government purchases, lower taxes, a burst of consumer or investor optimism — shifts the whole curve to the right by $\frac{\Delta A_0}{1-c_1}$, at *every* interest rate.
+Two things about the line matter for every problem you'll solve.
+
+- **Its slope.** If investment is very sensitive to the interest rate (large $i_1$) or the multiplier is large (large $c_1$), a given change in $r$ moves output a lot, and the curve is flatter.
+- **Its position.** Spending that doesn't depend on income or the interest rate is called [autonomous expenditure]{.im-glossary-term}, $A_0$. More government purchases, lower taxes, or a burst of optimism raise it. Output is then higher at *every* interest rate, so the whole curve shifts right, by the change in $A_0$ times the multiplier.
+
+### The version your textbook probably uses
+
+Many intermediate texts (Jones's *Macroeconomics* is the standard example) write the IS curve in terms of the [output gap]{.im-glossary-term} $\tilde Y$, the percent by which output differs from its normal ("potential") level:
+
+$$\tilde Y = \bar a - \bar b\,(R - \bar r).$$
+
+Read it with numbers. Suppose $\bar b = 0.5$ and the normal real rate is $\bar r = 2\%$. If the central bank pushes the real rate $R$ up to 4%, then $\tilde Y = -0.5 \times (4\% - 2\%) = -1\%$: output is 1% below potential. The term $\bar a$ is a [demand shock]{.im-glossary-term}. It is zero in normal times, positive when something boosts spending (a stimulus bill, a stock-market boom), and negative when something cuts it (a housing bust).
+
+This is the same curve as the one in the simulator. Here is how the pieces line up:
+
+| This page's version | Textbook short-run version | What it is |
+|---|---|---|
+| $r$ | $R$ | the real interest rate |
+| output $Y$ on the axis | output gap $\tilde Y = (Y - \bar Y)/\bar Y$ on the axis | how much the economy produces |
+| the rate at the marked point (5%) | $\bar r$ | the "normal" real rate (in Jones, the marginal product of capital) |
+| a change in $A_0$ (from $G$, $T$, $c_0$, $i_0$) | $\bar a$ | a demand shock: shifts the curve |
+| $i_1$ times the multiplier, as a share of potential output | $\bar b$ | how strongly output responds to the real rate |
+
+So "raise $G$" in the simulator is "a positive $\bar a$" in your textbook, and both mean a rightward shift. The bottom chart in the simulator does the conversion for you.
 
 ::: {.im-math-toggle}
 <details>
-<summary>Show the math (full derivation)</summary>
+<summary>Show the math (both derivations)</summary>
 
-In a closed economy, planned aggregate expenditure is
+**Part A: the Keynesian-cross version (what the simulator computes).**
+
+*Step 1: add up planned spending.* In an economy with no foreign trade, planned spending is consumption plus investment plus government purchases:
 $$AE = C + I + G.$$
 
-Consumption depends on disposable income and investment depends negatively on the real interest rate:
-$$C = c_0 + c_1 (Y - T), \qquad I = i_0 - i_1 r,$$
-with $0 < c_1 < 1$ the marginal propensity to consume and $i_1 > 0$ the interest sensitivity of investment. $G$ and $T$ are exogenous.
+*Step 2: say what each piece depends on.* Households spend a base amount $c_0$ plus a fraction $c_1$ (the MPC, between 0 and 1) of income after taxes $T$. Firms invest a base amount $i_0$, less when the real rate $r$ is higher; $i_1 > 0$ measures how much less.
+$$C = c_0 + c_1 (Y - T), \qquad I = i_0 - i_1 r.$$
+$G$ and $T$ are set by the government.
 
-Goods-market equilibrium requires output to equal planned expenditure, $Y = AE$:
+*Step 3: impose equilibrium.* The goods market clears when output equals planned spending, $Y = AE$:
 $$Y = [c_0 + c_1 (Y - T)] + [i_0 - i_1 r] + G.$$
+*Why:* if firms produced more than people planned to buy, unsold goods would pile up and firms would cut production, and the reverse if they produced less.
 
-Collect the terms in $Y$:
+*Step 4: collect the $Y$ terms.* $Y$ appears on both sides because income drives consumption. Move it all to the left:
 $$Y - c_1 Y = c_0 - c_1 T + i_0 + G - i_1 r$$
 $$Y (1 - c_1) = (c_0 - c_1 T + i_0 + G) - i_1 r.$$
 
-Define autonomous expenditure $A_0 = c_0 - c_1 T + i_0 + G$ (spending that depends on neither $Y$ nor $r$). Then
+*Step 5: name autonomous expenditure and solve.* Let $A_0 = c_0 - c_1 T + i_0 + G$. Then
 $$Y = \frac{1}{1 - c_1}\,(A_0 - i_1 r).$$
+This is the IS curve. *What it says:* output equals the multiplier $\frac{1}{1-c_1}$ times all the spending that doesn't depend on income.
 
-This is the IS curve: a negative relationship between $r$ and equilibrium $Y$. Its slope (with $r$ on the vertical axis) is $-\frac{1-c_1}{i_1}$, so a larger $c_1$ or $i_1$ flattens the curve; the term $1 - c_1$ is the marginal propensity to save. A change in $A_0$ shifts the curve horizontally by $\frac{\Delta A_0}{1 - c_1}$.
+*Step 6: read off slope and shifts.* With $r$ on the vertical axis the slope is $-\frac{1-c_1}{i_1}$, so a larger $c_1$ or $i_1$ makes the curve flatter. ($1 - c_1$ is the marginal propensity to save.) A change in $A_0$ shifts the curve horizontally by $\frac{\Delta A_0}{1 - c_1}$. Notice that taxes enter $A_0$ as $-c_1 T$: a \$1 tax cut raises first-round spending by only $c_1$ dollars, because households save the rest.
+
+**Part B: the short-run-model version (Jones).**
+
+*Step 1: start from the national income identity,* $Y = C + I + G + EX - IM$.
+
+*Step 2: let each piece be a share of potential output $\bar Y$.* Consumption, government purchases, exports and imports are constant shares, and the investment share falls when the real rate $R$ is above the marginal product of capital $\bar r$:
+$$C = \bar a_c \bar Y,\quad G = \bar a_g \bar Y,\quad EX = \bar a_{ex} \bar Y,\quad IM = \bar a_{im} \bar Y,\quad \frac{I}{\bar Y} = \bar a_i - \bar b\,(R - \bar r).$$
+
+*Step 3: divide the identity by $\bar Y$ and subtract 1.*
+$$\frac{Y}{\bar Y} - 1 = \underbrace{\bar a_c + \bar a_i + \bar a_g + \bar a_{ex} - \bar a_{im} - 1}_{\bar a} - \bar b\,(R - \bar r).$$
+The left side is the output gap $\tilde Y$, which gives $\tilde Y = \bar a - \bar b\,(R - \bar r)$. In normal times the shares sum to one, so $\bar a = 0$.
+
+*Step 4: add a multiplier (optional in Jones, built into Part A).* If consumption also rises when the economy is booming, $C/\bar Y = \bar a_c + \bar x\,\tilde Y$, the same steps give
+$$\tilde Y = \frac{1}{1 - \bar x}\,\bigl[\bar a - \bar b\,(R - \bar r)\bigr].$$
+
+**Part C: the bridge.** Take Part A's curve and call output at the normal rate $\bar r$ potential output: $\bar Y = \frac{1}{1-c_1}(A_0 - i_1 \bar r)$. Subtract and divide by $\bar Y$:
+$$\frac{Y - \bar Y}{\bar Y} = -\,\underbrace{\frac{i_1}{(1 - c_1)\,\bar Y}}_{\bar b}\,(r - \bar r).$$
+If autonomous spending then changes by $\Delta A_0$, the curve shifts by $\bar a = \frac{\Delta A_0}{(1-c_1)\,\bar Y}$. With the simulator's defaults ($\bar Y = 238.3$ at $\bar r = 5\%$, multiplier 3.33, $i_1 = 50$): $\bar b = 166.7 / 238.3 \approx 0.70$, and raising $G$ by 20 is a shock of $\bar a = 66.7/238.3 \approx 28\%$. That is a far bigger shock than real economies see (the simulator's numbers are chosen to be easy to read, not realistic), but the mechanics are identical.
 
 </details>
 :::
 
 ## What the simulator showed
 
-When you dragged **G** or **T**, the *entire* curve slid horizontally — a shift, because autonomous expenditure changed at every interest rate. Note the asymmetry the overlays reveal: raising $G$ by 20 shifts output at $r = 5\%$ by $20 \times \frac{1}{1-c_1}$, but cutting $T$ by 15 shifts it by only $15 \times \frac{c_1}{1-c_1}$ — tax cuts work through consumption, so a dollar of tax cut moves spending by only $c_1$ dollars before the multiplier takes over.
+When you dragged $G$ or $T$, the entire curve slid sideways. That is a shift: autonomous spending changed, so output changed at every interest rate. In the bottom chart the same move showed up as the blue curve pulling away from the gray one, so that it no longer crossed the zero-gap line at 5%, and the readout reported a nonzero $\bar a$.
 
-When you raised the **MPC c₁** or the **interest sensitivity i₁**, the curve *rotated flatter* rather than sliding: both amplify how strongly output responds to any given change in $r$. And the marked point at $r = 5\%$ never required touching an interest-rate slider — moving along the curve is what the economy does when $r$ itself changes, which in later chapters is the central bank's job.
+The overlays show something that surprises people. Raising $G$ by 20 moves output at $r = 5\%$ by 20 × 3.33 ≈ 67. Cutting $T$ by 15 moves it by only 15 × 0.7 × 3.33 = 35. A dollar of tax cut is not a dollar of spending: households save 30 cents of it before the multiplier ever starts.
+
+When you raised the **MPC** $c_1$ or the **interest sensitivity** $i_1$, the curve tilted flatter. Both make output respond more to a given change in $r$. (Raising $c_1$ also pushes the curve outward, because the multiplier applies to everything.)
+
+One thing you never did was move the economy *along* the curve, because there is no interest-rate slider. Moving along the curve is what happens when $r$ itself changes, and in the chapters that follow, that is the central bank's job.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: equilibrium output and a balanced-budget change
+**The question.** An economy has $C = 20 + 0.8(Y - T)$, $I = 25 - 50r$, $G = 50$ and $T = 30$. The real interest rate is 5%. (a) Find equilibrium output. (b) The government raises both $G$ and $T$ by 10, so its budget balance doesn't change. What happens to output?
+
+**Step 1: find autonomous expenditure.** $A_0 = c_0 - c_1 T + i_0 + G = 20 - 0.8 \times 30 + 25 + 50 = 71$.
+
+**Step 2: find the multiplier.** $1/(1 - 0.8) = 5$.
+
+**Step 3: plug in the interest rate as a decimal.** $Y = 5 \times (71 - 50 \times 0.05) = 5 \times 68.5 = 342.5$.
+
+**Step 4: redo $A_0$ for part (b).** $G$ rises by 10, which adds 10. $T$ rises by 10, which subtracts $0.8 \times 10 = 8$. So $A_0 = 71 + 10 - 8 = 73$.
+
+**Step 5: new output.** $Y = 5 \times (73 - 2.5) = 352.5$.
+
+**Answer.** (a) $Y = 342.5$. (b) Output rises by 10, to 352.5, even though the extra spending was fully paid for with taxes.
+
+**Sanity check.** The $G$ multiplier is $1/(1-c_1) = 5$ and the tax multiplier is $-c_1/(1-c_1) = -4$. Together: $5 \times 10 - 4 \times 10 = 10$. The balanced-budget multiplier is always 1 in this model. In the simulator, set $c_1 = 0.8$ and read $Y = 342.5$; then set $G = 60$ and $T = 40$ and read 352.5. ✓
+:::
+
+::: {.im-worked}
+#### Worked example: the short-run form, a shock and a policy response
+**The question.** An economy's IS curve is $\tilde Y = \bar a - \bar b\,(R - \bar r)$ with $\bar b = 0.5$ and $\bar r = 2\%$. It starts with $\bar a = 0$ and $R = 2\%$. (a) The central bank raises the real rate to 4%. What is the output gap? (b) Instead, a housing bust hits: $\bar a = -2\%$, with $R$ still at 2%. What is the gap? (c) What real rate would the central bank need to set to bring output back to potential after the bust?
+
+**Step 1: part (a), plug in.** $\tilde Y = 0 - 0.5 \times (4\% - 2\%) = -1\%$. Output is 1% below potential. This is a movement *along* the curve.
+
+**Step 2: part (b), plug in.** $\tilde Y = -2\% - 0.5 \times (2\% - 2\%) = -2\%$. The curve has *shifted* left by 2 percentage points.
+
+**Step 3: part (c), set the gap to zero and solve for $R$.** $0 = -2\% - 0.5 \times (R - 2\%)$, so $R - 2\% = -4\%$ and $R = -2\%$.
+
+**Answer.** (a) −1%. (b) −2%. (c) The bank needs a real rate of −2%, four points below normal.
+
+**Sanity check.** Each point of $R$ buys half a point of output, so closing a 2-point gap takes a 4-point cut. ✓ A negative real rate is possible when inflation is higher than the bank's interest rate, but it can be hard to reach when inflation is low, which is one reason deep demand slumps are hard to fix with interest rates alone.
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: mortgage rates and home building, 2022–23
+Home building is one of the most interest-sensitive kinds of investment, because almost every house is bought with a long loan. In early 2022 the Federal Reserve began raising its policy rate, from about 0.1% in February 2022 to about 5.3% by August 2023. The average 30-year mortgage rate went from about 3.2% in the first week of January 2022 to about 7.1% in late October 2022.
+
+Residential investment, adjusted for inflation, fell from about \$892 billion (annual rate) in the first quarter of 2022 to about \$748 billion a year later. That is a drop of about 16%. This is the IS curve's first link working as advertised: a higher interest rate, less investment.
+
+Two cautions. Mortgage rates are nominal, and inflation was high in 2022, so the *real* rate rose by less than those numbers suggest at first. And total US output did not fall over this period, because other kinds of spending held up. In IS-curve language, the economy moved up along the curve while positive demand shocks pushed the curve right. The curve tells you what interest rates do *holding everything else fixed*. In real data, everything else is rarely fixed.
+
+*Sources: FRED series FEDFUNDS (Federal Reserve), MORTGAGE30US (Freddie Mac) and PRFIC1 (Bureau of Economic Analysis, chained 2017 dollars).*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"The interest rate fell, so the IS curve shifts right."** No — $r$ is on the axis. A change in $r$ is a *movement along* the IS curve, not a shift of it. Only changes in things *not* on the axes — $c_0$, $i_0$, $G$, $T$ — shift the curve. This is exactly the "shift vs. movement along" discipline from supply-and-demand diagrams, and it is the single most common IS-curve error on exams.
+**"The interest rate fell, so the IS curve shifts right."** This is the most common IS-curve mistake on exams. The interest rate is on the vertical axis, so a change in it moves the economy *along* the curve to a different point. Only changes in things that are *not* on an axis ($c_0$, $i_0$, $G$, $T$, or $\bar a$ in the textbook form) shift the curve. It's the same rule as "a change in price moves you along the demand curve."
 :::
 
 ::: {.im-confusion}
-**"The IS curve shows the demand for goods falling as their price rises."** The IS curve is not a demand curve, and $r$ is not a price of goods. Every point on the curve is a full goods-market *equilibrium* — output already equals planned spending there. The curve answers: "if the real interest rate were $r$, what output would the goods market settle at?" Which point the economy actually occupies is determined elsewhere (by monetary policy or the money market), not by the IS curve alone.
+**"The IS curve is a demand curve for goods, and $r$ is their price."** It looks like one, but each point on it is already a full equilibrium: output equals planned spending there. The curve answers a narrower question: "if the real interest rate were this, where would output settle?" It can't tell you which point the economy is actually at. For that you need to know the interest rate, and that comes from the central bank.
+:::
+
+::: {.im-confusion}
+**"A \$20 billion tax cut and \$20 billion of government purchases do the same thing."** Not in this model. Government purchases are spending from the first dollar. A tax cut puts money in pockets, and households save part of it. With an MPC of 0.7, the purchases shift the curve by 20 × 3.33 ≈ 67 and the tax cut by 20 × 0.7 × 3.33 ≈ 47.
+:::
+
+::: {.im-confusion}
+**"My textbook's IS curve has an output gap and an $\bar a$. This page has $Y$ and $A_0$. They must be different models."** They are the same curve measured two ways. One reports output in levels, the other as a percent of normal. A change in $A_0$ here is a demand shock $\bar a$ there. The bottom chart of the simulator shows the conversion.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked (compute).** You get a consumption function, an investment function, $G$, $T$ and $r$, and are asked for equilibrium $Y$. Find $A_0$, find the multiplier, multiply. Then a follow-up changes $G$ or $T$ and asks for the new $Y$.
+- **How it's asked (short-run form).** "Suppose $\bar a = 0$, $\bar b = 0.5$, $\bar r = 2\%$ and the Fed raises $R$ to 5%. What is short-run output?" Plug in: $\tilde Y = -0.5 \times 3\% = -1.5\%$.
+- **How it's asked (graph).** "Show the effect of a fall in consumer confidence" (shift left) or "show the effect of the Fed raising the real rate" (move up along the curve). Label both axes and say in words which of the two you did.
+- **Trap: percent vs. decimal.** In $I = i_0 - i_1 r$, use $r = 0.05$ for 5%, not 5.
+- **Trap: the tax term.** Taxes enter $A_0$ as $-c_1 T$, not $-T$.
+- **Trap: shift vs. movement.** If the thing that changed is on an axis, move along. If it isn't, shift.
+- **If you only remember three things:** (1) higher real rate → less investment → lower output, so the curve slopes down; (2) $r$ moves you along the curve, everything else shifts it; (3) spending multiplier $\frac{1}{1-c_1}$, tax multiplier $\frac{-c_1}{1-c_1}$.
 :::
 
 ## Self-check
@@ -148,23 +336,49 @@ When you raised the **MPC c₁** or the **interest sensitivity i₁**, the curve
 Which of the following shifts the IS curve to the right?
 
 <details><summary>a\) A fall in the real interest rate</summary>
-No — $r$ is on the vertical axis, so a fall in $r$ is a movement *along* the curve to a higher-output point, not a shift.
+No. $r$ is on the vertical axis, so a fall in $r$ moves the economy *along* the curve to a point with more output. The curve itself stays where it is.
 </details>
-<details><summary>b\) An increase in government purchases G</summary>
-**Correct**. Higher $G$ raises autonomous expenditure $A_0$, so equilibrium output is higher at *every* interest rate — the whole curve moves right by $\Delta G/(1-c_1)$.
+<details><summary>b\) An increase in government purchases $G$</summary>
+**Correct.** Higher $G$ raises autonomous expenditure $A_0$, so equilibrium output is higher at *every* interest rate. The whole curve moves right by $\Delta G/(1-c_1)$.
 </details>
-<details><summary>c\) An increase in the MPC c₁</summary>
-Not a parallel shift — a higher $c_1$ raises the multiplier, which *rotates* the curve (flatter, and stretched away from the vertical axis). It changes the slope, not just the position.
+<details><summary>c\) An increase in taxes $T$</summary>
+No. Higher taxes leave households with less income to spend, so autonomous expenditure $A_0$ falls by $c_1 \Delta T$ and the curve shifts *left*, by $c_1 \Delta T/(1-c_1)$.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Using the simulator above, set **c₀ = 20, c₁ = 0.75, i₀ = 25, i₁ = 50, G = 50, T = 40** (overlay: None). What output does the labeled point at $r = 5\%$ report?
+Using the simulator above, set **$c_0 = 20$, $c_1 = 0.75$, $i_0 = 25$, $i_1 = 50$, $G = 50$, $T = 40$** (overlay: None). What output does the labeled point at $r = 5\%$ report?
 
 <details><summary>Reveal answer</summary>
-$A_0 = 20 - 0.75 \times 40 + 25 + 50 = 65$ and the multiplier is $1/(1-0.75) = 4$, so $Y = 4 \times (65 - 50 \times 0.05) = 4 \times 62.5 = \mathbf{250}$. The point should read **Y = 250.0 at r = 5%**.
+$A_0 = 20 - 0.75 \times 40 + 25 + 50 = 65$ and the multiplier is $1/(1-0.75) = 4$, so $Y = 4 \times (65 - 50 \times 0.05) = 4 \times 62.5 = \mathbf{250}$. The point should read **$Y$ = 250.0 at $r$ = 5%**.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+An economy's IS curve is $\tilde Y = \bar a - \bar b\,(R - \bar r)$ with $\bar b = 0.5$ and $\bar r = 2\%$. A boom in business confidence gives $\bar a = +1\%$, and the central bank sets the real rate at $R = 5\%$. What is the output gap?
+
+<details><summary>Reveal answer</summary>
+$\tilde Y = 1\% - 0.5 \times (5\% - 2\%) = 1\% - 1.5\% = \mathbf{-0.5\%}$. The demand shock pushes output up by 1%, but the high real rate pulls it down by 1.5%, so output ends up half a percent below potential.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+The MPC is 0.75. The government wants to raise output by 80 at the current interest rate. Which policy does it?
+
+<details><summary>a\) Raise $G$ by 80</summary>
+No. That ignores the multiplier, $1/(1 - 0.75) = 4$. Raising $G$ by 80 would raise output by 320.
+</details>
+<details><summary>b\) Raise $G$ by 20</summary>
+**Correct.** The spending multiplier is 4, so $\Delta Y = 4 \times 20 = 80$. A tax cut would need to be bigger to do the same job: the tax multiplier is $0.75 \times 4 = 3$, so it would take a cut of about 26.7.
+</details>
+<details><summary>c\) Cut $T$ by 20</summary>
+No. Households save a quarter of the tax cut, so first-round spending rises by only 15, and output rises by $4 \times 15 = 60$, not 80.
 </details>
 </div>
 

@@ -5,29 +5,53 @@ subtitle: "Consumption smoothing, the Euler equation, and why interest rates til
 
 {{< include ../_includes/generated/two_period_consumption-prereqs.md >}}
 
+::: {.im-hook}
+In spring 2008 the US government sent stimulus payments to households, hoping people would spend them. That May, the share of after-tax income that Americans saved jumped from 2.4% to 6.8%. In April 2020, with another round of checks arriving, it hit 31.8%, the highest on record. Why would people save money that was handed to them to spend? This chapter builds the model that predicts it, and shows you where the model falls short.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — A forward-looking agent splits *lifetime wealth* between today and tomorrow. The interest rate sets the price of today vs tomorrow; a patient agent (β close to 1) smooths more evenly. The optimal split is $c_1^* = W/(1+\beta)$ where $W = y_1 + y_2/(1+r)$.
+**The big idea.** A forward-looking person doesn't spend each period's income as it arrives. They add up everything they'll ever earn, valued in today's dollars, and spread it across time. The interest rate is the price of spending today versus tomorrow, and patience ($\beta$) decides how they tilt the path. With log utility the answer is simple: spend the fraction $1/(1+\beta)$ of [lifetime wealth]{.im-glossary-term} today, where $W = y_1 + y_2/(1+r)$.
 :::
 
 ## You'll be able to
 
-- Compute lifetime wealth $W$ and the closed-form optimal consumption pair $(c_1^*, c_2^*)$.
-- Explain why the agent is a *saver* (c₁ < y₁) vs a *borrower* (c₁ > y₁) depending on parameters.
-- Decompose an interest-rate change into a substitution effect and an income effect, and predict which dominates for savers vs borrowers.
+- Compute lifetime wealth $W$ and the best consumption pair $(c_1^*, c_2^*)$, and say whether the person is a saver or a borrower.
+- Derive and read the [Euler equation]{.im-glossary-term} $c_2 = \beta(1+r)c_1$ and say when consumption rises, falls or stays flat over time.
+- Predict how a change in the interest rate moves the budget line and the best choice, using income and substitution effects.
+- Explain why a one-time windfall changes spending less than a permanent raise, and what that implies for stimulus checks.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: at the starting settings the person earns $y_1 = 80$ today and $y_2 = 120$ tomorrow, and chooses to consume about 94.5 today. That is more than today's income, so they are **borrowing** against tomorrow's income. Now raise the **interest rate** $r$ from 0.10 to 0.30. What happens to consumption today, $c_1^*$?
+
+<details><summary>a\) It rises, because a higher interest rate means more income</summary>
+No. A higher rate pays more only to someone who is *saving*. This person is borrowing, so a higher rate makes their loan more expensive. Raise **$r$** to 0.30 below and watch the optimum dot move against the gray comparison run.
+</details>
+<details><summary>b\) It stays the same, because the interest rate only matters to savers</summary>
+No. Borrowers pay the interest rate too: every unit borrowed today costs $1 + r$ units of tomorrow's income. Raise **$r$** to 0.30 below and watch the budget line rotate around the gold endowment square.
+</details>
+<details><summary>c\) It falls, from about 94.5 to about 86</summary>
+**Correct.** Borrowing now costs more, and tomorrow's income of 120 is worth less in today's terms (lifetime wealth $W$ falls from 189 to 172), so the person borrows less and consumes less today. Raise **$r$** to 0.30 below and compare the optimum dot with the faded comparison dot.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Drag a slider — the budget line and indifference curve update live
+Drag a slider. The budget line, the indifference curve and the best choice update as you go.
 :::
 
 ```{ojs}
 //| echo: false
-viewof y1   = Inputs.range([20, 150], {value: 80, step: 5, label: "income today y₁"})
-viewof y2   = Inputs.range([20, 150], {value: 120, step: 5, label: "income tomorrow y₂"})
-viewof r    = Inputs.range([0, 0.5], {value: 0.10, step: 0.01, label: "interest rate r"})
-viewof beta = Inputs.range([0.5, 1.0], {value: 1.0, step: 0.01, label: "discount factor β"})
+viewof y1   = Inputs.range([20, 150], {value: 80, step: 5, label: html`income today ${math`y_1`}`})
+viewof y2   = Inputs.range([20, 150], {value: 120, step: 5, label: html`income tomorrow ${math`y_2`}`})
+viewof r    = Inputs.range([0, 0.5], {value: 0.10, step: 0.01, label: html`interest rate ${math`r`}`})
+viewof beta = Inputs.range([0.5, 1.0], {value: 1.0, step: 0.01, label: html`discount factor ${math`\beta`}`})
+viewof pinA = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 W = y1 + y2 / (1 + r)
 c1star = W / (1 + beta)
@@ -55,71 +79,235 @@ indiff = {
   return pts;
 }
 
-Plot.plot({
-  marginLeft: 55,
-  x: {label: "consumption today c₁ →", domain: [0, 1.6 * W]},
-  y: {label: "consumption tomorrow c₂", grid: true, domain: [0, 1.8 * W]},
-  marks: [
-    Plot.line(budget, {x: "c1", y: "c2", stroke: "var(--im-accent)", strokeWidth: 2}),
-    Plot.line(indiff, {x: "c1", y: "c2", stroke: "var(--im-sim)", strokeWidth: 2}),
-    Plot.dot([{c1: y1, c2: y2}], {x: "c1", y: "c2", r: 5, fill: "var(--im-warn)", symbol: "square"}),
-    Plot.text([{c1: y1, c2: y2}], {x: "c1", y: "c2", text: () => "endowment (y₁,y₂)", dx: -16, dy: -10, textAnchor: "end", fill: "var(--im-warn)"}),
-    Plot.dot([{c1: c1star, c2: c2star}], {x: "c1", y: "c2", r: 5, fill: "var(--im-accent)"}),
-    Plot.text([{c1: c1star, c2: c2star}], {x: "c1", y: "c2", text: () => `optimum (${c1star.toFixed(1)}, ${c2star.toFixed(1)})`, dx: 12, dy: 14, textAnchor: "start", fill: "var(--im-accent)"})
-  ]
-})
+{
+  const base = pinned("two_period_consumption-1", {budget, c1star, c2star, W}, pinA);
+  const Wmax = Math.max(W, base.W);
+  // Euler line c2 = β(1+r)·c1, drawn from the origin to the edge of the frame
+  const eulerEnd = Math.min(1.6 * Wmax, (1.8 * Wmax) / (beta * (1 + r)));
+  return mathSvg(Plot.plot({
+    marginLeft: 55,
+    x: {label: "consumption today $c_1$ →", domain: [0, 1.6 * Wmax]},
+    y: {label: "consumption tomorrow $c_2$", grid: true, domain: [0, 1.8 * Wmax]},
+    marks: [
+      Plot.line(base.budget, {x: "c1", y: "c2", ...ghost}),
+      Plot.dot([{c1: base.c1star, c2: base.c2star}], {x: "c1", y: "c2", r: 5, fill: "var(--im-fg-muted)", fillOpacity: 0.5}),
+      Plot.line([{c1: 0, c2: 0}, {c1: eulerEnd, c2: beta * (1 + r) * eulerEnd}], {x: "c1", y: "c2", stroke: "var(--im-fg-muted)", strokeDasharray: "2 3", strokeWidth: 1.25}),
+      Plot.text([{c1: eulerEnd, c2: beta * (1 + r) * eulerEnd}], {x: "c1", y: "c2", text: () => "Euler line", dx: -6, dy: 12, textAnchor: "end", fill: "var(--im-fg-muted)"}),
+      Plot.line(budget, {x: "c1", y: "c2", stroke: "var(--im-accent)", strokeWidth: 2}),
+      Plot.line(indiff, {x: "c1", y: "c2", stroke: "var(--im-sim)", strokeWidth: 2}),
+      Plot.dot([{c1: y1, c2: y2}], {x: "c1", y: "c2", r: 5, fill: "var(--im-warn)", symbol: "square"}),
+      Plot.text([{c1: y1, c2: y2}], {x: "c1", y: "c2", text: () => "endowment $(y_1, y_2)$", dx: -16, dy: -10, textAnchor: "end", fill: "var(--im-warn)"}),
+      Plot.dot([{c1: c1star, c2: c2star}], {x: "c1", y: "c2", r: 5, fill: "var(--im-accent)"}),
+      Plot.text([{c1: c1star, c2: c2star}], {x: "c1", y: "c2", text: () => `optimum (${c1star.toFixed(1)}, ${c2star.toFixed(1)})`, dx: 12, dy: 14, textAnchor: "start", fill: "var(--im-accent)"})
+    ]
+  }));
+}
+
+saving_tp = y1 - c1star
+
+md`Lifetime wealth ${math`W`} = **${W.toFixed(1)}**. Best choice: ${math`c_1^*`} = **${c1star.toFixed(1)}**, ${math`c_2^*`} = **${c2star.toFixed(1)}**. Saving today is ${math`y_1 - c_1^*`} = **${saving_tp.toFixed(1)}**, so this person ${Math.abs(saving_tp) < 0.05 ? "neither saves nor borrows" : saving_tp > 0 ? "is a **saver**" : "is a **borrower**"}. Consumption ${Math.abs(beta * (1 + r) - 1) < 1e-9 ? "is flat" : beta * (1 + r) > 1 ? "rises" : "falls"} over time because ${math`\beta(1+r)`} = ${(beta * (1 + r)).toFixed(3)}.`
 ```
 
-**Blue line** = intertemporal budget constraint; **red curve** = indifference curve at the optimum; **gold square** = endowment point (y₁, y₂); **blue dot** = optimal bundle (c₁\*, c₂\*).
+**Blue line**: the budget line, every pair $(c_1, c_2)$ the person can just afford. **Red curve**: the indifference curve through the best choice. **Gold square**: the endowment $(y_1, y_2)$, what they'd consume if they never saved or borrowed. **Blue dot**: the best choice $(c_1^*, c_2^*)$. The **dotted gray ray** from the origin is the Euler line, where the tilt between today and tomorrow is right. The best choice is where it crosses the budget line. The **gray dashed line** and **faded gray dot** are a comparison run of the budget line and the best choice: they start at the default settings, and *Pin this run* replaces them with whatever is on screen.
 :::
 
 ## Core intuition
 
-An agent lives two periods. They receive income $y_1$ today and $y_2$ tomorrow, and can borrow or lend at interest rate $r$. Saving a dollar today earns $(1+r)$ tomorrow; borrowing a dollar today costs $(1+r)$ tomorrow. All affordable pairs satisfy the [intertemporal budget constraint]{.im-glossary-term}: $c_1 + c_2/(1+r) = W$.
+Think about a college senior. This year they earn 80 (in thousands, or whatever unit you like) from a part-time job. Next year, with a degree, they'll earn 120. Should they live on 80 now and 120 later?
 
-The budget line is drawn in $(c_1, c_2)$ space with slope $-(1+r)$ and passes through the endowment point $(y_1, y_2)$. When $r$ rises, the line *rotates* about that endowment point — steeper slope, same pivot. [Consumption smoothing]{.im-glossary-term} is the force pulling the agent away from the endowment: with log utility the agent prefers a balanced bundle over an extreme one, so they trade across time until the [Euler equation]{.im-glossary-term} holds at the tangency.
+Most people wouldn't want to. An extra dollar matters more when you have little than when you have plenty, so you're better off moving some spending from the rich year to the lean year. That is [consumption smoothing]{.im-glossary-term}, and it's why students take out loans and why workers save for retirement.
+
+The model has three ingredients.
+
+**1. What you can afford.** You can move money across time by saving or borrowing at the interest rate $r$. Save a dollar today and you get $1+r$ dollars tomorrow. Borrow a dollar today and you repay $1+r$ tomorrow. To compare income at different dates, convert tomorrow's income into today's dollars: 120 tomorrow at a 10% interest rate is worth 120 / 1.10 = 109.09 today, because that is what you'd need to put in the bank today to have 120 tomorrow. This is its [present value]{.im-glossary-term}. Add today's income and you get lifetime wealth: $W = 80 + 109.09 = 189.09$. The [intertemporal budget constraint]{.im-glossary-term} says the present value of what you consume can't exceed $W$.
+
+On the graph this is the blue line. It always passes through the endowment point $(y_1, y_2)$, since consuming your income each period is always possible. Its slope is $-(1+r)$: give up one unit today, get $1+r$ tomorrow.
+
+**2. What you want.** The person values consumption in both periods, with tomorrow's happiness weighted by a [discount factor]{.im-glossary-term} $\beta$ (beta) between 0 and 1. $\beta = 1$ means they care about tomorrow exactly as much as today. A lower $\beta$ means more impatience.
+
+**3. The best choice.** At the best point, the rate at which the person is *willing* to trade today for tomorrow equals the rate at which the market *lets* them, $1+r$. With log utility that condition is the Euler equation, $c_2 = \beta(1+r)c_1$. It tells you the tilt of the path. If $\beta(1+r) = 1$, consumption is the same in both periods. If the interest rate is high enough to outweigh impatience, $\beta(1+r) > 1$ and consumption rises over time. Otherwise it falls.
+
+Put the tilt together with the budget and you get a simple rule: consume $c_1^* = W/(1+\beta)$ today. For our student with $\beta = 1$, that's 189.09 / 2 = 94.55 today. They earn 80, so they borrow 14.55.
+
+Notice what's missing from that formula. Today's consumption depends on lifetime wealth $W$. *When* the income arrives doesn't matter, only its present value. That's the result behind the stimulus-check puzzle, and we'll come back to it.
+
+### What a higher interest rate does
+
+This is the part students find hardest, so take it slowly. When $r$ rises, two things happen.
+
+- **Substitution effect.** Spending today becomes more expensive relative to spending tomorrow, because each dollar not spent today now turns into more dollars tomorrow. This pushes everyone to consume less today.
+- **Income effect.** A higher rate changes how well off you are, and the direction depends on which side of the market you're on. A saver earns more on their savings and is better off, which pushes them to consume more in both periods. A borrower pays more on their loan and is worse off, which pushes them to consume less in both periods.
+
+For a **borrower**, both effects point the same way: consume less today.
+
+For a **saver**, the substitution effect says consume less today and the income effect says consume more. In general, with other utility functions, either one can win, and that's the answer most exams want: "ambiguous for a saver".
+
+With the **log utility** this chapter uses, you can say more. Look at the rule $c_1^* = W/(1+\beta)$. The fraction of lifetime wealth spent today, $1/(1+\beta)$, has no $r$ in it. The interest rate matters only through $W = y_1 + y_2/(1+r)$, and a higher $r$ makes $W$ smaller because tomorrow's income $y_2$ is worth less in today's dollars. So with log utility, a higher interest rate lowers today's consumption for anyone who has income tomorrow, savers included.
+
+In terms of the two effects: for a log-utility saver, the substitution effect is the stronger one whenever some income arrives tomorrow. The two cancel exactly only in the special case $y_2 = 0$, when all income arrives today. The reason is that the income effect grows with the amount you save. The more of your income comes tomorrow, the less you need to save, and the less a higher rate does for you.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math (full derivation)</summary>
 
-**Setup.** Maximize $U(c_1, c_2) = \ln c_1 + \beta \ln c_2$ subject to the [intertemporal budget constraint]{.im-glossary-term}:
+**Step 1: write the budget for each period.** Let $c_1, c_2$ be consumption today and tomorrow, $y_1, y_2$ income today and tomorrow, $r$ the real interest rate, and $s$ saving today (negative if borrowing):
+$$c_1 + s = y_1, \qquad c_2 = y_2 + (1+r)s.$$
+*In words:* today's income is either consumed or saved. Tomorrow you consume tomorrow's income plus your savings with interest.
+
+**Step 2: combine them into one lifetime constraint.** Solve the second equation for $s$ and substitute into the first:
 $$c_1 + \frac{c_2}{1+r} = y_1 + \frac{y_2}{1+r} \equiv W.$$
+*In words:* the present value of lifetime consumption equals the present value of lifetime income, which we call lifetime wealth $W$. Rearranged as $c_2 = (1+r)(W - c_1)$, it is a straight line with slope $-(1+r)$ through the endowment point $(y_1, y_2)$.
 
-**Optimality.** The MRS between $c_1$ and $c_2$ is
+**Step 3: write down preferences.** The person maximizes
+$$U(c_1, c_2) = \ln c_1 + \beta \ln c_2,$$
+where $\beta$ is the discount factor ($0 < \beta \le 1$). The log function gives diminishing marginal utility: each extra unit of consumption adds less happiness than the one before. That is what makes smoothing attractive.
+
+**Step 4: find the tangency condition.** The marginal rate of substitution (MRS) is how many units of $c_2$ the person would give up for one more unit of $c_1$:
 $$\text{MRS} = \frac{\partial U/\partial c_1}{\partial U/\partial c_2} = \frac{1/c_1}{\beta/c_2} = \frac{c_2}{\beta c_1}.$$
-Setting MRS $= 1+r$ (slope of budget line, in absolute value) gives the [Euler equation]{.im-glossary-term}:
-$$\frac{c_2}{\beta c_1} = 1+r \implies c_2 = \beta(1+r)\, c_1.$$
+At the best choice the MRS equals the slope of the budget line (in absolute value), $1+r$:
+$$\frac{c_2}{\beta c_1} = 1+r \quad\Longrightarrow\quad c_2 = \beta(1+r)\, c_1.$$
+This is the Euler equation for log utility. For a general utility function $u$ it reads $u'(c_1) = \beta(1+r)\,u'(c_2)$: the happiness lost by giving up a unit today equals the discounted happiness gained from the $1+r$ units it becomes tomorrow.
+*Why the tangency:* if MRS were greater than $1+r$, the person would value consumption today more than the market charges for it, and should consume more today. If it were less, they should save more. Only at equality is there nothing to gain from shifting.
 
-**Reading the Euler equation.** Rearranged as $c_2/c_1 = \beta(1+r)$, it pins down the *growth rate* of consumption, not its level: patience ($\beta$) and the market return ($1+r$) jointly determine how tilted the path is. If $\beta(1+r) > 1$ the return to waiting outweighs impatience and consumption rises over time; if $\beta(1+r) = 1$ the path is perfectly flat ($c_1 = c_2$); if $\beta(1+r) < 1$ impatience wins and consumption falls.
+**Step 5: read the Euler equation.** Written as $c_2/c_1 = \beta(1+r)$, it fixes the *growth* of consumption and says nothing yet about its level. If $\beta(1+r) > 1$ consumption rises over time. If $\beta(1+r) = 1$ it is flat ($c_1 = c_2$). If $\beta(1+r) < 1$ it falls. On the graph, the points satisfying it form a ray from the origin with slope $\beta(1+r)$: the Euler line.
 
-**Geometric reading (the Euler line).** In $(c_1, c_2)$ space, the set of bundles satisfying MRS $= 1+r$ is a ray through the origin with slope $\beta(1+r)$. The optimum is the single point where three objects meet: the budget line (affordability), the Euler line (optimal tilt), and the highest attainable indifference curve (tangency). Solving the model is just intersecting the first two.
+**Step 6: solve for the levels.** Substitute $c_2 = \beta(1+r)c_1$ into the lifetime constraint:
+$$c_1 + \frac{\beta(1+r)c_1}{1+r} = W \;\Longrightarrow\; c_1(1+\beta) = W \;\Longrightarrow\; c_1^* = \frac{W}{1+\beta}, \qquad c_2^* = \beta(1+r)\,c_1^* = \frac{\beta(1+r)W}{1+\beta}.$$
+*In words:* spend the fraction $1/(1+\beta)$ of lifetime wealth today and carry the rest forward with interest. Geometrically, the solution is where the Euler line crosses the budget line, and the indifference curve is tangent to the budget line there.
 
-**Closed form.** Substitute $c_2 = \beta(1+r)c_1$ into the budget constraint:
-$$c_1 + \frac{\beta(1+r)c_1}{1+r} = W \implies c_1(1+\beta) = W \implies c_1^* = \frac{W}{1+\beta}.$$
-Then $c_2^* = \beta(1+r)\,c_1^*$. Period-1 saving is $s = y_1 - c_1^*$: the agent is a *saver* if $s > 0$ and a *borrower* if $s < 0$.
+**Step 7: saving.** $s^* = y_1 - c_1^*$. The person is a saver if $s^* > 0$ and a borrower if $s^* < 0$.
 
-**Parity check** ($y_1=80$, $y_2=120$, $r=0.10$, $\beta=1$):
+**Step 8: the effect of the interest rate.** Write $c_1^*$ out in full and differentiate with respect to $r$:
+$$c_1^* = \frac{1}{1+\beta}\left(y_1 + \frac{y_2}{1+r}\right), \qquad \frac{\partial c_1^*}{\partial r} = -\frac{1}{1+\beta}\cdot\frac{y_2}{(1+r)^2} \le 0.$$
+*In words:* with log utility, a higher interest rate never raises today's consumption. It lowers it whenever $y_2 > 0$, and the size of the fall depends only on how much income arrives tomorrow. If $y_2 = 0$ the derivative is zero: the substitution effect and the income effect cancel exactly. For tomorrow, $c_2^* = \beta[(1+r)y_1 + y_2]/(1+\beta)$, which rises with $r$ whenever $y_1 > 0$.
+
+This exact cancellation is special to log utility. With a utility function that is more curved than log, people are less willing to shift consumption across time, the income effect is stronger, and a saver with little future income can consume *more* today when $r$ rises. With one that is less curved, the substitution effect is stronger. That is why the general answer for a saver is "ambiguous".
+
+**Step 9: check with numbers** ($y_1=80$, $y_2=120$, $r=0.10$, $\beta=1$):
 $$W = 80 + \frac{120}{1.1} \approx 189.09, \quad c_1^* = \frac{189.09}{2} \approx 94.55, \quad c_2^* = 1.1 \times 94.55 \approx 104.0.$$
-Since $c_1^* = 94.55 > y_1 = 80$, saving is $s = 80 - 94.55 \approx -14.5 < 0$: the agent is a **borrower** in period 1.
+Since $c_1^* = 94.55 > y_1 = 80$, saving is $80 - 94.55 \approx -14.5$: the person borrows in period 1. These are the simulator's starting values.
+
+**Extension: what if you can't borrow?** Add the constraint $c_1 \le y_1$. If the unconstrained choice has $c_1^* > y_1$, as it does for the student above, the best the person can do is consume all of today's income: $c_1 = y_1$, $c_2 = y_2$. Now today's consumption depends on today's income one-for-one, and the timing of income matters a great deal.
 
 </details>
 :::
 
 ## What the simulator showed
 
-When you raised **r**, the budget line rotated *clockwise* about the endowment square — a higher return to saving makes tomorrow's consumption cheaper relative to today's. For a *saver* (c₁ < y₁), the substitution effect pushes c₁ down further and the income effect pushes it up (they earn more on their existing savings), so the net effect is ambiguous. For a *borrower* (c₁ > y₁), both effects reduce today's consumption.
+When you raised **$r$** from 0.10 to 0.30, the budget line got steeper and turned around the gold endowment square. The endowment is still affordable at any interest rate, so the line pivots there. The best choice moved from (94.5, 104.0) to (86.2, 112.0). The readout shows lifetime wealth falling from 189.1 to 172.3 and borrowing shrinking from 14.5 to 6.2.
 
-When you made the agent more patient (β → 1), the optimum shifted left toward equal consumption across periods — the hallmark of [consumption smoothing]{.im-glossary-term}.
+Now turn the person into a saver. Set **$y_1 = 120$** and **$y_2 = 80$** with $r$ back at 0.10: the best choice is (96.4, 106.0), and they save 23.6. Raise $r$ to 0.30 and $c_1^*$ falls to 90.8, less of a drop than the borrower's. Tomorrow's income is smaller here, so there's less of it to lose value. Push it further with **$y_1 = 150$, $y_2 = 20$**: $c_1^*$ moves only from 84.1 to 82.7. That's the log-utility result from above. Today's consumption responds to $r$ only through the present value of tomorrow's income, so the less income arrives tomorrow, the smaller the response.
+
+Set **$r = 0$** with the original incomes (80, 120) and $\beta = 1$. The best choice is (100, 100): perfectly flat consumption out of a lopsided income, because $\beta(1+r) = 1$. That is consumption smoothing in its purest form.
+
+Finally, lower **$\beta$** from 1.0 to 0.9 (with $r = 0.10$). The person is now more impatient. The Euler line gets flatter, and the best choice slides down the budget line to (99.5, 98.5): more today, less tomorrow, and more borrowing.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: solve the model from scratch
+**The question.** A person earns $y_1 = 80$ today and $y_2 = 120$ tomorrow. The real interest rate is $r = 0.10$ and $\beta = 1$. Utility is $\ln c_1 + \beta \ln c_2$. Find lifetime wealth, consumption in each period and saving. Is the person a saver or a borrower?
+
+**Step 1: lifetime wealth.** Convert tomorrow's income into today's terms and add: $W = 80 + 120/1.10 = 80 + 109.09 = 189.09$.
+
+**Step 2: the Euler equation.** $c_2 = \beta(1+r)c_1 = 1.10\,c_1$. Consumption will grow 10% between the periods.
+
+**Step 3: plug into the budget constraint.** $c_1 + c_2/1.10 = 189.09$ becomes $c_1 + c_1 = 189.09$, so $c_1^* = 94.55$. (Or use the shortcut $c_1^* = W/(1+\beta)$.)
+
+**Step 4: consumption tomorrow.** $c_2^* = 1.10 \times 94.55 = 104.0$.
+
+**Step 5: saving.** $s = y_1 - c_1^* = 80 - 94.55 = -14.55$. Negative saving is borrowing.
+
+**Answer.** $W = 189.09$, $c_1^* = 94.55$, $c_2^* = 104.0$. The person borrows 14.55 today.
+
+**Sanity check.** Does period 2 add up? They repay $14.55 \times 1.10 = 16.0$ out of income of 120, leaving 104.0 ✓. The simulator's starting position shows the optimum at (94.5, 104.0).
+:::
+
+::: {.im-worked}
+#### Worked example: the interest rate rises
+**The question.** Same person. The interest rate rises from 10% to 20%. What happens to $c_1^*$, $c_2^*$ and borrowing? Explain using income and substitution effects.
+
+**Step 1: recompute lifetime wealth.** $W = 80 + 120/1.20 = 80 + 100 = 180$. It fell from 189.09, because tomorrow's 120 is worth less today.
+
+**Step 2: consumption today.** $c_1^* = 180/2 = 90$, down from 94.55.
+
+**Step 3: consumption tomorrow.** $c_2^* = 1.20 \times 90 = 108$, up from 104.
+
+**Step 4: borrowing.** $s = 80 - 90 = -10$. They still borrow, but 10 where it used to be 14.55.
+
+**Answer.** $c_1^*$ falls to 90, $c_2^*$ rises to 108, borrowing falls to 10.
+
+**Explain it.** The person is a borrower. The substitution effect says consume less today, since today's consumption now costs more in terms of tomorrow's. The income effect also says consume less today, since a borrower facing a higher rate is worse off. Both push $c_1$ down, so the fall is unambiguous. For $c_2$ the two effects conflict (substitution says more, income says less), and here substitution wins.
+
+**Sanity check.** Period 2: repay $10 \times 1.20 = 12$ out of 120, leaving 108 ✓. Set $r = 0.20$ in the simulator and the optimum reads (90.0, 108.0).
+:::
+
+::: {.im-worked}
+#### Worked example: a one-time check versus a permanent raise
+**The question.** Start again from $y_1 = 80$, $y_2 = 120$, $r = 0.10$, $\beta = 1$. (a) The government sends a one-time payment of 10 today. How much of it is spent today? (b) Suppose income were 10 higher in *both* periods. How much does today's consumption rise?
+
+**Step 1: the one-time payment.** $y_1$ becomes 90. $W = 90 + 109.09 = 199.09$, up by 10. $c_1^* = 199.09/2 = 99.55$, up by 5.0 from 94.55.
+
+**Step 2: where the rest goes.** $c_2^* = 1.10 \times 99.55 = 109.5$, up by 5.5. The person uses the other 5 to borrow less today (9.55, down from 14.55), which leaves 5.5 more to spend tomorrow.
+
+**Step 3: the permanent raise.** $y_1 = 90$ and $y_2 = 130$. $W = 90 + 130/1.10 = 208.18$, up by 19.09. $c_1^* = 104.09$, up by 9.55.
+
+**Answer.** (a) Half of the one-time payment, 5 out of 10, is spent today. (b) A permanent raise of 10 lifts today's consumption by 9.55, almost the full amount.
+
+**What it tells you.** The fraction of extra income that gets spent is the [marginal propensity to consume]{.im-glossary-term}. In this model it is small for temporary income and close to 1 for permanent income. Here "small" is one half because life has only two periods. Spread a windfall over 40 or 50 years of remaining life and the model says only a few percent of it should be spent in the first year.
+
+**Sanity check.** Set $y_1 = 90$ in the simulator: the optimum reads (99.5, 109.5) ✓.
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: what people did with their stimulus checks
+The model makes a sharp prediction: a one-time payment should mostly be saved (or used to pay down debt) and spent gradually. The two big US experiments give a mixed verdict.
+
+**2008.** Economists Jonathan Parker, Nicholas Souleles, David Johnson and Robert McClelland used the fact that the 2008 payments went out on different dates, with the timing randomized, to measure the effect on spending. Households spent about 12 to 30 percent of their payment on nondurable goods and services in the three months it arrived. Counting durable goods, mainly cars, the total was about 50 to 90 percent. That is much more than pure smoothing over a lifetime predicts. Even so, enough was saved to show up in the national data: the personal saving rate jumped from 2.4% in April 2008 to 6.8% in May.
+
+**2020.** A similar study of the 2020 payments found that households spent only a small fraction within a couple of months. The saving rate went from 7.5% in February 2020 to 31.8% in April, the highest in a series that starts in 1959. Some of that is smoothing, and some is that restaurants, travel and shops were closed.
+
+**Why the model misses in 2008.** The model assumes you can borrow freely against future income. Many households can't, or have no savings to draw on. A household that would like to consume more than it earns but can't borrow will spend extra cash as soon as it gets it. Economists call these households *liquidity constrained* or "hand to mouth", and the math section shows how a [borrowing constraint]{.im-glossary-term} changes the answer. In practice the economy is a mix: some households smooth as the model says, and some spend what arrives.
+
+*Sources: Parker, Souleles, Johnson and McClelland, "Consumer Spending and the Economic Stimulus Payments of 2008", American Economic Review, 2013; Parker, Schild, Erhard and Johnson, "Economic Impact Payments and Household Spending During the Pandemic", NBER Working Paper 30596, 2022; personal saving rate from FRED (series PSAVERT, downloaded December 2026).*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"A higher interest rate always raises or always lowers consumption today."** It depends on whether the agent is a saver or a borrower, and on whether the substitution effect dominates the income effect. For a lender, higher r raises the return on savings (income effect ↑ c₁) but also makes future consumption relatively cheaper (substitution effect ↓ c₁). The two pull in opposite directions, and neither must dominate.
+**"A higher interest rate always lowers consumption today" (or "always raises it").** It depends on who you are and on the utility function. For a borrower, the substitution and income effects both lower $c_1$. For a saver they pull in opposite directions, and in general either can win. With this chapter's log utility the substitution effect wins for any saver who has some income tomorrow, so $c_1$ falls, and the two cancel exactly only when $y_2 = 0$. If an exam doesn't specify log utility, the safe answer for a saver is "ambiguous", with the reason.
 :::
 
 ::: {.im-confusion}
-**"The optimal choice is to consume your income each period."** No — the agent re-optimizes. The endowment point (y₁, y₂) only fixes *where the budget line pivots*; the actual choice is wherever the indifference curve is tangent to the budget line, which generally differs from the endowment unless the Euler equation happens to hold there by coincidence.
+**"The best choice is to consume your income each period."** That's the endowment point, and it's only one of many affordable choices. The best choice is where the indifference curve is tangent to the budget line. That is usually somewhere else, which is why people save and borrow. The endowment matters for where the budget line sits, since the line always passes through it.
+:::
+
+::: {.im-confusion}
+**"When $r$ rises, the budget line shifts out, because saving pays more."** It rotates. The line gets steeper and pivots around the endowment point. The part to the left of the endowment (where savers are) moves out, and the part to the right (where borrowers are) moves in. A higher rate is good news for savers and bad news for borrowers.
+:::
+
+::: {.im-confusion}
+**"$\beta$ and $r$ are the same thing."** They look similar and are easy to mix up. $r$ is a market price: what the bank pays you to wait. $\beta$ is a taste: how much you personally value tomorrow. The tilt of consumption depends on the two together, through $\beta(1+r)$. A patient person facing a low interest rate and an impatient person facing a high one can choose the same tilt.
+:::
+
+::: {.im-confusion}
+**"If I get 10 more today, I'll spend 10 more today."** Only if you can't smooth. In the model, extra income today raises lifetime wealth by 10 and that gets spread over both periods. Spending today rises by $10/(1+\beta)$, which is 5 when $\beta = 1$.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked: solve it.** Given $y_1$, $y_2$, $r$, $\beta$ and a log utility function, find $c_1^*$, $c_2^*$ and saving. The recipe is always: (1) compute $W$, (2) write the Euler equation, (3) substitute into the budget constraint, (4) saving is $y_1 - c_1^*$.
+- **How it's asked: draw it.** Draw the budget line with intercepts $W$ on the $c_1$ axis and $(1+r)W$ on the $c_2$ axis, mark the endowment, and show the tangency. Then show what a change in $r$ (rotation through the endowment) or in income (parallel shift) does.
+- **How it's asked: explain it.** "The interest rate rises. What happens to saving for a saver? For a borrower?" Name both effects and say which way each one pushes.
+- **Trap: forgetting to discount.** Lifetime wealth is $y_1 + y_2/(1+r)$. Adding $y_1 + y_2$ is the most common mistake.
+- **Trap: pivoting at the wrong point.** When $r$ changes, the line pivots at the endowment $(y_1, y_2)$, not at an intercept.
+- **Trap: mixing up the income effect's direction.** It depends on whether the person is a saver (better off when $r$ rises) or a borrower (worse off).
+- **Trap: $\beta$ versus $1/(1+\beta)$.** With log utility the share of wealth spent today is $1/(1+\beta)$. When $\beta = 1$ that's one half.
+- **If you only remember three things:** (1) $W = y_1 + y_2/(1+r)$. (2) Euler: $c_2 = \beta(1+r)c_1$. (3) $c_1^* = W/(1+\beta)$ with log utility, so consumption depends on lifetime wealth and not on when income arrives.
 :::
 
 ## Self-check
@@ -127,26 +315,68 @@ When you made the agent more patient (β → 1), the optimum shifted left toward
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-Suppose the agent is currently a **lender** (c₁ < y₁). The real interest rate rises. Which statement is correct about the effect on c₁?
+A person is a **saver** ($c_1 < y_1$). The real interest rate rises. You are *not* told their utility function. What can you say about $c_1$?
 
-<details><summary>a\) c₁ must fall — the substitution effect dominates</summary>
-Not necessarily. The substitution effect does push toward saving more (lower c₁), but the income effect — the lender earns more on existing savings — pushes c₁ up. The net direction is ambiguous.
+<details><summary>a\) $c_1$ must fall, because the substitution effect dominates</summary>
+Not necessarily. The substitution effect does push toward lower $c_1$. But a saver earns more on their savings and is better off, and that income effect pushes $c_1$ up. Without knowing the utility function you can't say which wins.
 </details>
-<details><summary>b\) c₁ is ambiguous — substitution and income effects offset each other</summary>
-**Correct**. For a lender, a higher r creates a substitution effect (future consumption cheaper → save more → lower c₁) and a positive income effect (higher return on savings → richer → higher c₁). Standard theory does not pin the sign.
+<details><summary>b\) The effect on $c_1$ is ambiguous, because the substitution and income effects push in opposite directions</summary>
+**Correct.** For a saver, a higher $r$ makes consuming today relatively more expensive (substitution: lower $c_1$) and makes them richer (income: higher $c_1$). General theory doesn't pin down the sign. With log utility specifically, $c_1$ falls (or stays the same if $y_2 = 0$). See Q4.
 </details>
-<details><summary>c\) c₁ must rise — the income effect always dominates for lenders</summary>
-No — the income effect works in that direction, but it need not dominate the substitution effect.
+<details><summary>c\) $c_1$ must rise, because the income effect always dominates for savers</summary>
+No. The income effect does push that way, but nothing guarantees it is bigger than the substitution effect.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set **y₁ = 80, y₂ = 120, r = 0.10, β = 1** in the simulator above. What is c₁\*, and is the agent a saver or a borrower?
+Set **$y_1 = 80$, $y_2 = 120$, $r = 0.10$, $\beta = 1$** in the simulator above. What is $c_1^*$, and is the person a saver or a borrower?
 
 <details><summary>Reveal answer</summary>
-Lifetime wealth: $W = 80 + 120/1.1 \approx 189.09$. Optimal: $c_1^* = 189.09/2 \approx 94.5$. Since $c_1^* = 94.5 > y_1 = 80$, the agent **borrows** in period 1 (consumes more than today's income). The simulator optimum dot should show approximately **(94.5, 104.0)**.
+Lifetime wealth: $W = 80 + 120/1.1 \approx 189.09$. Best choice: $c_1^* = 189.09/2 \approx 94.5$. Since $c_1^* = 94.5 > y_1 = 80$, the person **borrows** in period 1 (consumes more than today's income). The simulator's optimum dot should show approximately **(94.5, 104.0)**.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+A person earns $y_1 = 120$ today and $y_2 = 80$ tomorrow, with $r = 0.10$ and $\beta = 1$ (log utility). How much do they save today?
+
+<details><summary>a\) About 20</summary>
+No. That would mean consuming 100 today, which is half of 120 + 80. Tomorrow's 80 has to be discounted first: $W = 120 + 80/1.1 = 192.7$, not 200.
+</details>
+<details><summary>b\) About 23.6</summary>
+**Correct.** $W = 120 + 80/1.10 = 192.73$. $c_1^* = 192.73/2 = 96.36$. Saving is 120 − 96.36 = 23.64. Check: tomorrow they consume 80 + 23.64 × 1.10 = 106.0, which is 1.10 × 96.36 ✓.
+</details>
+<details><summary>c\) They borrow about 14.5</summary>
+No. That's the answer when the incomes are the other way round (80 today, 120 tomorrow). With the high income today, this person saves.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+In this chapter's model (log utility), a saver has some income tomorrow ($y_2 > 0$). The interest rate rises. What happens to $c_1^*$, and why?
+
+<details><summary>a\) It rises, because the saver earns more interest</summary>
+No. With log utility the person always consumes the fraction $1/(1+\beta)$ of lifetime wealth today, whatever $r$ is. Higher interest alone doesn't raise that fraction.
+</details>
+<details><summary>b\) It doesn't change, because the income and substitution effects cancel</summary>
+Close, but not quite. They cancel exactly only if $y_2 = 0$. With some income tomorrow, lifetime wealth falls when $r$ rises, because $y_2$ is discounted more heavily, and $c_1^*$ falls with it. The substitution effect comes out a little ahead.
+</details>
+<details><summary>c\) It falls a little, because the present value of tomorrow's income falls</summary>
+**Correct.** $c_1^* = [y_1 + y_2/(1+r)]/(1+\beta)$. A higher $r$ shrinks the $y_2/(1+r)$ term and nothing else. Try $y_1 = 120$, $y_2 = 80$ in the simulator: raising $r$ from 0.10 to 0.30 lowers $c_1^*$ from 96.4 to 90.8.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+Set $y_1 = 100$, $y_2 = 100$, $r = 0.05$ and $\beta = 0.95$. Before you move the sliders: will consumption rise, fall or stay about flat between the periods? Then compute $c_1^*$ and $c_2^*$.
+
+<details><summary>Reveal answer</summary>
+Check the tilt first: $\beta(1+r) = 0.95 \times 1.05 = 0.9975$, just under 1, so consumption is almost flat and falls very slightly. Then: $W = 100 + 100/1.05 = 195.24$. $c_1^* = 195.24/1.95 = 100.12$ and $c_2^* = 0.9975 \times 100.12 = 99.87$, so the answer is **(100.12, 99.87)**. The person borrows 0.12, close to nothing. When impatience and the interest rate roughly offset and income is already even, there is almost nothing to smooth.
 </details>
 </div>
 

@@ -1,34 +1,58 @@
 ---
 title: "Robots vs. Labor: A CES Production Model"
-subtitle: "Whether automation raises or flattens wages comes down to one parameter — the elasticity of substitution"
+subtitle: "Whether automation raises or flattens wages comes down to one parameter: the elasticity of substitution"
 ---
 
 {{< include ../_includes/generated/robots-prereqs.md >}}
 
+::: {.im-hook}
+In 2000, pay to workers added up to about 64% of everything the US economy produced. By 2023 that was down to about 57%. Over the same years, factories filled up with industrial robots and offices with software. Did the machines take the workers' share? The production function you've used so far can't even ask that question, because it assumes labor's share never changes. This chapter gives you one that can.
+:::
+
 ::: {.im-tldr}
-**TL;DR** — The CES production function $Y = A[\beta R^{\rho} + (1-\beta)L^{\rho}]^{1/\rho}$ lets robots and labor be *substitutes* ($\sigma > 1$) or *complements* ($\sigma < 1$), with Cobb-Douglas as the knife-edge case $\sigma = 1$. Under the very same robot boom, wages soar when robots complement workers and stagnate when robots replace them. Which world we live in is an empirical question — not something the math decides.
+**The big idea.** The [CES production function]{.im-glossary-term} $Y = A[\beta R^{\rho} + (1-\beta)L^{\rho}]^{1/\rho}$ has a dial that Cobb-Douglas lacks: the [elasticity of substitution]{.im-glossary-term} $\sigma$, which says how easily firms can swap robots for workers. When $\sigma$ is below 1, robots and workers are complements, and as long as robots are the scarce input, more robots push wages up fast. When $\sigma$ is above 1 they are substitutes, and the same robot boom raises output while wages barely move. Which case fits the real economy is something you have to measure.
 :::
 
 ## You'll be able to
 
-- Read $\sigma = 1/(1-\rho)$ off the CES function and say what "substitutes" vs. "complements" means for two inputs.
-- Predict what sustained robot growth does to wages and labor's income share in the $\sigma > 1$ world versus the $\sigma < 1$ world.
-- Explain why Cobb-Douglas ($\sigma = 1$) is the special case where income shares never move, no matter how many robots arrive.
+- Convert between $\rho$ and $\sigma$ using $\sigma = 1/(1-\rho)$ and say whether two inputs are substitutes, complements or Cobb-Douglas.
+- Compute output, the wage and labor's share of income from a CES function for given numbers of robots and workers.
+- Predict what a robot boom does to wages and to labor's share when $\sigma > 1$ and when $\sigma < 1$.
+- Explain why Cobb-Douglas ($\sigma = 1$) keeps income shares constant however many robots arrive.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: the simulator starts with $\rho = -1$ ($\sigma = 0.5$), where robots and workers are *complements*: each needs the other. Over 30 years the robot stock grows 4% a year and the wage ends about 5.6 times higher. Now move the **substitution** $\rho$ slider to **+0.5** ($\sigma = 2$), where robots and workers are *substitutes*: a robot can do a worker's job. Same 30-year robot boom. Where does the wage index end up?
+
+<details><summary>a\) Even higher than 5.6, because output grows faster</summary>
+No. Output does grow, but with substitutes most of the extra output goes to the robots' owners. A worker is worth less to a firm when a robot can do the same job. Set $\rho$ to 0.5 below and compare the blue curve with the gray comparison run.
+</details>
+<details><summary>b\) It barely rises: about 1.05, below the $\sigma = 1$ benchmark</summary>
+**Correct.** With substitutes, robots compete with workers and do little to make them more productive, so the wage gains only about 5% over 30 years even though output grows by about half. Set $\rho$ to 0.5 below and compare the blue curve with the gray comparison run.
+</details>
+<details><summary>c\) It falls below 1: robots push wages down</summary>
+No. That is the common worry, but in this model adding robots never lowers the wage on its own. With substitutes the wage stops growing much (it ends near 1.05, still above 1). Set $\rho$ to 0.5 below and check that the blue curve stays above the line at 1.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Pick a substitution parameter ρ and watch what a 30-year robot boom does to the wage
+Pick a substitution parameter $\rho$ and watch what a 30-year robot boom does to the wage
 :::
 
 ```{ojs}
 //| echo: false
-viewof beta_rb = Inputs.range([0.05, 0.95], {value: 0.5, step: 0.05, label: "robot share β"})
-viewof rho_rb  = Inputs.range([-5, 0.9], {value: -1, step: 0.1, label: "substitution ρ (σ = 1/(1−ρ))"})
-viewof gR_rb   = Inputs.range([0, 0.10], {value: 0.04, step: 0.005, label: "robot growth gR"})
-viewof gL_rb   = Inputs.range([0, 0.05], {value: 0.01, step: 0.005, label: "labor growth gL"})
-viewof T_rb    = Inputs.range([10, 100], {value: 30, step: 1, label: "years T"})
+viewof beta_rb = Inputs.range([0.05, 0.95], {value: 0.5, step: 0.05, label: html`robot share ${math`\beta`}`})
+viewof rho_rb  = Inputs.range([-5, 0.9], {value: -1, step: 0.1, label: html`substitution ${math`\rho`} (${math`\sigma = 1/(1-\rho)`})`})
+viewof gR_rb   = Inputs.range([0, 0.10], {value: 0.04, step: 0.005, label: html`robot growth ${math`g_R`}`})
+viewof gL_rb   = Inputs.range([0, 0.05], {value: 0.01, step: 0.005, label: html`labor growth ${math`g_L`}`})
+viewof T_rb    = Inputs.range([10, 100], {value: 30, step: 1, label: html`years ${math`T`}`})
+viewof pinA    = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 // --- model (ported 1:1 from the v1 Python notebook) ---
 // Y = A [β R^ρ + (1−β) L^ρ]^(1/ρ), with the notebook's Cobb-Douglas fallback when |ρ| < 1e-6.
@@ -76,70 +100,201 @@ path_rb = {
 
 end_rb = path_rb[path_rb.length - 1]
 
-Plot.plot({
-  marginLeft: 55,
-  marginRight: 70,
-  x: {label: "time (years) →"},
-  y: {label: "real wage index w(t)/w(0)", grid: true},
-  marks: [
-    Plot.ruleY([1], {stroke: "#9aa0a6", strokeOpacity: 0.5}),
-    Plot.line(path_rb, {x: "t", y: "wIndexCD", stroke: "#9aa0a6", strokeDasharray: "4 4", strokeWidth: 1.5}),
-    Plot.line(path_rb, {x: "t", y: "wIndex", stroke: "var(--im-accent)", strokeWidth: 2.5}),
-    Plot.text([{t: end_rb.t, w: end_rb.wIndex}], {x: "t", y: "w", text: d => `σ = ${sigma_rb.toFixed(2)}`, dx: 8, textAnchor: "start", fill: "var(--im-accent)"}),
-    Plot.text([{t: end_rb.t, w: end_rb.wIndexCD}], {x: "t", y: "w", text: d => "σ = 1", dx: 8, textAnchor: "start", fill: "#9aa0a6"})
-  ]
-})
+{
+  const base = pinned("robots-1", {path: path_rb, end: end_rb}, pinA);
+  return mathSvg(Plot.plot({
+    marginLeft: 55,
+    marginRight: 70,
+    x: {label: "time (years) →"},
+    y: {label: "real wage index $w(t)/w(0)$", grid: true},
+    marks: [
+      Plot.ruleY([1], {stroke: "#9aa0a6", strokeOpacity: 0.5}),
+      Plot.line(base.path, {x: "t", y: "wIndex", ...ghost}),
+      Plot.text([{t: base.end.t, w: base.end.wIndex}], {x: "t", y: "w", text: () => "comparison", dx: 8, dy: 12, textAnchor: "start", fill: "var(--im-fg-muted)"}),
+      Plot.line(path_rb, {x: "t", y: "wIndexCD", stroke: "#9aa0a6", strokeDasharray: "4 4", strokeWidth: 1.5}),
+      Plot.line(path_rb, {x: "t", y: "wIndex", stroke: "var(--im-accent)", strokeWidth: 2.5}),
+      Plot.text([{t: end_rb.t, w: end_rb.wIndex}], {x: "t", y: "w", text: d => `$\\sigma$ = ${sigma_rb.toFixed(2)}`, dx: 8, textAnchor: "start", fill: "var(--im-accent)"}),
+      Plot.text([{t: end_rb.t, w: end_rb.wIndexCD}], {x: "t", y: "w", text: d => "$\\sigma = 1$", dx: 8, textAnchor: "start", fill: "#9aa0a6"})
+    ]
+  }));
+}
 ```
 
 ```{ojs}
 //| echo: false
-md`With **σ = ${sigma_rb.toFixed(2)}** ${sigma_rb > 1 ? "(substitutes)" : sigma_rb < 1 ? "(complements)" : "(Cobb-Douglas)"}: after **${T_rb} years** the wage index is **${end_rb.wIndex.toFixed(2)}** (dashed gray Cobb-Douglas benchmark: ${end_rb.wIndexCD.toFixed(2)}), labor's income share moved from **${(path_rb[0].share * 100).toFixed(1)}%** to **${(end_rb.share * 100).toFixed(1)}%**, and total output reached **Y = ${end_rb.Y.toFixed(1)}**.`
+md`With ${math`\sigma`} = **${sigma_rb.toFixed(2)}** ${sigma_rb > 1 ? "(substitutes)" : sigma_rb < 1 ? "(complements)" : "(Cobb-Douglas)"}: after **${T_rb} years** the wage index is **${end_rb.wIndex.toFixed(2)}** (dashed gray Cobb-Douglas benchmark: ${end_rb.wIndexCD.toFixed(2)}), labor's income share moved from **${(path_rb[0].share * 100).toFixed(1)}%** to **${(end_rb.share * 100).toFixed(1)}%**, and total output reached ${math`Y`} = **${end_rb.Y.toFixed(1)}**.`
 ```
 
-The **blue** curve is the real wage (marginal product of labor) under your chosen σ, normalized to 1 at date 0. The **dashed gray** curve is the same robot boom pushed through the Cobb-Douglas benchmark (σ = 1).
+The **blue** curve is the real wage (what one more worker adds to output) under your chosen $\sigma$, set to 1 at date 0 so you can read it as "times the starting wage". The **dashed gray** curve labeled $\sigma = 1$ is the same robot boom run through the Cobb-Douglas benchmark. The second gray dashed curve, labeled *comparison*, is a **comparison run** of the blue curve: it starts at the default settings (hidden under the blue curve until you move a slider), and *Pin this run* replaces it with whatever is on screen.
 :::
 
 ## Core intuition
 
-The CES function is a dial that Cobb-Douglas doesn't have. Cobb-Douglas hard-wires the elasticity of substitution to exactly 1: however many robots arrive, relative price movements exactly offset relative quantity movements, so labor's share of income never budges. CES frees that dial — one parameter, $\rho$, sets $\sigma = 1/(1-\rho)$, and as $\rho \to 0$ the CES form collapses back to Cobb-Douglas with [total factor productivity]{.im-glossary-term} $A$ scaling everything proportionally. Everything interesting about automation lives in whether σ sits above or below 1.
+Start with two workplaces.
 
-When robots and labor are **substitutes** ($\sigma > 1$, i.e. $\rho > 0$), a robot is a rival for your job: firms can swap one input for the other easily, so as robot stocks grow and get cheap, the extra output they generate does not have to flow through workers. In the simulator, the wage curve goes nearly flat even while total output booms — labor's share of income drifts down. Push $\sigma$ toward infinity and robots and labor become perfectly interchangeable; the wage is pinned by what a robot costs.
+In the first, a warehouse buys robots that carry shelves to human pickers. The robots can't pick items and the pickers can't carry shelves all day. Each needs the other. When the warehouse adds robots, every picker gets more done per hour, and a good picker becomes more valuable. Here robots and workers are **complements**.
 
-When they are **complements** ($\sigma < 1$, i.e. $\rho < 0$), a robot is a tool that needs you: each input has [diminishing returns]{.im-glossary-term} on its own, and neither can do much without the other. A robot boom then makes the still-scarce human hands *more* valuable, so labor demand and wages rise faster than they would under Cobb-Douglas. Nothing in the algebra tells you which world we are in — σ is an empirical quantity, and the evidence differs across tasks, industries, and time horizons. That is exactly why the automation debate is genuinely open.
+In the second, a factory buys a robot arm that welds the same seam a human welder does. The firm will use whichever is cheaper. When robots get more plentiful, the firm can expand without hiring, and a welder is worth no more to it than before. Here robots and workers are **substitutes**.
+
+The elasticity of substitution, written $\sigma$ (sigma), is the number that says which workplace the whole economy looks like. Here is what it measures. Suppose robots become 1% cheaper relative to workers. Firms respond by using more robots per worker. $\sigma$ is the percentage by which robots-per-worker rises. If $\sigma$ is 2, firms shift a lot (2%). If $\sigma$ is 0.5, they shift only a little (0.5%), because they can't do much with extra robots unless they have workers to go with them.
+
+That one number decides who gains from a robot boom.
+
+- **$\sigma < 1$ (complements).** Robots multiply, workers become the scarce partner, and the scarce partner gets paid. Labor's share of income rises, which means wages grow faster than output per worker. In the simulator and the worked example below, wages also rise faster than they would under Cobb-Douglas.
+- **$\sigma > 1$ (substitutes).** Robots multiply and take on more of the work themselves. Output grows, wages barely move, and labor's share of income falls.
+- **$\sigma = 1$ (Cobb-Douglas).** The two forces exactly offset. Wages rise in step with output and labor's share stays put.
+
+You already know the $\sigma = 1$ case. It's the Cobb-Douglas function from earlier chapters, where capital's share is always $\alpha$ no matter what. That constant share was built into the function. The CES function ("constant elasticity of substitution") lets you choose $\sigma$. In the formula the choice is made through a parameter $\rho$ (rho), with $\sigma = 1/(1-\rho)$: negative $\rho$ gives complements, positive $\rho$ gives substitutes, and $\rho = 0$ gives Cobb-Douglas.
+
+One thing the model does not say is that robots make workers poorer. Adding robots never lowers what a worker adds to output, whatever $\sigma$ is. What differs is how much of the extra output reaches workers.
+
+The complements case has a limit of its own. A robot with no worker beside it produces almost nothing, so once robots are plentiful, adding more does little for output or for wages. With $\rho = -1$ and $\beta = 0.5$, for example, the wage can never rise above $2A$ however many robots arrive. The big wage gains come while robots are still the scarce input, which is where the simulator starts.
 
 ::: {.im-math-toggle}
 <details>
 <summary>Show the math</summary>
 
-The CES production function with robots $R$ and labor $L$:
+**Step 1: write down the CES production function.** Output $Y$ is produced by robots $R$ and labor $L$. $A$ is [total factor productivity]{.im-glossary-term} (it scales everything), $\beta$ is a weight on robots between 0 and 1, and $\rho$ controls substitution:
 $$Y = A\left[\beta R^{\rho} + (1-\beta)L^{\rho}\right]^{1/\rho}, \qquad \rho \le 1,\ \rho \neq 0, \qquad \sigma = \frac{1}{1-\rho}.$$
+*In words:* raise each input to the power $\rho$, take a weighted average, then undo the power. The value of $\rho$ decides how well a lot of one input can make up for a little of the other.
 
-**Cobb-Douglas limit.** As $\rho \to 0$ (so $\sigma \to 1$), taking logs and applying L'Hôpital's rule gives
-$$\lim_{\rho \to 0} Y = A\,R^{\beta}L^{1-\beta},$$
-which is exactly the Cobb-Douglas form with capital share $\beta$. As $\rho \to 1$, $\sigma \to \infty$ (perfect substitutes, $Y = A[\beta R + (1-\beta)L]$); as $\rho \to -\infty$, $\sigma \to 0$ (perfect complements, Leontief).
+**Step 2: check the special cases.**
 
-**Marginal product of labor (the wage).** Writing $B = \beta R^{\rho} + (1-\beta)L^{\rho}$ so $Y = AB^{1/\rho}$:
+- As $\rho \to 0$ ($\sigma \to 1$), taking logs and applying L'Hôpital's rule gives $Y = A\,R^{\beta}L^{1-\beta}$. That is Cobb-Douglas with robot share $\beta$.
+- At $\rho = 1$ ($\sigma \to \infty$), $Y = A[\beta R + (1-\beta)L]$. Robots and workers are perfect substitutes, and the wage is the constant $A(1-\beta)$ however many robots there are.
+- As $\rho \to -\infty$ ($\sigma \to 0$), $Y = A\min(R, L)$. This is the Leontief case of perfect complements: one robot per worker, and extras of either are useless.
+
+*Why:* these three limits are the standard exam check that you understand what $\rho$ does.
+
+**Step 3: find the wage.** In a competitive market the wage $w$ equals the marginal product of labor. To keep it tidy, write $B = \beta R^{\rho} + (1-\beta)L^{\rho}$, so $Y = AB^{1/\rho}$. Then by the chain rule:
 $$w = \frac{\partial Y}{\partial L} = A(1-\beta)\,L^{\rho-1}\,B^{\frac{1}{\rho}-1}.$$
+The same steps give the rental price of a robot, $r_R = \partial Y/\partial R = A\beta\,R^{\rho-1}B^{\frac{1}{\rho}-1}$.
 
-**Labor's share of income.** Multiply by $L/Y$:
+**Step 4: see where $\sigma$ comes from.** Divide the wage by the robot rental price. The $B$ terms cancel:
+$$\frac{w}{r_R} = \frac{1-\beta}{\beta}\left(\frac{R}{L}\right)^{1-\rho} \quad\Longrightarrow\quad \ln\frac{R}{L} = \sigma \ln\frac{w}{r_R} + \text{constant}.$$
+*In words:* when workers get 1% more expensive relative to robots, firms use $\sigma\%$ more robots per worker. That is the definition of the elasticity of substitution, and here it is the same number at every point, hence "constant elasticity".
+
+**Step 5: find labor's share of income.** Multiply the wage by $L$ and divide by $Y$:
 $$s_L = \frac{wL}{Y} = \frac{(1-\beta)L^{\rho}}{\beta R^{\rho} + (1-\beta)L^{\rho}}.$$
-As $R/L \to \infty$: if $\rho > 0$ ($\sigma > 1$) the $\beta R^{\rho}$ term dominates and $s_L \to 0$; if $\rho < 0$ ($\sigma < 1$) then $R^{\rho} \to 0$ and $s_L \to 1$. At $\rho = 0$ ($\sigma = 1$), $s_L = 1-\beta$ — constant forever, the Cobb-Douglas signature.
+*In words:* labor's share is labor's term as a fraction of the total inside the brackets.
+
+**Step 6: let robots grow without limit.** As $R/L \to \infty$:
+
+- if $\rho > 0$ ($\sigma > 1$), the $\beta R^{\rho}$ term takes over and $s_L \to 0$;
+- if $\rho < 0$ ($\sigma < 1$), $R^{\rho}$ shrinks toward zero and $s_L \to 1$;
+- if $\rho = 0$ ($\sigma = 1$), $s_L = 1-\beta$ always. Constant shares are the signature of Cobb-Douglas.
 
 </details>
 :::
 
 ## What the simulator showed
 
-At the defaults — β = 0.5, gR = 4%, gL = 1%, **ρ = −1** (σ = 0.5, complements), T = 30 — the robot stock more than triples relative to labor, and the wage index climbs to **5.63**, far above the dashed Cobb-Douglas benchmark of **1.55**: scarce human hands become precious as their robot partners multiply, and labor's share *rises* (from 1.0% to 2.3% with these initial stocks — the direction, not the level, is the lesson; the level just reflects starting with 1 robot per 100 workers). Flip **ρ to +0.5** (σ = 2, substitutes) and the same boom leaves the wage index at just **1.05** while total output explodes to Y ≈ 45 — growth without wage gains, and labor's share falls (90.9% → 86.6%). Set **ρ = 0** and the blue curve lands exactly on the gray one: Cobb-Douglas, shares frozen.
+At the default settings ($\beta = 0.5$, $g_R = 4\%$, $g_L = 1\%$, $\rho = -1$ so $\sigma = 0.5$, $T = 30$), the robot stock more than triples over 30 years, and robots per worker rise about 2.4 times. The wage index climbs to **5.63**, far above the dashed Cobb-Douglas benchmark of **1.55**. Workers are the partner that robots can't do without, so more robots make each worker much more valuable. Labor's share of income rises from 1.0% to 2.3%.
+
+Those share numbers look strange, and it's worth understanding why. The simulator starts with 1 robot for every 100 workers. With complements, the scarce input collects nearly all the income, and at the start the scarce input is robots. So look at the direction the share moves, which is up. The 1% level comes from the lopsided starting point.
+
+Move $\rho$ **to +0.5** ($\sigma = 2$, substitutes) and the same boom leaves the wage index at **1.05**. Output grows from about 30 to about 45, a rise of roughly half, and the wage rises 5%. Labor's share falls from 90.9% to 86.6%. Robots are scarce here too, but with substitutes scarcity matters much less, since workers can do the same job.
+
+Set $\rho = 0$ and the blue curve lands exactly on the gray one. That's Cobb-Douglas: the wage rises 55% and labor's share stays at 50% from start to finish.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: the same robot boom in three economies
+**The question.** An economy has $A = 1$, $\beta = 0.5$, and starts with $R = 100$ robots and $L = 100$ workers. The number of robots then rises to 400, with workers unchanged. Find output, the wage and labor's share before and after, for (a) $\rho = -1$, (b) $\rho = 0$ and (c) $\rho = 0.5$.
+
+**Step 1: the starting point is the same in all three.** With $R = L = 100$ and equal weights, every version of the function gives $Y = 100$. For example with $\rho = -1$: $Y = [0.5/100 + 0.5/100]^{-1} = 100$. By symmetry workers and robot owners split output equally, so labor's share is 0.5 and the wage is $0.5 \times 100/100 = 0.5$.
+
+**Step 2: case (a), complements, $\rho = -1$ ($\sigma = 0.5$).** With $\rho = -1$ and $\beta = 0.5$ the function simplifies to $Y = 2RL/(R+L)$, and differentiating gives $w = 2R^2/(R+L)^2$.
+After the boom: $Y = 2(400)(100)/500 = 160$. $w = 2(160{,}000)/250{,}000 = 1.28$. Labor's share is $wL/Y = 128/160 = 0.80$.
+
+**Step 3: case (b), Cobb-Douglas, $\rho = 0$ ($\sigma = 1$).** $Y = R^{0.5}L^{0.5}$ and $w = 0.5\,Y/L$.
+After the boom: $Y = \sqrt{400 \times 100} = 200$. $w = 0.5 \times 200/100 = 1.00$. Labor's share is $100/200 = 0.50$.
+
+**Step 4: case (c), substitutes, $\rho = 0.5$ ($\sigma = 2$).** $Y = (0.5\sqrt{R} + 0.5\sqrt{L})^2$ and, from the wage formula, $w = 0.5\,L^{-0.5}\,(0.5\sqrt{R} + 0.5\sqrt{L})$.
+After the boom: $Y = (0.5 \times 20 + 0.5 \times 10)^2 = 15^2 = 225$. $w = 0.5 \times 0.1 \times 15 = 0.75$. Labor's share is $75/225 = 0.33$.
+
+**Answer.**
+
+| | Output | Wage | Labor's share |
+|---|---|---|---|
+| Before (all cases) | 100 | 0.50 | 50% |
+| After, complements ($\sigma = 0.5$) | 160 | 1.28 | 80% |
+| After, Cobb-Douglas ($\sigma = 1$) | 200 | 1.00 | 50% |
+| After, substitutes ($\sigma = 2$) | 225 | 0.75 | 33% |
+
+**Sanity check.** Output rises most with substitutes (extra robots are most useful when they can do a worker's job too) and the wage rises most with complements. In all three cases the wage went up, and only with Cobb-Douglas did the share stay at 50% ✓. The wage formula in case (c) also checks out at the start: $0.5 \times 0.1 \times 10 = 0.5$ ✓.
+:::
+
+::: {.im-worked}
+#### Worked example: checking the simulator's 5.63
+**The question.** At the simulator's default settings ($A = 1$, $\beta = 0.5$, $\rho = -1$, $R_0 = 1$, $L_0 = 100$, robots growing 4% a year, labor 1% a year), by what factor does the wage rise over 30 years?
+
+**Step 1: find the inputs in year 30.** $R = 1 \times 1.04^{30} = 3.243$. $L = 100 \times 1.01^{30} = 134.8$.
+
+**Step 2: use the wage formula for $\rho = -1$.** From the last example, $w = 2R^2/(R+L)^2$.
+
+**Step 3: wage at the start.** $w_0 = 2(1)^2/(101)^2 = 2/10{,}201 = 0.000196$.
+
+**Step 4: wage in year 30.** $R + L = 138.0$, so $w_{30} = 2(3.243)^2/(138.0)^2 = 21.04/19{,}052 = 0.001104$.
+
+**Step 5: take the ratio.** $w_{30}/w_0 = 0.001104/0.000196 = 5.63$.
+
+**Answer.** The wage rises by a factor of about 5.63, which is what the blue curve shows at year 30.
+
+**Sanity check.** Because robots are tiny next to labor here, $w \approx 2R^2/L^2$, so the wage grows roughly with the square of robots per worker. Robots per worker rose 2.41 times, and $2.41^2 = 5.8$, close to 5.63 ✓.
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: what has happened to labor's share?
+For most of the twentieth century, labor's share of US income moved so little that economists treated it as a constant. That is why Cobb-Douglas became the standard production function. Then it started to fall. In the Penn World Table, labor compensation was 63.7% of US GDP in 2000 and 56.8% in 2023. A different measure, the capital share that John Fernald at the San Francisco Fed uses for the business sector, averaged 0.32 over 1948–1973 and 0.41 over 2020–2025, which means labor's share of business income fell from about 68% to about 59%.
+
+In this chapter's model, a rising amount of capital per worker can lower labor's share only if $\sigma$ is above 1. So is it? The evidence is split. Loukas Karabarbounis and Brent Neiman (2013) found that cheaper investment goods led firms to shift from labor toward capital and that this explains roughly half of the worldwide fall in labor's share, a story that needs $\sigma$ above 1. Ezra Oberfield and Devesh Raval (2014) estimated $\sigma$ for US manufacturing directly and got about 0.7, which is below 1. They concluded that cheaper capital on its own can't account for the decline, and that something else, such as the kind of technology being adopted, must be at work.
+
+*Sources: Penn World Table labor share for the United States via FRED (series LABSHPUSA156NRUG, downloaded December 2026); Fernald TFP dataset, Federal Reserve Bank of San Francisco, vintage of November 6, 2026; Karabarbounis and Neiman, NBER Working Paper 19136; Oberfield and Raval, NBER Working Paper 20452.*
+:::
+
+::: {.im-real-world}
+#### In the real world: robots and local job markets
+Daron Acemoglu and Pascual Restrepo studied what happened in US local labor markets as industrial robots spread between 1990 and 2007. Comparing areas whose industries adopted many robots with areas whose industries adopted few, they estimated that one more robot per thousand workers lowered the employment-to-population ratio by about 0.18 to 0.34 percentage points and lowered wages by about 0.25 to 0.5 percent.
+
+That looks like the substitutes case, and for the factory tasks those robots perform it probably is. Notice two limits, though. Industrial robots are one narrow kind of machine, and these are effects on local areas, which don't capture gains that show up elsewhere, such as cheaper goods. A wage that actually falls is also something the simple CES model here can't produce. Their own framework gets it by having robots take over specific tasks that workers used to do.
+
+*Source: Acemoglu and Restrepo, "Robots and Jobs: Evidence from US Labor Markets", NBER Working Paper 23285 (2017), later published in the Journal of Political Economy (2020).*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"Automation lowers wages — the model proves it."** No. The model proves it *can*, if σ > 1. With σ < 1 the identical robot boom *raises* wages more than balanced growth would, because complements make the remaining human input more valuable. The sign of the effect is an empirical question about σ, not a theorem.
+**"Automation lowers wages, and the model proves it."** Many people come in expecting that result. The model shows wage growth *can* stall, if $\sigma > 1$. With $\sigma < 1$ the same robot boom in the simulator raises wages far more than Cobb-Douglas would. Which happens depends on a number you have to estimate from data.
 :::
 
 ::: {.im-confusion}
-**"Output boomed, so workers must be better off."** Not necessarily. In the σ = 2 run, output rose about 50% over the 30 years (Y climbs from 30.3 to 45.0) while the wage index gained only 5%. Who captures the output gains depends on marginal products, and with high substitutability the gains accrue to robot owners — that is exactly what a falling labor share means.
+**"Output boomed, so workers must be better off by about as much."** In the $\sigma = 2$ run, output rose about 50% over the 30 years (from 30.3 to 45.0) while the wage rose 5%. How the gains are divided depends on what each input adds at the margin. With easy substitution most of the gain goes to robot owners, and that is what a falling labor share means.
+:::
+
+::: {.im-confusion}
+**"A falling labor share means falling wages."** These are different things. In the substitutes example above, the wage rose from 0.50 to 0.75 while labor's share fell from 50% to 33%. The share is workers' slice of the pie. If the pie grows fast enough, a smaller slice can still be more pie.
+:::
+
+::: {.im-confusion}
+**"Positive $\rho$ means complements, since the inputs go together."** It's the other way round, and the signs are easy to mix up. Positive $\rho$ gives $\sigma > 1$, which is substitutes. Negative $\rho$ gives $\sigma < 1$, which is complements. If in doubt, compute $\sigma = 1/(1-\rho)$ and compare it with 1.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked: identify the case.** You're given a CES function with a specific $\rho$ and asked for $\sigma$ and whether the inputs are substitutes or complements. Compute $\sigma = 1/(1-\rho)$ and compare with 1.
+- **How it's asked: limits.** "What does the CES function become as $\rho \to 0$? At $\rho = 1$? As $\rho \to -\infty$?" Cobb-Douglas, perfect substitutes (linear), perfect complements (Leontief).
+- **How it's asked: income shares.** "Capital per worker rises. What happens to labor's share if $\sigma > 1$? If $\sigma < 1$?" It falls if $\sigma > 1$, rises if $\sigma < 1$, and stays constant if $\sigma = 1$.
+- **How it's asked: compute.** Given numbers for $R$, $L$, $\beta$ and $\rho$, find output and the wage. Compute the bracket $B$ first, then $Y = AB^{1/\rho}$, then the wage.
+- **Trap: mixing up $\rho$ and $\sigma$.** $\rho = 0.5$ is $\sigma = 2$. $\rho = -1$ is $\sigma = 0.5$. $\rho$ itself is not the elasticity.
+- **Trap: assuming shares are constant.** That's true only for Cobb-Douglas. If a question uses CES, shares move.
+- **Trap: saying wages fall with substitutes.** In this model more robots never lower the wage. With substitutes the wage grows slowly and the *share* falls.
+- **If you only remember three things:** (1) $\sigma = 1/(1-\rho)$. (2) $\sigma < 1$: complements, the scarce input gains. $\sigma > 1$: substitutes, the growing input gains. (3) $\sigma = 1$ is Cobb-Douglas, the only case with constant shares.
 :::
 
 ## Self-check
@@ -147,26 +302,68 @@ At the defaults — β = 0.5, gR = 4%, gL = 1%, **ρ = −1** (σ = 0.5, complem
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-In the CES model, robots get steadily better and more numerous. Under which condition does labor's share of income *rise*?
+In the CES model, robots get steadily more numerous. Under which condition does labor's share of income *rise*?
 
-<details><summary>a\) σ &gt; 1 — robots and labor are substitutes</summary>
-No — with easy substitution, the growing input crowds labor out of the income distribution; labor's share falls toward zero.
+<details><summary>a\) $\sigma > 1$: robots and labor are substitutes</summary>
+No. With easy substitution, the growing input takes over more of the work and more of the income. Labor's share falls toward zero.
 </details>
-<details><summary>b\) σ &lt; 1 — robots and labor are complements</summary>
-**Correct**. When inputs are poor substitutes, the relatively scarce input (labor) becomes more valuable as robots accumulate: $s_L = (1-\beta)L^{\rho}/[\beta R^{\rho} + (1-\beta)L^{\rho}] \to 1$ as $R/L \to \infty$ when $\rho < 0$.
+<details><summary>b\) $\sigma < 1$: robots and labor are complements</summary>
+**Correct.** When inputs are poor substitutes, the scarcer one (labor) becomes more valuable as robots pile up: $s_L = (1-\beta)L^{\rho}/[\beta R^{\rho} + (1-\beta)L^{\rho}] \to 1$ as $R/L \to \infty$ when $\rho < 0$.
 </details>
-<details><summary>c\) σ = 1 — the Cobb-Douglas case</summary>
-No — at σ = 1 labor's share is locked at $1-\beta$ no matter what happens to robots. That constancy is the defining feature of Cobb-Douglas.
+<details><summary>c\) $\sigma = 1$: the Cobb-Douglas case</summary>
+No. At $\sigma = 1$ labor's share is fixed at $1-\beta$ whatever happens to robots. That constant share is the defining feature of Cobb-Douglas.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Leave the simulator at its defaults: **β = 0.5, ρ = −1 (σ = 0.5), gR = 4%, gL = 1%, T = 30**. Roughly what wage index does the blue curve reach at year 30, and where does the dashed gray Cobb-Douglas benchmark end up?
+Leave the simulator at its defaults: $\beta = 0.5$, $\rho = -1$ ($\sigma = 0.5$), $g_R = 4\%$, $g_L = 1\%$, $T = 30$. Roughly what wage index does the blue curve reach at year 30, and where does the dashed gray Cobb-Douglas benchmark end up?
 
 <details><summary>Reveal answer</summary>
-The blue curve reaches a wage index of about **5.63** — the wage more than quintuples — while the gray σ = 1 benchmark ends at about **1.55**. Same robot boom, wildly different wage outcomes: that gap is entirely the work of σ. (Flip ρ to +0.5 and the blue curve ends at ≈ **1.05**, *below* the benchmark.)
+The blue curve reaches a wage index of about **5.63**, so the wage more than quintuples. The gray $\sigma = 1$ benchmark ends at about **1.55**. The robot boom is the same in both, and the whole difference comes from $\sigma$. (Move $\rho$ to +0.5 and the blue curve ends at about **1.05**, *below* the benchmark.)
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+A production function is $Y = [0.4K^{0.5} + 0.6L^{0.5}]^{2}$. What is the elasticity of substitution between $K$ and $L$, and what does it make them?
+
+<details><summary>a\) $\sigma = 0.5$, complements</summary>
+No. 0.5 is $\rho$, the exponent on the inputs. The elasticity is $\sigma = 1/(1-\rho) = 1/(1-0.5) = 2$.
+</details>
+<details><summary>b\) $\sigma = 2$, substitutes</summary>
+**Correct.** The exponent on the inputs is $\rho = 0.5$, so $\sigma = 1/(1-0.5) = 2$. That's above 1, so $K$ and $L$ are substitutes. (The outer exponent, 2, is $1/\rho$.)
+</details>
+<details><summary>c\) $\sigma = 1$, Cobb-Douglas</summary>
+No. Cobb-Douglas is the limit as $\rho$ goes to 0. Here $\rho = 0.5$, so $\sigma = 2$.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+Over 20 years a country's output per worker rises 40% and its real wage rises 10%. Capital per worker rose a lot. Which reading fits the CES model?
+
+<details><summary>a\) Capital and labor are substitutes ($\sigma > 1$), so labor's share of income fell</summary>
+**Correct.** If wages grow more slowly than output per worker, labor's share $wL/Y$ is falling. In the CES model, more capital per worker lowers labor's share only when $\sigma > 1$.
+</details>
+<details><summary>b\) Capital and labor are complements ($\sigma < 1$), so workers gained less</summary>
+No. With complements, more capital per worker makes workers the scarce input and raises their share. Wages would have grown *faster* than output per worker.
+</details>
+<details><summary>c\) The economy is Cobb-Douglas, since wages still rose</summary>
+No. Under Cobb-Douglas, labor's share is constant, so the wage would rise by the same 40% as output per worker.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+Take the complements economy from the first worked example: $Y = 2RL/(R+L)$ and $w = 2R^2/(R+L)^2$, with $L = 100$. Robots rise from $R = 100$ to $R = 300$. Find the new output, wage and labor's share. Work it out before you check.
+
+<details><summary>Reveal answer</summary>
+Output: $Y = 2(300)(100)/400 = 150$. Wage: $w = 2(90{,}000)/160{,}000 = 1.125$, up from 0.5. Labor's share: $wL/Y = 112.5/150 = 0.75$, up from 0.50. So the answers are **150**, **1.125** and **75%**. Robots tripled, output rose only 50%, and the wage more than doubled. With complements, extra robots add little output on their own, and most of what they add goes to the workers they depend on.
 </details>
 </div>
 

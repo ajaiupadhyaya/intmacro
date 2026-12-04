@@ -1,21 +1,42 @@
 ---
 title: "Human Capital"
-subtitle: "A second engine of accumulation — augmenting Solow with the stock of skills and education"
+subtitle: "Adding skills and schooling to the Solow model: the Mankiw-Romer-Weil augmented model"
 ---
 
 {{< include ../_includes/generated/humancapital-prereqs.md >}}
 
+::: {.im-hook}
+In 2010 the average adult in the United States had about 13 years of schooling. In Niger the average was under 2 years. The basic Solow model compares countries by counting their machines and buildings, and it has trouble explaining income gaps as large as the ones we see. What happens to the model if skills count as capital too?
+:::
+
 ::: {.im-tldr}
-**TL;DR** — The augmented Solow model (Mankiw–Romer–Weil) treats education and skills as an *accumulable stock* $h$, just like physical capital $k$. Output now leans on two reproducible factors, $y = k^{\alpha}h^{\beta}$. Raising the human-capital saving rate $s_h$ permanently lifts steady-state income, and because income depends on *two* things you can build up, the response of income to saving is amplified relative to plain Solow. Long-run *growth* is still zero without exogenous technology — what changes is the *level*.
+**The big idea.** Treat skills as a second kind of capital that a country builds by investing part of its output, just as it builds machines. Each kind of capital makes the other more productive, so differences in saving and schooling turn into much bigger differences in income than the basic Solow model predicts. Long-run *growth* still comes only from technology. What changes is the *level* of income.
 :::
 
 ## You'll be able to
 
-- Trace the joint paths of physical capital $k$, human capital $h$, and output $y$ as they converge to their steady states.
-- Explain why human capital acts as a *second reproducible factor* rather than as raw labor.
-- Predict how a change in the human-capital saving rate $s_h$ shifts steady-state income — and why that response is larger than in the one-factor model.
+- Compute the steady-state stocks $k^{*}$, $h^{*}$ and income $y^{*}$ in the augmented Solow model.
+- Explain why raising investment in schooling also raises the stock of physical capital.
+- Compare how strongly income responds to saving in the basic model and in the augmented model.
+- Describe what Mankiw, Romer and Weil found when they took this model to data.
 
 ## Explore the model
+
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: **human saving** $s_h$, the share of output spent on schooling and skills, rises from 0.25 to 0.35. The share spent on machines, **physical saving** $s_k$, stays at 0.25. What happens to *physical* capital $k$ (the blue line)?
+
+<details><summary>a\) Nothing, because the saving rate for machines didn't change</summary>
+No. More skills mean more output, and the same 25% of a *bigger* output buys more machines. So physical capital rises too. Raise **human saving** $s_h$ to 0.35 and compare the blue line with the dashed comparison run.
+</details>
+<details><summary>b\) It rises too, even though $s_k$ didn't change</summary>
+**Correct.** Extra human capital raises output, and a fixed share $s_k$ of that larger output builds more machines. The readout shows the target $k^{*}$ rising from about 114 to about 158, and $h^{*}$ and $y^{*}$ rise as well. Raise **human saving** $s_h$ to 0.35 and watch the blue line climb above the dashed comparison run.
+</details>
+<details><summary>c\) It falls, because money spent on schooling is taken away from machines</summary>
+No. In this model the two saving rates are separate slices of output, so raising $s_h$ does not cut $s_k$. The extra schooling raises output, which raises machine investment too. Raise **human saving** $s_h$ to 0.35 and watch the blue line rise, not fall.
+</details>
+</div>
 
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
@@ -24,14 +45,17 @@ Change the two saving rates and watch both capital stocks climb toward their tar
 
 ```{ojs}
 //| echo: false
-viewof skHc    = Inputs.range([0.05, 0.5], {value: 0.25, step: 0.01, label: "physical saving s_k"})
-viewof shHc    = Inputs.range([0.05, 0.5], {value: 0.25, step: 0.01, label: "human saving s_h"})
-viewof alphaHc = Inputs.range([0.15, 0.45], {value: 0.33, step: 0.01, label: "physical share α"})
-viewof betaHc  = Inputs.range([0.15, 0.45], {value: 0.33, step: 0.01, label: "human share β"})
-viewof deltaHc = Inputs.range([0.01, 0.2], {value: 0.05, step: 0.01, label: "depreciation δ"})
-viewof k0Hc    = Inputs.range([0.1, 20], {value: 1.0, step: 0.1, label: "initial physical k₀"})
-viewof h0Hc    = Inputs.range([0.1, 20], {value: 1.0, step: 0.1, label: "initial human h₀"})
-viewof THc     = Inputs.range([20, 200], {value: 100, step: 5, label: "time horizon"})
+viewof skHc    = Inputs.range([0.05, 0.5], {value: 0.25, step: 0.01, label: html`physical saving ${math`s_k`}`})
+viewof shHc    = Inputs.range([0.05, 0.5], {value: 0.25, step: 0.01, label: html`human saving ${math`s_h`}`})
+viewof alphaHc = Inputs.range([0.15, 0.45], {value: 0.33, step: 0.01, label: html`physical share ${math`\alpha`}`})
+viewof betaHc  = Inputs.range([0.15, 0.45], {value: 0.33, step: 0.01, label: html`human share ${math`\beta`}`})
+viewof deltaHc = Inputs.range([0.01, 0.2], {value: 0.05, step: 0.01, label: html`depreciation ${math`\delta`}`})
+viewof k0Hc    = Inputs.range([0.1, 20], {value: 1.0, step: 0.1, label: html`initial physical ${math`k_0`}`})
+viewof h0Hc    = Inputs.range([0.1, 20], {value: 1.0, step: 0.1, label: html`initial human ${math`h_0`}`})
+viewof THc     = Inputs.range([20, 200], {value: 100, step: 5, label: "time horizon (years)"})
+viewof pinA    = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 denomHc = Math.max(1 - alphaHc - betaHc, 0.001)
 
@@ -51,71 +75,202 @@ pathHc = {
   return rows;
 }
 
-Plot.plot({
-  marginLeft: 60,
-  x: {label: "time →"},
-  // Cap the view so a runaway k* (α+β → 0.9 sends it into the millions) cannot
-  // flatten the actual paths against the axis; the dashed target may sit off-screen.
-  y: {label: "level", grid: true,
-      domain: [0, Math.min(Math.max(kstarHc, hstarHc, ystarHc) * 1.1,
-                           Math.max(...pathHc.map(d => Math.max(d.k, d.h, d.y))) * 1.6)]},
-  marks: [
-    Plot.ruleY([kstarHc], {stroke: "var(--im-accent)", strokeDasharray: "3 3", opacity: 0.5}),
-    Plot.ruleY([hstarHc], {stroke: "var(--im-danger)", strokeDasharray: "3 3", opacity: 0.5}),
-    Plot.ruleY([ystarHc], {stroke: "var(--im-fg-primary)", strokeDasharray: "3 3", opacity: 0.5}),
-    Plot.line(pathHc, {x: "t", y: "k", stroke: "var(--im-accent)", strokeWidth: 2.5}),
-    Plot.line(pathHc, {x: "t", y: "h", stroke: "var(--im-danger)", strokeWidth: 2.5}),
-    Plot.line(pathHc, {x: "t", y: "y", stroke: "var(--im-fg-primary)", strokeWidth: 2.5}),
-    Plot.text([{t: THc * 0.5, y: kstarHc}], {x: "t", y: "y", text: d => `k* = ${kstarHc.toFixed(1)}`, dy: -8, fill: "var(--im-accent)"}),
-    Plot.text([{t: THc * 0.5, y: hstarHc}], {x: "t", y: "y", text: d => `h* = ${hstarHc.toFixed(1)}`, dy: 14, fill: "var(--im-danger)"}),
-    Plot.text([{t: THc * 0.5, y: ystarHc}], {x: "t", y: "y", text: d => `y* = ${ystarHc.toFixed(1)}`, dy: -8, fill: "var(--im-fg-primary)"})
-  ]
-})
+{
+  const base = pinned("humancapital-1", {pathHc, kstarHc, hstarHc, ystarHc}, pinA);
+  const peak = rows => Math.max(...rows.map(d => Math.max(d.k, d.h, d.y)));
+  return mathSvg(Plot.plot({
+    marginLeft: 60,
+    x: {label: "years →"},
+    // Cap the view so a runaway k* (α+β → 0.9 sends it into the millions) cannot
+    // flatten the actual paths against the axis; the dashed target may sit off-screen.
+    // The cap covers both the live paths and the stored comparison run.
+    y: {label: "level", grid: true,
+        domain: [0, Math.min(Math.max(kstarHc, hstarHc, ystarHc, base.kstarHc, base.hstarHc, base.ystarHc) * 1.1,
+                             Math.max(peak(pathHc), peak(base.pathHc)) * 1.7)]},
+    marks: [
+      Plot.line(base.pathHc, {x: "t", y: "k", ...ghost}),
+      Plot.line(base.pathHc, {x: "t", y: "h", ...ghost}),
+      Plot.line(base.pathHc, {x: "t", y: "y", ...ghost}),
+      Plot.ruleY([kstarHc], {stroke: "var(--im-accent)", strokeDasharray: "3 3", opacity: 0.5}),
+      Plot.ruleY([hstarHc], {stroke: "var(--im-sim)", strokeDasharray: "3 3", opacity: 0.5}),
+      Plot.ruleY([ystarHc], {stroke: "var(--im-fg-primary)", strokeDasharray: "3 3", opacity: 0.5}),
+      Plot.line(pathHc, {x: "t", y: "k", stroke: "var(--im-accent)", strokeWidth: 2.5}),
+      Plot.line(pathHc, {x: "t", y: "h", stroke: "var(--im-sim)", strokeWidth: 2.5}),
+      Plot.line(pathHc, {x: "t", y: "y", stroke: "var(--im-fg-primary)", strokeWidth: 2.5}),
+      Plot.text([{t: THc * 0.5, y: kstarHc}], {x: "t", y: "y", text: d => `$k^*$ = ${kstarHc.toFixed(1)}`, dy: -8, fill: "var(--im-accent)"}),
+      Plot.text([{t: THc * 0.5, y: hstarHc}], {x: "t", y: "y", text: d => `$h^*$ = ${hstarHc.toFixed(1)}`, dy: 14, fill: "var(--im-sim)"}),
+      Plot.text([{t: THc * 0.5, y: ystarHc}], {x: "t", y: "y", text: d => `$y^*$ = ${ystarHc.toFixed(1)}`, dy: -8, fill: "var(--im-fg-primary)"})
+    ]
+  }));
+}
 ```
 
 ```{ojs}
 //| echo: false
-md`**Steady-state targets** — physical capital k∗ = **${kstarHc.toFixed(2)}**, human capital h∗ = **${hstarHc.toFixed(2)}**, output per worker y∗ = **${ystarHc.toFixed(2)}**. ${(alphaHc + betaHc >= 0.80) ? `⚠️ With α + β = ${(alphaHc + betaHc).toFixed(2)} the exponent 1/(1−α−β) = ${(1/denomHc).toFixed(1)} is enormous, so the steady state sits far above the paths and the chart compresses — that runaway sensitivity as α + β → 1 is the knife-edge toward endogenous growth.` : ""}`
+md`**Steady-state targets:** physical capital ${math`k^*`} = **${kstarHc.toFixed(2)}**, human capital ${math`h^*`} = **${hstarHc.toFixed(2)}**, output per worker ${math`y^*`} = **${ystarHc.toFixed(2)}**. ${(alphaHc + betaHc >= 0.80) ? html`Note: with ${math`\alpha + \beta`} = ${(alphaHc + betaHc).toFixed(2)} the exponent ${math`1/(1-\alpha-\beta)`} is ${(1/denomHc).toFixed(1)}, so the steady state sits far above the paths and the dashed targets are off the top of the chart. The closer ${math`\alpha + \beta`} gets to 1, the more sensitive the steady state becomes.` : ""}`
 ```
 
-The blue line is physical capital, the red line is human capital, and the ink-black line is output — each converging to its dashed target. Try nudging $s_h$ up by a little and watch *all three* lines lift: more schooling feeds back into more output, which finances more of *both* stocks.
+The blue line is physical capital $k$, the red line is human capital $h$, and the third line (black on a light page, white in dark mode) is output per worker $y$. Each heads for its own dashed target, which is labelled $k^{*}$, $h^{*}$ or $y^{*}$, and the readout gives the targets as numbers. At the default settings the two saving rates are equal, so the blue and red lines sit on top of each other until you move one of them. Nudge $s_h$ up and watch all three lines lift. The gray dashed curves are a **comparison run**: they start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
 
 ## Core intuition
 
-Plain Solow has one thing you can build up: physical capital. The augmented model adds a second — [human capital]{.im-glossary-term}, the stock of skills and education embodied in workers. Both are *reproducible*: each is accumulated by saving a slice of current output and erodes through depreciation. Output uses both, $y = k^{\alpha}h^{\beta}$, with $\alpha + \beta < 1$ so each factor still faces [diminishing returns]{.im-glossary-term}.
+The basic Solow model has one thing a country can build up: physical capital, meaning machines, buildings and equipment. But a worker who can read a manual, repair an engine or write code produces more than one who can't, and those skills had to be built too. Somebody paid for teachers and classrooms, and the student gave up years of wages. Economists call the stock of skills [human capital]{.im-glossary-term}.
 
-The two stocks reinforce each other. More physical capital raises output, which finances more investment in *both* $k$ and $h$; more human capital does the same. The economy settles at a [steady state]{.im-glossary-term} where each stock's investment just covers its own depreciation. Because income now rests on two factors you can grow, raising a saving rate has a *larger* level effect than in one-factor Solow — and as $\alpha + \beta \to 1$, that effect grows without bound, approaching the knife-edge of endogenous growth.
+The [augmented Solow model]{.im-glossary-term} of Mankiw, Romer and Weil (1992) treats human capital exactly like physical capital. Each year the economy puts a share $s_k$ of its output into machines and a share $s_h$ into skills. Both stocks wear out at rate $\delta$: machines rust, and skills fade or retire with the people who hold them. Output per worker depends on both:
+
+$$y = k^{\alpha} h^{\beta}.$$
+
+Here $y$ is output per worker, $k$ is physical capital per worker and $h$ is human capital per worker. The exponents $\alpha$ and $\beta$ measure how much each kind of capital matters: a 1% rise in $k$ raises output by about $\alpha$%, and a 1% rise in $h$ raises it by about $\beta$%. A common benchmark is $\alpha = \beta = 1/3$.
+
+**The two kinds of capital feed each other.** Suppose a country starts spending more on schooling. Workers become more skilled, so output rises. The country still invests the same share $s_k$ of output in machines, but it is the same share of a larger output, so it buys more machines. More machines raise output again, which pays for still more schooling. That loop is why, in the simulator, raising $s_h$ lifted physical capital even though $s_k$ never moved.
+
+**Why this matters: saving counts for more.** In the basic Solow model with $\alpha = 1/3$, steady-state income is proportional to $s^{1/2}$. A country that saves four times as much is only $\sqrt{4} = 2$ times as rich. In the augmented model with $\alpha = \beta = 1/3$, income is proportional to $s_k \times s_h$. A country that invests four times as much in *both* kinds of capital is $4 \times 4 = 16$ times as rich. Income gaps between rich and poor countries are far larger than a factor of 2, so the second number is the more useful one.
+
+**What doesn't change.** There are still [diminishing returns]{.im-glossary-term} to the two kinds of capital taken together, because $\alpha + \beta < 1$. So the economy still settles at a [steady state]{.im-glossary-term}, and saving more still buys a higher level of income rather than permanently faster growth. Long-run growth in income per worker still has to come from technology.
 
 ::: {.im-math-toggle}
 <details>
-<summary>Show the math</summary>
+<summary>Show the math, step by step</summary>
 
-Output per worker depends on both reproducible stocks:
+The symbols: $k$ and $h$ are physical and human capital per worker, $y$ is output per worker, $s_k$ and $s_h$ are the shares of output invested in each kind of capital, $\delta$ is the [depreciation]{.im-glossary-term} rate (the same for both), and $\alpha$ and $\beta$ are the exponents on the two kinds of capital.
+
+**Step 1: production.**
 $$y = k^{\alpha}\,h^{\beta}, \qquad \alpha + \beta < 1.$$
-Each stock accumulates from its own saving rate and shares the depreciation rate $\delta$:
-$$k_{t+1} = k_t + s_k\,y_t - \delta k_t, \qquad h_{t+1} = h_t + s_h\,y_t - \delta h_t.$$
-Setting both changes to zero and solving simultaneously gives the steady state
+*Why:* this is $Y = K^{\alpha}H^{\beta}(AL)^{1-\alpha-\beta}$ divided through by the number of workers, with technology $A$ fixed at 1. The condition $\alpha + \beta < 1$ means doubling both $k$ and $h$ less than doubles output.
+
+**Step 2: how each stock changes.**
+$$\Delta k = s_k\,y - \delta k, \qquad \Delta h = s_h\,y - \delta h.$$
+*Why:* the same inflow-minus-leak logic as the basic model, applied twice. The simulator applies these two equations once a year.
+
+**Step 3: steady-state conditions.** Set both changes to zero:
+$$s_k\,y = \delta k, \qquad s_h\,y = \delta h.$$
+Divide the second by the first:
+$$\frac{h^{*}}{k^{*}} = \frac{s_h}{s_k}.$$
+*What it means:* in the long run a country's mix of skills to machines matches its mix of investment. Invest twice as much in schooling as in machines and you end up with twice as much human capital as physical capital.
+
+**Step 4: solve for $k^{*}$.** Put $h = (s_h/s_k)\,k$ into $s_k k^{\alpha}h^{\beta} = \delta k$ and collect the powers of $k$:
 $$k^{*} = \left(\frac{s_k^{\,1-\beta}\, s_h^{\,\beta}}{\delta}\right)^{\frac{1}{1-\alpha-\beta}}, \qquad
-h^{*} = \left(\frac{s_k^{\,\alpha}\, s_h^{\,1-\alpha}}{\delta}\right)^{\frac{1}{1-\alpha-\beta}},$$
-$$y^{*} = (k^{*})^{\alpha}(h^{*})^{\beta}.$$
-The exponent $\tfrac{1}{1-\alpha-\beta}$ is what amplifies the response of income to saving: as $\alpha+\beta \to 1$ it explodes, so the level effect of saving becomes arbitrarily large.
+h^{*} = \left(\frac{s_k^{\,\alpha}\, s_h^{\,1-\alpha}}{\delta}\right)^{\frac{1}{1-\alpha-\beta}}.$$
+*What it means:* both saving rates appear in both formulas. That is the feedback loop in algebra.
+
+**Step 5: steady-state income.**
+$$y^{*} = (k^{*})^{\alpha}(h^{*})^{\beta} = \left(\frac{s_k^{\,\alpha}\, s_h^{\,\beta}}{\delta^{\,\alpha+\beta}}\right)^{\frac{1}{1-\alpha-\beta}}.$$
+
+**Step 6: compare with the basic model.** Read off the exponents on the saving rates:
+
+| | Exponent on $s_k$ | Exponent on $s_h$ | With $\alpha=\beta=1/3$ |
+|---|---|---|---|
+| Basic Solow | $\dfrac{\alpha}{1-\alpha}$ | (none) | $1/2$ |
+| Augmented Solow | $\dfrac{\alpha}{1-\alpha-\beta}$ | $\dfrac{\beta}{1-\alpha-\beta}$ | $1$ and $1$ |
+
+*What it means:* a 1% rise in $s_k$ raises income by about 0.5% in the basic model and about 1% in the augmented model. The denominator $1-\alpha-\beta$ is smaller than $1-\alpha$, and that is the amplification.
+
+**Step 7: with population and technology growth.** The full Mankiw-Romer-Weil model measures everything per effective worker and replaces $\delta$ with $n + g + \delta$, just as in the [population and technology chapter](solow_pop&_tech_growth.qmd). Taking logs of Step 5 gives the equation they estimated:
+$$\ln y^{*} = \text{constant} + \frac{\alpha}{1-\alpha-\beta}\ln s_k + \frac{\beta}{1-\alpha-\beta}\ln s_h - \frac{\alpha+\beta}{1-\alpha-\beta}\ln(n+g+\delta).$$
+The simulator sets $n = g = 0$ to keep the picture simple, so income per worker is constant in its steady state. With $g > 0$, income per worker would grow at $g$.
+
+**Step 8: the speed of convergence.** Near the steady state the gap closes at rate
+$$\lambda = (1-\alpha-\beta)(n+g+\delta).$$
+*What it means:* the basic model has $(1-\alpha)$ in place of $(1-\alpha-\beta)$. With $\alpha=\beta=1/3$ and $n+g+\delta = 0.06$, that is 4% a year in the basic model and 2% a year in the augmented one. With two stocks to build, the economy takes about twice as long to reach its steady state.
 
 </details>
 :::
 
 ## What the simulator showed
 
-Starting from small stocks, all three lines climbed steeply and then bent over toward their dashed targets — the familiar curved convergence, but now with *two* capital lines moving in tandem. Pushing $s_h$ up lifted $h^{*}$ directly and dragged $k^{*}$ and $y^{*}$ up with it, because the extra human capital raises output, which finances more physical investment too. The lift in $y^{*}$ from a given change in saving was bigger than plain Solow would predict — the two-factor structure amplifies it. And cranking $\alpha + \beta$ toward 1 made the steady state shoot up dramatically, the simulator's window into endogenous-growth-like sensitivity.
+At the default settings, all three lines climbed and bent over toward their targets, the same shape as in the basic model. The climb was slow. After 100 years physical capital had reached only about 70 against a target of about 114. Building two stocks that depend on each other takes longer than building one, which is Step 8 of the math.
+
+When you raised **human saving** $s_h$ from 0.25 to 0.35, every target in the readout rose. Human capital's target went from about 114 to about 221. Physical capital's went from about 114 to about 158, with $s_k$ unchanged. Income's target rose from about 22.7 to about 31.5, a 39% increase from a 40% increase in $s_h$. In the basic model with the same $\alpha$, a 40% rise in the saving rate would raise income only about 18%.
+
+If you pushed **physical share** $\alpha$ and **human share** $\beta$ up so that their sum approached 0.9, the targets exploded into the thousands or millions. The exponent $1/(1-\alpha-\beta)$ gets very large as $\alpha+\beta$ approaches 1. At exactly 1, diminishing returns to capital would be gone and saving would raise the growth rate forever. Models built on that case are called endogenous growth models, and the augmented Solow model stays just on the other side of the line.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: steady state with two kinds of capital
+**The question.** An economy has $y = k^{0.25}h^{0.25}$, invests $s_k = 0.25$ of output in physical capital and $s_h = 0.25$ in human capital, and both depreciate at $\delta = 0.05$. (a) Find $k^{*}$, $h^{*}$ and $y^{*}$. (b) The country raises $s_h$ to 0.36. Find the new steady state.
+
+**Step 1: the ratio of the two stocks.** In the steady state $h/k = s_h/s_k = 0.25/0.25 = 1$, so $h = k$.
+
+**Step 2: simplify production.** With $h = k$, output is $y = k^{0.25}k^{0.25} = k^{0.5}$.
+
+**Step 3: steady-state condition for $k$.** $s_k\,y = \delta k$ becomes $0.25\,k^{0.5} = 0.05\,k$, so $k^{0.5} = 5$.
+
+**Step 4: solve.** $k^{*} = 25$, $h^{*} = 25$ and $y^{*} = \sqrt{25} = 5$.
+
+**Step 5: raise $s_h$ to 0.36.** Now $h/k = 0.36/0.25 = 1.44$, so $h = 1.44k$ and $y = k^{0.25}(1.44k)^{0.25} = 1.44^{0.25}k^{0.5} \approx 1.095\,k^{0.5}$. The condition $0.25 \times 1.095\,k^{0.5} = 0.05\,k$ gives $k^{0.5} \approx 5.48$, so $k^{*} = 30$. Then $h^{*} = 1.44 \times 30 = 43.2$ and $y^{*} = (30 \times 43.2)^{0.25} = 1296^{0.25} = 6$.
+
+**Answer.** (a) $k^{*} = h^{*} = 25$ and $y^{*} = 5$. (b) $k^{*} = 30$, $h^{*} = 43.2$ and $y^{*} = 6$. Physical capital rose 20% even though $s_k$ didn't change.
+
+**Sanity check.** In each steady state, investment in machines should equal their depreciation. Before: $0.25 \times 5 = 1.25$ and $0.05 \times 25 = 1.25$ ✓. After: $0.25 \times 6 = 1.5$ and $0.05 \times 30 = 1.5$ ✓. In the simulator, set $\alpha = \beta = 0.25$ and the readout shows $k^{*} = h^{*} = 25.00$, $y^{*} = 5.00$, then $k^{*} = 30.00$, $h^{*} = 43.20$, $y^{*} = 6.00$ at $s_h = 0.36$.
+:::
+
+::: {.im-worked}
+#### Worked example: how big an income gap can saving explain?
+**The question.** Country R invests four times as large a share of its output as country P does, in both physical and human capital. They have the same technology, depreciation rate and $\alpha = \beta = 1/3$. How many times richer is R in the steady state (a) according to the basic Solow model, which ignores human capital, and (b) according to the augmented model? <!-- math-ok -->
+
+**Step 1: basic model.** $y^{*}$ is proportional to $s^{\alpha/(1-\alpha)}$. With $\alpha = 1/3$ the exponent is $(1/3)/(2/3) = 1/2$. Ratio: $4^{1/2} = 2$.
+
+**Step 2: augmented model.** $y^{*}$ is proportional to $s_k^{\alpha/(1-\alpha-\beta)} \times s_h^{\beta/(1-\alpha-\beta)}$. With $\alpha = \beta = 1/3$ each exponent is $(1/3)/(1/3) = 1$. Ratio: $4^{1} \times 4^{1} = 16$.
+
+**Answer.** The basic model says R is 2 times as rich. The augmented model says 16 times. <!-- math-ok -->
+
+**Sanity check.** The simulator's nearest setting is $\alpha = \beta = 0.33$. Set both saving rates to 0.10 and the readout shows $y^{*} \approx 3.84$. Set both to 0.40 and it shows $y^{*} \approx 56.6$. The ratio is about 14.7, close to 16. (The small gap is because 0.33 isn't exactly one third, and this model is very sensitive to $\alpha + \beta$.)
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: what Mankiw, Romer and Weil found
+In 1992 Gregory Mankiw, David Romer and David Weil tested the Solow model on 98 countries, using each country's investment rate and population growth from 1960 to 1985 to predict its income per working-age person in 1985.
+
+The basic model did better than people expected. Saving and population growth alone accounted for 59% of the variation in income across countries. But the size of the effects was wrong. The estimates implied a capital share $\alpha$ of about 0.60, when capital actually earns about one third of income. Income responded to saving far more strongly than a model with only physical capital could explain.
+
+Then they added a measure of investment in human capital: the share of the working-age population enrolled in secondary school. The fit rose to 78%, and the implied exponents came out at $\alpha \approx 0.31$ and $\beta \approx 0.28$, close to the one-third benchmark for each.
+
+A caution about how far to take this. Secondary enrollment is a rough stand-in for human capital. Klenow and Rodríguez-Clare (1997) redid the exercise with primary and university schooling added. Primary schooling differs much less across countries than secondary schooling does, so their measure of human capital varied much less than the one above, and more of the income gap was left to differences in productivity $A$.
+
+*Source: Mankiw, Romer and Weil, "A Contribution to the Empirics of Economic Growth," Quarterly Journal of Economics, 1992, Tables I and II (non-oil sample). Klenow and Rodríguez-Clare, "The Neoclassical Revival in Growth Economics: Has It Gone Too Far?", NBER Macroeconomics Annual, 1997.*
+:::
+
+::: {.im-real-world}
+#### In the real world: schooling in South Korea
+South Korea is the standard example of a country that built both kinds of capital at once. Average schooling among Koreans aged 15 and over rose from about 4.3 years in 1960 to about 12 years in 2010. Over the same period investment's share of Korean GDP went from about 11% in 1960 to about 33% in 2010, and real income per person rose by a factor of about 26.
+
+For comparison, average schooling in the United States went from about 9.2 years to about 13.2 years over those 50 years, and in Niger from about 0.4 years to about 1.9.
+
+*Sources: Barro and Lee educational attainment data (average years of total schooling, age 15+), via World Bank Education Statistics. World Bank, World Development Indicators, series NE.GDI.TOTL.ZS and NY.GDP.PCAP.KD, retrieved December 2026.*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"Human capital is just labor."** No — raw labor $L$ is a fixed (or exogenously growing) input, while human capital $h$ is an *accumulable stock* built by investing output, exactly like physical capital. That is precisely why it acts as a *second engine* of accumulation rather than a background factor.
+**"Human capital is just another word for labor."** Labor $L$ is a headcount: the number of workers. Human capital $h$ is what each worker knows and can do, and it is built by investing output, like a machine. Two countries with the same number of workers can have very different amounts of human capital.
 :::
 
 ::: {.im-confusion}
-**"Adding human capital changes the long-run growth rate."** No — just like plain Solow, the long-run growth of output per worker is still *zero* without exogenous technological progress. Once both stocks reach their steady states, $y$ stops growing. Human capital raises the steady-state *level* of income, not its long-run growth rate.
+**"Human capital is the same thing as technology."** They are different in an important way. Human capital lives inside a person: if you train one engineer, the next engineer still has to be trained. Technology $A$ is knowledge that everyone can use at once, like a blueprint. This is why human capital runs into diminishing returns in this model while technology can keep growth going.
+:::
+
+::: {.im-confusion}
+**"Adding human capital changes the long-run growth rate."** Because $\alpha + \beta < 1$, there are still diminishing returns to the two kinds of capital together. Once both stocks reach their steady states, income per worker stops growing unless technology grows. More schooling raises the *level* of income, and it raises growth only during the transition.
+:::
+
+::: {.im-confusion}
+**"Spending more on schooling must crowd out machines."** In this model $s_k$ and $s_h$ are separate shares of output, so raising $s_h$ leaves $s_k$ alone, and physical capital ends up higher. What gives way is consumption, which is the share $1 - s_k - s_h$. In the short run households consume less. Whether that trade is worth it is a real question the model doesn't answer for you.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked (compute):** "Given $y = k^{\alpha}h^{\beta}$, $s_k$, $s_h$ and $\delta$, find the steady state." Start with $h^{*}/k^{*} = s_h/s_k$, substitute into the production function, then solve $s_k y = \delta k$ the way you would in the basic model.
+- **How it's asked (explain):** "Why does the augmented model explain cross-country income differences better than the basic Solow model?" Answer: the exponent on saving rises from $\alpha/(1-\alpha)$ to $\alpha/(1-\alpha-\beta)$, so the same differences in saving produce larger differences in income. Mention the Mankiw-Romer-Weil result: implied $\alpha$ falls from about 0.6 to about one third once schooling is included.
+- **How it's asked (compare):** "A country raises its investment in education. What happens to $h$, $k$, $y$ and the growth rate?" All three levels rise. Growth is higher during the transition and unchanged in the long run.
+- **Trap:** saying physical capital is unaffected because $s_k$ didn't change. A fixed share of a larger output is more investment.
+- **Trap:** claiming a permanent growth effect. That needs $\alpha + \beta = 1$, which this model rules out.
+- **Remember three things:** (1) $h^{*}/k^{*} = s_h/s_k$. (2) Both saving rates raise both stocks and income. (3) Human capital amplifies level effects and slows convergence. It does not create long-run growth.
 :::
 
 ## Self-check
@@ -123,30 +278,70 @@ Starting from small stocks, all three lines climbed steeply and then bent over t
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-Two countries share identical $s_k$, $\delta$, $\alpha$, $\beta$, and technology, but one has a higher human-capital saving rate $s_h$. In the long run, the high-$s_h$ country has:
+Two countries share identical $s_k$, $\delta$, $\alpha$, $\beta$ and technology, but one has a higher human-capital saving rate $s_h$. In the long run, the high-$s_h$ country has:
 
 <details><summary>a\) A higher steady-state level of income, but the same long-run growth rate</summary>
-**Correct**. A higher $s_h$ raises $h^{*}$ (and pulls up $k^{*}$ and $y^{*}$ with it), so income is permanently *higher*. But once stocks settle, growth of $y$ is zero in both countries — like Solow, saving sets the level, not the long-run growth rate.
+**Correct.** A higher $s_h$ raises $h^{*}$ and pulls up $k^{*}$ and $y^{*}$ with it, so income is permanently higher. Once the stocks settle, long-run growth is the same in both countries (zero in the simulator, $g$ in a version with technology growth).
 </details>
 <details><summary>b\) A permanently higher growth rate of output per worker</summary>
-No — without exogenous technological progress, long-run growth of $y$ is zero regardless of $s_h$. Saving changes the level, not the perpetual growth rate.
+No. With $\alpha + \beta < 1$ there are diminishing returns to capital of both kinds, so saving more changes the level of income. It doesn't change the long-run growth rate.
 </details>
 <details><summary>c\) The same steady-state income, since human capital is just relabeled labor</summary>
-No — human capital is an accumulable stock, not raw labor. A higher $s_h$ genuinely raises $h^{*}$ and therefore $y^{*}$.
+No. Human capital is a stock that is built up by investment. A higher $s_h$ raises $h^{*}$ and so raises $y^{*}$.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set **s_k = s_h = 0.25, δ = 0.05, α = β = 0.33** (the page defaults). What are the steady-state stocks $k^{*}$ and $h^{*}$, and steady-state output $y^{*}$?
+Set $s_k = s_h = 0.25$, $\delta = 0.05$, $\alpha = \beta = 0.33$ (the page defaults). What are the steady-state stocks $k^{*}$ and $h^{*}$, and steady-state output $y^{*}$?
 
 <details><summary>Reveal answer</summary>
 With $s_k = s_h = s$ and $\alpha = \beta$, the formulas collapse to
 $$k^{*} = h^{*} = \left(\frac{s}{\delta}\right)^{\frac{1}{1-\alpha-\beta}} = (0.25/0.05)^{1/0.34} = 5^{2.941} \approx \mathbf{113.7},$$
-and $y^{*} = (k^{*})^{0.33}(h^{*})^{0.33} = 113.7^{0.66} \approx \mathbf{22.7}$. The readout should show **k\* = h\* = 113.71** and **y\* = 22.74**.
+and $y^{*} = (k^{*})^{0.33}(h^{*})^{0.33} = 113.7^{0.66} \approx \mathbf{22.7}$. The readout should show $k^{*} = h^{*}$ = **113.71** and $y^{*}$ = **22.74**.
 
-Notice how violently that exponent bites: at α = β = ⅓ *exactly*, $1/(1-\alpha-\beta) = 3$ and the answer would be $5^{3} = 125$ with $y^{*} = 25$. A change of one third of one percentage point in each share moves the steady state by 9%. That sensitivity — not the particular number — is the lesson of the two-factor model, and it is why α + β near 1 is a knife-edge.
+Notice how sensitive the answer is to the exponents. At $\alpha = \beta = 1/3$ exactly, $1/(1-\alpha-\beta) = 3$ and the answer would be $5^{3} = 125$ with $y^{*} = 25$. Moving each share from 0.33 to one third, a change of a third of a percentage point, raises the steady state by about 10%. That sensitivity grows as $\alpha + \beta$ gets closer to 1.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+An economy has $y = k^{0.25}h^{0.25}$, $s_k = 0.16$, $s_h = 0.25$ and $\delta = 0.05$. Find $y^{*}$, $k^{*}$ and $h^{*}$.
+
+<details><summary>Reveal answer</summary>
+Use Step 5: with $\alpha = \beta = 0.25$ the outer exponent is $1/(1-0.5) = 2$, so
+$$y^{*} = \left(\frac{s_k^{0.25}s_h^{0.25}}{\delta^{0.5}}\right)^{2} = \frac{\sqrt{s_k s_h}}{\delta} = \frac{\sqrt{0.16 \times 0.25}}{0.05} = \frac{0.2}{0.05} = \mathbf{4}.$$
+Then use the steady-state conditions: $k^{*} = s_k y^{*}/\delta = 0.16 \times 4/0.05 = \mathbf{12.8}$ and $h^{*} = s_h y^{*}/\delta = 0.25 \times 4/0.05 = \mathbf{20}$.
+
+Check: $h^{*}/k^{*} = 20/12.8 = 1.5625 = 0.25/0.16$ ✓.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+With $\alpha = \beta = 1/3$, a country doubles its physical saving rate $s_k$ and leaves $s_h$ alone. By what factor does steady-state income rise in the augmented model, and how does that compare with the basic Solow model?
+
+<details><summary>a\) It doubles; in the basic model it would rise by about 41%</summary>
+**Correct.** The exponent on $s_k$ is $\alpha/(1-\alpha-\beta) = 1$ in the augmented model, so income doubles. In the basic model the exponent is $\alpha/(1-\alpha) = 1/2$, so income rises by $\sqrt{2} \approx 1.41$. The difference is the extra human capital that the higher output pays for.
+</details>
+<details><summary>b\) It rises about 41% in both models, because $s_h$ didn't change</summary>
+No. Higher output from the extra machines also raises investment in skills, since $s_h$ is a share of output. That second round is missing from the basic model.
+</details>
+<details><summary>c\) It rises without limit, because the two kinds of capital feed each other</summary>
+No. The feedback gets weaker each round because $\alpha + \beta < 1$. Income settles at a new, higher level.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · concept</div>
+
+Mankiw, Romer and Weil found that the basic Solow model implied a capital share of about 0.6. Why was that a problem, and what fixed it?
+
+<details><summary>Reveal answer</summary>
+Capital's share of income in the data is about one third, so an implied value of 0.6 means income responds to saving much more strongly than physical capital alone can explain. Adding human capital fixed it: with schooling in the regression, the implied exponents were about 0.31 on physical capital and 0.28 on human capital. Broadly defined capital has a share of about 0.6, split between the two kinds.
 </details>
 </div>
 

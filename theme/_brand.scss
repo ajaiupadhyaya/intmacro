@@ -1,25 +1,35 @@
 /*-- scss:defaults --*/
 
+// =====================================================================
+//  intmacro v3 — "the workbook"
+//  See docs/design/v3-direction.md for the reasoning behind every value.
+// =====================================================================
+
 // ---- Type families ----
-// Display serif shares its voice with the math: STIX Two Text is the text
-// companion of STIX Two Math, so titles and equations read as one hand.
-$font-display: 'STIX Two Text', 'STIX Two Math', Georgia, serif !default;
-$font-ui:   'Inter', system-ui, -apple-system, sans-serif !default;
-$font-math: 'STIX Two Math', 'Latin Modern Math', 'Cambria Math', serif !default;
-$font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace !default;
+// Gabarito was drawn for an online learning platform: geometric, round,
+// confident at heavy weights. Atkinson Hyperlegible Next is built so that
+// l / I / 1 and O / 0 never look alike, which matters on a site full of
+// k, l, 1, α and subscripts.
+$font-display: 'Gabarito', 'Atkinson Hyperlegible Next', system-ui, sans-serif !default;
+// Numbers: Atkinson draws a slashed zero, which makes every figure look like
+// code. 'IM Digits' is only the digits of Figtree (see components.scss), so
+// numbers read the way they would on paper while letters stay Atkinson.
+$font-ui:      'IM Digits', 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif !default;
+$font-mono:    'Atkinson Hyperlegible Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace !default;
 
 $font-family-sans-serif: $font-ui;
 $font-family-monospace:  $font-mono;
+$headings-font-family:   $font-display;
+$headings-font-weight:   700;
 
-// ---- Type scale ----
-$font-size-root: 16px !default;
-$h1-font-size: 2.1rem !default;
-$h2-font-size: 1.5rem !default;
-$h3-font-size: 1.2rem !default;
+// ---- Type scale (1.2 minor third on a 17px body) ----
+$font-size-root: 17px !default;
+$h1-font-size: 2.35rem !default;
+$h2-font-size: 1.65rem !default;
+$h3-font-size: 1.28rem !default;
+$h4-font-size: 1.08rem !default;
 
-// ---- Spacing scale (exposed as CSS vars in components.scss) ----
-$space-1: 4px;  $space-2: 8px;  $space-3: 12px;
-$space-4: 16px; $space-6: 24px; $space-8: 32px; $space-12: 48px;
-
-// ---- Radius: drafting-table corners, not app-store pills ----
-$radius-sm: 2px; $radius-md: 3px; $radius-lg: 4px;
+// ---- Radius: soft, but with a hierarchy (controls < cards < panels) ----
+$radius-sm: 8px; $radius-md: 14px; $radius-lg: 22px;
+$border-radius: $radius-sm;
+$border-radius-lg: $radius-md;

@@ -5,7 +5,7 @@ originally built for the intermediate macroeconomics course at the University
 of Virginia. Each chapter pairs the relevant math with a live, in-browser
 simulator (Observable JS) and a short economic interpretation.
 
-**Live site:** https://ajaiupadhyaya.github.io/intmacro/
+**Live site:** https://intermediatemacroeconomics.com/
 
 ## What's in the site
 

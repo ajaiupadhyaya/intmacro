@@ -1,10 +1,40 @@
 ---
-title: "Growth & Long-Run Dynamics — Track Map"
+title: "Growth"
+subtitle: "Why some countries are rich and others are not, what keeps an economy growing, and where new ideas come in. From Solow to Romer."
+body-classes: im-trackpage im-t-growth
+toc: false
 ---
 
-What makes economies rich over the long run. The chapters build on each other
-as shown below; click a node to jump there.
+::: {.im-progress data-im-progress="growth"}
+14 chapters
+:::
 
+## The path
+
+The first three chapters are the core: everything after them builds on the Solow model. After that you can follow the order here or jump along the map below.
+
+::: {.im-chapter-list data-track="growth"}
+1. [Levels vs. Growth Rates](../content/foundations_growth.qmd) [How rich a country is and how fast it grows are separate things.]{.im-desc}
+2. [Cobb–Douglas Production](../content/cobb_d_prod.qmd) [Output from capital and labor, diminishing returns, and who gets paid what.]{.im-desc}
+3. [The Solow Growth Model](../content/solow_intro.qmd) [Saving, depreciation, and the steady state.]{.im-desc}
+4. [Solow Transition Dynamics](../content/solow_transition.qmd) [The path an economy takes on its way to the steady state.]{.im-desc}
+5. [Population & Technology Growth](../content/solow_pop&_tech_growth.qmd) [Solow with a growing workforce and improving technology.]{.im-desc}
+6. [Human Capital](../content/humancapital.qmd) [Adding skills and schooling as a second thing a country can build up.]{.im-desc}
+7. [The Convergence Hypothesis](../content/convergence_hypo.qmd) [When poorer economies catch up, and when they don't.]{.im-desc}
+8. [The Romer Model of Endogenous Growth](../content/romer_model.qmd) [Ideas can be used by everyone at once, and that drives growth from within.]{.im-desc}
+9. [Scale Effects in the Romer Model](../content/scale_effects.qmd) [How population size changes the pace of new ideas.]{.im-desc}
+10. [The Solow–Romer Hybrid Model](../content/hybrid_model.qmd) [Capital accumulation and idea creation in one model.]{.im-desc}
+11. [Growth Accounting](../content/growth_acc.qmd) [Splitting growth into capital, labor and productivity.]{.im-desc}
+12. [Slowing Growth and Declining TFP](../content/slowinggrowth.qmd) [What happens when technology improves more slowly.]{.im-desc}
+13. [Robots vs. Labor](../content/robots.qmd) [Automation, and how easily machines can stand in for workers.]{.im-desc}
+14. [Solow Model: Exercises & Case Studies](../content/solow_model.qmd) [Practice problems for the whole Solow block.]{.im-desc}
+:::
+
+## How the chapters connect
+
+An arrow means "read this first". Click a box to open that chapter.
+
+::: {.im-map}
 ```{mermaid}
 graph LR
   FG[Levels vs Growth Rates] --> CD[Cobb-Douglas]
@@ -36,20 +66,4 @@ graph LR
   click SG "../content/slowinggrowth.html"
   click RB "../content/robots.html"
 ```
-
-## Suggested path
-
-1. [Levels vs. Growth Rates](../content/foundations_growth.qmd) — why how rich a country is and how fast it grows are distinct.
-2. [Cobb–Douglas Production](../content/cobb_d_prod.qmd) — output from capital and labor, diminishing returns, and factor shares.
-3. [The Solow Growth Model](../content/solow_intro.qmd) — saving, depreciation, and the steady state.
-4. [Solow Transition Dynamics](../content/solow_transition.qmd) — the path an economy travels toward its steady state.
-5. [Population & Technology Growth](../content/solow_pop&_tech_growth.qmd) — Solow with a growing workforce and advancing technology.
-6. [Human Capital](../content/humancapital.qmd) — a second accumulable factor in the Solow framework.
-7. [The Convergence Hypothesis](../content/convergence_hypo.qmd) — when poorer economies do, and do not, catch up.
-8. [The Romer Model](../content/romer_model.qmd) — ideas, nonrivalry, and growth driven from within.
-9. [Scale Effects](../content/scale_effects.qmd) — how population size influences the rate of innovation.
-10. [The Solow–Romer Hybrid](../content/hybrid_model.qmd) — capital accumulation combined with endogenous ideas.
-11. [Growth Accounting](../content/growth_acc.qmd) — decomposing growth into capital, labor, and TFP.
-12. [Slowing Growth and Declining TFP](../content/slowinggrowth.qmd) — what a falling rate of technological advance implies.
-13. [Robots vs. Labor](../content/robots.qmd) — automation and substitution in a CES production model.
-14. [Solow Exercises & Case Studies](../content/solow_model.qmd) — applied capstone problems for the block.
+:::

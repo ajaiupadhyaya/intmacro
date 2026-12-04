@@ -1,38 +1,62 @@
 ---
 title: "The Convergence Hypothesis"
-subtitle: "When do poor countries catch up to rich ones — and when do they not?"
+subtitle: "When do poor countries catch up to rich ones, and when don't they?"
 ---
 
 {{< include ../_includes/generated/convergence_hypo-prereqs.md >}}
 
+::: {.im-hook}
+In 1960, income per person in South Korea was between 5% and 6% of the US level, and only about 40% higher than in Niger. By 2024 Korea had reached about 55% of the US level. Niger's income per person in 2024 was lower than it had been in 1960. Both countries started poor. Why did one catch up while the other fell further behind?
+:::
+
 ::: {.im-tldr}
-**TL;DR** — The Solow model says an economy grows faster the further it sits *below* its own steady state. If two countries share the same $s$, $\delta$, $n$, $\alpha$, the poorer one grows faster and *catches up* (**absolute convergence**). If their parameters differ, each races toward its *own* steady state — they converge, but not to each other (**conditional convergence**).
+**The big idea.** In the Solow model, an economy grows faster the further it is below *its own* steady state. If two countries have the same savings rate, population growth and technology, they share a steady state, and the poorer one catches up (absolute convergence). If those things differ, each country heads for its own steady state, and the poorer one may never catch up (conditional convergence). The data support the conditional version.
 :::
 
 ## You'll be able to
 
-- Distinguish **absolute** convergence (same parameters → same $k^{*}$ → the gap closes) from **conditional** convergence (different parameters → different $k^{*}$ → the gap need not close).
-- Explain the empirical signature of convergence: a *negative* relationship between initial income and subsequent growth, holding steady-state determinants constant.
-- Predict, for two economies, whether and how fast the income gap between them will shrink.
+- Tell absolute convergence from conditional convergence, and say which one the Solow model predicts.
+- Compute the growth rates of two economies and decide whether the gap between them will close.
+- Read a scatterplot of growth against initial income and say what it shows about convergence.
+- Use the speed of convergence $\lambda$ to estimate how long catching up takes.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: at the defaults, poor Country A starts with capital 0.5 and grows about 5.9% a year at first. Now raise **initial capital $k_0$, Country A (poor)** from 0.5 to 3, so A starts less poor. Both countries still share the same savings rate and other settings. What happens to A's early growth rate?
+
+<details><summary>a\) It goes up, because A now has more capital to invest with</summary>
+No. More capital does mean more output, but each extra machine adds less than the one before (diminishing returns). A is now closer to its resting point, so there is less catching up to do. Raise **initial capital $k_0$, Country A (poor)** to 3 and watch the blue line start higher but rise more gently.
+</details>
+<details><summary>b\) It stays the same, because growth depends only on the savings rate and the other settings</summary>
+No. With the same settings, growth depends on how far an economy sits *below* its steady state. Starting closer means growing more slowly. Raise **initial capital $k_0$, Country A (poor)** to 3 and compare the early-growth number in the readout.
+</details>
+<details><summary>c\) It goes down, but A still ends up at the same income as B</summary>
+**Correct.** A now starts closer to the shared steady state, so it has less ground to make up: early growth falls to about 1.3% a year. It still heads for the same dashed target. Raise **initial capital $k_0$, Country A (poor)** to 3 and compare the blue line with the dashed comparison run.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Two economies, one poor and one rich — watch whether the gap between them closes
+Two economies, one poor and one rich. Watch whether the gap between them closes
 :::
 
 ```{ojs}
 //| echo: false
-viewof sCv      = Inputs.range([0.05, 0.5], {value: 0.20, step: 0.01, label: "savings rate s (Country A)"})
-viewof deltaCv  = Inputs.range([0.01, 0.2], {value: 0.05, step: 0.01, label: "depreciation δ"})
-viewof nCv      = Inputs.range([0.0, 0.05], {value: 0.0, step: 0.005, label: "population growth n"})
-viewof alphaCv  = Inputs.range([0.2, 0.5], {value: 0.33, step: 0.01, label: "capital share α"})
-viewof k0aCv    = Inputs.range([0.1, 4], {value: 0.5, step: 0.1, label: "initial capital k₀ — Country A (poor)"})
-viewof k0bCv    = Inputs.range([4, 16], {value: 9, step: 0.1, label: "initial capital k₀ — Country B (rich)"})
-viewof condCv   = Inputs.toggle({label: "Conditional convergence (give B a higher savings rate)", value: false})
-viewof sBCv     = Inputs.range([0.05, 0.5], {value: 0.35, step: 0.01, label: "savings rate s (Country B, only used if toggled)"})
-viewof TCv      = Inputs.range([20, 150], {value: 80, step: 5, label: "time horizon"})
+viewof sCv      = Inputs.range([0.05, 0.5], {value: 0.20, step: 0.01, label: html`savings rate ${math`s`} (both countries; A only when the toggle is on)`})
+viewof deltaCv  = Inputs.range([0.01, 0.2], {value: 0.05, step: 0.01, label: html`depreciation ${math`\delta`}`})
+viewof nCv      = Inputs.range([0.0, 0.05], {value: 0.0, step: 0.005, label: html`population growth ${math`n`}`})
+viewof alphaCv  = Inputs.range([0.2, 0.5], {value: 0.33, step: 0.01, label: html`capital share ${math`\alpha`}`})
+viewof k0aCv    = Inputs.range([0.1, 4], {value: 0.5, step: 0.1, label: html`initial capital ${math`k_0`}, Country A (poor)`})
+viewof k0bCv    = Inputs.range([4, 16], {value: 6, step: 0.1, label: html`initial capital ${math`k_0`}, Country B (rich)`})
+viewof condCv   = Inputs.toggle({label: "Conditional convergence (give B its own savings rate)", value: false})
+viewof sBCv     = Inputs.range([0.05, 0.5], {value: 0.35, step: 0.01, label: html`savings rate ${math`s`} (Country B, used only when the toggle is on)`})
+viewof TCv      = Inputs.range([20, 150], {value: 80, step: 5, label: "time horizon (years)"})
+viewof pinA     = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 sB_Cv = condCv ? sBCv : sCv
 
@@ -55,20 +79,59 @@ simCv = {
   return {A, B};
 }
 
-Plot.plot({
-  marginLeft: 50,
-  x: {label: "time →"},
-  y: {label: "output per worker  y", grid: true, domain: [0, Math.max(ystarA_Cv, ystarB_Cv) * 1.15]},
-  marks: [
-    Plot.ruleY([ystarA_Cv], {stroke: "var(--im-accent)", strokeDasharray: "3 3", opacity: 0.5}),
-    Plot.ruleY([ystarB_Cv], {stroke: "var(--im-sim)",    strokeDasharray: "3 3", opacity: 0.5}),
-    Plot.line(simCv.A, {x: "t", y: "y", stroke: "var(--im-accent)", strokeWidth: 2.5}),
-    Plot.line(simCv.B, {x: "t", y: "y", stroke: "var(--im-sim)",    strokeWidth: 2.5}),
-    Plot.text([{t: TCv * 0.5, y: ystarA_Cv}], {x: "t", y: "y", text: d => `y*₍A₎ = ${ystarA_Cv.toFixed(2)}`, dy: 12, fill: "var(--im-accent)"}),
-    Plot.text([{t: TCv * 0.5, y: ystarB_Cv}], {x: "t", y: "y", text: d => `y*₍B₎ = ${ystarB_Cv.toFixed(2)}`, dy: -10, fill: "var(--im-sim)"})
-  ]
-})
+{
+  const base = pinned("convergence_hypo-1", {simCv, ystarA_Cv, ystarB_Cv}, pinA);
+  // Paths are monotone, so each one's highest point is its start or its target.
+  const top = Math.max(ystarA_Cv, ystarB_Cv, base.ystarA_Cv, base.ystarB_Cv,
+                       simCv.A[0].y, simCv.B[0].y, base.simCv.A[0].y, base.simCv.B[0].y);
+  return mathSvg(Plot.plot({
+    height: 300,
+    marginLeft: 50,
+    x: {label: "years →"},
+    y: {label: "output per worker  $y$", grid: true, domain: [0, top * 1.15]},
+    marks: [
+      Plot.line(base.simCv.A.concat(base.simCv.B), {x: "t", y: "y", z: "country", ...ghost}),
+      Plot.ruleY([ystarA_Cv], {stroke: "var(--im-accent)", strokeDasharray: "3 3", opacity: 0.5}),
+      Plot.ruleY([ystarB_Cv], {stroke: "var(--im-sim)",    strokeDasharray: "3 3", opacity: 0.5}),
+      Plot.line(simCv.A, {x: "t", y: "y", stroke: "var(--im-accent)", strokeWidth: 2.5}),
+      Plot.line(simCv.B, {x: "t", y: "y", stroke: "var(--im-sim)",    strokeWidth: 2.5}),
+      Plot.text([{t: TCv * 0.5, y: ystarA_Cv}], {x: "t", y: "y", text: d => `$y_A^*$ = ${ystarA_Cv.toFixed(2)}`, dy: 12, fill: "var(--im-accent)"}),
+      Plot.text([{t: TCv * 0.5, y: ystarB_Cv}], {x: "t", y: "y", text: d => `$y_B^*$ = ${ystarB_Cv.toFixed(2)}`, dy: -10, fill: "var(--im-sim)"})
+    ]
+  }));
+}
 ```
+
+**Income over time.** The blue line is poor Country A, the red line is rich Country B, and the dashed lines are their steady-state targets.
+
+```{ojs}
+//| echo: false
+{
+  const base = pinned("convergence_hypo-1", {simCv, ystarA_Cv, ystarB_Cv}, pinA);
+  // growth over the coming year (percent) against the current income level
+  const gr = rows => rows.slice(0, -1).map((d, i) => ({y: d.y, g: 100 * Math.log(rows[i + 1].y / d.y), country: d.country}));
+  const gA = gr(simCv.A), gB = gr(simCv.B);
+  const gGhost = gr(base.simCv.A).concat(gr(base.simCv.B));
+  return mathSvg(Plot.plot({
+    height: 260,
+    marginLeft: 50,
+    x: {label: "output per worker  $y$ →"},
+    y: {label: "growth of $y$ (% per year)", grid: true},
+    marks: [
+      Plot.line(gGhost, {x: "y", y: "g", z: "country", ...ghost}),
+      Plot.ruleY([0], {stroke: "var(--im-fg-muted)"}),
+      Plot.line(gA, {x: "y", y: "g", stroke: "var(--im-accent)", strokeWidth: 2.5}),
+      Plot.line(gB, {x: "y", y: "g", stroke: "var(--im-sim)", strokeWidth: 2.5}),
+      Plot.dot([gA[0]], {x: "y", y: "g", r: 5, fill: "var(--im-accent)"}),
+      Plot.dot([gB[0]], {x: "y", y: "g", r: 5, fill: "var(--im-sim)"}),
+      Plot.text([gA[0]], {x: "y", y: "g", text: () => "A starts here", dx: 10, textAnchor: "start", fill: "var(--im-accent)"}),
+      Plot.text([gB[0]], {x: "y", y: "g", text: () => "B starts here", dy: -12, fill: "var(--im-sim)"})
+    ]
+  }));
+}
+```
+
+**Growth against income.** Each dot is where a country starts: its income on the horizontal axis and its growth rate on the vertical axis. As a country gets richer it slides down and to the right along its curve until growth reaches zero at its steady state.
 
 ```{ojs}
 //| echo: false
@@ -83,52 +146,174 @@ growthCv = {
   return {gA, gB, eA, eB};
 }
 
-md`**Country A** (poor) starts at y₀ = ${simCv.A[0].y.toFixed(2)} and heads for y∗ = ${ystarA_Cv.toFixed(2)}.
-**Country B** (rich) starts at y₀ = ${simCv.B[0].y.toFixed(2)} and heads for y∗ = ${ystarB_Cv.toFixed(2)}.
+md`**Country A** (poor) starts at ${math`y_0`} = ${simCv.A[0].y.toFixed(2)} and heads for ${math`y^*`} = ${ystarA_Cv.toFixed(2)}.
+**Country B** (rich) starts at ${math`y_0`} = ${simCv.B[0].y.toFixed(2)} and heads for ${math`y^*`} = ${ystarB_Cv.toFixed(2)}.
 
-Early-period growth: **A ≈ ${(growthCv.eA * 100).toFixed(2)}%/yr**, **B ≈ ${(growthCv.eB * 100).toFixed(2)}%/yr** — ${growthCv.eA > growthCv.eB ? "the poorer country grows faster, so the gap is closing." : "the richer country grows at least as fast — no catch-up."} ${condCv ? "Because B saves more, the two aim at **different** steady states (conditional convergence)." : "Both share the same parameters, so they aim at the **same** steady state (absolute convergence) — A catches up to B."}`
+Growth over the first five years: **A ≈ ${(growthCv.eA * 100).toFixed(2)}% a year**, **B ≈ ${(growthCv.eB * 100).toFixed(2)}% a year**. B's income is **${(simCv.B[0].y / simCv.A[0].y).toFixed(2)}** times A's at the start, **${(simCv.B[TCv - 1].y / simCv.A[TCv - 1].y).toFixed(2)}** times after ${TCv} years, and **${(ystarB_Cv / ystarA_Cv).toFixed(2)}** times in the steady state. ${condCv ? "B has its own savings rate, so the two countries head for **different** steady states (conditional convergence)." : "Both countries share the same parameters, so they head for the **same** steady state (absolute convergence)."}`
 ```
+
+Start with the defaults, then switch on the conditional-convergence toggle and watch the second chart split into two curves. The gray dashed curves are a **comparison run** for both countries: they start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
 
 ## Core intuition
 
-The whole convergence story rides on [diminishing returns]{.im-glossary-term}. When a country has little capital per worker, each new machine produces a lot of extra output, so investment $s y$ easily beats the replacement cost $(\delta + n)k$ and capital piles up fast. As capital accumulates, the marginal product shrinks, investment and break-even drift together, and growth slows. The resting point — where $s y = (\delta+n)k$ — is the [steady state]{.im-glossary-term} $k^{*}$.
+Convergence comes from one idea you already know: [diminishing returns]{.im-glossary-term}. When a country has little capital per worker, each new machine adds a lot of output. Investment easily outruns what is needed to replace worn-out machines and equip new workers, and capital piles up quickly. As capital accumulates, each new machine adds less, and growth slows. Growth stops at the [steady state]{.im-glossary-term}.
 
-The key consequence: an economy's growth rate depends on its *distance below its own steady state*. This is the engine of [convergence]{.im-glossary-term}. But "its own steady state" is the crucial qualifier:
+Put numbers on it. At the simulator's defaults, both countries save 20% of output and have the same steady-state income, $y^{*} \approx 1.98$. Country A starts at $y = 0.80$ and Country B at $y = 1.81$. Over the first five years A grows about 5.9% a year and B about 0.3% a year. B's income starts at 2.3 times A's. After 80 years the ratio is 1.02. The poor country has caught up, and economists call this [convergence]{.im-glossary-term}.
 
-- **Absolute convergence.** If two economies share $s$, $\delta$, $n$, $\alpha$, they share the *same* $k^{*}$. The poorer one starts further below it, grows faster, and the income gap *closes*. Everyone ends equally rich.
-- **Conditional convergence.** If parameters differ, each economy converges to its *own* $k^{*}$. A poor country with a low saving rate may grow slowly because it is already near its (low) steady state — it converges, but the gap to a rich, high-saving country need not shrink at all.
+That is [absolute convergence]{.im-glossary-term}: poor countries grow faster than rich ones, whatever else is true of them, and everyone ends up at the same income. It follows from the model only when the countries have the same steady state. That requires the same savings rate $s$, population growth $n$, depreciation $\delta$ and technology.
 
-The empirical fingerprint of convergence is therefore a *negative* relationship between a country's initial income $\ln y_0$ and its later growth rate — but only **holding the determinants of the steady state constant**. Run that regression on raw world data and the relationship is roughly flat (absolute convergence fails); control for $s$, $n$, schooling, institutions, and a clear negative slope appears (conditional convergence holds).
+Now change one thing. Let B save 35% while A still saves 20%. B's steady-state income rises to about 2.61, and A's stays at 1.98. A still grows faster than B at first, because A is further below its own target. But the gap stops closing when B's income is about 1.32 times A's, and it stays there forever. Each country has converged to its own steady state. They haven't converged to each other.
+
+This is [conditional convergence]{.im-glossary-term}: a country grows faster the further it is below *its own* steady state. Among countries with similar steady states, the poor ones catch up. Across countries with different steady states, a poor country can grow slowly for a simple reason: its steady state is low, and it is already close to it.
+
+**So which does the Solow model predict?** Conditional convergence. The model never said every poor country would catch up. It said every country goes to its own steady state, and where that steady state sits depends on saving, population growth and technology.
+
+**How economists test it.** Take a group of countries. For each one, plot its income in a starting year on the horizontal axis and its average growth rate over the following decades on the vertical axis. If poor countries grow faster, the cloud of points slopes down. The second chart in the simulator is the model's version of that picture. With shared parameters both countries sit on one downward-sloping curve. With different parameters each has its own curve, and a line fitted through a mix of such countries can come out flat.
 
 ::: {.im-math-toggle}
 <details>
-<summary>Show the math</summary>
+<summary>Show the math, step by step</summary>
 
-Per-worker law of motion (with population growth $n$, technology $A=1$):
+The symbols: $k$ is capital per worker, $y$ is output per worker, a subscript $t$ marks the year, a star marks a steady-state value, $s$ is the [savings rate]{.im-glossary-term}, $\delta$ is the [depreciation]{.im-glossary-term} rate, $n$ is the population growth rate and $\alpha$ is capital's share of income. Technology is fixed at $A = 1$, as in the simulator.
+
+**Step 1: the law of motion.**
 $$k_{t+1} = k_t + s\,k_t^{\alpha} - (\delta + n)\,k_t, \qquad y = k^{\alpha}.$$
-Setting the change to zero gives the steady state
-$$k^{*} = \left(\frac{s}{\delta+n}\right)^{\frac{1}{1-\alpha}}, \qquad y^{*} = (k^{*})^{\alpha}.$$
+*Why:* investment adds to capital per worker. Depreciation and a growing workforce reduce it.
 
-Linearizing around the steady state, the growth rate of output is approximately proportional to the **log gap** to its own target:
-$$g \;\approx\; \lambda\,\bigl(\ln y^{*} - \ln y\bigr), \qquad \lambda = (1-\alpha)(\delta+n).$$
-So $\lambda$ is the **speed of convergence**: the larger it is, the faster the gap closes (half-life $\approx \ln 2 / \lambda$). Two economies with the *same* $y^{*}$ but different $y$ both obey this with the same $\lambda$, so the lower-$y$ one grows faster and catches up. Two economies with *different* $y^{*}$ each shrink the gap to their *own* target — the cross-country gap need not close.
+**Step 2: the steady state.** Set $k_{t+1} = k_t$:
+$$k^{*} = \left(\frac{s}{\delta+n}\right)^{\frac{1}{1-\alpha}}, \qquad y^{*} = (k^{*})^{\alpha}.$$
+*What it means:* countries with different $s$ or $n$ have different steady states.
+
+**Step 3: the growth rate of capital.** Divide the change in $k$ by $k$, then use $s = (\delta+n)(k^{*})^{1-\alpha}$ from Step 2:
+$$\frac{\Delta k}{k} = s\,k^{\alpha-1} - (\delta+n) = (\delta+n)\left[\left(\frac{k^{*}}{k}\right)^{1-\alpha} - 1\right].$$
+*What it means:* growth depends on the ratio $k^{*}/k$, the distance from the country's own steady state. Two countries with the same $k$ but different $k^{*}$ grow at different rates.
+
+**Step 4: output growth.** Write $g_y$ for the growth rate of output per worker. Because $y = k^{\alpha}$, output grows at about $\alpha$ times the growth rate of capital: $g_y \approx \alpha\,\Delta k/k$.
+
+**Step 5: the approximation near the steady state.** Close to $k^{*}$, Steps 3 and 4 simplify to
+$$g_y \approx \lambda\,\bigl(\ln y^{*} - \ln y\bigr), \qquad \lambda = (1-\alpha)(\delta+n).$$
+*What it means:* $\ln$ is the natural log, and a difference in logs is approximately a percentage gap. So growth is proportional to the percentage gap between where the country is and where it is going. $\lambda$ is the [speed of convergence]{.im-glossary-term}: the fraction of the remaining gap that closes each year. With technology growth $g$, the formula becomes $\lambda = (1-\alpha)(n+g+\delta)$.
+
+A warning about this formula: it is accurate near the steady state and understates growth far from it. At the simulator's default start for Country A, it predicts about 3% growth in the first year. The exact path gives about 8%.
+
+**Step 6: the half-life.** A gap that shrinks by the fraction $\lambda$ each year is cut in half after
+$$t_{1/2} = \frac{\ln 2}{\lambda} \approx \frac{0.69}{\lambda} \text{ years}.$$
+With $\alpha = 1/3$ and $n + g + \delta = 0.06$, $\lambda = 0.04$ and the half-life is about 17 years.
+
+**Step 7: the convergence regression.** Step 5 says that a country's growth over some period depends negatively on its starting income *and* positively on its steady state:
+$$\text{growth}_i = a - b\,\ln y_{i,0} + (\text{terms for } s_i,\ n_i,\ \dots).$$
+Here $i$ labels the country, $y_{i,0}$ is its income in the starting year, and $a$ and $b$ are numbers estimated from the data. A test of absolute convergence leaves out the steady-state terms and asks whether $b > 0$. A test of conditional convergence includes them. If steady states differ and you leave them out, the estimate of $b$ is pulled toward zero, because rich countries tend to be the ones with high steady states.
 
 </details>
 :::
 
 ## What the simulator showed
 
-With both countries sharing parameters, the two output paths chased the *same* dashed steady-state line: the poor country (blue) shot up steeply while the rich one (red) barely moved, and the gap between them narrowed period by period — absolute convergence in action, with the poorer economy posting the higher growth rate. Flip on the conditional-convergence toggle and Country B aims at a *higher* dashed target: now both still "converge," each to its own $y^{*}$, but the poor country never catches the rich one — the gap can even stay constant or widen. Same model, opposite headline, depending entirely on whether the steady states match.
+At the defaults, both countries chased the same dashed line. Country A started far below it and climbed steeply. Country B started close to it and barely moved. In the second chart both countries sat on one downward-sloping curve, with A's dot high on the left and B's dot low on the right. That single shared curve is what absolute convergence looks like.
+
+When you raised **initial capital $k_0$, Country A (poor)** from 0.5 to 3, A's dot slid down the same curve. Its early growth fell from about 5.9% to about 1.3% a year. Nothing about A's destination changed.
+
+When you switched on the conditional-convergence toggle, B's dashed target jumped up to about 2.61, and the second chart split into two curves, with B's further to the right. A still grew faster at first, but the readout showed the income ratio settling at about 1.32 and never reaching 1.
+
+You can also make the gap *widen*. With the toggle on, set A's initial capital to 4, B's to 6 and B's savings rate to 0.50. Now the richer country grows faster (about 2.7% a year against 0.9%), and B's lead grows from 1.14 times A's income to about 1.55 times. Both countries are still converging, each to its own steady state.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: will the gap close?
+**The question.** Countries A and B both have $y = k^{0.5}$, $s = 0.20$, $\delta = 0.05$ and $n = 0$. A has $k = 1$ and B has $k = 9$. (a) Find the steady state. (b) Find each country's growth rate of capital and of output this year. (c) Does the model predict convergence?
+
+**Step 1: the steady state.** $s\,k^{0.5} = \delta k$ gives $k^{0.5} = 0.20/0.05 = 4$, so $k^{*} = 16$ and $y^{*} = 4$. It is the same for both countries, because their parameters are the same.
+
+**Step 2: Country A.** Output is $\sqrt{1} = 1$. Investment is $0.20 \times 1 = 0.20$ and depreciation is $0.05 \times 1 = 0.05$. So $\Delta k = 0.15$, a growth rate of $0.15/1 = 15\%$. Output grows at about $\alpha$ times that: $0.5 \times 15\% = 7.5\%$.
+
+**Step 3: Country B.** Output is $\sqrt{9} = 3$. Investment is $0.60$ and depreciation is $0.45$. So $\Delta k = 0.15$, a growth rate of $0.15/9 \approx 1.7\%$. Output grows at about $0.5 \times 1.7\% \approx 0.8\%$.
+
+**Step 4: compare.** B's income is 3 times A's today. A is growing about nine times as fast as B, and both are heading to $y^{*} = 4$.
+
+**Answer.** $k^{*} = 16$ for both. A's output grows about 7.5% and B's about 0.8%. The model predicts absolute convergence: the gap closes completely.
+
+**Sanity check.** Both countries add the same *amount* of capital (0.15), but for A that is a far larger *percentage*. In the simulator, set $\alpha = 0.5$, A's initial capital to 1 and B's to 9. The readout shows five-year growth of about 6.0% for A and 0.8% for B (A's is below 7.5% because growth slows over the five years), and the income ratio falls from 3.00 to about 1.08 after 80 years.
+:::
+
+::: {.im-worked}
+#### Worked example: different savings rates
+**The question.** Same as above, except that Country B saves $s_B = 0.30$. (a) Find B's steady state. (b) Find B's growth rate this year at $k = 9$. (c) What happens to the income gap in the long run?
+
+**Step 1: B's steady state.** $k^{0.5} = 0.30/0.05 = 6$, so $k_B^{*} = 36$ and $y_B^{*} = 6$. A's steady state is still $y_A^{*} = 4$.
+
+**Step 2: B's growth this year.** Output is 3. Investment is $0.30 \times 3 = 0.90$ and depreciation is $0.45$. So $\Delta k = 0.45$, a growth rate of $0.45/9 = 5\%$. Output grows about $0.5 \times 5\% = 2.5\%$.
+
+**Step 3: compare with A.** A's output is growing 7.5%, still faster than B's 2.5%. The gap is closing for now.
+
+**Step 4: the long run.** A is heading to 4 and B to 6. The ratio of incomes goes from 3 today to $6/4 = 1.5$ in the steady state, and then stops changing.
+
+**Answer.** $y_B^{*} = 6$. B grows about 2.5% this year. The gap shrinks from a factor of 3 to a factor of 1.5 and stays there. This is conditional convergence: each country reaches its own steady state, and A never catches B.
+
+**Sanity check.** A regression of growth on initial income would see the poor country growing faster here and call it convergence. But the countries never become equal. In the simulator, switch the toggle on and set B's savings rate to 0.30: the readout shows the ratio falling from 3.00 toward 1.50 (it reads about 1.51 after 150 years).
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: the world doesn't converge, but similar countries do
+Mankiw, Romer and Weil ran the convergence test on data for 1960 to 1985. Across 98 countries, the relationship between a country's 1960 income and its growth over the next 25 years was slightly *positive*, and initial income explained almost none of the variation in growth (an $R^{2}$ of 0.03). Poor countries did not grow faster than rich ones. Absolute convergence failed.
+
+Among the 22 OECD countries, which have similar savings rates, schooling and institutions, the relationship was clearly negative, and initial income explained almost half the variation in growth. The countries in that group that started poorer, like Japan, grew faster.
+
+When the authors went back to the 98 countries and held constant each one's investment rate, population growth and schooling, the negative relationship appeared there too. The implied speed of convergence $\lambda$ (the share of the remaining gap closed each year) was about 1.4% a year for the full sample and about 2% a year for the OECD. At 2% a year, half of any gap takes about 35 years to close. That is slower than the 4% the basic Solow model predicts with a capital share of one third, and close to what the model with [human capital](humancapital.qmd) predicts.
+
+*Source: Mankiw, Romer and Weil, "A Contribution to the Empirics of Economic Growth," Quarterly Journal of Economics, 1992, Tables III and V.* <!-- math-ok -->
+:::
+
+::: {.im-real-world}
+#### In the real world: South Korea and Niger
+Back to the puzzle at the top of the page. In 1960, South Korea's real GDP per person was about \$1,040 and Niger's about \$740 (in 2015 US dollars). In 2024 Korea's was about \$37,000 and Niger's about \$590.
+
+Conditional convergence says to look at the steady states. Korea's investment rate rose from about 11% of GDP in 1960 to about 30% or more from 1980 onward. Its population growth fell from about 3% a year in 1961 to nearly zero in 2024, and average schooling rose from about 4 years to about 12 between 1960 and 2010. Each of those changes raised Korea's steady state, so Korea spent decades far below a rising target and grew quickly. In Niger, population growth has run at about 3% a year or more since the 1960s (3.3% in 2024) and average schooling was under 2 years in 2010. In Solow terms, Niger was never far below its own steady state.
+
+This is a description that fits the model. It doesn't settle why Korea's saving and schooling rose and Niger's didn't, and the Solow model takes those as given. Korea's income per person grew about 7.7% a year from 1960 to 1990 and about 2.4% a year from 2010 to 2024, the slowdown you'd expect as a country approaches its steady state.
+
+*Sources: World Bank, World Development Indicators (series NY.GDP.PCAP.KD, NE.GDI.TOTL.ZS, SP.POP.GROW), retrieved December 2026. Barro and Lee educational attainment data via World Bank Education Statistics.*
+:::
+
+::: {.im-real-world}
+#### In the real world: has absolute convergence started?
+The Mankiw-Romer-Weil data end in 1985. Kremer, Willis and You (2021) looked at later decades and reported a trend toward unconditional convergence since 1990, with poorer countries on average growing faster than rich ones since about 2000. Part of their explanation fits this chapter well: the things that set steady states, such as schooling, policies and institutions, have themselves become more alike across countries. Whether the pattern lasts is still debated, so treat it as an open question.
+
+*Source: Kremer, Willis and You, "Converging to Convergence," NBER Working Paper 29484, 2021.*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"All poor countries should be catching up to rich ones."** No — that is *absolute* convergence, which the Solow model predicts only when economies share the same steady-state determinants ($s$, $n$, $\delta$, $\alpha$, technology). In world data those parameters differ wildly, so raw growth-vs-initial-income shows little catch-up. The model predicts only *conditional* convergence: catch-up among countries headed for the *same* steady state.
+**"The Solow model says all poor countries catch up to rich ones."** That is absolute convergence, and the model predicts it only for countries that share a steady state. Across the whole world, savings rates, population growth and technology differ a lot, so the model does not predict that Niger catches up to the United States. Its prediction is conditional convergence.
 :::
 
 ::: {.im-confusion}
-**"Convergence means every country ends up equally rich."** Only if they share parameters. Convergence means each economy approaches *its own* steady state. A low-saving country converges to a low $y^{*}$; a high-saving country converges to a high $y^{*}$. Both have "converged," yet they are permanently unequal.
+**"Convergence means every country ends up equally rich."** Convergence means each economy approaches its own steady state. A low-saving country converges to a low income and a high-saving country to a high income. Both have converged, and they stay unequal.
+:::
+
+::: {.im-confusion}
+**"A poor country that grows slowly proves the Solow model wrong."** Not by itself. In the model a country grows slowly when it is close to its own steady state, and a poor country can be close to a low one. The evidence against the model would be a country far below its steady state that still fails to grow.
+:::
+
+::: {.im-confusion}
+**"If the poor country grows faster, the gap between them will close completely."** Faster growth today tells you the *ratio* of incomes is falling today. Where the ratio ends up depends on the two steady states. In the second worked example the poor country grows three times as fast and still ends up with two thirds of the rich country's income.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked (define):** "Explain the difference between absolute and conditional convergence. Which does the Solow model predict?" Absolute: poor countries grow faster, whatever their characteristics. Conditional: a country grows faster the further it is below its own steady state. The Solow model predicts conditional convergence.
+- **How it's asked (compute):** two countries with given $s$, $n$, $\delta$, $\alpha$ and starting $k$. Find each steady state first. If they match, the gap closes. If they differ, compute the steady-state income ratio $y_B^{*}/y_A^{*}$ to say where the gap ends up.
+- **How it's asked (data):** a scatterplot of growth against initial income. A downward slope means convergence in that sample. No slope for the whole world plus a downward slope for the OECD is evidence for conditional convergence, and it is not evidence against the Solow model.
+- **How it's asked (speed):** "With $\lambda = 0.02$, how long to close half the gap?" Use $0.69/\lambda$, about 35 years.
+- **Trap:** writing "poor countries grow faster" with no qualifier. Add "than rich countries with the same steady state".
+- **Trap:** using the starting incomes to judge convergence. What matters is each country's distance from its own steady state.
+- **Remember three things:** (1) Growth is higher the further a country is below its own steady state. (2) Same steady state means absolute convergence; different steady states mean conditional convergence only. (3) In the data, the world as a whole showed no absolute convergence from 1960 to 1985, similar countries converged, and the speed is about 2% of the gap per year.
 :::
 
 ## Self-check
@@ -136,26 +321,68 @@ With both countries sharing parameters, the two output paths chased the *same* d
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-Country A is poor with savings rate $s=0.1$; Country B is rich with $s=0.3$. All other parameters are identical. The Solow model predicts:
+Country A is poor with savings rate $s=0.1$. Country B is rich with $s=0.3$. All other parameters are identical. The Solow model predicts:
 
 <details><summary>a\) A grows faster and catches up to B (absolute convergence)</summary>
-No — A and B have *different* steady states because their saving rates differ. A heads for a low $y^{*}$, so it need not catch B at all.
+No. A and B have different steady states because their saving rates differ. A is heading for a lower $y^{*}$, so it will not catch B.
 </details>
-<details><summary>b\) Each converges to its own steady state; A need not catch B (conditional convergence)</summary>
-**Correct**. With different $s$, the two have different $k^{*}$. Each converges to its *own* target, so the income gap between them need not close. This is conditional convergence.
+<details><summary>b\) Each converges to its own steady state; A does not catch B (conditional convergence)</summary>
+**Correct.** With different $s$, the two countries have different $k^{*}$. Each converges to its own target, and the income gap settles at the ratio of the two steady states. This is conditional convergence.
 </details>
-<details><summary>c\) Neither converges because their parameters differ</summary>
-No — different parameters don't prevent convergence; they just give each country a *different* steady state to converge toward.
+<details><summary>c\) Neither converges, because their parameters differ</summary>
+No. Different parameters don't prevent convergence. They give each country a different steady state to converge to.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set **s = 0.20, δ = 0.05, n = 0, α = 0.33** (the same for both countries). What is the shared steady-state capital $k^{*}$, and roughly $y^{*}$?
+Set $s = 0.20$, $\delta = 0.05$, $n = 0$, $\alpha = 0.33$ (the same for both countries). What is the shared steady-state capital $k^{*}$, and roughly $y^{*}$?
 
 <details><summary>Reveal answer</summary>
-$k^{*} = \bigl(s/(\delta+n)\bigr)^{1/(1-\alpha)} = (0.20/0.05)^{1/0.67} = 4^{1.49} \approx 7.9$, and $y^{*} = (k^{*})^{0.33} \approx 7.9^{0.33} \approx 1.97$. Both dashed lines sit on top of each other at **y\* ≈ 1.97** — absolute convergence, so A catches up to B.
+$k^{*} = \bigl(s/(\delta+n)\bigr)^{1/(1-\alpha)} = (0.20/0.05)^{1/0.67} = 4^{1.49} \approx 7.9$, and $y^{*} = (k^{*})^{0.33} \approx 7.9^{0.33} \approx 1.98$. Both dashed lines sit on top of each other at $y^* \approx \mathbf{1.98}$. With a shared steady state, A catches up to B.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+Two countries have $y = k^{0.5}$, $s = 0.25$, $\delta = 0.05$ and $n = 0$. Country A has $k = 4$ and Country B has $k = 16$. Find the growth rate of capital in each.
+
+<details><summary>Reveal answer</summary>
+**A:** output is 2, investment is $0.25 \times 2 = 0.50$, depreciation is $0.05 \times 4 = 0.20$. $\Delta k = 0.30$, so growth is $0.30/4$, which is **7.5%**.
+
+**B:** output is 4, investment is $1.00$, depreciation is $0.80$. $\Delta k = 0.20$, so growth is $0.20/16$, which is **1.25%**.
+
+Both are below the shared steady state $k^{*} = (0.25/0.05)^{2} = 25$, and the one further below grows faster.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+A researcher plots growth from 1960 to 1985 against 1960 income. For a sample of all countries the points show no clear slope. For a sample of rich industrial countries they slope clearly downward. What is the best reading?
+
+<details><summary>a\) The Solow model is wrong, because poor countries didn't grow faster</summary>
+No. The Solow model doesn't predict that all poor countries grow faster. It predicts faster growth for countries further below their own steady states.
+</details>
+<details><summary>b\) The pattern fits conditional convergence: countries with similar steady states converge, and the world as a whole need not</summary>
+**Correct.** Rich industrial countries have similar savings rates, schooling and technology, so they share roughly the same steady state and the poorer ones among them catch up. Across all countries, steady states differ, so starting income alone doesn't predict growth.
+</details>
+<details><summary>c\) The pattern shows absolute convergence across the world</summary>
+No. Absolute convergence would show a downward slope in the sample of all countries.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+A country's income is well below its steady state, and the speed of convergence is $\lambda = 0.02$ per year. About how long does it take to close half of the gap? About how long to close three quarters of it?
+
+<details><summary>Reveal answer</summary>
+Half-life $\approx 0.69/0.02 \approx$ **35 years**. Closing three quarters means halving the gap twice, so about **70 years**.
+
+This is why catching up takes generations even when everything goes right.
 </details>
 </div>
 

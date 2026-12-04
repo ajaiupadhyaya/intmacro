@@ -3,6 +3,8 @@ project:
   output-dir: _site
   resources:
     - glossary-tooltips.json
+    - theme/im-sim.js
+    - content/data/*.csv
   render:
     - "index.qmd"
     - "content/*.qmd"
@@ -15,7 +17,7 @@ project:
 website:
   title: "Intermediate Macroeconomics"
   description: "An interactive course companion: every chapter builds one macroeconomic model and hands you the controls."
-  site-url: https://ajaiupadhyaya.github.io/intmacro/
+  site-url: https://intermediatemacroeconomics.com/
   favicon: theme/favicon.svg
   open-graph: true
   twitter-card: true
@@ -26,7 +28,7 @@ website:
   repo-actions: [edit, issue]
   page-navigation: true
   page-footer:
-    left: "Intermediate Macroeconomics — an interactive course companion. Every chapter hands you the controls."
+    left: "Intermediate Macroeconomics: an interactive course companion. Every chapter hands you the controls."
     right:
       - text: "Source on GitHub"
         href: https://github.com/ajaiupadhyaya/intmacro
@@ -40,13 +42,13 @@ website:
         href: _glossary.qmd
       - text: "Tracks"
         menu:
-          - text: "Foundations & Measurement"
+          - text: "Foundations and measurement"
             href: tracks/measurement.qmd
-          - text: "Growth & Long-Run Dynamics"
+          - text: "Growth"
             href: tracks/growth.qmd
-          - text: "Intertemporal Choice & Labor"
+          - text: "Choices over time"
             href: tracks/intertemporal.qmd
-          - text: "Business Cycles & Policy Dynamics"
+          - text: "Business cycles"
             href: tracks/business_cycles.qmd
   sidebar:
     style: floating
@@ -108,9 +110,11 @@ format:
     include-in-header:
       - text: |
           <link rel="preconnect" href="https://fonts.googleapis.com">
-          <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400..600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&family=Gabarito:wght@500..800&display=swap" rel="stylesheet">
     include-after-body:
       - theme/glossary-tooltips.js
+      - theme/learn.html
 
 execute:
   freeze: auto

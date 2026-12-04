@@ -1,35 +1,59 @@
 ---
 title: "Solow Transition Dynamics"
-subtitle: "How an economy actually travels to its steady state — fast at first, then slower"
+subtitle: "How an economy travels to its steady state: fast at first, then slower"
 ---
 
 {{< include ../_includes/generated/solow_transition-prereqs.md >}}
 
+::: {.im-hook}
+From 1960 to 1973, income per person in Japan grew about 7.5% a year, fast enough to double in under a decade. From 1990 to 2019 it grew less than 1% a year. Same country, same hard-working people. Why would an economy sprint for a while and then slow to a walk?
+:::
+
 ::: {.im-tldr}
-**TL;DR** — Below its steady state, an economy's capital grows because investment outruns depreciation — but the gap closes at a *decreasing* rate, so growth is rapid when you're poor and crawls as you approach $k^{*}$. Start *above* $k^{*}$ and capital shrinks back down. Either way, you converge.
+**The big idea.** An economy below its steady state grows, and the further below it is, the faster it grows. As capital piles up, each new machine adds less output, so growth fades as the economy gets close. An economy that starts above its steady state shrinks back down to it.
 :::
 
 ## You'll be able to
 
-- Trace the path of capital and output over time toward the steady state.
-- Explain why convergence is fast far from $k^{*}$ and slow near it.
-- Predict what happens when an economy starts *above* its steady state.
+- Compute the change in capital and the growth rate of capital for any starting point $k_0$.
+- Explain why growth is fast far below the steady state $k^{*}$ and slow near it.
+- Predict what happens after a shock that destroys capital (a war or earthquake), or when an economy starts above $k^{*}$.
+- Estimate how many years it takes to close half the gap to the steady state.
 
 ## Explore the model
 
+<div class="im-mcq im-predict">
+<div class="im-q-label">Predict first</div>
+
+Before you touch a slider: with the other sliders at their defaults, the steady state is $k^{*} \approx 7.9$. Now set **initial capital** $k_0$ to 12, so the economy *starts* with more capital than its steady state. What happens to capital per worker over time?
+
+<details><summary>a\) It keeps rising, because a rich economy has more to invest</summary>
+No. A rich economy does invest more, but it also loses more to wear and tear. Above $k^{*}$, depreciation is bigger than investment, so capital shrinks. Set **initial capital** $k_0$ to 12 and watch the blue line slope down.
+</details>
+<details><summary>b\) It stays at 12, because nothing pushes it away</summary>
+No. 12 is not a resting point: at that level the machines wearing out each year outnumber the new ones being built. Only $k^{*}$ is a resting point. Set **initial capital** $k_0$ to 12 and compare the blue line with the dashed comparison run.
+</details>
+<details><summary>c\) It falls back down toward the same $k^{*} \approx 7.9$</summary>
+**Correct.** Above $k^{*}$, the capital that wears out each year (depreciation) is more than the new capital being built, so capital shrinks, quickly at first and then more slowly, toward the same $k^{*}$. Set **initial capital** $k_0$ to 12 and watch the blue line come down toward the dashed blue target.
+</details>
+</div>
+
 ::: {.im-sim-hero}
 ::: {.im-sim-label}
-Change the starting capital and watch how fast it converges
+Change the starting capital and watch how fast the economy closes the gap
 :::
 
 ```{ojs}
 //| echo: false
-viewof Atr     = Inputs.range([0.5, 2.0], {value: 1.0, step: 0.1, label: "TFP A"})
-viewof str     = Inputs.range([0.05, 0.5], {value: 0.20, step: 0.01, label: "savings rate s"})
-viewof deltatr = Inputs.range([0.01, 0.2], {value: 0.05, step: 0.01, label: "depreciation δ"})
-viewof alphatr = Inputs.range([0.2, 0.5], {value: 0.33, step: 0.01, label: "capital share α"})
-viewof k0tr    = Inputs.range([0.1, 12], {value: 0.5, step: 0.1, label: "initial capital k₀"})
-viewof Ttr     = Inputs.range([20, 100], {value: 60, step: 5, label: "time horizon"})
+viewof Atr     = Inputs.range([0.5, 2.0], {value: 1.0, step: 0.1, label: html`productivity ${math`A`}`})
+viewof str     = Inputs.range([0.05, 0.5], {value: 0.20, step: 0.01, label: html`savings rate ${math`s`}`})
+viewof deltatr = Inputs.range([0.01, 0.2], {value: 0.05, step: 0.01, label: html`depreciation ${math`\delta`}`})
+viewof alphatr = Inputs.range([0.2, 0.5], {value: 0.33, step: 0.01, label: html`capital share ${math`\alpha`}`})
+viewof k0tr    = Inputs.range([0.1, 12], {value: 0.5, step: 0.1, label: html`initial capital ${math`k_0`}`})
+viewof Ttr     = Inputs.range([20, 100], {value: 60, step: 5, label: "time horizon (years)"})
+viewof pinA    = Inputs.button("Pin this run for comparison")
+
+import {pinned, ghost, math, mathSvg} from "../theme/im-sim.js"
 
 kstar = Math.pow(str * Atr / deltatr, 1 / (1 - alphatr))
 ystar = Atr * Math.pow(kstar, alphatr)
@@ -39,63 +63,200 @@ trpath = {
   let k = k0tr;
   for (let t = 0; t < T; t++) {
     const y = Atr * Math.pow(k, alphatr);
-    rows.push({t, k, y});
-    k = k + str * y - deltatr * k;
+    const kNext = k + str * y - deltatr * k;
+    const yNext = Atr * Math.pow(kNext, alphatr);
+    // gk, gy: growth over the coming year, in percent
+    rows.push({t, k, y, gk: (kNext / k - 1) * 100, gy: (yNext / y - 1) * 100});
+    k = kNext;
   }
   return rows;
 }
 
-Plot.plot({
-  marginLeft: 50,
-  x: {label: "time →"},
-  y: {label: "level", grid: true},
-  marks: [
-    Plot.ruleY([kstar], {stroke: "var(--im-accent)", strokeDasharray: "3 3", opacity: 0.5}),
-    Plot.ruleY([ystar], {stroke: "var(--im-sim)", strokeDasharray: "3 3", opacity: 0.5}),
-    Plot.line(trpath, {x: "t", y: "k", stroke: "var(--im-accent)", strokeWidth: 2.5}),
-    Plot.line(trpath, {x: "t", y: "y", stroke: "var(--im-sim)", strokeWidth: 2.5}),
-    Plot.text([{t: Ttr * 0.5, y: kstar}], {x: "t", y: "y", text: d => `k* = ${kstar.toFixed(2)}`, dy: -8, fill: "var(--im-accent)"}),
-    Plot.text([{t: Ttr * 0.5, y: ystar}], {x: "t", y: "y", text: d => `y* = ${ystar.toFixed(2)}`, dy: -8, fill: "var(--im-sim)"})
-  ]
-})
+{
+  const base = pinned("solow_transition-1", {trpath}, pinA);
+  return mathSvg(Plot.plot({
+    height: 300,
+    marginLeft: 50,
+    x: {label: "years →"},
+    y: {label: "level per worker", grid: true},
+    marks: [
+      Plot.line(base.trpath, {x: "t", y: "k", ...ghost}),
+      Plot.line(base.trpath, {x: "t", y: "y", ...ghost}),
+      Plot.ruleY([kstar], {stroke: "var(--im-accent)", strokeDasharray: "3 3", opacity: 0.5}),
+      Plot.ruleY([ystar], {stroke: "var(--im-sim)", strokeDasharray: "3 3", opacity: 0.5}),
+      Plot.line(trpath, {x: "t", y: "k", stroke: "var(--im-accent)", strokeWidth: 2.5}),
+      Plot.line(trpath, {x: "t", y: "y", stroke: "var(--im-sim)", strokeWidth: 2.5}),
+      Plot.text([{t: Ttr * 0.5, y: kstar}], {x: "t", y: "y", text: d => `$k^*$ = ${kstar.toFixed(2)}`, dy: -8, fill: "var(--im-accent)"}),
+      Plot.text([{t: Ttr * 0.5, y: ystar}], {x: "t", y: "y", text: d => `$y^*$ = ${ystar.toFixed(2)}`, dy: -8, fill: "var(--im-sim)"})
+    ]
+  }));
+}
 ```
 
-The blue line is capital per worker, red is output per worker, and the dashed lines are their steady-state targets. Try a tiny $k_0$ (rapid catch-up) versus a $k_0$ *above* $k^{*}$ (the economy shrinks down).
+**Levels.** The blue line is capital per worker $k$, red is output per worker $y$, and the dashed lines are their steady-state targets.
+
+```{ojs}
+//| echo: false
+{
+  const base = pinned("solow_transition-1", {trpath}, pinA);
+  return Plot.plot({
+    height: 240,
+    marginLeft: 50,
+    x: {label: "years →"},
+    y: {label: "growth rate (% per year)", grid: true},
+    marks: [
+      Plot.line(base.trpath, {x: "t", y: "gk", ...ghost}),
+      Plot.line(base.trpath, {x: "t", y: "gy", ...ghost}),
+      Plot.ruleY([0], {stroke: "var(--im-fg-muted)"}),
+      Plot.line(trpath, {x: "t", y: "gk", stroke: "var(--im-accent)", strokeWidth: 2.5}),
+      Plot.line(trpath, {x: "t", y: "gy", stroke: "var(--im-sim)", strokeWidth: 2.5})
+    ]
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+md`**Growth rates.** Blue is the growth rate of capital, red is the growth rate of output. In the first year capital's growth rate is **${trpath[0].gk.toFixed(1)}%** and output's is **${trpath[0].gy.toFixed(1)}%**. By year ${Math.min(20, Ttr - 1)} they are **${trpath[Math.min(20, Ttr - 1)].gk.toFixed(1)}%** and **${trpath[Math.min(20, Ttr - 1)].gy.toFixed(1)}%**. Both head toward zero, the growth rate at the steady state.`
+```
+
+Try a tiny $k_0$ (rapid catch-up), then a $k_0$ above $k^{*}$ (the growth lines start below zero). The gray dashed curves are a **comparison run**: they start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can compare any two scenarios.
 :::
 
 ## Core intuition
 
-Each period the economy invests a slice $s$ of its output and loses a slice $\delta$ of its capital to wear and tear. When capital is low, output is high *relative to* the capital stock (high average product), so investment easily beats depreciation and capital piles up fast. As capital grows, [diminishing returns]{.im-glossary-term} shrink the extra output each unit brings, investment and depreciation drift toward each other, and growth peters out.
+Think of capital per worker as the water level in a leaky bucket. Each year the economy pours in new capital: a fraction $s$ of its output is saved and invested. Each year some leaks out: a fraction $\delta$ of the existing capital wears out ([depreciation]{.im-glossary-term}). The level rises when the inflow is bigger than the leak and falls when the leak is bigger.
 
-The resting point is where they exactly balance: $s A k^{\alpha} = \delta k$. That's the [steady state]{.im-glossary-term} $k^{*}$. Crucially, the *further* you are below it, the faster you move toward it — which is the engine behind the [convergence]{.im-glossary-term} prediction that poor economies should grow faster than rich ones.
+Start with numbers. Take the simulator's defaults: the economy saves $s = 0.20$ of output, loses $\delta = 0.05$ of its capital each year, and has only $k = 0.5$ units of capital per worker. Output is about 0.80, so investment is $0.20 \times 0.80 = 0.16$. Depreciation is only $0.05 \times 0.5 = 0.025$. The inflow is more than six times the leak, and capital jumps 27% in a single year.
+
+Now run the same economy at $k = 7$. Output is about 1.90, so investment is 0.38. Depreciation is $0.05 \times 7 = 0.35$. The inflow barely beats the leak, and capital grows less than half a percent.
+
+What changed between those two cases is [diminishing returns]{.im-glossary-term}. Going from 0.5 to 7 multiplied capital by 14, but output only rose from 0.80 to 1.90. Investment is a share of output, so it grew slowly. Depreciation is a share of capital, so it grew by the full factor of 14. The leak catches up with the inflow.
+
+The point where they are equal is the [steady state]{.im-glossary-term} $k^{*}$, about 7.9 with these numbers. The path the economy takes on its way there is called its [transition dynamics]{.im-glossary-term}, and it follows one rule: **the further an economy is below its steady state, the faster it grows.** Start above $k^{*}$ and the rule runs in reverse. The leak is larger than the inflow, and capital falls back.
+
+One more thing to hold on to: in this chapter productivity $A$ and the workforce are fixed, so once the economy reaches $k^{*}$, growth stops. That is also why $k^{*}$ here (7.9) is larger than the 3.95 in the [Solow model chapter](solow_intro.qmd) for the same $s$ and $\delta$: there, capital also had to keep up with population and technology growth, so the leak was 8% a year, not 5%. The [population and technology chapter](solow_pop&_tech_growth.qmd) switches both back on, and the same catching-up logic carries over.
 
 ::: {.im-math-toggle}
 <details>
-<summary>Show the math</summary>
+<summary>Show the math, step by step</summary>
 
-With constant $A$ and $L$, capital evolves as
-$$\dot{k} = s A k^{\alpha} - \delta k.$$
-Setting $\dot k = 0$ gives the steady state
+The symbols: $k$ is capital per worker, $y$ is output per worker, $A$ is productivity (how much output a given amount of capital and labor produces), $\alpha$ is capital's share of income (about one third in the data), $s$ is the [savings rate]{.im-glossary-term} and $\delta$ is the depreciation rate.
+
+**Step 1: production.** Output per worker comes from capital per worker:
+$$y = A k^{\alpha}.$$
+*Why:* this is the Cobb-Douglas function $Y = A K^{\alpha} L^{1-\alpha}$ divided by the number of workers $L$. Because $\alpha < 1$, doubling $k$ less than doubles $y$.
+
+**Step 2: how capital changes.** Each year,
+$$\Delta k = \underbrace{s A k^{\alpha}}_{\text{investment}} - \underbrace{\delta k}_{\text{depreciation}}.$$
+*Why:* new capital comes from saving a share $s$ of output, and a share $\delta$ of old capital wears out. (In continuous time, textbooks write the left side as $\dot k$.) The simulator applies this equation once per year.
+
+**Step 3: the steady state.** Set $\Delta k = 0$, so investment equals depreciation, $sA k^{\alpha} = \delta k$, and solve for $k$:
 $$k^{*} = \left(\frac{sA}{\delta}\right)^{\frac{1}{1-\alpha}}, \qquad y^{*} = A (k^{*})^{\alpha}.$$
-The growth rate of capital is
-$$\frac{\dot k}{k} = sA k^{\alpha - 1} - \delta,$$
-which *falls* as $k$ rises (since $\alpha - 1 < 0$) — convergence slows as you approach $k^{*}$, and reverses sign if you start above it.
+*Why:* this is the only positive level of capital where inflow and leak match.
+
+**Step 4: the growth rate of capital.** Divide Step 2 by $k$:
+$$\frac{\Delta k}{k} = s A k^{\alpha - 1} - \delta.$$
+*Why this matters:* the exponent $\alpha - 1$ is negative, so the first term gets smaller as $k$ gets bigger. Growth is high when $k$ is low, falls as $k$ rises, hits zero at $k^{*}$, and is negative above $k^{*}$.
+
+**Step 5: growth depends only on the distance from $k^{*}$.** Step 3 says $sA = \delta (k^{*})^{1-\alpha}$. Substitute that into Step 4:
+$$\frac{\Delta k}{k} = \delta\left[\left(\frac{k^{*}}{k}\right)^{1-\alpha} - 1\right].$$
+*Why this matters:* the growth rate is positive when $k < k^{*}$, zero when $k = k^{*}$, and negative when $k > k^{*}$. Only the ratio $k^{*}/k$ shows up.
+
+**Step 6: output growth.** Since $y = Ak^{\alpha}$ with $A$ fixed, output grows at roughly $\alpha$ times the growth rate of capital:
+$$g_y \approx \alpha \, g_k.$$
+*Why:* a 1% rise in $k$ raises $y$ by about $\alpha$%. That is why the red growth line in the simulator sits at about one third of the blue one.
+
+**Step 7: how long it takes.** Close to the steady state, the gap between $\ln y$ and $\ln y^{*}$ shrinks by a constant fraction $\lambda$ each year, where
+$$\lambda = (1-\alpha)\,\delta, \qquad \text{half-life} \approx \frac{\ln 2}{\lambda} \approx \frac{0.69}{\lambda}.$$
+*Why:* this comes from a linear approximation of Step 4 around $k^{*}$. With $\alpha = 0.33$ and $\delta = 0.05$, $\lambda \approx 0.034$ and the half-life is about 21 years. In models with population growth $n$ and technology growth $g$, the formula becomes $\lambda = (1-\alpha)(n+g+\delta)$.
 
 </details>
 :::
 
 ## What the simulator showed
 
-Starting from a tiny $k_0$, both lines shot up steeply, then bent over and leveled off at the dashed targets — fast growth early, slow growth late. Starting from a $k_0$ *above* $k^{*}$, the lines came *down* to the same targets: too much capital depreciates faster than it's replaced. The steady state is an attractor from both directions, and the speed of approach depends only on how far away you are.
+At the default $k_0 = 0.5$, both lines in the top chart rose steeply and then bent over toward their dashed targets. The bottom chart shows the same thing as growth rates: capital grew about 27% in the first year, under 4% by year 20, and under 1% by year 60. Output growth followed the same shape at about a third of the height.
+
+When you set $k_0 = 12$, above $k^{*} \approx 7.9$, the lines in the top chart sloped down and the growth lines started below zero. Capital shrank about 1.2% in the first year, then more and more slowly. The steady state pulls the economy in from both sides.
+
+Changing $k_0$ never moved the dashed targets. Where the economy starts decides the path, and $s$, $A$, $\delta$ and $\alpha$ decide the destination. Raising **savings rate** $s$ moved the target up and, because the economy was suddenly further below its new target, growth picked up for a while.
+
+## Work through it
+
+::: {.im-worked}
+#### Worked example: which way is capital moving, and how fast?
+**The question.** An economy has $y = k^{0.5}$ (so $A = 1$, $\alpha = 0.5$), saves $s = 0.20$ and has depreciation $\delta = 0.10$. (a) Find the steady state. (b) If $k_0 = 1$, find the change in capital and its growth rate in the first year. (c) Repeat for $k_0 = 9$.
+
+**Step 1: find the steady state.** Set investment equal to depreciation: $0.20\,k^{0.5} = 0.10\,k$. Divide both sides by $0.10\,k^{0.5}$ to get $k^{0.5} = 2$, so $k^{*} = 4$ and $y^{*} = \sqrt{4} = 2$.
+
+**Step 2: start at $k_0 = 1$.** Output is $\sqrt{1} = 1$. Investment is $0.20 \times 1 = 0.20$. Depreciation is $0.10 \times 1 = 0.10$. So $\Delta k = 0.20 - 0.10 = +0.10$, a growth rate of $0.10/1 = 10\%$.
+
+**Step 3: start at $k_0 = 9$.** Output is $\sqrt{9} = 3$. Investment is $0.20 \times 3 = 0.60$. Depreciation is $0.10 \times 9 = 0.90$. So $\Delta k = 0.60 - 0.90 = -0.30$, a growth rate of $-0.30/9 \approx -3.3\%$.
+
+**Answer.** $k^{*} = 4$. From $k_0 = 1$ capital grows 10% in the first year. From $k_0 = 9$ it shrinks 3.3%.
+
+**Sanity check.** Below $k^{*}$ should mean growing and above should mean shrinking, which is what we found. You can confirm it in the simulator: set $\alpha = 0.5$, $\delta = 0.10$, $s = 0.20$, $A = 1$ and $k_0 = 1$. The dashed target reads $k^{*} = 4.00$ and the readout shows a growth rate of 10.0% for capital in the first year.
+:::
+
+::: {.im-worked}
+#### Worked example: an earthquake destroys half the capital
+**The question.** An economy sits at its steady state with the simulator's default values ($A = 1$, $s = 0.20$, $\delta = 0.05$, $\alpha = 0.33$). An earthquake destroys half of its capital. (a) By how much does output fall? (b) How fast does the economy grow right after? (c) Roughly how long until half the lost output is recovered?
+
+**Step 1: the starting point.** $k^{*} = (0.20/0.05)^{1/0.67} = 4^{1.49} \approx 7.9$ and $y^{*} = 7.9^{0.33} \approx 1.98$.
+
+**Step 2: output after the earthquake.** Capital falls to about 4.0. Output becomes $4.0^{0.33} \approx 1.58$, which is $1.58/1.98 \approx 80\%$ of what it was. Losing half the capital costs only about 20% of output. Diminishing returns work in your favor on the way down: the machines you lost were the least productive ones.
+
+**Step 3: growth right after.** Investment is $0.20 \times 1.58 \approx 0.316$. Depreciation is $0.05 \times 4.0 = 0.20$. So $\Delta k \approx 0.116$, and capital grows $0.116/4.0 \approx 2.9\%$. Output grows about $\alpha$ times that: $0.33 \times 2.9\% \approx 1\%$. Before the earthquake both growth rates were zero.
+
+**Step 4: the half-life.** $\lambda = (1-\alpha)\delta = 0.67 \times 0.05 \approx 0.034$, so the half-life is about $0.69/0.034 \approx 21$ years.
+
+**Answer.** Output drops about 20%, then grows about 1% a year at first (capital about 2.9%), and it takes roughly two decades to make up half the lost ground.
+
+**Sanity check.** Set **initial capital** $k_0$ to 4 in the simulator with everything else at default. Output starts at 1.58 and reaches about 1.79 by year 20, a bit more than halfway back to 1.98. The formula's 21 years is an approximation that is most accurate close to the steady state.
+:::
+
+## In the real world
+
+::: {.im-real-world}
+#### In the real world: Japan's sprint and slowdown
+Japan came out of World War II with much of its capital stock destroyed but with the skills, institutions and saving habits of a rich country. In Solow terms, it was far below its steady state. The model predicts fast growth that fades as the gap closes, and that is what the data show.
+
+Japan's real GDP per person grew about 7.5% a year from 1960 to 1973. Over those 13 years it climbed from about 34% of the US level to about 60%. By 1990 it had reached roughly 74% of the US level, and from 1990 to 2019 growth averaged only about 0.8% a year. South Korea followed a similar path later: about 7.7% a year from 1960 to 1990, then about 2.4% a year from 2010 to 2024.
+
+Transition dynamics is one reason for those slowdowns, though other things happened too (Japan's 1990s banking crisis and its shrinking workforce, for example). The model also can't explain why some poor countries never sprint at all. That question is the subject of the [convergence chapter](convergence_hypo.qmd).
+
+*Source: World Bank, World Development Indicators, GDP per capita in constant 2015 US dollars (series NY.GDP.PCAP.KD), data retrieved December 2026.*
+:::
 
 ## Common confusions
 
 ::: {.im-confusion}
-**"An economy above its steady state keeps growing."** No — if $k_0 > k^{*}$, depreciation outweighs investment and capital *falls* back to $k^{*}$. Steady state is reached from above as well as below.
+**"A country with more capital invests more, so it should grow faster."** A lot of people start here, and half of it is right: a richer economy does invest more in total. But it also has more capital wearing out every year, and because of diminishing returns its output (and so its investment) grows more slowly than its capital stock does. Growth depends on investment *minus* depreciation, and that difference shrinks as $k$ rises.
 :::
 
 ::: {.im-confusion}
-**"Convergence speed is constant."** No — growth is fastest when farthest below $k^{*}$ and slows continuously as you approach. The path is curved, not a straight ramp.
+**"An economy above its steady state keeps growing."** If $k_0 > k^{*}$, depreciation is larger than investment and capital falls back to $k^{*}$. The steady state is reached from above as well as from below.
+:::
+
+::: {.im-confusion}
+**"The economy moves toward the steady state at a constant speed."** The path is a curve that flattens. In the simulator's default run capital grows 27% in year 1 and under 1% in year 60. On an exam, a straight line from $k_0$ to $k^{*}$ will lose points.
+:::
+
+::: {.im-confusion}
+**"Fast growth means a country has better policies."** It might only mean the country is far below its steady state. A rich country growing 2% and a poor country growing 6% could have identical savings rates and technology. To judge policy, ask where the steady state is, which is a separate question from how fast the economy is moving toward it.
+:::
+
+## On the exam
+
+::: {.im-exam-tip}
+#### On the exam
+- **How it's asked (compute):** "Given $s$, $\delta$, $\alpha$, $A$ and $k_0$, find $k^{*}$, then find $\Delta k$ or the growth rate at $k_0$." Compute investment and depreciation separately, then subtract.
+- **How it's asked (shock):** "A war destroys half the capital stock" or "the savings rate rises." Say what happens to $k^{*}$ first (a war doesn't move it; a higher $s$ raises it), then describe the path: a jump in the growth rate, followed by growth fading back to zero.
+- **How it's asked (graph):** sketch $k$ or $y$ against time. Draw a curve that is steep at first and flattens toward the steady-state line. For output after a shock, also expect to sketch the growth rate: a spike that decays.
+- **Trap:** destroying capital changes $k$, not $k^{*}$. Changing $s$, $\delta$ or $A$ changes $k^{*}$, not today's $k$.
+- **Trap:** a higher savings rate raises growth only during the transition. Once the economy reaches the new $k^{*}$, growth is back to zero in this model.
+- **Remember three things:** (1) $\Delta k = sAk^{\alpha} - \delta k$. (2) Further below $k^{*}$ means faster growth; above $k^{*}$ means shrinking. (3) Half-life $\approx 0.69/[(1-\alpha)\delta]$, which is a couple of decades for realistic numbers.
 :::
 
 ## Self-check
@@ -103,26 +264,64 @@ Starting from a tiny $k_0$, both lines shot up steeply, then bent over and level
 <div class="im-mcq">
 <div class="im-q-label">Q1 · concept</div>
 
-Two economies have identical $s$, $\delta$, $\alpha$, $A$ but different starting capital: one far below $k^{*}$, one just below it. Which grows faster initially?
+Two economies have identical $s$, $\delta$, $\alpha$ and $A$ but different starting capital: one is far below $k^{*}$, the other just below it. Which grows faster at first?
 
-<details><summary>a\) The one far below k*</summary>
-**Correct**. The further below $k^{*}$, the larger the gap between investment and depreciation, so the faster capital grows. This is the convergence mechanism.
+<details><summary>a\) The one far below $k^{*}$</summary>
+**Correct.** The further below $k^{*}$, the larger the gap between investment and depreciation relative to the capital stock, so the faster capital grows. This is the principle of transition dynamics.
 </details>
-<details><summary>b\) The one just below k*</summary>
-No — near $k^{*}$ investment and depreciation nearly balance, so growth is slow.
+<details><summary>b\) The one just below $k^{*}$</summary>
+No. Near $k^{*}$ investment and depreciation almost balance, so growth is slow.
 </details>
-<details><summary>c\) They grow at the same rate since the parameters match</summary>
-No — growth rate depends on the *distance* from $k^{*}$, not just the parameters.
+<details><summary>c\) They grow at the same rate, since the parameters match</summary>
+No. Matching parameters give them the same destination. Their growth rates depend on how far each one is from it.
 </details>
 </div>
 
 <div class="im-mcq">
 <div class="im-q-label">Q2 · simulator challenge</div>
 
-Set **A = 1, s = 0.20, δ = 0.05, α = 0.33**. What is the steady-state capital $k^{*}$?
+Set $A = 1$, $s = 0.20$, $\delta = 0.05$, $\alpha = 0.33$. What is the steady-state capital $k^{*}$?
 
 <details><summary>Reveal answer</summary>
-$k^{*} = (sA/\delta)^{1/(1-\alpha)} = (0.20/0.05)^{1/0.67} = 4^{1.49} \approx 7.9$. The dashed blue line should sit near **k* ≈ 7.9**.
+$k^{*} = (sA/\delta)^{1/(1-\alpha)} = (0.20/0.05)^{1/0.67} = 4^{1.49} \approx 7.9$. The dashed blue line should sit near $k^{*} \approx$ **7.9**.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q3 · numeric</div>
+
+An economy has $y = k^{0.5}$, $s = 0.30$ and $\delta = 0.10$. It currently has $k = 4$. What is the growth rate of capital this year?
+
+<details><summary>Reveal answer</summary>
+Output is $\sqrt{4} = 2$. Investment is $0.30 \times 2 = 0.60$. Depreciation is $0.10 \times 4 = 0.40$. So $\Delta k = 0.20$ and the growth rate is $0.20/4$, which is **5%**.
+
+Check the direction: the steady state is $k^{*} = (0.30/0.10)^{2} = 9$, and $4 < 9$, so capital should be growing. It is.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q4 · concept</div>
+
+An economy is at its steady state when a flood destroys 30% of its capital. Nothing else changes. What does the Solow model predict?
+
+<details><summary>a\) Output falls 30% and stays there, because the capital is gone</summary>
+No, on two counts. Output falls by less than 30% because of diminishing returns. And it doesn't stay down: the savings rate and depreciation rate are unchanged, so $k^{*}$ is unchanged and the economy rebuilds.
+</details>
+<details><summary>b\) Output falls by less than 30%, then the economy grows faster than before until it is back at the same steady state</summary>
+**Correct.** With $\alpha < 1$ output falls by less than capital does. The economy is now below an unchanged $k^{*}$, so investment exceeds depreciation and it grows back, quickly at first and then more slowly.
+</details>
+<details><summary>c\) The steady state itself falls by 30%</summary>
+No. $k^{*}$ depends on $s$, $A$, $\delta$ and $\alpha$. A flood changes how much capital the economy has today. It doesn't change any of those four.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · numeric</div>
+
+With $\alpha = 1/3$ and $\delta = 0.06$, about how many years does it take an economy near its steady state to close half of the gap?
+
+<details><summary>Reveal answer</summary>
+$\lambda = (1-\alpha)\delta = \tfrac{2}{3} \times 0.06 = 0.04$ per year. Half-life $\approx 0.69/0.04 \approx$ **17 years**.
 </details>
 </div>
 

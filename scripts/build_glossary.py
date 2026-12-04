@@ -16,6 +16,27 @@ Key terms used across the book. Each links back to the chapter where it first ap
 
 """
 
+# Aliases that are symbols (k*, π, A₀, Ȳ, r + δ) are shown typeset, like the
+# rest of the site; acronyms and words (TFP, GDP, "beta") stay plain text.
+GREEK = {"α": r"\alpha", "β": r"\beta", "γ": r"\gamma", "δ": r"\delta", "λ": r"\lambda",
+         "π": r"\pi", "σ": r"\sigma", "ℓ": r"\ell", "φ": r"\varphi", "ε": r"\varepsilon"}
+SUB = dict(zip("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
+BAR = {"ā": "a", "Ȳ": "Y"}
+
+
+def alias_tex(a):
+    if len(a) > 1 and a.isascii() and "*" not in a:
+        return a                                   # acronym or word
+    out = ""
+    for ch in a:
+        if ch in GREEK: out += GREEK[ch] + " "
+        elif ch in SUB: out += "_" + SUB[ch]
+        elif ch in BAR: out += r"\bar " + BAR[ch]
+        elif ch == "*": out += "^*"
+        else: out += ch
+    return "$" + out.strip().replace(" }", "}") + "$"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--glossary", default="_includes/glossary.yml")
@@ -32,7 +53,7 @@ def main() -> int:
     for e in entries:
         aka = ""
         if e.get("aka"):
-            aka = " _(also: " + ", ".join(e["aka"]) + ")_"
+            aka = " _(also: " + ", ".join(alias_tex(a) for a in e["aka"]) + ")_"
         fm = e.get("first_mention", "")
         link = f" — [↪ first used in *{titles.get(fm, fm)}*](content/{fm}.html)" if fm else ""
         lines.append(f"### {e['term']}{aka}\n\n{e['short']}{link}\n")
