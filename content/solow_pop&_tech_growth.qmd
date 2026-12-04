@@ -162,6 +162,10 @@ Actual investment is $s\,\tilde k^{\alpha}$, and it runs into [diminishing retur
 | Output per worker (living standards) | $y = Y/L$ | $g$ |
 | Capital per worker | $k = K/L$ | $g$ |
 | Total output, total capital | $Y$, $K$ | $n + g$ |
+| Real wage | $w$ | $g$ |
+| Real rental rate of capital | $r$ | 0 |
+
+The last two rows follow from the same logic. With competitive markets, capital earns its marginal product, $r = \alpha\,\tilde k^{\alpha-1}$, which depends only on $\tilde k$ and so stays put. Labor earns $w = (1-\alpha)\,y$, a constant share of output per worker, so the wage rises at $g$ along with living standards.
 
 Look at where $n$ shows up. It is in the growth rate of *total* output, and it is in the break-even line, where a higher $n$ lowers $\tilde k^{*}$. It is not in the growth rate of output per worker. A country with faster population growth ends up on a lower path for income per worker, but that path climbs at the same rate $g$.
 
@@ -294,7 +298,7 @@ Two cautions. The estimated effect was much larger than the basic model implies 
 #### On the exam
 - **How it's asked (compute):** "Given $s$, $n$, $g$, $\delta$ and $\alpha$, find $\tilde k^{*}$ and $\tilde y^{*}$." Add up $n + g + \delta$ first, then use $\tilde k^{*} = [s/(n+g+\delta)]^{1/(1-\alpha)}$.
 - **How it's asked (graph):** "Show the effect of a fall in population growth on the Solow diagram." Draw the investment curve and the break-even line. A change in $n$, $g$ or $\delta$ rotates the *line*. A change in $s$ shifts the *curve*. Mark the old and new $\tilde k^{*}$ and add an arrow along the horizontal axis.
-- **How it's asked (growth rates):** "At what rate does [output per worker / total output / capital per worker / the capital-output ratio] grow in the steady state?" Answers: $g$, $n+g$, $g$, and zero.
+- **How it's asked (growth rates):** "At what rate does [output per worker / total output / capital per worker / the capital-output ratio] grow in the steady state?" Answers: $g$, $n+g$, $g$, and zero. If they ask about factor prices, the real wage grows at $g$ and the real rental rate of capital is constant.
 - **Trap:** reading a lower $\tilde k^{*}$ as "poorer" after a rise in $g$. Convert to per-worker terms first.
 - **Trap:** forgetting $g$ in the break-even term. It is $(n + g + \delta)$, three pieces.
 - **Remember three things:** (1) Steady state: $s\,\tilde k^{\alpha} = (n+g+\delta)\,\tilde k$. (2) Long-run growth: per effective worker 0, per worker $g$, total $n+g$. (3) $s$ and $n$ change levels; only $g$ changes the long-run growth rate of living standards.

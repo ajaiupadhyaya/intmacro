@@ -6,7 +6,7 @@ subtitle: "Worked problems on steady states, the golden rule, convergence speed,
 {{< include ../_includes/generated/solow_model-prereqs.md >}}
 
 ::: {.im-hook}
-South Korea saves about a third of its income every year. The United States saves less than a fifth. Does that mean South Korea will keep growing faster than the US forever? And if saving is good, would saving 60% be better still? You can answer both with one equation and a calculator, and this page is where you practice doing it.
+In 2024 South Korea saved about a third of its income. The United States saved less than a fifth. Does that mean South Korea will keep growing faster than the US forever? And if saving is good, would saving 60% be better still? You can answer both with one equation and a calculator, and this page is where you practice doing it.
 :::
 
 ::: {.im-tldr}
@@ -144,6 +144,8 @@ $$k^{*} = \left(\frac{0.30}{0.10}\right)^{\frac{1}{1-1/3}} = 3^{1.5} \approx \ma
 Then $y^{*} = (k^{*})^{1/3} = 3^{0.5} \approx \mathbf{1.732}$ and $c^{*} = (1-s)\,y^{*} = 0.7 \times 1.732 \approx \mathbf{1.212}$.
 
 Sanity check: investment $i^{*} = s y^{*} \approx 0.520$ equals break-even investment $(n+g+\delta)k^{*} = 0.10 \times 5.196 \approx 0.520$. That equality is the definition of the steady state.
+
+The simulator's $\alpha$ slider moves in steps of 0.001, so the closest it gets to one third is 0.333. At that setting the readout shows $k^{*} = 5.192$, $y^{*} = 1.731$ and $c^{*} = 1.211$, a hair below the exact answers.
 </details>
 </div>
 
@@ -197,7 +199,7 @@ To see it, set the parameters above with $k_0 = 0.5$ in the simulator and watch 
 Near its steady state, an economy closes the gap between its income and its steady-state income (measured in logs) at rate $\lambda = (1-\alpha)(n+g+\delta)$ per year. For $\alpha = 1/3$ and $n+g+\delta = 0.10$: (a) compute $\lambda$ and the half-life of the gap; (b) why does a *larger* capital share $\alpha$ make convergence *slower*?
 
 <details><summary>Reveal answer</summary>
-(a) $\lambda = \tfrac{2}{3} \times 0.10 \approx \mathbf{0.067}$ per year, so the half-life is $\ln 2 / \lambda \approx \mathbf{10.4}$ **years**. Try it: in the simulator set $s=0.30$, $n=0.02$, $g=0.03$, $\delta=0.05$, $\alpha = 1/3$ and start at $k_0 \approx 2.6$, half of $k^{*} = 5.196$. The log gap halves in about 9 periods, close to the 10.4 from the formula. (The formula is an approximation that is exact only very near the steady state.)
+(a) $\lambda = \tfrac{2}{3} \times 0.10 \approx \mathbf{0.067}$ per year, so the half-life is $\ln 2 / \lambda \approx \mathbf{10.4}$ **years**. Try it: in the simulator set $s=0.30$, $n=0.02$, $g=0.03$, $\delta=0.05$, $\alpha = 0.333$ and start at $k_0 \approx 2.6$, half of $k^{*} = 5.196$. The log gap halves in about 9 periods, close to the 10.4 from the formula. (The formula is an approximation that is exact only very near the steady state.)
 
 (b) A larger $\alpha$ means diminishing returns set in more slowly. The marginal product of capital falls less as $k$ rises, so the extra return that a capital-poor economy enjoys fades more gradually and the economy takes longer to close the gap. At the extreme $\alpha \to 1$, $\lambda \to 0$: returns never diminish and there is no convergence.
 </details>
@@ -257,20 +259,20 @@ That 2-point gap between (b) and (c) is transitional growth, and it shrinks ever
 
 ::: {.im-real-world}
 #### In the real world: was East Asia's growth accumulation or technology? (Q4)
-From 1966 to 1990, output per person grew 6% to 7% a year in Hong Kong, Singapore, South Korea and Taiwan. Alwyn Young took that growth apart and found that most of it came from accumulating inputs: more capital, more of the population at work, more schooling. Once those inputs were counted, his estimates of total factor productivity growth were about 2% a year for Hong Kong, South Korea and Taiwan, which is ordinary by rich-country standards, and close to zero for Singapore. Paul Krugman summarized Singapore's record as growth "based on perspiration rather than inspiration" and argued that growth of that kind has to slow, because inputs can't keep rising forever.
+From 1966 to 1990, output per person grew 6% to 7% a year in Hong Kong, Singapore, South Korea and Taiwan. Alwyn Young took that growth apart and found that most of it came from accumulating inputs: more capital, more of the population at work, more schooling. Once those inputs were counted, his estimates of total factor productivity growth were ordinary, in line with what OECD and Latin American economies had managed over similar stretches, and for Singapore close to zero. Paul Krugman popularized the finding: East Asia had grown mainly by mobilizing more inputs, and growth of that kind has to slow, because the share of people working, the years of schooling and the investment rate can't keep rising forever.
 
-It did slow, with saving still high. South Korea's output per person grew about 8% a year from 1970 to 1990 and about 3% a year in the 2010s, while its gross domestic saving was 39% of GDP in 1990 and still 34% in 2024. That is Q4(b): a high savings rate sets a high steady state and doesn't keep growth fast once you get near it.
+It did slow, with saving still high. South Korea's output per person grew about 8% a year from 1970 to 1990 and about 2.5% a year from 2010 to 2019, while its gross domestic saving was 39% of GDP in 1990 and still 34% in 2024. That is Q4(b): a high savings rate sets a high steady state and doesn't keep growth fast once you get near it.
 
-*Sources: Young, "The Tyranny of Numbers: Confronting the Statistical Realities of the East Asian Growth Experience," Quarterly Journal of Economics (1995; NBER Working Paper 4680); Krugman, "The Myth of Asia's Miracle," Foreign Affairs (1994); World Bank World Development Indicators, series NY.GDP.PCAP.KD and NY.GDS.TOTL.ZS, for growth and saving.*
+*Sources: Young, "The Tyranny of Numbers: Confronting the Statistical Realities of the East Asian Growth Experience," Quarterly Journal of Economics (1995; NBER Working Paper 4680); Krugman, "The Myth of Asia's Miracle," Foreign Affairs (1994); World Bank, World Development Indicators, series NY.GDP.PCAP.KD and NY.GDS.TOTL.ZS, retrieved December 2026.*
 :::
 
 ::: {.im-real-world}
 #### In the real world: convergence is slower than the textbook model says (Q5)
-With a capital share of one-third and $n + g + \delta = 0.06$, the formula in Q5 gives $\lambda = 0.04$: an economy should close half the gap to its steady state in about 17 years. Studies of actual countries and regions keep finding a speed nearer 2% a year, which means about 35 years to close half the gap.
+With a capital share of one-third and $n + g + \delta = 0.06$, the formula in Q5 gives $\lambda = 0.04$: an economy should close half the gap to its steady state in about 17 years. Studies of actual countries and regions keep finding a speed nearer 2% a year, which means about 35 years to close half the gap. Barro and Sala-i-Martin found that rate across US states and across regions of Western Europe, and Mankiw, Romer and Weil found about 2% a year among OECD countries once differences in saving, population growth and schooling are held constant.
 
 Mankiw, Romer and Weil's explanation uses Q5(b). If "capital" includes human capital (education and skills) as well as machines and buildings, its share of income is closer to two-thirds. Then $\lambda = (1 - 2/3) \times 0.06 = 0.02$, which matches the data.
 
-*Sources: Mankiw, Romer and Weil, "A Contribution to the Empirics of Economic Growth," Quarterly Journal of Economics (1992); Jones, "The Facts of Economic Growth," Handbook of Macroeconomics (2016).*
+*Sources: Barro and Sala-i-Martin, "Convergence across States and Regions," Brookings Papers on Economic Activity (1991); Mankiw, Romer and Weil, "A Contribution to the Empirics of Economic Growth," Quarterly Journal of Economics (1992), Table V.* <!-- math-ok -->
 :::
 
 ::: {.im-real-world}
@@ -279,7 +281,7 @@ Japan's population peaked at about 128.1 million around 2010 and was about 123.4
 
 Two lessons for Q6. First, the exercise's swing from +1% to −1% is exaggerated to make the effect easy to see. Japan's actual $n$ is closer to −0.3%. Second, the gap between the two series is the part the basic model leaves out: workers are disappearing faster than people, so each worker supports more non-workers.
 
-*Source: World Bank World Development Indicators, total population and population ages 15 to 64 (data through 2025).*
+*Source: World Bank, World Development Indicators, series SP.POP.TOTL and SP.POP.1564.TO, retrieved December 2026.*
 :::
 
 ::: {.im-real-world}
@@ -312,7 +314,7 @@ The prediction question and Q3 show that an economy *can* save past the golden r
 ::: {.im-exam-tip}
 #### On the exam
 - **How it's asked, version 1: compute a steady state.** Given $s$, $n$, $g$, $\delta$ and $\alpha$, find $k^{*}$, $y^{*}$ and $c^{*}$. Use the four-step recipe above. With $\alpha = 1/3$, remember $y^{*} = \sqrt{s/(n + g + \delta)}$.
-- **How it's asked, version 2: a parameter changes.** "The savings rate rises. Show what happens on the Solow diagram and sketch output per person over time." On the diagram, the investment curve $s\,k^{\alpha}$ shifts up and $k^{*}$ moves right. Over time, output per person leaves its old path and bends up onto a higher parallel path. For a change in $n$ or $\delta$, it is the break-even line that rotates.
+- **How it's asked, version 2: a parameter changes.** "The savings rate rises. Show what happens on the Solow diagram and sketch output per person over time." On the diagram, the investment curve $s\,k^{\alpha}$ shifts up and $k^{*}$ moves right. Over time, output per person leaves its old path and bends up onto a higher path that is parallel to the old one on a log scale. For a change in $n$ or $\delta$, it is the break-even line that rotates.
 - **How it's asked, version 3: the golden rule.** Find the savings rate that gives the highest steady-state consumption ($s = \alpha$ with Cobb–Douglas, or set the marginal product of capital equal to $n + g + \delta$) and say whether the economy should save more or less.
 - **How it's asked, version 4: a case.** "Country X grew fast and then slowed. Explain using the Solow model." Transitional growth from capital deepening, fading as $k$ nears $k^{*}$.
 - **Trap.** Saying a higher $s$ raises the long-run growth rate.

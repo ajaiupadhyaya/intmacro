@@ -21,6 +21,10 @@ Total spending on an economy's output at each price level. Drawn as a downward-s
 
 The constant yearly rate that would produce an observed change. Between two dates $T$ years apart: $(Y_T/Y_0)^{1/T} - 1$. From one quarter's growth $g_q$: $(1+g_q)^4 - 1$. — [↪ first used in *Mathematical Preliminaries*](content/Preliminaries.html)
 
+### AR(1) process _(also: first-order autoregressive process)_
+
+A variable equal to a fixed fraction $\rho$ of its last value plus a new shock, $x_t = \rho x_{t-1} + \varepsilon_t$. A shock dies out geometrically: a share $\rho^j$ of it is left after $j$ periods. — [↪ first used in *Equilibrium Cycles with Persistence*](content/equilibrium_model.html)
+
 ### augmented Solow model _(also: Mankiw-Romer-Weil model, MRW)_
 
 The Solow model with human capital added as a second kind of capital, $y = k^{\alpha} h^{\beta}$. Due to Mankiw, Romer and Weil (1992). — [↪ first used in *Human Capital*](content/humancapital.html)
@@ -75,7 +79,7 @@ Constant-elasticity-of-substitution production function, $Y = A[\beta R^{\rho} +
 
 ### chain-weighting
 
-Updating price weights every period and chaining the growth rates. It is the compromise between base-year choices used in official statistics. — [↪ first used in *Real GDP with Changing Prices*](content/two_goods_twoperiods.html)
+Measuring each year's real growth with an average of the growth rates at the old and the new year's prices, then linking the yearly rates together. It avoids picking one base year, and US statistics have used it since 1996. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
 
 ### compounding _(also: compound growth)_
 
@@ -107,7 +111,7 @@ The fraction of the capital stock that wears out each period, denoted $\delta$. 
 
 ### diminishing returns
 
-Each additional unit of capital adds less output than the last. This is the force that pulls the economy to a steady state. — [↪ first used in *Cobb-Douglas Production*](content/cobb_d_prod.html)
+Holding other inputs fixed, each additional unit of capital adds less output than the last. This is the force that pulls the Solow economy to a steady state. — [↪ first used in *Cobb-Douglas Production*](content/cobb_d_prod.html)
 
 ### discount factor _(also: $\beta$, beta)_
 
@@ -115,7 +119,7 @@ $\beta$, between 0 and 1: the weight a person puts on next period's utility rela
 
 ### dynamic inefficiency _(also: dynamically inefficient)_
 
-Saving more than the golden rule. The economy could cut its savings rate and consume more today and at every future date. — [↪ first used in *Solow Model: Exercises & Case Studies*](content/solow_model.html)
+Saving more than the golden-rule rate. The economy could cut its savings rate and consume more today and at every future date. — [↪ first used in *Solow Model: Exercises & Case Studies*](content/solow_model.html)
 
 ### elasticity of substitution _(also: $\sigma$, sigma)_
 
@@ -127,7 +131,7 @@ Long-run growth whose rate is determined inside the model by choices such as how
 
 ### Euler equation
 
-The optimality condition for consumption over time: marginal utility today equals $(1+r)\beta$ × marginal utility tomorrow. Here: $c_2 = \beta(1+r)c_1$. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
+The condition for the best split of consumption over time: $u'(c_1) = \beta(1+r)\,u'(c_2)$, so the utility lost by giving up a unit today equals the discounted utility of the $1+r$ units it becomes tomorrow. With log utility it reads $c_2 = \beta(1+r)c_1$. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
 
 ### excludable _(also: excludability)_
 
@@ -147,7 +151,7 @@ The ratio of nominal to real GDP (×100): the economy-wide price index implied b
 
 ### golden rule _(also: golden-rule)_
 
-The steady state with the highest consumption. It is reached when the marginal product of capital equals $n + g + \delta$; with Cobb–Douglas production that means $s = \alpha$. — [↪ first used in *Solow Model: Exercises & Case Studies*](content/solow_model.html)
+The steady state with the highest consumption per person. It is reached when the marginal product of capital equals $n + g + \delta$; with Cobb-Douglas production that means $s = \alpha$. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
 
 ### government purchases _(also: $G$)_
 
@@ -175,7 +179,7 @@ The stock of skills, education and know-how that workers carry. Like machines, i
 
 ### idea production function
 
-The equation for how new ideas are made from researchers and existing ideas. In the simple Romer model, $\Delta A = \bar z A L_a$. — [↪ first used in *The Romer Model*](content/romer_model.html)
+The equation for how new ideas are made from researchers and existing ideas. In the simple Romer model, $\Delta A_{t+1} = \bar z A_t L_{at}$, where $L_{at}$ is the number of researchers. — [↪ first used in *The Romer Model*](content/romer_model.html)
 
 ### impulse _(also: shock)_
 
@@ -191,7 +195,7 @@ The part of a response to a price change that comes from being richer or poorer.
 
 ### increasing returns to scale _(also: increasing returns)_
 
-Doubling all inputs more than doubles output. It holds once nonrival ideas are counted as an input, because an idea doesn't have to be reinvented for each new factory. — [↪ first used in *The Romer Model*](content/romer_model.html)
+Doubling all inputs more than doubles output. It holds once nonrival ideas are counted as an input, because an idea does not have to be reinvented for each new factory. — [↪ first used in *The Romer Model*](content/romer_model.html)
 
 ### inflation rate _(also: inflation, $\pi$)_
 
@@ -259,13 +263,13 @@ Exports minus imports, $NX = X - M$. Negative when a country imports more than i
 
 ### nominal GDP
 
-Output valued at current prices, so price and quantity changes are mixed together. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+Output valued at current prices, so price and quantity changes are mixed together. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
 
 ### nominal interest rate _(also: $i$)_
 
 The interest rate as quoted, before subtracting inflation. The central bank sets this one. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
 
-### non-labor income _(also: $\pi$, unearned income)_
+### non-labor income _(also: unearned income)_
 
 Income that does not depend on hours worked (transfers, dividends, family support), denoted $\pi$. It shifts the budget line up without changing its slope. — [↪ first used in *The Labor-Leisure Choice*](content/labor_leisure_model.html)
 
@@ -283,11 +287,11 @@ What you give up by choosing something. An hour of leisure costs one hour's wage
 
 ### output gap
 
-The deviation of output from potential, $Y - \bar Y$. Positive gaps push inflation up via the Phillips curve. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+How far output is from potential, $Y - \bar Y$, often measured as a percent of potential, $\tilde Y = (Y - \bar Y)/\bar Y$. A positive gap pushes inflation up through the Phillips curve. — [↪ first used in *The IS Curve*](content/is_curve_model.html)
 
 ### policy ineffectiveness proposition _(also: policy irrelevance)_
 
-The claim (Sargent and Wallace, 1975) that predictable monetary policy can't change output, because people expect it and it only moves prices. Only surprises have real effects. — [↪ first used in *The Lucas Island Model*](content/lucas_island_model.html)
+The claim (Sargent and Wallace, 1975) that systematic, predictable monetary policy can't change output, because people expect it and it only moves prices. Only surprises have real effects. — [↪ first used in *The Lucas Island Model*](content/lucas_island_model.html)
 
 ### potential output _(also: $\bar Y$, Y-bar, full-employment output, natural level of output)_
 
@@ -299,7 +303,7 @@ What a future payment is worth today: divide by $(1+r)$ for each period you have
 
 ### price level _(also: price level index, relative price level)_
 
-How expensive a country is relative to a base country (base = 1). A price level of 0.3 means a basket costing \$100 in the base country costs \$30 there at the market exchange rate. — [↪ first used in *Comparing GDP Across Countries*](content/realgdpacross.html)
+The average level of prices in an economy, $P$. In cross-country comparisons, how expensive a country is relative to a base country (base = 1): a price level of 0.3 means a basket costing \$100 in the base country costs \$30 there at the market exchange rate. — [↪ first used in *Comparing GDP Across Countries*](content/realgdpacross.html)
 
 ### propagation mechanism _(also: propagation)_
 
@@ -315,11 +319,11 @@ The assumption that people use all the information they have, including how poli
 
 ### real GDP
 
-Output valued at constant prices, so changes reflect quantities rather than prices. — [↪ first used in *Real vs. Nominal GDP*](content/realvsnom.html)
+Output valued at constant prices, so changes reflect quantities rather than prices. — [↪ first used in *Measuring GDP: The Expenditure Approach*](content/measuring_gdp.html)
 
 ### real interest rate _(also: $r$, $R$)_
 
-The interest rate after subtracting inflation: what borrowing costs in purchasing power. It is the rate that spending decisions respond to. — [↪ first used in *The IS Curve*](content/is_curve_model.html)
+The interest rate after subtracting (expected) inflation: what borrowing costs in purchasing power. It is the rate that spending decisions respond to. — [↪ first used in *The IS Curve*](content/is_curve_model.html)
 
 ### relative price
 
@@ -332,6 +336,10 @@ The fraction $\ell$ of the population that works on producing new ideas; the res
 ### reservation wage
 
 The lowest wage at which a person chooses to work at all. Below it, the best choice is zero hours. — [↪ first used in *The Labor-Leisure Choice*](content/labor_leisure_model.html)
+
+### Ricardian equivalence
+
+For a given path of government spending, paying for it by borrowing instead of taxing leaves consumption unchanged, because forward-looking households save a tax cut to pay the higher taxes that follow. — [↪ first used in *Two-Period Consumption*](content/two_period_consumption.html)
 
 ### rule of 70 _(also: doubling time)_
 
@@ -371,7 +379,7 @@ TFP growth measured as what is left of output growth after subtracting the contr
 
 ### speed of convergence _(also: $\lambda$, half-life)_
 
-The fraction $\lambda$ of the gap to the steady state that closes each year. Near the steady state $\lambda = (1-\alpha)(n+g+\delta)$; the half-life of the gap is about $0.69/\lambda$ years. — [↪ first used in *The Convergence Hypothesis*](content/convergence_hypo.html)
+The fraction $\lambda$ of the gap to the steady state that closes each year. In the Solow model near the steady state, $\lambda = (1-\alpha)(n+g+\delta)$, and the gap halves in about $0.69/\lambda$ years. — [↪ first used in *Solow Transition Dynamics*](content/solow_transition.html)
 
 ### stagflation
 
@@ -379,7 +387,7 @@ High inflation together with weak output. The typical result of an adverse suppl
 
 ### steady state _(also: $k^*$)_
 
-The level where a variable stops changing over time. In Solow, where investment exactly offsets depreciation + dilution, so $\dot k = 0$. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+The level at which a variable stops changing over time. In Solow it is where investment exactly covers depreciation and dilution, so capital per effective worker stops changing: $\Delta \tilde k = 0$. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
 
 ### substitution bias
 
@@ -395,11 +403,11 @@ A change in firms' costs at a given level of output, such as an oil-price spike.
 
 ### Taylor principle
 
-For stability the policy response must be more than one-for-one with inflation ($\varphi_\pi > 1$); otherwise inflation gaps are self-reinforcing. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+The nominal interest rate must rise more than one-for-one with inflation ($\varphi_\pi > 1$), so that the real rate rises when inflation rises. Otherwise policy eases as inflation climbs and inflation gaps feed on themselves. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
 
 ### Taylor rule
 
-A monetary-policy rule: the central bank raises the real rate above neutral when inflation exceeds target, $r_t = \bar r + \varphi_\pi(\pi_{t-1} - \pi^*)$. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
+A monetary-policy rule for the nominal interest rate: $i_t = \bar r + \pi^* + \varphi_\pi(\pi_{t-1} - \pi^*)$. Each point of inflation above target raises the rate by $\varphi_\pi$ points. — [↪ first used in *Dynamic AD-AS with a Taylor Rule*](content/adassim.html)
 
 ### technology shock _(also: TFP shock, productivity shock)_
 
@@ -411,7 +419,7 @@ The value of capital divided by its cost. Marginal $q$ (here $\text{MPK}/(r+\del
 
 ### total factor productivity _(also: TFP, $A$)_
 
-The overall efficiency with which an economy turns capital and labor into output. In $Y = A K^{\alpha} L^{1-\alpha}$ it is $A$ itself. The Solow chapters write technology as labor-augmenting, $Y = K^{\alpha}(AL)^{1-\alpha}$, so there TFP equals $A^{1-\alpha}$ and grows at $(1-\alpha)g$. Either way, technology growth is what keeps income per person rising in the long run. — [↪ first used in *The Solow Growth Model*](content/solow_intro.html)
+How efficiently an economy turns capital and labor into output. In $Y = A K^{\alpha} L^{1-\alpha}$ it is $A$ itself. The Solow chapters write technology as labor-augmenting, $Y = K^{\alpha}(AL)^{1-\alpha}$, so there TFP is $A^{1-\alpha}$ and grows at $(1-\alpha)g$. Either way, its growth is what keeps income per person rising in the long run. — [↪ first used in *Cobb-Douglas Production*](content/cobb_d_prod.html)
 
 ### transfer payments _(also: transfers)_
 
@@ -431,4 +439,4 @@ A firm's sales minus what it paid other firms for inputs. Summing value added ac
 
 ### zero lower bound _(also: ZLB, effective lower bound)_
 
-The limit on ordinary monetary policy once the policy interest rate is about zero and can't be cut further, as in the US from December 2008. — [↪ first used in *AD-AS: Exercises & Case Studies*](content/adas_model.html)
+The limit on ordinary monetary policy once the policy interest rate is about zero and can't be cut further, as in the US from December 2008 to December 2015 and again from March 2020 to March 2022. — [↪ first used in *AD-AS: Exercises & Case Studies*](content/adas_model.html)

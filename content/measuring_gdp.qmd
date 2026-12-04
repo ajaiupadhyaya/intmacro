@@ -105,7 +105,7 @@ gdp_color = ({
 
 ```{ojs}
 //| echo: false
-md`**${math`Y = C + I + G + NX`} = $${gdp_calc.Y.toLocaleString()}**. Shares of GDP: ${math`C`} ${gdp_calc.share(C_gdp).toFixed(1)}%, ${math`I`} ${gdp_calc.share(I_gdp).toFixed(1)}%, ${math`G`} ${gdp_calc.share(G_gdp).toFixed(1)}%, ${math`NX`} ${gdp_calc.share(NX_gdp).toFixed(1)}%${NX_gdp < 0 ? " (trade deficit)" : NX_gdp > 0 ? " (trade surplus)" : ""}.`
+gdp_calc.Y <= 0 ? md`**${math`Y = C + I + G + NX`} = ${gdp_calc.Y < 0 ? "−" : ""}$${Math.abs(gdp_calc.Y).toLocaleString()}**. Shares of GDP only make sense when total spending is positive: raise ${math`C`} or ${math`G`}.` : md`**${math`Y = C + I + G + NX`} = $${gdp_calc.Y.toLocaleString()}**. Shares of GDP: ${math`C`} ${gdp_calc.share(C_gdp).toFixed(1)}%, ${math`I`} ${gdp_calc.share(I_gdp).toFixed(1)}%, ${math`G`} ${gdp_calc.share(G_gdp).toFixed(1)}%, ${math`NX`} ${gdp_calc.share(NX_gdp).toFixed(1)}%${NX_gdp < 0 ? " (trade deficit)" : NX_gdp > 0 ? " (trade surplus)" : ""}.`
 ```
 
 Net exports can be negative. When they are, the red bar extends left of zero and subtracts from the total. The dashed blue rule always lands where the four bars sum. The gray dashed outlines and the gray dashed rule are a **comparison run**. They start at the default settings, and *Pin this run* replaces them with whatever is on screen, so you can see which bars moved and how far the total shifted.
@@ -120,7 +120,7 @@ Net exports can be negative. When they are, the red bar extends left of zero and
 - **Market value.** Everything is added up in dollars, at the price it sold for. That is how haircuts and trucks end up in one number.
 - **Final.** Only goods bought by their end user count. Steel sold to a car factory is an [intermediate good]{.im-glossary-term}: its value is already inside the price of the car, so counting it too would count it twice.
 - **Produced.** Only new production counts. A used car changing hands adds nothing, because it was counted the year it was built. A Social Security check or a share of stock involves no production at all.
-- **Inside the country, in the period.** A Toyota built in Kentucky is US GDP, even though Toyota is a Japanese company. A Volkswagen built in Germany is German GDP, even if an American buys it. Production is counted in the year it happens.
+- **Inside the country, in the period.** A Toyota built in Kentucky is US GDP, even though Toyota is a Japanese company. A Volkswagen built in Germany is German GDP, even if an American buys it. Production is counted in the year it happens. (Gross national product, GNP, draws the line by ownership instead: it counts what a country's residents and firms produce, wherever they produce it. For the US the two are almost identical; in 2025 they differed by less than 0.1%.)
 
 ### Why adding up spending measures production
 
@@ -259,7 +259,7 @@ In 2025, US GDP was about \$30.9 trillion. Here is how it split up.
 
 Net exports were negative because the US exported about \$3.3 trillion and imported about \$4.3 trillion. Consumption is by far the biggest piece: about two of every three dollars. $G$ here is purchases only. Total government budgets are much larger once transfers such as Social Security are added back.
 
-*Source: US Bureau of Economic Analysis, national income and product accounts, annual data for 2025, via FRED series GDPA, PCECA, GPDIA, GCEA, EXPGSA and IMPGSA.*
+*Source: US Bureau of Economic Analysis, national income and product accounts, annual data for 2025, via FRED series GDPA, PCECA, GPDIA, GCEA, EXPGSA and IMPGSA. The GNP comparison earlier in the chapter uses series GNPA.*
 :::
 
 ::: {.im-real-world}

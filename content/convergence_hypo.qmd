@@ -262,20 +262,22 @@ Mankiw, Romer and Weil ran the convergence test on data for 1960 to 1985. Across
 
 Among the 22 OECD countries, which have similar savings rates, schooling and institutions, the relationship was clearly negative, and initial income explained almost half the variation in growth. The countries in that group that started poorer, like Japan, grew faster.
 
+The same pattern shows up inside a single country. Robert Barro and Xavier Sala-i-Martin found that poorer US states, which share technology, laws and a common market with richer ones, grew faster, closing the income gap at roughly 2% a year. Regions of Western Europe converged at a similar rate.
+
 When the authors went back to the 98 countries and held constant each one's investment rate, population growth and schooling, the negative relationship appeared there too. The implied speed of convergence $\lambda$ (the share of the remaining gap closed each year) was about 1.4% a year for the full sample and about 2% a year for the OECD. At 2% a year, half of any gap takes about 35 years to close. That is slower than the 4% the basic Solow model predicts with a capital share of one third, and close to what the model with [human capital](humancapital.qmd) predicts.
 
-*Source: Mankiw, Romer and Weil, "A Contribution to the Empirics of Economic Growth," Quarterly Journal of Economics, 1992, Tables III and V.* <!-- math-ok -->
+*Sources: Mankiw, Romer and Weil, "A Contribution to the Empirics of Economic Growth," Quarterly Journal of Economics, 1992, Tables III and V. Barro and Sala-i-Martin, "Convergence across States and Regions," Brookings Papers on Economic Activity, 1991.* <!-- math-ok -->
 :::
 
 ::: {.im-real-world}
 #### In the real world: South Korea and Niger
 Back to the puzzle at the top of the page. In 1960, South Korea's real GDP per person was about \$1,040 and Niger's about \$740 (in 2015 US dollars). In 2024 Korea's was about \$37,000 and Niger's about \$590.
 
-Conditional convergence says to look at the steady states. Korea's investment rate rose from about 11% of GDP in 1960 to about 30% or more from 1980 onward. Its population growth fell from about 3% a year in 1961 to nearly zero in 2024, and average schooling rose from about 4 years to about 12 between 1960 and 2010. Each of those changes raised Korea's steady state, so Korea spent decades far below a rising target and grew quickly. In Niger, population growth has run at about 3% a year or more since the 1960s (3.3% in 2024) and average schooling was under 2 years in 2010. In Solow terms, Niger was never far below its own steady state.
+Conditional convergence says to look at the steady states. Korea's investment rate rose from about 11% of GDP in 1960 to between 28% and 42% in every year since 1980. Its population growth fell from about 3% a year in 1961 to nearly zero in 2024, and average schooling rose from about 4 years to about 12 between 1960 and 2010. Each of those changes raised Korea's steady state, so Korea spent decades far below a rising target and grew quickly. In Niger, population growth has run between about 2.7% and 3.8% a year since the 1960s (3.3% in 2024) and average schooling was under 2 years in 2010. In Solow terms, Niger was never far below its own steady state.
 
 This is a description that fits the model. It doesn't settle why Korea's saving and schooling rose and Niger's didn't, and the Solow model takes those as given. Korea's income per person grew about 7.7% a year from 1960 to 1990 and about 2.4% a year from 2010 to 2024, the slowdown you'd expect as a country approaches its steady state.
 
-*Sources: World Bank, World Development Indicators (series NY.GDP.PCAP.KD, NE.GDI.TOTL.ZS, SP.POP.GROW), retrieved December 2026. Barro and Lee educational attainment data via World Bank Education Statistics.*
+*Sources: World Bank, World Development Indicators (series NY.GDP.PCAP.KD, NE.GDI.TOTL.ZS, SP.POP.GROW), retrieved December 2026. Barro and Lee (2013) educational attainment dataset, version 2.2.*
 :::
 
 ::: {.im-real-world}

@@ -6,7 +6,7 @@ subtitle: "How imperfect information turns monetary surprises into real fluctuat
 {{< include ../_includes/generated/lucas_island_model-prereqs.md >}}
 
 ::: {.im-hook}
-In 1964, US inflation was about 1% and unemployment about 5%. Many economists believed a government could buy lower unemployment by accepting a bit more inflation. Ten years later inflation was above 12% and unemployment was above 7%. Why did the deal stop working once everyone knew it was on offer? Robert Lucas's island model was built to answer that question.
+In 1964, US inflation was about 1% and unemployment about 5%. Many economists believed a government could buy lower unemployment by accepting a bit more inflation. By the end of 1974 inflation was above 12% and unemployment was above 7%. Why did the deal stop working once everyone knew it was on offer? Robert Lucas's island model was built to answer that question.
 :::
 
 ::: {.im-tldr}
@@ -133,7 +133,7 @@ Maya sees her own price today. She sees the prices of everything else only later
 
 Now make it an economy. There are many islands, each with a producer like Maya. Suppose the central bank creates more money than anyone expected. Spending rises everywhere, so every producer sees her own price rise. Every one of them thinks "part of this is probably demand for my good", and every one produces a bit more. Total output rises above normal, which is a positive [output gap]{.im-glossary-term}. Yet no island's good was actually in special demand. The boom rests on a mistake that everyone made at once.
 
-That story gives the [Lucas supply curve]{.im-glossary-term}:
+Lucas set out this story in papers published in 1972 and 1973. It gives the [Lucas supply curve]{.im-glossary-term}:
 
 $$y = \gamma\,(p - p^e)$$
 
@@ -338,13 +338,13 @@ Two cautions for an "evaluate" question. The evidence rests on two high-inflatio
 ::: {.im-real-world}
 #### In the real world: the 1970s, and then Volcker
 
-The model's first success was the 1970s. In 1964 US inflation was 1% and unemployment 5%. Policymakers of the day generally believed that permanently lower unemployment could be bought with modestly higher inflation. Ten years later inflation was over 12% and unemployment was above 7%. Once people came to expect inflation, it stopped buying extra output. Milton Friedman and Edmund Phelps had predicted this in the late 1960s, and Lucas's model gave the prediction a precise form.
+The model's first success was the 1970s. In 1964 US inflation was about 1% and unemployment about 5%. Policymakers of the day generally believed that permanently lower unemployment could be bought with modestly higher inflation. By December 1974 inflation was over 12% and unemployment was 7.2%. Once people came to expect inflation, it stopped buying extra output. Milton Friedman and Edmund Phelps had predicted this in the late 1960s, and Lucas's model gave the prediction a precise form.
 
-The model's hardest test came next. Paul Volcker became Fed chair in August 1979 with inflation above 11%, and the Fed tightened in full public view. The federal funds rate averaged about 19% in the middle of 1981. If announced policy changed only prices, inflation should have fallen without much lost output. Instead unemployment reached nearly 11% in late 1982, at that point the highest since World War II, and only then did inflation come down below 5%.
+The model's hardest test came next. Paul Volcker became Fed chair in August 1979 with inflation above 11%, and the Fed tightened in full public view. The federal funds rate averaged about 19% in the middle of 1981. If announced policy changed only prices, inflation should have fallen without much lost output. Instead unemployment climbed to 10.8% by late 1982, at that point the highest since World War II, and inflation fell below 5% only around the same time.
 
 Defenders reply that people did not believe the Fed would stick to its plan, so the tightening was partly a surprise. Critics say a surprise cannot last three years when money and price data come out every month. Most economists today keep Lucas's insistence on rational expectations but explain the real effects of money with prices and wages that are slow to change.
 
-*Sources: Federal Reserve History essays "The Great Inflation" and "Recession of 1981–82" (federalreservehistory.org); FRED series FEDFUNDS and CPIAUCSL (12-month change).*
+*Sources: Federal Reserve History essays "The Great Inflation" and "Recession of 1981–82" (federalreservehistory.org); FRED series UNRATE, FEDFUNDS and CPIAUCSL (12-month change), accessed December 2026.*
 :::
 
 ## Common confusions
@@ -446,6 +446,16 @@ People expect money to grow 3%. It grows 7%. $\gamma = 3$. Find the rise in the 
 
 <details><summary>Reveal answer</summary>
 Split the money growth: expected 3, surprise $7 - 3 = 4$. The expected part goes fully into prices. The surprise splits 1 : 3, so prices get $4/(1+3) = 1$ and output gets $3 \times 4/(1+3) = 3$. **Prices rise 3 + 1 = 4% and output is 3% above normal.** Check with demand: $y = m - p = 7 - 4 = 3$. ✓ Check with supply: $y = \gamma(p - p^e) = 3 \times (4 - 3) = 3$. ✓
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q6 · numeric</div>
+
+On an island, local price changes have a standard deviation of $\sigma_{\text{local}} = 0.04$ and economy-wide price surprises $\sigma_{\text{agg}} = 0.03$. Producers would raise output one for one with a rise in their relative price ($b = 1$). (a) What share $\theta$ of a price surprise do producers read as real demand? (b) A money surprise of $\epsilon_m = 2$ hits. How much does output rise? Work it out before you check.
+
+<details><summary>Reveal answer</summary>
+(a) $\theta = \sigma_{\text{local}}^2/(\sigma_{\text{local}}^2 + \sigma_{\text{agg}}^2) = 0.0016/(0.0016 + 0.0009) = 0.0016/0.0025 = 0.64$. Producers treat 64% of any price surprise as real demand. (b) $\gamma = b\theta = 0.64$, so $y = \gamma\epsilon_m/(1+\gamma) = 0.64 \times 2/1.64 \approx 0.78$. **Output rises about 0.78% and prices about 1.22% above what was expected.** Check: 0.78 + 1.22 = 2. ✓ If aggregate prices were calmer, say $\sigma_{\text{agg}} = 0.01$, then $\theta = 0.0016/0.0017 \approx 0.94$ and output would take a much larger share.
 </details>
 </div>
 

@@ -1,5 +1,5 @@
 ```{=html}
 <div class="im-prereq-chips">
-<a class="im-prereq-chip" href="foundations_growth.html" title="The level of GDP per capita and its growth rate are different things — and often move oppositely across countries.">requires: Levels vs. Growth Rates</a>
+<a class="im-prereq-chip" href="foundations_growth.html" title="How rich a country is and how fast it is growing are different questions, with different answers.">requires: Levels vs. Growth Rates</a>
 </div>
 ```

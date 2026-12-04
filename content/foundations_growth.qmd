@@ -6,7 +6,7 @@ subtitle: "How rich you are and how fast you're getting richer are two different
 {{< include ../_includes/generated/foundations_growth-prereqs.md >}}
 
 ::: {.im-hook}
-In 1960 the average American earned about 18 times what the average South Korean earned. By 2024 the gap was less than 2 to 1. The United States kept growing over those 64 years, so how did Korea close most of that distance? The answer is the difference between a level and a growth rate, and you need it for every growth model that follows.
+In 1960, real GDP per person in the United States was about 18 times South Korea's. By 2024 the ratio was less than 2 to 1. The United States kept growing over those 64 years, so how did Korea close most of that distance? The answer turns on the difference between a level and a growth rate, an idea you will use in every growth model that follows.
 :::
 
 ::: {.im-tldr}
@@ -90,7 +90,7 @@ Think of a child and an adult. The child is short (a low level) but growing fast
 
 Countries work the same way. Say a rich country has income of \$40,000 per person and grows 1% a year, and a poor one has \$5,000 and grows 7% a year. Today the rich country is eight times richer. But the poor country's income doubles about every 10 years, and the rich country's takes about 70 years to double. Run that forward and the poor country passes the rich one in about 36 years.
 
-So you need two numbers to describe an economy. The **level** is where it is now. The [growth rate]{.im-glossary-term} is the percent change in the level each year. Growth theory asks two separate questions to match: why are some countries so much richer than others (levels), and why do some grow so much faster (growth rates)?
+So you need two numbers to describe an economy. The **level** is where it is now. The [growth rate]{.im-glossary-term} is the percent change in the level each year. Growth theory asks a separate question about each: why some countries are so much richer than others (levels), and why some grow so much faster (growth rates).
 
 When a poorer country grows faster than a richer one and closes the gap, economists call it [convergence]{.im-glossary-term}. Whether it happens, and why, is a question the Solow model takes up in the next chapters.
 
@@ -174,9 +174,9 @@ Measured in constant 2015 US dollars, GDP per person in the United States went f
 
 Low levels do not guarantee fast growth, though. Nigeria started 1960 at about \$1,460 per person, a bit *above* Korea, and reached only about \$2,300 by 2024. That is 1.6 times higher in 64 years, an average of about 0.7% a year. Starting poor made fast growth possible for Korea. It did not make it automatic.
 
-The steady 2% in the United States is one of the most stable facts in macroeconomics. Quarterly data from the Bureau of Economic Analysis give almost the same average, about 2% a year, for real GDP per person from 1947 to 2026.
+The US figure of about 2% a year is one of the most stable facts in macroeconomics. Quarterly data from the Bureau of Economic Analysis give the same average, about 2% a year, for real GDP per person from early 1947 to the third quarter of 2026.
 
-*Sources: World Bank, World Development Indicators, GDP per capita in constant 2015 US\$, 1960 and 2024, retrieved December 2026. US Bureau of Economic Analysis, real GDP per capita, 1947–2026, via FRED series A939RX0Q048SBEA.*
+*Sources: World Bank, World Development Indicators, GDP per capita in constant 2015 US\$ (series NY.GDP.PCAP.KD), 1960 and 2024, retrieved December 2026. US Bureau of Economic Analysis, real GDP per capita, 1947Q1–2026Q3, via FRED series A939RX0Q048SBEA.*
 :::
 
 ## Common confusions

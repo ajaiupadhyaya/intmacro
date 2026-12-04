@@ -229,18 +229,18 @@ The basic model did better than people expected. Saving and population growth al
 
 Then they added a measure of investment in human capital: the share of the working-age population enrolled in secondary school. The fit rose to 78%, and the implied exponents came out at $\alpha \approx 0.31$ and $\beta \approx 0.28$, close to the one-third benchmark for each.
 
-A caution about how far to take this. Secondary enrollment is a rough stand-in for human capital. Klenow and Rodríguez-Clare (1997) redid the exercise with primary and university schooling added. Primary schooling differs much less across countries than secondary schooling does, so their measure of human capital varied much less than the one above, and more of the income gap was left to differences in productivity $A$.
+A caution about how far to take this. Secondary enrollment is a rough stand-in for human capital. Klenow and Rodríguez-Clare (1997) redid the exercise with primary and university schooling added. Primary schooling differs much less across countries than secondary schooling does, so their measure of human capital varied much less than the one above. More of the income gap was left to differences in productivity $A$, and they concluded that productivity, not capital of either kind, is the main source of income differences across countries.
 
 *Source: Mankiw, Romer and Weil, "A Contribution to the Empirics of Economic Growth," Quarterly Journal of Economics, 1992, Tables I and II (non-oil sample). Klenow and Rodríguez-Clare, "The Neoclassical Revival in Growth Economics: Has It Gone Too Far?", NBER Macroeconomics Annual, 1997.*
 :::
 
 ::: {.im-real-world}
 #### In the real world: schooling in South Korea
-South Korea is the standard example of a country that built both kinds of capital at once. Average schooling among Koreans aged 15 and over rose from about 4.3 years in 1960 to about 12 years in 2010. Over the same period investment's share of Korean GDP went from about 11% in 1960 to about 33% in 2010, and real income per person rose by a factor of about 26.
+South Korea is the standard example of a country that built both kinds of capital at once. Average schooling among Koreans aged 15 and over rose from about 4.2 years in 1960 to about 12 years in 2010. Over the same period investment's share of Korean GDP went from about 11% in 1960 to about 33% in 2010, and real income per person rose by a factor of about 26.
 
 For comparison, average schooling in the United States went from about 9.2 years to about 13.2 years over those 50 years, and in Niger from about 0.4 years to about 1.9.
 
-*Sources: Barro and Lee educational attainment data (average years of total schooling, age 15+), via World Bank Education Statistics. World Bank, World Development Indicators, series NE.GDI.TOTL.ZS and NY.GDP.PCAP.KD, retrieved December 2026.*
+*Sources: Barro and Lee (2013) educational attainment dataset, version 2.2 (average years of total schooling, ages 15 and over). World Bank, World Development Indicators, series NE.GDI.TOTL.ZS and NY.GDP.PCAP.KD, retrieved December 2026.*
 :::
 
 ## Common confusions

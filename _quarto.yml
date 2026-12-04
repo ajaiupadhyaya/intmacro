@@ -12,7 +12,6 @@ project:
     - "_glossary.qmd"
     - "404.qmd"
     - "!content/_archive/**"
-    - "!content/MODELS.md"
 
 website:
   title: "Intermediate Macroeconomics"
@@ -54,16 +53,14 @@ website:
     style: floating
     collapse-level: 2
     contents:
-      - section: "Foundations"
+      - section: "Foundations and measurement"
         contents:
           - content/Preliminaries.qmd
-      - section: "Measurement & National Accounts"
-        contents:
           - content/measuring_gdp.qmd
           - content/realvsnom.qmd
           - content/two_goods_twoperiods.qmd
           - content/realgdpacross.qmd
-      - section: "Growth & Long-Run Dynamics"
+      - section: "Growth"
         contents:
           - content/foundations_growth.qmd
           - content/cobb_d_prod.qmd
@@ -72,19 +69,19 @@ website:
           - "content/solow_pop&_tech_growth.qmd"
           - content/humancapital.qmd
           - content/convergence_hypo.qmd
-          - content/solow_model.qmd
           - content/romer_model.qmd
           - content/scale_effects.qmd
           - content/hybrid_model.qmd
           - content/growth_acc.qmd
           - content/slowinggrowth.qmd
           - content/robots.qmd
-      - section: "Intertemporal Choice & Labor"
+          - content/solow_model.qmd
+      - section: "Choices over time"
         contents:
           - content/two_period_consumption.qmd
           - content/labor_leisure_model.qmd
           - content/tobin_q_model.qmd
-      - section: "Business Cycles & Policy Dynamics"
+      - section: "Business cycles"
         contents:
           - content/is_curve_model.qmd
           - content/adassim.qmd

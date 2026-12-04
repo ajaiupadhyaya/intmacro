@@ -1,5 +1,5 @@
 - term: steady state
-  short: 'The level where a variable stops changing over time. In Solow, where investment exactly offsets depreciation + dilution, so $\dot k = 0$.'
+  short: 'The level at which a variable stops changing over time. In Solow it is where investment exactly covers depreciation and dilution, so capital per effective worker stops changing: $\Delta \tilde k = 0$.'
   first_mention: solow_intro
   aka:
   - k*
@@ -18,12 +18,12 @@
   aka:
   - k-tilde
 - term: diminishing returns
-  short: Each additional unit of capital adds less output than the last. This is the force that pulls the economy to a steady state.
+  short: Holding other inputs fixed, each additional unit of capital adds less output than the last. This is the force that pulls the Solow economy to a steady state.
   first_mention: cobb_d_prod
   aka: []
 - term: total factor productivity
-  short: 'The overall efficiency with which an economy turns capital and labor into output. In $Y = A K^{\alpha} L^{1-\alpha}$ it is $A$ itself. The Solow chapters write technology as labor-augmenting, $Y = K^{\alpha}(AL)^{1-\alpha}$, so there TFP equals $A^{1-\alpha}$ and grows at $(1-\alpha)g$. Either way, technology growth is what keeps income per person rising in the long run.'
-  first_mention: solow_intro
+  short: 'How efficiently an economy turns capital and labor into output. In $Y = A K^{\alpha} L^{1-\alpha}$ it is $A$ itself. The Solow chapters write technology as labor-augmenting, $Y = K^{\alpha}(AL)^{1-\alpha}$, so there TFP is $A^{1-\alpha}$ and grows at $(1-\alpha)g$. Either way, its growth is what keeps income per person rising in the long run.'
+  first_mention: cobb_d_prod
   aka:
   - TFP
   - A
@@ -33,7 +33,7 @@
   aka:
   - IBC
 - term: Euler equation
-  short: 'The optimality condition for consumption over time: marginal utility today equals $(1+r)\beta$ × marginal utility tomorrow. Here: $c_2 = \beta(1+r)c_1$.'
+  short: 'The condition for the best split of consumption over time: $u''(c_1) = \beta(1+r)\,u''(c_2)$, so the utility lost by giving up a unit today equals the discounted utility of the $1+r$ units it becomes tomorrow. With log utility it reads $c_2 = \beta(1+r)c_1$.'
   first_mention: two_period_consumption
   aka: []
 - term: consumption smoothing
@@ -41,16 +41,16 @@
   first_mention: two_period_consumption
   aka: []
 - term: Taylor rule
-  short: 'A monetary-policy rule: the central bank raises the real rate above neutral when inflation exceeds target, $r_t = \bar r + \varphi_\pi(\pi_{t-1} - \pi^*)$.'
+  short: 'A monetary-policy rule for the nominal interest rate: $i_t = \bar r + \pi^* + \varphi_\pi(\pi_{t-1} - \pi^*)$. Each point of inflation above target raises the rate by $\varphi_\pi$ points.'
   first_mention: adassim
   aka: []
 - term: Taylor principle
-  short: 'For stability the policy response must be more than one-for-one with inflation ($\varphi_\pi > 1$); otherwise inflation gaps are self-reinforcing.'
+  short: 'The nominal interest rate must rise more than one-for-one with inflation ($\varphi_\pi > 1$), so that the real rate rises when inflation rises. Otherwise policy eases as inflation climbs and inflation gaps feed on themselves.'
   first_mention: adassim
   aka: []
 - term: output gap
-  short: 'The deviation of output from potential, $Y - \bar Y$. Positive gaps push inflation up via the Phillips curve.'
-  first_mention: adassim
+  short: 'How far output is from potential, $Y - \bar Y$, often measured as a percent of potential, $\tilde Y = (Y - \bar Y)/\bar Y$. A positive gap pushes inflation up through the Phillips curve.'
+  first_mention: is_curve_model
   aka: []
 - term: expectations-augmented Phillips curve
   short: 'Inflation equals expected inflation plus a term in the output gap: $\pi = \pi^e + \lambda(Y - \bar Y)$.'
@@ -63,19 +63,19 @@
   aka: []
 - term: nominal GDP
   short: Output valued at current prices, so price and quantity changes are mixed together.
-  first_mention: realvsnom
+  first_mention: measuring_gdp
   aka: []
 - term: real GDP
   short: Output valued at constant prices, so changes reflect quantities rather than prices.
-  first_mention: realvsnom
+  first_mention: measuring_gdp
   aka: []
 - term: GDP deflator
   short: 'The ratio of nominal to real GDP (×100): the economy-wide price index implied by the accounts.'
   first_mention: realvsnom
   aka: []
 - term: chain-weighting
-  short: Updating price weights every period and chaining the growth rates. It is the compromise between base-year choices used in official statistics.
-  first_mention: two_goods_twoperiods
+  short: Measuring each year's real growth with an average of the growth rates at the old and the new year's prices, then linking the yearly rates together. It avoids picking one base year, and US statistics have used it since 1996.
+  first_mention: realvsnom
   aka: []
 - term: purchasing power parity
   short: Valuing every country's output at one common set of prices, so cross-country comparisons reflect quantities.
@@ -182,7 +182,7 @@
   - nontraded goods
   - nontradable goods
 - term: price level
-  short: 'How expensive a country is relative to a base country (base = 1). A price level of 0.3 means a basket costing \$100 in the base country costs \$30 there at the market exchange rate.'
+  short: 'The average level of prices in an economy, $P$. In cross-country comparisons, how expensive a country is relative to a base country (base = 1): a price level of 0.3 means a basket costing \$100 in the base country costs \$30 there at the market exchange rate.'
   first_mention: realgdpacross
   aka:
   - price level index
@@ -255,8 +255,8 @@
   first_mention: convergence_hypo
   aka: []
 - term: speed of convergence
-  short: 'The fraction $\lambda$ of the gap to the steady state that closes each year. Near the steady state $\lambda = (1-\alpha)(n+g+\delta)$; the half-life of the gap is about $0.69/\lambda$ years.'
-  first_mention: convergence_hypo
+  short: 'The fraction $\lambda$ of the gap to the steady state that closes each year. In the Solow model near the steady state, $\lambda = (1-\alpha)(n+g+\delta)$, and the gap halves in about $0.69/\lambda$ years.'
+  first_mention: solow_transition
   aka:
   - λ
   - half-life
@@ -265,13 +265,13 @@
   first_mention: solow_model
   aka: []
 - term: dynamic inefficiency
-  short: Saving more than the golden rule. The economy could cut its savings rate and consume more today and at every future date.
+  short: Saving more than the golden-rule rate. The economy could cut its savings rate and consume more today and at every future date.
   first_mention: solow_model
   aka:
   - dynamically inefficient
 - term: golden rule
-  short: 'The steady state with the highest consumption. It is reached when the marginal product of capital equals $n + g + \delta$; with Cobb–Douglas production that means $s = \alpha$.'
-  first_mention: solow_model
+  short: 'The steady state with the highest consumption per person. It is reached when the marginal product of capital equals $n + g + \delta$; with Cobb-Douglas production that means $s = \alpha$.'
+  first_mention: solow_intro
   aka:
   - golden-rule
 - term: endogenous growth
@@ -284,11 +284,11 @@
   aka:
   - excludability
 - term: idea production function
-  short: 'The equation for how new ideas are made from researchers and existing ideas. In the simple Romer model, $\Delta A = \bar z A L_a$.'
+  short: 'The equation for how new ideas are made from researchers and existing ideas. In the simple Romer model, $\Delta A_{t+1} = \bar z A_t L_{at}$, where $L_{at}$ is the number of researchers.'
   first_mention: romer_model
   aka: []
 - term: increasing returns to scale
-  short: Doubling all inputs more than doubles output. It holds once nonrival ideas are counted as an input, because an idea doesn't have to be reinvented for each new factory.
+  short: Doubling all inputs more than doubles output. It holds once nonrival ideas are counted as an input, because an idea does not have to be reinvented for each new factory.
   first_mention: romer_model
   aka:
   - increasing returns
@@ -386,7 +386,6 @@
   short: 'Income that does not depend on hours worked (transfers, dividends, family support), denoted $\pi$. It shifts the budget line up without changing its slope.'
   first_mention: labor_leisure_model
   aka:
-  - π
   - unearned income
 - term: opportunity cost
   short: What you give up by choosing something. An hour of leisure costs one hour's wage in lost consumption.
@@ -436,7 +435,7 @@
   - Keynesian multiplier
   - spending multiplier
 - term: real interest rate
-  short: 'The interest rate after subtracting inflation: what borrowing costs in purchasing power. It is the rate that spending decisions respond to.'
+  short: 'The interest rate after subtracting (expected) inflation: what borrowing costs in purchasing power. It is the rate that spending decisions respond to.'
   first_mention: is_curve_model
   aka:
   - r
@@ -479,7 +478,7 @@
   - full-employment output
   - natural level of output
 - term: zero lower bound
-  short: The limit on ordinary monetary policy once the policy interest rate is about zero and can't be cut further, as in the US from December 2008.
+  short: The limit on ordinary monetary policy once the policy interest rate is about zero and can't be cut further, as in the US from December 2008 to December 2015 and again from March 2020 to March 2022.
   first_mention: adas_model
   aka:
   - ZLB
@@ -491,7 +490,7 @@
   - surprise supply curve
   - Lucas aggregate supply
 - term: policy ineffectiveness proposition
-  short: The claim (Sargent and Wallace, 1975) that predictable monetary policy can't change output, because people expect it and it only moves prices. Only surprises have real effects.
+  short: The claim (Sargent and Wallace, 1975) that systematic, predictable monetary policy can't change output, because people expect it and it only moves prices. Only surprises have real effects.
   first_mention: lucas_island_model
   aka:
   - policy irrelevance
@@ -534,3 +533,12 @@
   short: The one path of consumption and capital that leads the economy smoothly to its steady state. Start consuming more or less than this and the economy wanders off.
   first_mention: rbc_simulation
   aka: []
+- term: Ricardian equivalence
+  short: 'For a given path of government spending, paying for it by borrowing instead of taxing leaves consumption unchanged, because forward-looking households save a tax cut to pay the higher taxes that follow.'
+  first_mention: two_period_consumption
+  aka: []
+- term: AR(1) process
+  short: 'A variable equal to a fixed fraction $\rho$ of its last value plus a new shock, $x_t = \rho x_{t-1} + \varepsilon_t$. A shock dies out geometrically: a share $\rho^j$ of it is left after $j$ periods.'
+  first_mention: equilibrium_model
+  aka:
+  - first-order autoregressive process

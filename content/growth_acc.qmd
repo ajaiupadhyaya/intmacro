@@ -10,7 +10,7 @@ From 1948 to 1973 the US business sector grew about 4% a year. From 1974 to 1995
 :::
 
 ::: {.im-tldr}
-**The big idea.** Output grows because we use more capital, more labor, or because we get more out of the same inputs. [Growth accounting]{.im-glossary-term} takes output growth, subtracts the part that capital and labor can explain (each weighted by its share of income), and calls the leftover [total factor productivity]{.im-glossary-term} (TFP) growth. That leftover is the [Solow residual]{.im-glossary-term}. Nobody measures it. We back it out.
+**The big idea.** Output grows because we use more capital, more labor, or because we get more out of the same inputs. [Growth accounting]{.im-glossary-term} takes output growth, subtracts the part that capital and labor can explain (each weighted by its share of income), and calls the leftover [total factor productivity]{.im-glossary-term} (TFP) growth. That leftover is the [Solow residual]{.im-glossary-term}. No agency measures TFP directly, so the residual is always an inference.
 :::
 
 ## You'll be able to
@@ -276,9 +276,11 @@ Read it from the top.
 
 Over the whole 1948–2025 stretch, output grew 3.3% a year and TFP 1.2%, so the residual accounts for a bit more than a third of output growth. It accounts for about half of the growth in output *per hour* (1.2 of 2.3 points), which is the number that matters for living standards.
 
-Notice what the method can and can't do. It tells you that the slowdowns happened in TFP. It does not tell you why TFP slowed. That question is the subject of the next chapter.
+The Bureau of Labor Statistics runs its own version of this accounting for the private nonfarm business sector, with somewhat different data and methods. Its TFP index tells the same story: growth of about 1.9% a year from 1948 to 1973, 0.3% from 1973 to 1995, 1.5% from 1995 to 2004, 0.6% from 2004 to 2019 and 1.1% from 2019 to 2025. The decimals differ between the two sources, which is a useful reminder that a residual inherits every choice made in measuring the inputs.
 
-*Source: John Fernald's total factor productivity dataset, Federal Reserve Bank of San Francisco, annual tab, vintage of November 6, 2026 (business sector; growth rates are average yearly log changes). Period averages computed for this page.*
+Notice what the method can and can't do. It tells you that the slowdowns happened in TFP. It does not tell you why TFP slowed. That question is the subject of the [next chapter](slowinggrowth.qmd).
+
+*Sources: John Fernald's total factor productivity dataset, Federal Reserve Bank of San Francisco, annual data, November 2026 update (business sector; growth rates are average yearly log changes; period averages computed for this page). BLS total factor productivity index for the private nonfarm business sector (via FRED, series MFPNFBS, data through 2025).*
 :::
 
 ## Common confusions

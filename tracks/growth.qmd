@@ -11,7 +11,7 @@ toc: false
 
 ## The path
 
-The first three chapters are the core: everything after them builds on the Solow model. After that you can follow the order here or jump along the map below.
+The first three chapters are the core. Most of what follows builds on the Solow model, but the Romer, growth-accounting and robots chapters need only Cobb–Douglas production. After the core you can follow the order here or jump along the map below.
 
 ::: {.im-chapter-list data-track="growth"}
 1. [Levels vs. Growth Rates](../content/foundations_growth.qmd) [How rich a country is and how fast it grows are separate things.]{.im-desc}
@@ -43,13 +43,15 @@ graph LR
   SI --> SP[Solow + Pop/Tech]
   SI --> HC[Human Capital]
   ST --> CV[Convergence]
-  SI --> SX[Solow Exercises]
+  SP --> SX[Solow Exercises]
+  CV --> SX
   CD --> RM[Romer Model]
   RM --> SE[Scale Effects]
   RM --> HY[Solow-Romer Hybrid]
-  SI --> HY
+  SP --> HY
   CD --> GA[Growth Accounting]
   GA --> SG[Slowing Growth]
+  SI --> SG
   CD --> RB[Robots vs Labor]
   click FG "../content/foundations_growth.html"
   click CD "../content/cobb_d_prod.html"

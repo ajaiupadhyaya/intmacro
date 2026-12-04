@@ -14,6 +14,14 @@
       if (res.ok) { dict = await res.json(); break; }
     } catch (e) { /* try next */ }
   }
+  // Look terms up case-insensitively ("Taylor rule", "taylor rule"), and by
+  // their aliases too.
+  const raw = dict;
+  dict = {};
+  for (const [term, entry] of Object.entries(raw)) {
+    for (const a of entry.aka || []) dict[String(a).toLowerCase()] ??= entry;
+  }
+  for (const [term, entry] of Object.entries(raw)) dict[term.toLowerCase()] = entry;
 
   let tip, tipFor;
   function hide() {
@@ -21,7 +29,7 @@
     if (tipFor) { tipFor.removeAttribute("aria-describedby"); tipFor = null; }
   }
   function show(el) {
-    const key = el.dataset.term || el.textContent.trim().toLowerCase();
+    const key = (el.dataset.term || el.textContent).trim().toLowerCase();
     const entry = dict[key];
     if (!entry) return;
     hide();

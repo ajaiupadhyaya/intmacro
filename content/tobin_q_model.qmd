@@ -301,7 +301,7 @@ Don't expect the fit to be this neat every year. Average $q$ was 1.68 in 2019, c
 :::
 
 ::: {.im-confusion}
-**"$q$ is the firm's stock price over its book value, and that's what the model is about."** That describes *average* $q$, the version you can measure. The firm's decision runs on *marginal* $q$: what one *more* unit of capital adds. The two are equal only under special conditions (constant returns to scale and competitive markets, a result due to Fumio Hayashi). A firm can have a high average $q$ because of a strong brand and still have no new project worth doing.
+**"$q$ is the firm's stock-market value over what its capital would cost to replace, and that's what the model is about."** That describes *average* $q$, the version you can measure. (It is also not the same as price-to-book: $q$ divides by the cost of *replacing* the capital today, not by its accounting value.) The firm's decision runs on *marginal* $q$: what one *more* unit of capital adds. The two are equal only under special conditions (constant returns to scale and competitive markets, a result due to Fumio Hayashi). A firm can have a high average $q$ because of a strong brand and still have no new project worth doing.
 :::
 
 ::: {.im-confusion}
@@ -312,11 +312,11 @@ Don't expect the fit to be this neat every year. Average $q$ was 1.68 in 2019, c
 
 ::: {.im-exam-tip}
 #### On the exam
-- **How it's asked (compute).** "Given $Y = AK^{\alpha}L^{1-\alpha}$, values for $A$, $K$, $L$, $r$ and $\delta$, find the MPK, the user cost, and whether the firm should invest." Compute MPK, compare it with $r + \delta$ (or form q), state the decision.
+- **How it's asked (compute).** "Given $Y = AK^{\alpha}L^{1-\alpha}$, values for $A$, $K$, $L$, $r$ and $\delta$, find the MPK, the user cost, and whether the firm should invest." Compute MPK, compare it with $r + \delta$ (or form $q$), state the decision.
 - **How it's asked (solve for $K^*$).** "Find the firm's desired capital stock." Set $MPK = r + \delta$ and solve for $K$.
 - **How it's asked (explain a policy).** "The central bank raises the real interest rate. Use $q$ theory to explain what happens to investment." User cost up, $q$ down, $K^*$ down, investment down.
 - **How it's asked (stock market).** "Stock prices fall sharply. What does $q$ theory predict for investment?" Average $q$ falls, so investment falls.
-- **Trap: which side moved.** $r$ and $\delta$ change the *cost* (the bottom of q). $A$, $K$ and $L$ change the *benefit* (MPK, the top). A rate rise does not change MPK.
+- **Trap: which side moved.** $r$ and $\delta$ change the *cost* (the bottom of $q$). $A$, $K$ and $L$ change the *benefit* (MPK, the top). A rate rise does not change MPK.
 - **Trap: percent vs. decimal.** Use $r = 0.04$, not 4.
 - **Trap: net vs. gross.** At $q = 1$ net investment is zero, but the firm still buys $\delta K$ to replace what wore out.
 - **If you only remember three things:** (1) $q = MPK/(r+\delta)$; (2) invest when $q > 1$, and $K^*$ is where $q = 1$, which is $MPK = r + \delta$; (3) higher $r$ lowers $q$ and investment.
@@ -373,6 +373,22 @@ No. $q$ is about the *next* unit. Most of the capital the firm already owns stil
 </details>
 <details><summary>c\) Stops net investment and lets depreciation shrink its capital toward $K^*$</summary>
 **Correct.** With $q$ below 1 the firm has more capital than it wants ($K > K^*$). It stops adding to the stock and lets wear and tear bring it down. As $K$ falls, MPK rises, and $q$ climbs back toward 1.
+</details>
+</div>
+
+<div class="im-mcq">
+<div class="im-q-label">Q5 · concept</div>
+
+A firm's shares are worth \$150 million and its buildings and equipment would cost \$100 million to replace. Then the stock market falls and the shares are worth \$90 million. What happens to average $q$, and what does $q$ theory predict?
+
+<details><summary>a\) Average $q$ falls from 1.5 to 0.9, so the firm should cut back on new capital</summary>
+**Correct.** Average $q$ is market value over replacement cost: 150/100 = 1.5 before and 90/100 = 0.9 after. Below 1, the market values the firm's capital at less than it would cost to buy new, which signals that adding capital doesn't pay. This is the pattern of 2008–09, when average $q$ fell and business investment collapsed.
+</details>
+<details><summary>b\) Average $q$ is unchanged, because the firm's machines are the same as before</summary>
+No. The replacement cost (the bottom of the ratio) didn't change, but the market value (the top) did. Average $q$ moves whenever the stock market revalues the firm.
+</details>
+<details><summary>c\) Average $q$ falls, so the firm should sell off its capital until $q$ is back to 1</summary>
+No. $q$ below 1 says the *next* unit of capital isn't worth buying. The firm stops adding capital and lets depreciation work; it doesn't dump machines that would fetch far less used than they cost new.
 </details>
 </div>
 

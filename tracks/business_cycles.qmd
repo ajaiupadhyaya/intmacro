@@ -1,6 +1,6 @@
 ---
 title: "Business cycles"
-subtitle: "Booms, recessions and inflation in the short run, and how a central bank's interest-rate rule pushes back."
+subtitle: "Booms, recessions and inflation in the short run: the sticky-price model with a central bank's interest-rate rule, and the equilibrium models that explain cycles without sticky prices."
 body-classes: im-trackpage im-t-cycles
 toc: false
 ---
@@ -11,7 +11,7 @@ toc: false
 
 ## The path
 
-There are two branches. Chapters 1 to 3 are the demand-side story most courses test: the IS curve, then AD–AS with a policy rule. Chapters 4 to 6 are the equilibrium view of cycles, and they can be read on their own.
+There are two branches. Chapters 1 to 3 are the short-run model most courses test: the IS curve, then AD–AS with an interest-rate rule. Chapters 4 to 6 are the equilibrium view of cycles and can be read without the first branch. The real business cycle chapter also uses the Solow steady state and the Euler equation from the two-period consumption model.
 
 ::: {.im-chapter-list data-track="cycles"}
 1. [The IS Curve](../content/is_curve_model.qmd) [How the interest rate moves spending and output.]{.im-desc}
@@ -24,20 +24,24 @@ There are two branches. Chapters 1 to 3 are the demand-side story most courses t
 
 ## How the chapters connect
 
-An arrow means "read this first". Click a box to open that chapter.
+An arrow means "read this first". A dotted arrow comes from a chapter in another track. Click a box to open that chapter.
 
 ::: {.im-map}
 ```{mermaid}
 graph LR
   IS[IS Curve] --> AD[Dynamic AD-AS + Taylor Rule]
   AD --> AX[AD-AS Exercises]
-  LI[Lucas Island Model] --> EQ[Equilibrium Cycles w/ Persistence]
+  LI[Lucas Island Model] --> EQ[Equilibrium Cycles with Persistence]
   EQ --> RBC[Real Business Cycles]
+  SI[Solow Model] -.-> RBC
+  TP[Two-Period Consumption] -.-> RBC
   click IS "../content/is_curve_model.html"
   click AD "../content/adassim.html"
   click AX "../content/adas_model.html"
   click LI "../content/lucas_island_model.html"
   click EQ "../content/equilibrium_model.html"
   click RBC "../content/rbc_simulation.html"
+  click SI "../content/solow_intro.html"
+  click TP "../content/two_period_consumption.html"
 ```
 :::

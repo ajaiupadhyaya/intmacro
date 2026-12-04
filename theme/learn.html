@@ -302,10 +302,9 @@
 
   // Track of each sidebar section, and of this page.
   const TRACKS = [
-    [/foundation/i, "basics", "Foundations", "measurement"],
-    [/measure/i, "measure", "Measurement", "measurement"],
+    [/foundation|measure/i, "measure", "Foundations and measurement", "measurement"],
     [/growth/i, "growth", "Growth", "growth"],
-    [/intertemporal/i, "time", "Intertemporal choice", "intertemporal"],
+    [/choices|intertemporal/i, "time", "Choices over time", "intertemporal"],
     [/cycle/i, "cycles", "Business cycles", "business_cycles"],
   ];
   document.querySelectorAll(".sidebar-navigation .sidebar-item-section").forEach((sec) => {

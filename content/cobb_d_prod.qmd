@@ -116,7 +116,7 @@ Go back to the coffee shop. Output (drinks sold) comes from combining capital (e
 
 **What the letters mean.** $Y$ is output (real GDP). $K$ is the capital stock: machines, buildings, equipment. $L$ is labor: workers or hours. $A$ is [total factor productivity]{.im-glossary-term}, a catch-all for how well the economy turns inputs into output. A higher $A$ means more output from the same $K$ and $L$. And $\alpha$, a number between 0 and 1, controls how much output responds to capital.
 
-**Why $\alpha$ is capital's share of income.** Suppose firms are competitive, so each input is paid what one more unit of it produces. Then capital's total earnings are $MPK \times K$, and with this formula that works out to exactly $\alpha Y$. Labor gets the rest, $(1-\alpha)Y$. With $\alpha = 1/3$, a third of national income goes to owners of capital and two-thirds to workers, whatever the size of the economy. The [capital share]{.im-glossary-term} is why textbooks so often set $\alpha = 1/3$.
+**Why $\alpha$ is capital's share of income.** Suppose firms are competitive, so each input is paid what one more unit of it produces. Then capital's total earnings are $MPK \times K$, and with this formula that works out to exactly $\alpha Y$. Labor gets the rest, $(1-\alpha)Y$. With $\alpha = 1/3$, a third of national income goes to owners of capital and two-thirds to workers, whatever the size of the economy. In US data labor's share has stayed between about 0.6 and 0.65 for most of the postwar period, so the [capital share]{.im-glossary-term} is a third or a little more. That is why textbooks so often set $\alpha = 1/3$.
 
 ::: {.im-math-toggle}
 <details>
@@ -201,11 +201,11 @@ At every setting the readout showed $MPK = \alpha \times APK$, and capital incom
 
 ::: {.im-real-world}
 #### In the real world: does labor really get about two-thirds?
-The formula predicts that labor's share of income stays fixed at $1-\alpha$ even as the economy grows many times over. The Penn World Table's estimate for the United States is close to that for most of the postwar period. Labor's share was about 0.63 in 1950, 0.62 in 1980 and 0.64 in 2000, while real GDP per person more than tripled. That stability is the main reason economists use this production function, and why $\alpha$ is usually set near one-third.
+The formula predicts that labor's share of income stays fixed at $1-\alpha$ even as the economy grows many times over. For most of the postwar period, the Penn World Table's estimate for the United States is close to that. Labor's share was about 0.63 in 1950, 0.62 in 1980 and 0.64 in 2000, while real GDP per person more than tripled. That stability is the main reason economists use this production function, and why $\alpha$ is usually set near one-third.
 
-The fit is not perfect. The same series falls to about 0.59 in 2010 and about 0.57 in 2023. A constant $\alpha$ cannot explain that decline, and economists are still debating its causes. For this course, treat $\alpha \approx 1/3$ as a good approximation over long periods, and remember that it is an approximation.
+The fit is not perfect. The same series falls to about 0.59 in 2010 and about 0.57 in 2023. A constant $\alpha$ cannot explain that decline, and economists still disagree about its causes. For this course, treat $\alpha \approx 1/3$ as a good approximation over long periods, and remember that it is an approximation.
 
-*Source: Penn World Table (University of Groningen and UC Davis), share of labour compensation in GDP for the United States, 1950–2023, via FRED series LABSHPUSA156NRUG. Real GDP per person from the US Bureau of Economic Analysis, via FRED series A939RX0Q048SBEA.*
+*Source: Penn World Table 11.0 (University of Groningen), share of labour compensation in GDP at current national prices for the United States, 1950–2023, via FRED series LABSHPUSA156NRUG, retrieved December 2026. Real GDP per person from the US Bureau of Economic Analysis, via FRED series A939RX0Q048SBEA.*
 :::
 
 ## Common confusions
