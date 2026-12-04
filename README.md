@@ -13,4 +13,3 @@ Git history, viewable on this repo, pre-dates the existence of Claude Code.
 ## Credits
 
 Built and maintained by [Ajai Upadhyaya](https://github.com/ajaiupadhyaya).
-Reuse for teaching is welcome — issues and pull requests are open.
